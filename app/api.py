@@ -458,6 +458,7 @@ def review_correction(rid: str, body: dict = Body(...), user: Principal = Depend
 @router.get("/performance/list")
 def review_list(year: int, status: str | None = None, q: str | None = None, user: Principal = Depends(require("performance.view")), conn=Depends(get_conn)):
     return {"rows": PC.review_list(conn, user, year, status, q), "grades": PC.grades(conn),
+            "total": conn.execute("SELECT COUNT(*) FROM performance_reviews WHERE year=?", (year,)).fetchone()[0],
             "years": [r[0] for r in conn.execute("SELECT DISTINCT year FROM performance_reviews ORDER BY year DESC")]}
 
 
