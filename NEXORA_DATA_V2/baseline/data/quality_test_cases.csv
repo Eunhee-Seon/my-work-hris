@@ -1,0 +1,9 @@
+﻿test_id,table,rule,mutation,expected
+Q01,employees,unique employee_id,duplicate existing employee row,FAIL
+Q02,employees,exit >= hire,set exit_date before hire_date,FAIL
+Q03,assignments,exactly one primary per active employee,add overlapping primary assignment,FAIL
+Q04,assignments,foreign key org_id,replace org_id with UNKNOWN,FAIL
+Q05,compensation_history,exactly one active compensation,delete current compensation row,FAIL
+Q06,requisitions,accepted requires candidate,clear accepted_candidate_id,FAIL
+Q07,restricted_personal,noncitizen visa required,clear visa_type for noncitizen,FAIL
+Q08,stock_grants,vesting <= grant shares,set vested_shares_at_cutoff above shares_granted,FAIL

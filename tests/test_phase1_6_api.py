@@ -211,7 +211,7 @@ def test_comp_change_and_audit(env):
     c, conn = env
     eid, cid, base = conn.execute("SELECT employee_id, comp_id, annual_base FROM compensation_history WHERE valid_to IS NULL AND valid_from < '2026-01-01' AND employee_id NOT IN ('NX0030','NX0031','NX0032') ORDER BY employee_id LIMIT 1").fetchone()
     cur = (cid, base)
-    req = ok(submit(c["comphr"], "COMP_CHANGE", {"employee_id": eid, "effective_date": "2027-01-01", "annual_base": str(cur[1] + 1000), "expected_comp_id": cur[0]}))
+    req = ok(submit(c["comphr"], "COMP_CHANGE", {"employee_id": eid, "effective_date": "2027-01-01", "annual_base": str(cur[1] + 1000), "expected_comp_id": cur[0], "change_types": ["ADHOC"]}))
     assert submit(c["hrops"], "COMP_CHANGE", {"employee_id": "NX0020"}).status_code == 403
     ok(decide(c["hradmin"], req["request_id"]))
     assert conn.execute("SELECT valid_to FROM compensation_history WHERE comp_id=?", (cur[0],)).fetchone()[0] == "2027-01-01"
@@ -284,9 +284,10 @@ def _xlsx(rows):
     wb = Workbook()
     ws = wb.active
     ws.title = "compensation"
-    ws.append(["employee_id", "effective_date", "annual_base", "annual_pbb_target", "currency", "expected_comp_id", "note"])
+    ws.append(["employee_id", "effective_date", "annual_base", "annual_pbb_target", "currency", "expected_comp_id", "note", "change_types"])
     for r in rows:
-        ws.append(r)
+        r = list(r)
+        ws.append(r + [""] * (7 - len(r)) + ["수시 연봉조정"] if len(r) <= 7 else r)
     b = io.BytesIO()
     wb.save(b)
     return b.getvalue()
@@ -322,7 +323,7 @@ def test_import_version_conflict(env):
     b = ok(upload(c["comphr"], _xlsx([["NX0032", "2027-02-01", "100", "", "", cur, ""]])))
     assert b["status"] == "VALIDATED"
     # someone else changes NX0032 in between -> commit must refuse and roll back
-    req = ok(submit(c["comphr"], "COMP_CHANGE", {"employee_id": "NX0032", "effective_date": "2027-01-15", "annual_base": "200"}))
+    req = ok(submit(c["comphr"], "COMP_CHANGE", {"employee_id": "NX0032", "effective_date": "2027-01-15", "annual_base": "200", "change_types": ["CORRECTION"]}))
     ok(decide(c["hradmin"], req["request_id"]))
     r = c["comphr"].post(f"/api/excel/imports/{b['batch_id']}/commit", headers=H)
     assert r.status_code == 422 and "충돌" in r.text

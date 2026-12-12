@@ -1,0 +1,880 @@
+﻿candidate_id,requisition_id,channel,application_date,current_stage
+CA00001,RQ0001,University,2022-02-09,Joined
+CA00002,RQ0001,University,2022-02-03,Rejected
+CA00003,RQ0001,University,2022-02-03,Rejected
+CA00004,RQ0001,Direct sourcing,2022-02-03,Rejected
+CA00005,RQ0002,Referral,2022-08-17,Joined
+CA00006,RQ0002,Direct sourcing,2022-08-05,Rejected
+CA00007,RQ0002,Agency,2022-08-05,Rejected
+CA00008,RQ0003,Agency,2022-05-20,Joined
+CA00009,RQ0003,Job board,2022-05-11,Rejected
+CA00010,RQ0003,University,2022-05-11,Rejected
+CA00011,RQ0003,Direct sourcing,2022-05-11,Rejected
+CA00012,RQ0004,University,2022-03-16,Joined
+CA00013,RQ0004,Direct sourcing,2022-03-08,Rejected
+CA00014,RQ0005,University,2022-09-16,Joined
+CA00015,RQ0005,University,2022-09-09,Rejected
+CA00016,RQ0005,Direct sourcing,2022-09-09,Rejected
+CA00017,RQ0006,Job board,2022-01-07,Joined
+CA00018,RQ0006,Referral,2022-01-01,Rejected
+CA00019,RQ0007,Direct sourcing,2022-01-11,Joined
+CA00020,RQ0007,Direct sourcing,2022-01-02,Rejected
+CA00021,RQ0007,University,2022-01-02,Rejected
+CA00022,RQ0007,Job board,2022-01-02,Rejected
+CA00023,RQ0008,Job board,2022-01-05,Joined
+CA00024,RQ0008,Direct sourcing,2022-01-01,Rejected
+CA00025,RQ0008,Direct sourcing,2022-01-01,Rejected
+CA00026,RQ0008,Referral,2022-01-01,Rejected
+CA00027,RQ0009,Referral,2022-07-29,Joined
+CA00028,RQ0009,Job board,2022-07-19,Rejected
+CA00029,RQ0009,Job board,2022-07-19,Rejected
+CA00030,RQ0010,University,2022-01-21,Joined
+CA00031,RQ0010,Direct sourcing,2022-01-12,Rejected
+CA00032,RQ0011,University,2022-01-01,Joined
+CA00033,RQ0011,University,2022-01-01,Rejected
+CA00034,RQ0011,University,2022-01-01,Rejected
+CA00035,RQ0012,Job board,2022-08-17,Joined
+CA00036,RQ0012,University,2022-08-10,Rejected
+CA00037,RQ0012,University,2022-08-10,Rejected
+CA00038,RQ0012,Direct sourcing,2022-08-10,Rejected
+CA00039,RQ0013,Agency,2022-02-22,Joined
+CA00040,RQ0013,University,2022-02-09,Rejected
+CA00041,RQ0013,Agency,2022-02-09,Rejected
+CA00042,RQ0014,Agency,2022-01-04,Joined
+CA00043,RQ0014,Direct sourcing,2022-01-01,Rejected
+CA00044,RQ0014,Direct sourcing,2022-01-01,Rejected
+CA00045,RQ0015,Job board,2022-02-16,Joined
+CA00046,RQ0015,Direct sourcing,2022-02-11,Rejected
+CA00047,RQ0015,Referral,2022-02-11,Rejected
+CA00048,RQ0015,Referral,2022-02-11,Rejected
+CA00049,RQ0016,Referral,2022-09-24,Joined
+CA00050,RQ0016,University,2022-09-20,Rejected
+CA00051,RQ0016,Direct sourcing,2022-09-20,Rejected
+CA00052,RQ0016,Job board,2022-09-20,Rejected
+CA00053,RQ0017,Agency,2022-04-18,Joined
+CA00054,RQ0017,Direct sourcing,2022-04-06,Rejected
+CA00055,RQ0017,Direct sourcing,2022-04-06,Rejected
+CA00056,RQ0017,Agency,2022-04-06,Rejected
+CA00057,RQ0018,Referral,2022-05-04,Joined
+CA00058,RQ0018,University,2022-04-27,Rejected
+CA00059,RQ0018,Direct sourcing,2022-04-27,Rejected
+CA00060,RQ0019,University,2022-03-01,Joined
+CA00061,RQ0019,University,2022-02-20,Rejected
+CA00062,RQ0019,Referral,2022-02-20,Rejected
+CA00063,RQ0019,Job board,2022-02-20,Rejected
+CA00064,RQ0020,Job board,2022-01-03,Joined
+CA00065,RQ0020,Agency,2022-01-01,Rejected
+CA00066,RQ0020,Agency,2022-01-01,Rejected
+CA00067,RQ0021,Referral,2022-04-30,Joined
+CA00068,RQ0021,Agency,2022-04-23,Rejected
+CA00069,RQ0021,University,2022-04-23,Rejected
+CA00070,RQ0021,Job board,2022-04-23,Rejected
+CA00071,RQ0022,Agency,2023-02-09,Joined
+CA00072,RQ0022,Job board,2023-01-29,Rejected
+CA00073,RQ0022,Job board,2023-01-29,Rejected
+CA00074,RQ0023,Job board,2023-04-21,Joined
+CA00075,RQ0023,Job board,2023-04-14,Rejected
+CA00076,RQ0023,Agency,2023-04-14,Rejected
+CA00077,RQ0023,Job board,2023-04-14,Rejected
+CA00078,RQ0024,Job board,2022-12-30,Joined
+CA00079,RQ0024,Agency,2022-12-26,Rejected
+CA00080,RQ0024,Referral,2022-12-26,Rejected
+CA00081,RQ0024,Job board,2022-12-26,Rejected
+CA00082,RQ0025,Referral,2023-06-02,Joined
+CA00083,RQ0025,Direct sourcing,2023-05-25,Rejected
+CA00084,RQ0026,Job board,2023-01-09,Joined
+CA00085,RQ0026,Referral,2023-01-01,Rejected
+CA00086,RQ0026,Agency,2023-01-01,Rejected
+CA00087,RQ0026,University,2023-01-01,Rejected
+CA00088,RQ0027,University,2023-04-05,Joined
+CA00089,RQ0027,Referral,2023-03-25,Rejected
+CA00090,RQ0027,Job board,2023-03-25,Rejected
+CA00091,RQ0027,Job board,2023-03-25,Rejected
+CA00092,RQ0028,Agency,2023-09-13,Joined
+CA00093,RQ0028,Job board,2023-09-05,Rejected
+CA00094,RQ0028,Direct sourcing,2023-09-05,Rejected
+CA00095,RQ0029,University,2023-06-24,Joined
+CA00096,RQ0029,Referral,2023-06-16,Rejected
+CA00097,RQ0029,Job board,2023-06-16,Rejected
+CA00098,RQ0029,Direct sourcing,2023-06-16,Rejected
+CA00099,RQ0030,University,2023-01-09,Joined
+CA00100,RQ0030,Agency,2023-01-01,Rejected
+CA00101,RQ0030,University,2023-01-01,Rejected
+CA00102,RQ0031,Referral,2023-09-08,Joined
+CA00103,RQ0031,University,2023-09-01,Rejected
+CA00104,RQ0032,Job board,2022-11-03,Joined
+CA00105,RQ0032,Direct sourcing,2022-10-22,Rejected
+CA00106,RQ0032,Referral,2022-10-22,Rejected
+CA00107,RQ0033,Agency,2023-08-13,Joined
+CA00108,RQ0033,Referral,2023-08-01,Rejected
+CA00109,RQ0033,Job board,2023-08-01,Rejected
+CA00110,RQ0034,University,2023-03-18,Joined
+CA00111,RQ0034,Direct sourcing,2023-03-07,Rejected
+CA00112,RQ0034,Job board,2023-03-07,Rejected
+CA00113,RQ0035,University,2023-01-20,Joined
+CA00114,RQ0035,Direct sourcing,2023-01-16,Rejected
+CA00115,RQ0035,Direct sourcing,2023-01-16,Rejected
+CA00116,RQ0036,Direct sourcing,2022-10-11,Joined
+CA00117,RQ0036,Referral,2022-09-28,Rejected
+CA00118,RQ0036,Agency,2022-09-28,Rejected
+CA00119,RQ0037,Referral,2023-07-30,Joined
+CA00120,RQ0037,Direct sourcing,2023-07-19,Rejected
+CA00121,RQ0037,University,2023-07-19,Rejected
+CA00122,RQ0038,Job board,2023-01-20,Joined
+CA00123,RQ0038,Job board,2023-01-07,Rejected
+CA00124,RQ0039,Job board,2023-10-03,Joined
+CA00125,RQ0039,Agency,2023-09-28,Rejected
+CA00126,RQ0040,Job board,2022-10-31,Joined
+CA00127,RQ0040,Direct sourcing,2022-10-22,Rejected
+CA00128,RQ0040,Referral,2022-10-22,Rejected
+CA00129,RQ0041,Job board,2022-12-12,Joined
+CA00130,RQ0041,Direct sourcing,2022-12-02,Rejected
+CA00131,RQ0041,University,2022-12-02,Rejected
+CA00132,RQ0042,University,2023-06-07,Joined
+CA00133,RQ0042,University,2023-05-30,Rejected
+CA00134,RQ0042,University,2023-05-30,Rejected
+CA00135,RQ0042,Referral,2023-05-30,Rejected
+CA00136,RQ0043,Job board,2023-08-19,Joined
+CA00137,RQ0043,Direct sourcing,2023-08-12,Rejected
+CA00138,RQ0044,Agency,2023-09-01,Joined
+CA00139,RQ0044,Agency,2023-08-23,Rejected
+CA00140,RQ0044,University,2023-08-23,Rejected
+CA00141,RQ0044,Job board,2023-08-23,Rejected
+CA00142,RQ0045,Job board,2023-06-11,Joined
+CA00143,RQ0045,Direct sourcing,2023-06-06,Rejected
+CA00144,RQ0046,Job board,2023-01-06,Joined
+CA00145,RQ0046,Job board,2023-01-01,Rejected
+CA00146,RQ0046,Job board,2023-01-01,Rejected
+CA00147,RQ0046,Direct sourcing,2023-01-01,Rejected
+CA00148,RQ0047,Job board,2022-12-26,Joined
+CA00149,RQ0047,Referral,2022-12-16,Rejected
+CA00150,RQ0047,Referral,2022-12-16,Rejected
+CA00151,RQ0047,University,2022-12-16,Rejected
+CA00152,RQ0048,Job board,2023-06-27,Joined
+CA00153,RQ0048,Referral,2023-06-16,Rejected
+CA00154,RQ0048,University,2023-06-16,Rejected
+CA00155,RQ0049,University,2023-09-20,Joined
+CA00156,RQ0049,Agency,2023-09-14,Rejected
+CA00157,RQ0049,Job board,2023-09-14,Rejected
+CA00158,RQ0049,Job board,2023-09-14,Rejected
+CA00159,RQ0050,University,2023-01-10,Joined
+CA00160,RQ0050,University,2023-01-02,Rejected
+CA00161,RQ0051,Direct sourcing,2023-09-30,Joined
+CA00162,RQ0051,University,2023-09-26,Rejected
+CA00163,RQ0051,University,2023-09-26,Rejected
+CA00164,RQ0051,University,2023-09-26,Rejected
+CA00165,RQ0052,University,2023-01-03,Joined
+CA00166,RQ0052,Direct sourcing,2023-01-01,Rejected
+CA00167,RQ0053,Job board,2023-04-02,Joined
+CA00168,RQ0053,Direct sourcing,2023-03-23,Rejected
+CA00169,RQ0053,Job board,2023-03-23,Rejected
+CA00170,RQ0054,Job board,2023-01-09,Joined
+CA00171,RQ0054,Direct sourcing,2023-01-03,Rejected
+CA00172,RQ0054,Direct sourcing,2023-01-03,Rejected
+CA00173,RQ0054,University,2023-01-03,Rejected
+CA00174,RQ0055,University,2022-12-31,Joined
+CA00175,RQ0055,Agency,2022-12-27,Rejected
+CA00176,RQ0056,University,2023-07-27,Joined
+CA00177,RQ0056,University,2023-07-14,Rejected
+CA00178,RQ0056,Agency,2023-07-14,Rejected
+CA00179,RQ0056,Direct sourcing,2023-07-14,Rejected
+CA00180,RQ0057,Direct sourcing,2024-02-09,Joined
+CA00181,RQ0057,Job board,2024-02-04,Rejected
+CA00182,RQ0058,Agency,2024-07-06,Joined
+CA00183,RQ0058,Job board,2024-06-23,Rejected
+CA00184,RQ0059,Direct sourcing,2024-07-06,Joined
+CA00185,RQ0059,Job board,2024-06-26,Rejected
+CA00186,RQ0059,Direct sourcing,2024-06-26,Rejected
+CA00187,RQ0060,University,2023-12-30,Joined
+CA00188,RQ0060,Agency,2023-12-24,Rejected
+CA00189,RQ0060,Agency,2023-12-24,Rejected
+CA00190,RQ0060,Direct sourcing,2023-12-24,Rejected
+CA00191,RQ0061,Agency,2024-06-11,Joined
+CA00192,RQ0061,Job board,2024-05-30,Rejected
+CA00193,RQ0061,Referral,2024-05-30,Rejected
+CA00194,RQ0062,Referral,2024-05-03,Joined
+CA00195,RQ0062,University,2024-04-22,Rejected
+CA00196,RQ0062,Job board,2024-04-22,Rejected
+CA00197,RQ0063,University,2023-11-11,Joined
+CA00198,RQ0063,Agency,2023-11-02,Rejected
+CA00199,RQ0064,University,2024-06-30,Joined
+CA00200,RQ0064,Job board,2024-06-18,Rejected
+CA00201,RQ0065,University,2024-08-26,Joined
+CA00202,RQ0065,University,2024-08-14,Rejected
+CA00203,RQ0066,Job board,2024-02-16,Joined
+CA00204,RQ0066,Job board,2024-02-10,Rejected
+CA00205,RQ0066,Job board,2024-02-10,Rejected
+CA00206,RQ0066,Agency,2024-02-10,Rejected
+CA00207,RQ0067,Direct sourcing,2024-08-05,Joined
+CA00208,RQ0067,Agency,2024-07-23,Rejected
+CA00209,RQ0068,Agency,2024-04-12,Joined
+CA00210,RQ0068,Direct sourcing,2024-03-30,Rejected
+CA00211,RQ0069,University,2024-02-06,Joined
+CA00212,RQ0069,University,2024-02-02,Rejected
+CA00213,RQ0070,University,2024-02-22,Joined
+CA00214,RQ0070,Direct sourcing,2024-02-13,Rejected
+CA00215,RQ0070,Referral,2024-02-13,Rejected
+CA00216,RQ0071,University,2024-01-22,Joined
+CA00217,RQ0071,Direct sourcing,2024-01-13,Rejected
+CA00218,RQ0071,Agency,2024-01-13,Rejected
+CA00219,RQ0072,Agency,2024-09-20,Joined
+CA00220,RQ0072,Direct sourcing,2024-09-13,Rejected
+CA00221,RQ0072,Job board,2024-09-13,Rejected
+CA00222,RQ0073,University,2024-10-04,Joined
+CA00223,RQ0073,Referral,2024-09-29,Rejected
+CA00224,RQ0074,Direct sourcing,2023-11-30,Joined
+CA00225,RQ0074,Referral,2023-11-20,Rejected
+CA00226,RQ0075,Agency,2023-12-22,Joined
+CA00227,RQ0075,Direct sourcing,2023-12-17,Rejected
+CA00228,RQ0076,University,2024-08-14,Joined
+CA00229,RQ0076,Direct sourcing,2024-08-02,Rejected
+CA00230,RQ0077,Direct sourcing,2024-02-07,Joined
+CA00231,RQ0077,Referral,2024-01-30,Rejected
+CA00232,RQ0077,Direct sourcing,2024-01-30,Rejected
+CA00233,RQ0078,Referral,2024-04-04,Joined
+CA00234,RQ0078,University,2024-03-30,Rejected
+CA00235,RQ0078,Direct sourcing,2024-03-30,Rejected
+CA00236,RQ0079,Agency,2024-04-30,Joined
+CA00237,RQ0079,Agency,2024-04-25,Rejected
+CA00238,RQ0079,Agency,2024-04-25,Rejected
+CA00239,RQ0079,Referral,2024-04-25,Rejected
+CA00240,RQ0080,Job board,2024-10-03,Joined
+CA00241,RQ0080,University,2024-09-24,Rejected
+CA00242,RQ0081,Referral,2024-06-18,Joined
+CA00243,RQ0081,Job board,2024-06-10,Rejected
+CA00244,RQ0082,University,2024-07-21,Joined
+CA00245,RQ0082,Direct sourcing,2024-07-08,Rejected
+CA00246,RQ0083,Referral,2024-04-20,Joined
+CA00247,RQ0083,Referral,2024-04-13,Rejected
+CA00248,RQ0084,Referral,2023-12-16,Joined
+CA00249,RQ0084,Direct sourcing,2023-12-07,Rejected
+CA00250,RQ0085,Agency,2024-04-19,Joined
+CA00251,RQ0085,Agency,2024-04-12,Rejected
+CA00252,RQ0085,Referral,2024-04-12,Rejected
+CA00253,RQ0085,University,2024-04-12,Rejected
+CA00254,RQ0086,Agency,2024-01-26,Joined
+CA00255,RQ0086,Direct sourcing,2024-01-16,Rejected
+CA00256,RQ0087,Direct sourcing,2024-09-07,Joined
+CA00257,RQ0087,Referral,2024-08-28,Rejected
+CA00258,RQ0087,Agency,2024-08-28,Rejected
+CA00259,RQ0087,Referral,2024-08-28,Rejected
+CA00260,RQ0088,Job board,2024-01-06,Joined
+CA00261,RQ0088,Job board,2024-01-01,Rejected
+CA00262,RQ0089,Agency,2024-02-09,Joined
+CA00263,RQ0089,University,2024-02-04,Rejected
+CA00264,RQ0090,Agency,2024-03-30,Joined
+CA00265,RQ0090,Job board,2024-03-21,Rejected
+CA00266,RQ0090,Agency,2024-03-21,Rejected
+CA00267,RQ0090,Referral,2024-03-21,Rejected
+CA00268,RQ0091,Agency,2023-12-14,Joined
+CA00269,RQ0091,Direct sourcing,2023-12-08,Rejected
+CA00270,RQ0091,Direct sourcing,2023-12-08,Rejected
+CA00271,RQ0092,University,2024-07-04,Joined
+CA00272,RQ0092,Referral,2024-06-26,Rejected
+CA00273,RQ0092,University,2024-06-26,Rejected
+CA00274,RQ0092,Job board,2024-06-26,Rejected
+CA00275,RQ0093,Job board,2024-05-05,Joined
+CA00276,RQ0093,Job board,2024-04-23,Rejected
+CA00277,RQ0094,Agency,2024-01-05,Joined
+CA00278,RQ0094,Direct sourcing,2023-12-26,Rejected
+CA00279,RQ0095,Job board,2024-03-12,Joined
+CA00280,RQ0095,Direct sourcing,2024-03-01,Rejected
+CA00281,RQ0096,Referral,2025-07-21,Joined
+CA00282,RQ0096,Agency,2025-07-10,Rejected
+CA00283,RQ0096,Referral,2025-07-10,Rejected
+CA00284,RQ0096,Direct sourcing,2025-07-10,Rejected
+CA00285,RQ0097,Direct sourcing,2025-08-04,Joined
+CA00286,RQ0097,University,2025-07-27,Rejected
+CA00287,RQ0098,Agency,2024-11-26,Joined
+CA00288,RQ0098,Referral,2024-11-17,Rejected
+CA00289,RQ0098,Direct sourcing,2024-11-17,Rejected
+CA00290,RQ0099,University,2025-08-09,Joined
+CA00291,RQ0099,Agency,2025-07-31,Rejected
+CA00292,RQ0099,Job board,2025-07-31,Rejected
+CA00293,RQ0099,Direct sourcing,2025-07-31,Rejected
+CA00294,RQ0100,Direct sourcing,2025-05-02,Joined
+CA00295,RQ0100,Referral,2025-04-23,Rejected
+CA00296,RQ0100,Direct sourcing,2025-04-23,Rejected
+CA00297,RQ0101,Referral,2025-09-21,Joined
+CA00298,RQ0101,Direct sourcing,2025-09-12,Rejected
+CA00299,RQ0102,Referral,2025-05-26,Joined
+CA00300,RQ0102,Referral,2025-05-18,Rejected
+CA00301,RQ0102,Direct sourcing,2025-05-18,Rejected
+CA00302,RQ0103,Referral,2025-09-14,Joined
+CA00303,RQ0103,University,2025-09-09,Rejected
+CA00304,RQ0103,Agency,2025-09-09,Rejected
+CA00305,RQ0103,Referral,2025-09-09,Rejected
+CA00306,RQ0104,University,2024-11-22,Joined
+CA00307,RQ0104,Agency,2024-11-15,Rejected
+CA00308,RQ0104,Agency,2024-11-15,Rejected
+CA00309,RQ0104,Agency,2024-11-15,Rejected
+CA00310,RQ0105,University,2025-03-15,Joined
+CA00311,RQ0105,Referral,2025-03-04,Rejected
+CA00312,RQ0105,Direct sourcing,2025-03-04,Rejected
+CA00313,RQ0105,University,2025-03-04,Rejected
+CA00314,RQ0106,Direct sourcing,2025-07-21,Joined
+CA00315,RQ0106,University,2025-07-13,Rejected
+CA00316,RQ0107,Job board,2024-10-05,Joined
+CA00317,RQ0107,Job board,2024-09-22,Rejected
+CA00318,RQ0107,Job board,2024-09-22,Rejected
+CA00319,RQ0107,University,2024-09-22,Rejected
+CA00320,RQ0108,Referral,2025-08-12,Joined
+CA00321,RQ0108,Job board,2025-08-05,Rejected
+CA00322,RQ0108,Referral,2025-08-05,Rejected
+CA00323,RQ0109,University,2025-07-27,Joined
+CA00324,RQ0109,Agency,2025-07-20,Rejected
+CA00325,RQ0109,Direct sourcing,2025-07-20,Rejected
+CA00326,RQ0109,University,2025-07-20,Rejected
+CA00327,RQ0110,Agency,2025-08-22,Joined
+CA00328,RQ0110,University,2025-08-18,Rejected
+CA00329,RQ0111,University,2024-12-17,Joined
+CA00330,RQ0111,University,2024-12-06,Rejected
+CA00331,RQ0111,Referral,2024-12-06,Rejected
+CA00332,RQ0112,University,2025-06-08,Joined
+CA00333,RQ0112,Referral,2025-06-04,Rejected
+CA00334,RQ0112,Job board,2025-06-04,Rejected
+CA00335,RQ0113,Direct sourcing,2025-04-11,Joined
+CA00336,RQ0113,University,2025-04-03,Rejected
+CA00337,RQ0114,Referral,2025-08-05,Joined
+CA00338,RQ0114,Referral,2025-07-25,Rejected
+CA00339,RQ0114,Direct sourcing,2025-07-25,Rejected
+CA00340,RQ0114,University,2025-07-25,Rejected
+CA00341,RQ0115,Direct sourcing,2024-11-28,Joined
+CA00342,RQ0115,Job board,2024-11-19,Rejected
+CA00343,RQ0115,Referral,2024-11-19,Rejected
+CA00344,RQ0115,Job board,2024-11-19,Rejected
+CA00345,RQ0116,Job board,2025-07-31,Joined
+CA00346,RQ0116,Direct sourcing,2025-07-22,Rejected
+CA00347,RQ0117,Referral,2025-04-18,Joined
+CA00348,RQ0117,Agency,2025-04-13,Rejected
+CA00349,RQ0117,Job board,2025-04-13,Rejected
+CA00350,RQ0117,Direct sourcing,2025-04-13,Rejected
+CA00351,RQ0118,University,2025-03-23,Joined
+CA00352,RQ0118,Job board,2025-03-14,Rejected
+CA00353,RQ0119,Direct sourcing,2024-12-09,Joined
+CA00354,RQ0119,Referral,2024-11-29,Rejected
+CA00355,RQ0119,Referral,2024-11-29,Rejected
+CA00356,RQ0120,Referral,2025-04-11,Joined
+CA00357,RQ0120,Referral,2025-03-31,Rejected
+CA00358,RQ0121,University,2025-03-03,Joined
+CA00359,RQ0121,University,2025-02-21,Rejected
+CA00360,RQ0121,University,2025-02-21,Rejected
+CA00361,RQ0121,Direct sourcing,2025-02-21,Rejected
+CA00362,RQ0122,Referral,2025-09-03,Joined
+CA00363,RQ0122,Agency,2025-08-30,Rejected
+CA00364,RQ0122,Referral,2025-08-30,Rejected
+CA00365,RQ0122,Direct sourcing,2025-08-30,Rejected
+CA00366,RQ0123,University,2025-09-02,Joined
+CA00367,RQ0123,Direct sourcing,2025-08-24,Rejected
+CA00368,RQ0124,Job board,2025-09-01,Joined
+CA00369,RQ0124,University,2025-08-24,Rejected
+CA00370,RQ0125,Direct sourcing,2025-09-13,Joined
+CA00371,RQ0125,Referral,2025-09-03,Rejected
+CA00372,RQ0125,Agency,2025-09-03,Rejected
+CA00373,RQ0125,Referral,2025-09-03,Rejected
+CA00374,RQ0126,Referral,2025-07-20,Joined
+CA00375,RQ0126,Direct sourcing,2025-07-08,Rejected
+CA00376,RQ0126,Job board,2025-07-08,Rejected
+CA00377,RQ0126,Job board,2025-07-08,Rejected
+CA00378,RQ0127,University,2025-01-02,Joined
+CA00379,RQ0127,Direct sourcing,2025-01-01,Rejected
+CA00380,RQ0128,Direct sourcing,2025-01-10,Joined
+CA00381,RQ0128,Job board,2025-01-01,Rejected
+CA00382,RQ0128,Job board,2025-01-01,Rejected
+CA00383,RQ0128,Job board,2025-01-01,Rejected
+CA00384,RQ0129,University,2025-01-05,Joined
+CA00385,RQ0129,Job board,2024-12-25,Rejected
+CA00386,RQ0129,University,2024-12-25,Rejected
+CA00387,RQ0129,Job board,2024-12-25,Rejected
+CA00388,RQ0130,Referral,2025-09-08,Joined
+CA00389,RQ0130,Job board,2025-09-03,Rejected
+CA00390,RQ0130,Agency,2025-09-03,Rejected
+CA00391,RQ0131,Job board,2025-06-01,Joined
+CA00392,RQ0131,Job board,2025-05-28,Rejected
+CA00393,RQ0131,Referral,2025-05-28,Rejected
+CA00394,RQ0132,Job board,2025-07-27,Joined
+CA00395,RQ0132,Agency,2025-07-22,Rejected
+CA00396,RQ0132,Job board,2025-07-22,Rejected
+CA00397,RQ0132,Agency,2025-07-22,Rejected
+CA00398,RQ0133,Referral,2025-06-28,Joined
+CA00399,RQ0133,Job board,2025-06-24,Rejected
+CA00400,RQ0133,Job board,2025-06-24,Rejected
+CA00401,RQ0134,Job board,2025-01-23,Joined
+CA00402,RQ0134,University,2025-01-18,Rejected
+CA00403,RQ0135,University,2025-08-05,Joined
+CA00404,RQ0135,University,2025-07-25,Rejected
+CA00405,RQ0135,Referral,2025-07-25,Rejected
+CA00406,RQ0135,University,2025-07-25,Rejected
+CA00407,RQ0136,Direct sourcing,2025-06-18,Joined
+CA00408,RQ0136,Direct sourcing,2025-06-10,Rejected
+CA00409,RQ0136,Referral,2025-06-10,Rejected
+CA00410,RQ0137,Referral,2025-09-18,Joined
+CA00411,RQ0137,Direct sourcing,2025-09-09,Rejected
+CA00412,RQ0138,Agency,2025-02-27,Joined
+CA00413,RQ0138,Job board,2025-02-23,Rejected
+CA00414,RQ0138,Agency,2025-02-23,Rejected
+CA00415,RQ0139,Agency,2025-01-09,Joined
+CA00416,RQ0139,Referral,2024-12-29,Rejected
+CA00417,RQ0140,University,2025-09-11,Joined
+CA00418,RQ0140,Referral,2025-09-06,Rejected
+CA00419,RQ0140,Job board,2025-09-06,Rejected
+CA00420,RQ0141,University,2025-06-23,Joined
+CA00421,RQ0141,University,2025-06-15,Rejected
+CA00422,RQ0142,Job board,2025-02-13,Joined
+CA00423,RQ0142,University,2025-02-03,Rejected
+CA00424,RQ0143,Agency,2025-01-11,Joined
+CA00425,RQ0143,Agency,2025-01-01,Rejected
+CA00426,RQ0143,Direct sourcing,2025-01-01,Rejected
+CA00427,RQ0143,Job board,2025-01-01,Rejected
+CA00428,RQ0144,Job board,2024-11-16,Joined
+CA00429,RQ0144,Direct sourcing,2024-11-07,Rejected
+CA00430,RQ0145,Agency,2025-06-22,Joined
+CA00431,RQ0145,Referral,2025-06-18,Rejected
+CA00432,RQ0145,Agency,2025-06-18,Rejected
+CA00433,RQ0145,Agency,2025-06-18,Rejected
+CA00434,RQ0146,Referral,2025-03-25,Joined
+CA00435,RQ0146,Referral,2025-03-14,Rejected
+CA00436,RQ0146,Direct sourcing,2025-03-14,Rejected
+CA00437,RQ0147,University,2024-12-03,Joined
+CA00438,RQ0147,University,2024-11-25,Rejected
+CA00439,RQ0147,University,2024-11-25,Rejected
+CA00440,RQ0148,Referral,2024-11-11,Joined
+CA00441,RQ0148,Referral,2024-10-30,Rejected
+CA00442,RQ0148,Job board,2024-10-30,Rejected
+CA00443,RQ0148,Referral,2024-10-30,Rejected
+CA00444,RQ0149,Direct sourcing,2026-06-28,Joined
+CA00445,RQ0149,Referral,2026-06-24,Rejected
+CA00446,RQ0150,Referral,2025-12-28,Joined
+CA00447,RQ0150,Job board,2025-12-20,Rejected
+CA00448,RQ0151,Job board,2026-03-28,Joined
+CA00449,RQ0151,Agency,2026-03-17,Rejected
+CA00450,RQ0151,Job board,2026-03-17,Rejected
+CA00451,RQ0151,Job board,2026-03-17,Rejected
+CA00452,RQ0152,University,2025-12-24,Joined
+CA00453,RQ0152,Job board,2025-12-12,Rejected
+CA00454,RQ0152,Referral,2025-12-12,Rejected
+CA00455,RQ0153,University,2026-10-14,Joined
+CA00456,RQ0153,Referral,2026-10-10,Rejected
+CA00457,RQ0153,Job board,2026-10-10,Rejected
+CA00458,RQ0153,Direct sourcing,2026-10-10,Rejected
+CA00459,RQ0154,University,2026-06-28,Joined
+CA00460,RQ0154,Job board,2026-06-23,Rejected
+CA00461,RQ0154,Direct sourcing,2026-06-23,Rejected
+CA00462,RQ0155,Job board,2026-02-12,Joined
+CA00463,RQ0155,Agency,2026-01-31,Rejected
+CA00464,RQ0156,Direct sourcing,2026-03-14,Joined
+CA00465,RQ0156,Referral,2026-03-08,Rejected
+CA00466,RQ0157,Referral,2025-12-22,Joined
+CA00467,RQ0157,University,2025-12-13,Rejected
+CA00468,RQ0157,Referral,2025-12-13,Rejected
+CA00469,RQ0157,Referral,2025-12-13,Rejected
+CA00470,RQ0158,Referral,2026-01-29,Joined
+CA00471,RQ0158,Direct sourcing,2026-01-25,Rejected
+CA00472,RQ0158,Agency,2026-01-25,Rejected
+CA00473,RQ0159,Referral,2026-06-11,Joined
+CA00474,RQ0159,University,2026-06-05,Rejected
+CA00475,RQ0159,Job board,2026-06-05,Rejected
+CA00476,RQ0160,Job board,2026-04-04,Joined
+CA00477,RQ0160,Referral,2026-03-31,Rejected
+CA00478,RQ0161,Referral,2026-04-03,Joined
+CA00479,RQ0161,Referral,2026-03-21,Rejected
+CA00480,RQ0161,Direct sourcing,2026-03-21,Rejected
+CA00481,RQ0161,Agency,2026-03-21,Rejected
+CA00482,RQ0162,Agency,2026-02-18,Joined
+CA00483,RQ0162,Job board,2026-02-11,Rejected
+CA00484,RQ0162,Direct sourcing,2026-02-11,Rejected
+CA00485,RQ0162,Agency,2026-02-11,Rejected
+CA00486,RQ0163,University,2026-05-14,Joined
+CA00487,RQ0163,Job board,2026-05-09,Rejected
+CA00488,RQ0163,Job board,2026-05-09,Rejected
+CA00489,RQ0163,University,2026-05-09,Rejected
+CA00490,RQ0164,Agency,2026-08-13,Joined
+CA00491,RQ0164,Job board,2026-08-05,Rejected
+CA00492,RQ0164,Job board,2026-08-05,Rejected
+CA00493,RQ0164,Job board,2026-08-05,Rejected
+CA00494,RQ0165,Agency,2026-06-22,Joined
+CA00495,RQ0165,University,2026-06-15,Rejected
+CA00496,RQ0165,Direct sourcing,2026-06-15,Rejected
+CA00497,RQ0165,University,2026-06-15,Rejected
+CA00498,RQ0166,Job board,2026-08-08,Joined
+CA00499,RQ0166,Direct sourcing,2026-08-02,Rejected
+CA00500,RQ0166,Job board,2026-08-02,Rejected
+CA00501,RQ0167,Agency,2026-02-17,Joined
+CA00502,RQ0167,Agency,2026-02-07,Rejected
+CA00503,RQ0167,Direct sourcing,2026-02-07,Rejected
+CA00504,RQ0168,Referral,2026-05-28,Joined
+CA00505,RQ0168,Job board,2026-05-21,Rejected
+CA00506,RQ0168,Direct sourcing,2026-05-21,Rejected
+CA00507,RQ0168,Agency,2026-05-21,Rejected
+CA00508,RQ0169,Direct sourcing,2026-08-29,Joined
+CA00509,RQ0169,Referral,2026-08-22,Rejected
+CA00510,RQ0169,Agency,2026-08-22,Rejected
+CA00511,RQ0170,Job board,2025-11-30,Joined
+CA00512,RQ0170,Direct sourcing,2025-11-24,Rejected
+CA00513,RQ0171,Referral,2026-07-21,Joined
+CA00514,RQ0171,Direct sourcing,2026-07-10,Rejected
+CA00515,RQ0171,Referral,2026-07-10,Rejected
+CA00516,RQ0171,Direct sourcing,2026-07-10,Rejected
+CA00517,RQ0172,Referral,2026-05-19,Joined
+CA00518,RQ0172,Agency,2026-05-13,Rejected
+CA00519,RQ0172,Job board,2026-05-13,Rejected
+CA00520,RQ0172,Job board,2026-05-13,Rejected
+CA00521,RQ0173,Agency,2026-07-28,Joined
+CA00522,RQ0173,Job board,2026-07-23,Rejected
+CA00523,RQ0173,Referral,2026-07-23,Rejected
+CA00524,RQ0173,Referral,2026-07-23,Rejected
+CA00525,RQ0174,University,2025-12-05,Joined
+CA00526,RQ0174,University,2025-11-25,Rejected
+CA00527,RQ0174,Job board,2025-11-25,Rejected
+CA00528,RQ0174,Job board,2025-11-25,Rejected
+CA00529,RQ0175,Referral,2025-10-29,Joined
+CA00530,RQ0175,Referral,2025-10-17,Rejected
+CA00531,RQ0175,Agency,2025-10-17,Rejected
+CA00532,RQ0176,Direct sourcing,2026-09-14,Joined
+CA00533,RQ0176,Direct sourcing,2026-09-10,Rejected
+CA00534,RQ0176,University,2026-09-10,Rejected
+CA00535,RQ0176,Job board,2026-09-10,Rejected
+CA00536,RQ0177,Job board,2026-08-16,Joined
+CA00537,RQ0177,Referral,2026-08-06,Rejected
+CA00538,RQ0178,Referral,2026-04-25,Joined
+CA00539,RQ0178,Direct sourcing,2026-04-12,Rejected
+CA00540,RQ0178,Job board,2026-04-12,Rejected
+CA00541,RQ0178,Job board,2026-04-12,Rejected
+CA00542,RQ0179,University,2026-04-12,Joined
+CA00543,RQ0179,University,2026-04-04,Rejected
+CA00544,RQ0179,University,2026-04-04,Rejected
+CA00545,RQ0179,Referral,2026-04-04,Rejected
+CA00546,RQ0180,Direct sourcing,2026-09-12,Joined
+CA00547,RQ0180,Direct sourcing,2026-09-08,Rejected
+CA00548,RQ0181,Referral,2026-07-05,Joined
+CA00549,RQ0181,Job board,2026-06-26,Rejected
+CA00550,RQ0182,University,2026-04-11,Joined
+CA00551,RQ0182,Direct sourcing,2026-03-30,Rejected
+CA00552,RQ0182,University,2026-03-30,Rejected
+CA00553,RQ0183,University,2025-12-09,Joined
+CA00554,RQ0183,Job board,2025-12-04,Rejected
+CA00555,RQ0183,Job board,2025-12-04,Rejected
+CA00556,RQ0184,University,2026-07-07,Joined
+CA00557,RQ0184,Referral,2026-07-01,Rejected
+CA00558,RQ0184,Job board,2026-07-01,Rejected
+CA00559,RQ0184,Job board,2026-07-01,Rejected
+CA00560,RQ0185,Job board,2025-12-01,Joined
+CA00561,RQ0185,Job board,2025-11-22,Rejected
+CA00562,RQ0186,Agency,2026-05-16,Joined
+CA00563,RQ0186,Agency,2026-05-07,Rejected
+CA00564,RQ0186,Job board,2026-05-07,Rejected
+CA00565,RQ0187,Referral,2026-05-10,Joined
+CA00566,RQ0187,Agency,2026-04-29,Rejected
+CA00567,RQ0188,University,2026-04-19,Joined
+CA00568,RQ0188,Agency,2026-04-13,Rejected
+CA00569,RQ0188,Direct sourcing,2026-04-13,Rejected
+CA00570,RQ0188,Referral,2026-04-13,Rejected
+CA00571,RQ0189,Referral,2026-08-21,Joined
+CA00572,RQ0189,Referral,2026-08-09,Rejected
+CA00573,RQ0190,Agency,2025-12-13,Joined
+CA00574,RQ0190,Direct sourcing,2025-12-03,Rejected
+CA00575,RQ0190,Agency,2025-12-03,Rejected
+CA00576,RQ0191,Direct sourcing,2025-10-22,Joined
+CA00577,RQ0191,Agency,2025-10-11,Rejected
+CA00578,RQ0191,Agency,2025-10-11,Rejected
+CA00579,RQ0191,Agency,2025-10-11,Rejected
+CA00580,RQ0192,Agency,2026-06-18,Joined
+CA00581,RQ0192,University,2026-06-13,Rejected
+CA00582,RQ0193,Agency,2026-09-14,Joined
+CA00583,RQ0193,Agency,2026-09-09,Rejected
+CA00584,RQ0193,University,2026-09-09,Rejected
+CA00585,RQ0193,Referral,2026-09-09,Rejected
+CA00586,RQ0194,Agency,2026-02-13,Joined
+CA00587,RQ0194,Job board,2026-02-09,Rejected
+CA00588,RQ0194,Referral,2026-02-09,Rejected
+CA00589,RQ0194,University,2026-02-09,Rejected
+CA00590,RQ0195,Referral,2025-11-05,Joined
+CA00591,RQ0195,Job board,2025-10-25,Rejected
+CA00592,RQ0196,Referral,2025-12-27,Joined
+CA00593,RQ0196,Job board,2025-12-22,Rejected
+CA00594,RQ0197,University,2026-10-14,Joined
+CA00595,RQ0197,Job board,2026-10-09,Rejected
+CA00596,RQ0197,University,2026-10-09,Rejected
+CA00597,RQ0197,University,2026-10-09,Rejected
+CA00598,RQ0198,Job board,2026-06-05,Joined
+CA00599,RQ0198,Job board,2026-05-25,Rejected
+CA00600,RQ0198,Job board,2026-05-25,Rejected
+CA00601,RQ0199,Agency,2026-08-17,Joined
+CA00602,RQ0199,University,2026-08-11,Rejected
+CA00603,RQ0200,Job board,2026-04-16,Joined
+CA00604,RQ0200,Job board,2026-04-10,Rejected
+CA00605,RQ0200,Agency,2026-04-10,Rejected
+CA00606,RQ0201,University,2025-11-26,Joined
+CA00607,RQ0201,Referral,2025-11-19,Rejected
+CA00608,RQ0201,Agency,2025-11-19,Rejected
+CA00609,RQ0201,Referral,2025-11-19,Rejected
+CA00610,RQ0202,Agency,2026-03-02,Joined
+CA00611,RQ0202,University,2026-02-24,Rejected
+CA00612,RQ0202,Direct sourcing,2026-02-24,Rejected
+CA00613,RQ0202,Referral,2026-02-24,Rejected
+CA00614,RQ0203,Job board,2026-04-25,Joined
+CA00615,RQ0203,Agency,2026-04-16,Rejected
+CA00616,RQ0203,University,2026-04-16,Rejected
+CA00617,RQ0204,University,2026-06-07,Joined
+CA00618,RQ0204,Agency,2026-05-26,Rejected
+CA00619,RQ0205,Direct sourcing,2026-05-15,Joined
+CA00620,RQ0205,Job board,2026-05-07,Rejected
+CA00621,RQ0206,University,2026-09-23,Joined
+CA00622,RQ0206,University,2026-09-18,Rejected
+CA00623,RQ0206,University,2026-09-18,Rejected
+CA00624,RQ0207,Referral,2026-03-18,Joined
+CA00625,RQ0207,Job board,2026-03-08,Rejected
+CA00626,RQ0207,Direct sourcing,2026-03-08,Rejected
+CA00627,RQ0208,University,2026-07-30,Joined
+CA00628,RQ0208,Job board,2026-07-24,Rejected
+CA00629,RQ0209,University,2026-04-27,Joined
+CA00630,RQ0209,Job board,2026-04-14,Rejected
+CA00631,RQ0210,Job board,2026-08-11,Joined
+CA00632,RQ0210,Agency,2026-08-05,Rejected
+CA00633,RQ0210,Agency,2026-08-05,Rejected
+CA00634,RQ0210,Direct sourcing,2026-08-05,Rejected
+CA00635,RQ0211,Direct sourcing,2026-07-24,Joined
+CA00636,RQ0211,Agency,2026-07-15,Rejected
+CA00637,RQ0211,Agency,2026-07-15,Rejected
+CA00638,RQ0211,Referral,2026-07-15,Rejected
+CA00639,RQ0212,Direct sourcing,2026-05-16,Joined
+CA00640,RQ0212,Job board,2026-05-05,Rejected
+CA00641,RQ0212,Job board,2026-05-05,Rejected
+CA00642,RQ0213,Job board,2026-03-28,Joined
+CA00643,RQ0213,Agency,2026-03-19,Rejected
+CA00644,RQ0213,University,2026-03-19,Rejected
+CA00645,RQ0213,Agency,2026-03-19,Rejected
+CA00646,RQ0214,Direct sourcing,2026-03-28,Joined
+CA00647,RQ0214,University,2026-03-19,Rejected
+CA00648,RQ0215,University,2026-06-05,Joined
+CA00649,RQ0215,Job board,2026-05-25,Rejected
+CA00650,RQ0215,Agency,2026-05-25,Rejected
+CA00651,RQ0215,University,2026-05-25,Rejected
+CA00652,RQ0216,Referral,2026-08-16,Joined
+CA00653,RQ0216,Job board,2026-08-06,Rejected
+CA00654,RQ0216,University,2026-08-06,Rejected
+CA00655,RQ0217,University,2026-03-01,Joined
+CA00656,RQ0217,Job board,2026-02-20,Rejected
+CA00657,RQ0217,Referral,2026-02-20,Rejected
+CA00658,RQ0218,Job board,2026-08-12,Joined
+CA00659,RQ0218,Job board,2026-07-31,Rejected
+CA00660,RQ0218,Agency,2026-07-31,Rejected
+CA00661,RQ0218,Job board,2026-07-31,Rejected
+CA00662,RQ0219,Job board,2026-04-08,Joined
+CA00663,RQ0219,Referral,2026-03-26,Rejected
+CA00664,RQ0220,Agency,2025-12-19,Joined
+CA00665,RQ0220,University,2025-12-09,Rejected
+CA00666,RQ0221,Referral,2026-06-30,Joined
+CA00667,RQ0221,Direct sourcing,2026-06-25,Rejected
+CA00668,RQ0222,Agency,2025-12-12,Joined
+CA00669,RQ0222,Direct sourcing,2025-12-04,Rejected
+CA00670,RQ0222,Direct sourcing,2025-12-04,Rejected
+CA00671,RQ0223,Job board,2026-10-19,Accepted
+CA00672,RQ0223,Referral,2026-10-09,Rejected
+CA00673,RQ0223,Direct sourcing,2026-10-09,Rejected
+CA00674,RQ0224,Agency,2026-11-07,Accepted
+CA00675,RQ0224,Agency,2026-11-01,Rejected
+CA00676,RQ0224,University,2026-11-01,Rejected
+CA00677,RQ0224,Referral,2026-11-01,Rejected
+CA00678,RQ0225,Agency,2026-10-26,Accepted
+CA00679,RQ0225,Agency,2026-10-17,Rejected
+CA00680,RQ0225,Direct sourcing,2026-10-17,Rejected
+CA00681,RQ0225,Agency,2026-10-17,Rejected
+CA00682,RQ0225,Direct sourcing,2026-10-17,Rejected
+CA00683,RQ0225,Agency,2026-10-17,Rejected
+CA00684,RQ0225,Job board,2026-10-17,Rejected
+CA00685,RQ0226,Referral,2026-11-05,Accepted
+CA00686,RQ0226,Direct sourcing,2026-10-29,Rejected
+CA00687,RQ0226,Job board,2026-10-29,Rejected
+CA00688,RQ0226,Job board,2026-10-29,Rejected
+CA00689,RQ0227,Direct sourcing,2026-10-28,Accepted
+CA00690,RQ0227,Job board,2026-10-19,Rejected
+CA00691,RQ0227,Direct sourcing,2026-10-19,Rejected
+CA00692,RQ0227,Agency,2026-10-19,Rejected
+CA00693,RQ0228,University,2026-10-13,Accepted
+CA00694,RQ0228,Job board,2026-10-01,Rejected
+CA00695,RQ0228,University,2026-10-01,Rejected
+CA00696,RQ0229,Direct sourcing,2026-11-25,Accepted
+CA00697,RQ0229,Agency,2026-11-22,Rejected
+CA00698,RQ0229,Direct sourcing,2026-11-22,Rejected
+CA00699,RQ0229,Agency,2026-11-22,Rejected
+CA00700,RQ0229,Referral,2026-11-22,Rejected
+CA00701,RQ0229,University,2026-11-22,Rejected
+CA00702,RQ0230,University,2026-11-26,Offer
+CA00703,RQ0230,Job board,2026-11-23,Rejected
+CA00704,RQ0230,University,2026-11-23,Rejected
+CA00705,RQ0230,Job board,2026-11-23,Rejected
+CA00706,RQ0230,Direct sourcing,2026-11-23,Rejected
+CA00707,RQ0230,Direct sourcing,2026-11-23,Rejected
+CA00708,RQ0230,Agency,2026-11-23,Rejected
+CA00709,RQ0231,Referral,2026-11-27,Offer
+CA00710,RQ0231,Referral,2026-11-24,Rejected
+CA00711,RQ0231,University,2026-11-24,Rejected
+CA00712,RQ0231,Direct sourcing,2026-11-24,Rejected
+CA00713,RQ0231,Agency,2026-11-24,Rejected
+CA00714,RQ0231,Job board,2026-11-24,Rejected
+CA00715,RQ0232,Direct sourcing,2026-11-13,Offer
+CA00716,RQ0232,Job board,2026-11-06,Rejected
+CA00717,RQ0232,University,2026-11-06,Rejected
+CA00718,RQ0232,Agency,2026-11-06,Rejected
+CA00719,RQ0232,Agency,2026-11-06,Rejected
+CA00720,RQ0232,Job board,2026-11-06,Rejected
+CA00721,RQ0232,Referral,2026-11-06,Rejected
+CA00722,RQ0233,Job board,2026-10-21,Offer
+CA00723,RQ0233,Agency,2026-10-08,Rejected
+CA00724,RQ0233,Direct sourcing,2026-10-08,Rejected
+CA00725,RQ0234,Job board,2026-11-05,Offer
+CA00726,RQ0234,University,2026-10-27,Rejected
+CA00727,RQ0234,Referral,2026-10-27,Rejected
+CA00728,RQ0234,Agency,2026-10-27,Rejected
+CA00729,RQ0235,University,2026-10-27,Offer
+CA00730,RQ0235,Job board,2026-10-16,Rejected
+CA00731,RQ0235,Job board,2026-10-16,Rejected
+CA00732,RQ0235,University,2026-10-16,Rejected
+CA00733,RQ0236,Direct sourcing,2026-11-14,Interview
+CA00734,RQ0236,University,2026-11-05,Rejected
+CA00735,RQ0236,Job board,2026-11-05,Rejected
+CA00736,RQ0236,Direct sourcing,2026-11-05,Rejected
+CA00737,RQ0236,Agency,2026-11-05,Rejected
+CA00738,RQ0237,Direct sourcing,2026-11-12,Interview
+CA00739,RQ0237,Direct sourcing,2026-11-03,Rejected
+CA00740,RQ0237,Referral,2026-11-03,Rejected
+CA00741,RQ0237,University,2026-11-03,Rejected
+CA00742,RQ0237,Job board,2026-11-03,Rejected
+CA00743,RQ0238,Agency,2026-11-04,Interview
+CA00744,RQ0238,Agency,2026-10-23,Rejected
+CA00745,RQ0238,University,2026-10-23,Rejected
+CA00746,RQ0238,Job board,2026-10-23,Rejected
+CA00747,RQ0238,Direct sourcing,2026-10-23,Rejected
+CA00748,RQ0238,Referral,2026-10-23,Rejected
+CA00749,RQ0239,Referral,2026-11-07,Interview
+CA00750,RQ0239,Job board,2026-10-27,Rejected
+CA00751,RQ0239,University,2026-10-27,Rejected
+CA00752,RQ0239,Job board,2026-10-27,Rejected
+CA00753,RQ0239,Referral,2026-10-27,Rejected
+CA00754,RQ0239,Agency,2026-10-27,Rejected
+CA00755,RQ0240,Referral,2026-10-26,Interview
+CA00756,RQ0240,Job board,2026-10-11,Rejected
+CA00757,RQ0240,Referral,2026-10-11,Rejected
+CA00758,RQ0240,Referral,2026-10-11,Rejected
+CA00759,RQ0240,University,2026-10-11,Rejected
+CA00760,RQ0240,Job board,2026-10-11,Rejected
+CA00761,RQ0240,Direct sourcing,2026-10-11,Rejected
+CA00762,RQ0241,Agency,2026-11-24,Interview
+CA00763,RQ0241,Direct sourcing,2026-11-19,Rejected
+CA00764,RQ0241,University,2026-11-19,Rejected
+CA00765,RQ0242,Job board,2026-11-05,Interview
+CA00766,RQ0242,Direct sourcing,2026-10-24,Rejected
+CA00767,RQ0242,University,2026-10-24,Rejected
+CA00768,RQ0243,Referral,2026-10-28,Interview
+CA00769,RQ0243,University,2026-10-14,Rejected
+CA00770,RQ0243,University,2026-10-14,Rejected
+CA00771,RQ0243,Job board,2026-10-14,Rejected
+CA00772,RQ0243,Job board,2026-10-14,Rejected
+CA00773,RQ0243,Direct sourcing,2026-10-14,Rejected
+CA00774,RQ0244,Referral,2026-11-21,Interview
+CA00775,RQ0244,Direct sourcing,2026-11-15,Rejected
+CA00776,RQ0244,Direct sourcing,2026-11-15,Rejected
+CA00777,RQ0244,Agency,2026-11-15,Rejected
+CA00778,RQ0244,Job board,2026-11-15,Rejected
+CA00779,RQ0244,Direct sourcing,2026-11-15,Rejected
+CA00780,RQ0244,Agency,2026-11-15,Rejected
+CA00781,RQ0245,University,2026-11-27,Interview
+CA00782,RQ0245,University,2026-11-23,Rejected
+CA00783,RQ0245,University,2026-11-23,Rejected
+CA00784,RQ0246,University,2026-11-15,Interview
+CA00785,RQ0246,University,2026-11-06,Rejected
+CA00786,RQ0246,Referral,2026-11-06,Rejected
+CA00787,RQ0246,Direct sourcing,2026-11-06,Rejected
+CA00788,RQ0246,Agency,2026-11-06,Rejected
+CA00789,RQ0246,University,2026-11-06,Rejected
+CA00790,RQ0247,Direct sourcing,2026-11-16,Interview
+CA00791,RQ0247,Agency,2026-11-08,Rejected
+CA00792,RQ0247,Job board,2026-11-08,Rejected
+CA00793,RQ0247,Job board,2026-11-08,Rejected
+CA00794,RQ0248,Job board,2026-11-21,Interview
+CA00795,RQ0248,University,2026-11-15,Rejected
+CA00796,RQ0248,Referral,2026-11-15,Rejected
+CA00797,RQ0248,University,2026-11-15,Rejected
+CA00798,RQ0248,Referral,2026-11-15,Rejected
+CA00799,RQ0249,Referral,2026-11-16,Interview
+CA00800,RQ0249,University,2026-11-08,Rejected
+CA00801,RQ0249,Job board,2026-11-08,Rejected
+CA00802,RQ0249,Direct sourcing,2026-11-08,Rejected
+CA00803,RQ0249,Job board,2026-11-08,Rejected
+CA00804,RQ0249,Agency,2026-11-08,Rejected
+CA00805,RQ0250,Direct sourcing,2026-10-27,Interview
+CA00806,RQ0250,Job board,2026-10-12,Rejected
+CA00807,RQ0250,Direct sourcing,2026-10-12,Rejected
+CA00808,RQ0250,Job board,2026-10-12,Rejected
+CA00809,RQ0250,University,2026-10-12,Rejected
+CA00810,RQ0251,Job board,2026-12-03,Applied
+CA00811,RQ0251,University,2026-11-24,Rejected
+CA00812,RQ0251,University,2026-11-24,Rejected
+CA00813,RQ0251,Job board,2026-11-24,Rejected
+CA00814,RQ0251,University,2026-11-24,Rejected
+CA00815,RQ0251,Referral,2026-11-24,Rejected
+CA00816,RQ0251,Agency,2026-11-24,Rejected
+CA00817,RQ0252,Referral,2026-11-10,Applied
+CA00818,RQ0252,Job board,2026-10-10,Rejected
+CA00819,RQ0252,Agency,2026-10-10,Rejected
+CA00820,RQ0252,Direct sourcing,2026-10-10,Rejected
+CA00821,RQ0252,Job board,2026-10-10,Rejected
+CA00822,RQ0252,Referral,2026-10-10,Rejected
+CA00823,RQ0252,Agency,2026-10-10,Rejected
+CA00824,RQ0253,Referral,2026-11-21,Applied
+CA00825,RQ0253,Agency,2026-10-31,Rejected
+CA00826,RQ0253,Agency,2026-10-31,Rejected
+CA00827,RQ0253,Direct sourcing,2026-10-31,Rejected
+CA00828,RQ0253,Direct sourcing,2026-10-31,Rejected
+CA00829,RQ0253,Referral,2026-10-31,Rejected
+CA00830,RQ0253,Direct sourcing,2026-10-31,Rejected
+CA00831,RQ0254,Job board,2026-11-13,Applied
+CA00832,RQ0254,Direct sourcing,2026-10-16,Rejected
+CA00833,RQ0254,Agency,2026-10-16,Rejected
+CA00834,RQ0254,Referral,2026-10-16,Rejected
+CA00835,RQ0255,Referral,2026-11-19,Applied
+CA00836,RQ0255,Agency,2026-10-28,Rejected
+CA00837,RQ0255,Referral,2026-10-28,Rejected
+CA00838,RQ0255,Referral,2026-10-28,Rejected
+CA00839,RQ0255,University,2026-10-28,Rejected
+CA00840,RQ0256,Agency,2026-11-15,Applied
+CA00841,RQ0256,Referral,2026-10-19,Rejected
+CA00842,RQ0256,University,2026-10-19,Rejected
+CA00843,RQ0256,Agency,2026-10-19,Rejected
+CA00844,RQ0256,Direct sourcing,2026-10-19,Rejected
+CA00845,RQ0256,University,2026-10-19,Rejected
+CA00846,RQ0256,Direct sourcing,2026-10-19,Rejected
+CA00847,RQ0257,Job board,2026-11-08,Applied
+CA00848,RQ0257,University,2026-10-05,Rejected
+CA00849,RQ0257,Job board,2026-10-05,Rejected
+CA00850,RQ0257,Referral,2026-10-05,Rejected
+CA00851,RQ0258,Direct sourcing,2026-11-07,Applied
+CA00852,RQ0258,Direct sourcing,2026-10-04,Rejected
+CA00853,RQ0258,Job board,2026-10-04,Rejected
+CA00854,RQ0258,Job board,2026-10-04,Rejected
+CA00855,RQ0259,Direct sourcing,2026-12-01,Applied
+CA00856,RQ0259,Agency,2026-11-21,Rejected
+CA00857,RQ0259,Referral,2026-11-21,Rejected
+CA00858,RQ0259,Direct sourcing,2026-11-21,Rejected
+CA00859,RQ0259,Agency,2026-11-21,Rejected
+CA00860,RQ0260,Direct sourcing,2026-11-16,Applied
+CA00861,RQ0260,Direct sourcing,2026-10-22,Rejected
+CA00862,RQ0260,Direct sourcing,2026-10-22,Rejected
+CA00863,RQ0261,Agency,2026-11-11,Applied
+CA00864,RQ0261,Direct sourcing,2026-10-11,Rejected
+CA00865,RQ0261,Job board,2026-10-11,Rejected
+CA00866,RQ0261,University,2026-10-11,Rejected
+CA00867,RQ0261,Direct sourcing,2026-10-11,Rejected
+CA00868,RQ0261,Agency,2026-10-11,Rejected
+CA00869,RQ0261,Agency,2026-10-11,Rejected
+CA00870,RQ0262,Referral,2026-11-17,Applied
+CA00871,RQ0262,Referral,2026-10-24,Rejected
+CA00872,RQ0262,Referral,2026-10-24,Rejected
+CA00873,RQ0263,Referral,2026-11-11,Applied
+CA00874,RQ0263,Job board,2026-10-12,Rejected
+CA00875,RQ0263,Job board,2026-10-12,Rejected
+CA00876,RQ0263,Agency,2026-10-12,Rejected
+CA00877,RQ0263,Referral,2026-10-12,Rejected
+CA00878,RQ0263,Agency,2026-10-12,Rejected
+CA00879,RQ0263,University,2026-10-12,Rejected

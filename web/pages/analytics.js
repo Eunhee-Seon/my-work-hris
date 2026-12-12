@@ -1,4 +1,4 @@
-App.page({title: 'People Analytics', unit: '명 / KRW', source: 'snapshot_runs (게시 스냅샷)', render: async (el, {me}) => {
+App.page({title: 'People Analytics 상세', crumb: [['summary.html', 'People Analytics'], '상세'], desc: '게시된 검증 통과 스냅샷 기준. 전망은 가정이며 인과·유의성을 주장하지 않습니다', render: async (el, {me}) => {
   const a = await App.api('/api/analytics/latest'), p = a.payload;
   const T = App.table, c = p.change, k = p.contribution_ytd, f = p.forecast;
   el.innerHTML = `<div class="note">스냅샷 ${App.esc(a.run_id)} (${App.esc(a.status)}, ${App.esc(a.created_at)}) · 정의 ${App.esc(p.definition_version)} · 품질 FAIL ${p.quality.fail} / WARN ${p.quality.warn} · 독립 SQL ${p.verification.checked}건 불일치 ${p.verification.mismatches}

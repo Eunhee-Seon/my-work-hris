@@ -3,19 +3,23 @@ from __future__ import annotations
 
 import json
 import re
+import sqlite3
 import uuid
 
 from fastapi import APIRouter, Body, Depends, HTTPException, Query, Request, Response
-from fastapi.responses import JSONResponse
 
 from . import auth as A
 from .auth import Principal, current_user, get_conn, require, require_write_header
 from .db import now_utc, transaction
 from .services import analytics as AN
+from .services import recruiting as RC
 from .services import certificates as CERT
 from .services import corehr as CH
 from .services import excel as XL
 from .services import people as PE
+from .services import records as REC
+from .services import exits as EX
+from .services import perfcomp as PC
 from .services.audit import audit, row
 from .services.metrics import setting
 
@@ -37,8 +41,12 @@ def _errors(fn):
         return fn()
     except CH.HRValidationError as e:
         raise HTTPException(422, str(e))
+    except sqlite3.IntegrityError as e:
+        raise HTTPException(422, f"데이터 무결성 위반: {e}")
     except PermissionError as e:
         raise HTTPException(403, f"permission '{e}' required")
+    except LookupError as e:
+        raise HTTPException(404, f"not found: {e}")
 
 
 # ------------------------------------------------------------------ auth / meta
@@ -71,7 +79,8 @@ def meta(user: Principal = Depends(current_user), conn=Depends(get_conn)):
     q = conn.execute("SELECT run_id, as_of_date, ran_at, fail_count, warn_count FROM quality_runs ORDER BY ran_at DESC, rowid DESC LIMIT 1").fetchone()
     s = conn.execute("SELECT run_id, as_of_date, created_at, status FROM snapshot_runs ORDER BY created_at DESC, rowid DESC LIMIT 1").fetchone()
     return {"business_date": PE.business_date(conn), "cutoff": setting(conn, "cutoff"), "data_status": setting(conn, "data_status"),
-            "source": "var/hris.db (seed: data/ + data_extension/)", "latest_quality": dict(q) if q else None,
+            "source": ("var/hris_synthetic_v2.db (seed: baseline + NEXORA_DATA_V2 + 현실화 오버레이)" if setting(conn, "seed_profile") == "synthetic_v2"
+                       else "var/hris.db (seed: data/ + data_extension/)"), "seed_profile": setting(conn, "seed_profile"), "latest_quality": dict(q) if q else None,
             "latest_snapshot": dict(s) if s else None,
             "decisions": [dict(r) for r in conn.execute("SELECT key, value, description FROM app_settings WHERE source LIKE 'USER_DECISION%'")]}
 
@@ -95,6 +104,9 @@ def workspace(user: Principal = Depends(current_user), conn=Depends(get_conn)):
     if user.can("cert.review") and "restricted" in A.ROLE_SECTIONS.get("HR_ADMIN", set()) and "HR_ADMIN" in user.role_names:
         pend["visa_expiring_90d"] = [dict(r) for r in conn.execute("""SELECT r.employee_id, r.visa_type, r.visa_expiry FROM restricted_personal r
             JOIN employment_spells s ON s.employee_id=r.employee_id AND s.exit_date IS NULL WHERE r.visa_expiry < date(?, '+90 day')""", (d,))]
+    if user.can("recruiting.edit"):
+        pend["refund_reviews"] = [dict(r) for r in conn.execute("""SELECT f.refund_case_id, f.employee_id, e.display_name, f.status, f.estimated_refund_krw, f.notice_deadline
+            FROM recruit_refund_cases f JOIN employees e USING(employee_id) WHERE f.status IN ('UNDER_REVIEW','REPLACEMENT_PENDING') ORDER BY f.exit_date""")]
     actions = [dict(r) for r in conn.execute("SELECT * FROM hr_actions WHERE status IN ('OPEN','IN_PROGRESS') ORDER BY due_date")]
     return {"business_date": d, "upcoming_events": ev, "pending": pend, "actions": actions}
 
@@ -114,9 +126,59 @@ def create_action(body: dict = Body(...), user: Principal = Depends(require("ana
 # ------------------------------------------------------------------ people / org
 @router.get("/employees")
 def employees(as_of: str | None = None, status: str = "ACTIVE", country: str | None = None, org_id: str | None = None,
-              group: str | None = None, q: str | None = None, limit: int = Query(50, le=500), offset: int = 0,
+              group: str | None = None, q: str | None = None, office: str | None = None, limit: int = Query(50, le=1000), offset: int = 0,
               user: Principal = Depends(require("directory")), conn=Depends(get_conn)):
-    return PE.directory(conn, user, _date(conn, as_of), status, country, org_id, group, q, limit, offset)
+    return PE.directory(conn, user, _date(conn, as_of), status, country, org_id, group, q, limit, offset, office=office)
+
+
+@router.get("/search")
+def search(q: str = "", user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    return PE.search(conn, user, q[:60], PE.business_date(conn))
+
+
+@router.get("/lookups")
+def lookups(user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    d = PE.business_date(conn)
+    col = lambda sql: [r[0] for r in conn.execute(sql) if r[0]]
+    return {"business_date": d,
+            "offices": col("SELECT DISTINCT office FROM work_location_history ORDER BY office"),
+            "countries": ["KR", "US"], "currencies": {"KR": "KRW", "US": "USD"},
+            "nationalities": col("SELECT DISTINCT nationality FROM employees ORDER BY nationality"),
+            "job_titles": col("SELECT DISTINCT job_title FROM assignments ORDER BY job_title"),
+            "exit_types": col("SELECT DISTINCT exit_type FROM employment_spells WHERE exit_type IS NOT NULL ORDER BY 1"),
+            "exit_reasons": col("SELECT DISTINCT exit_reason FROM employment_spells WHERE exit_reason IS NOT NULL ORDER BY 1"),
+            "leave_types": [dict(r) for r in conn.execute("SELECT leave_type, name_ko, name_en FROM leave_types ORDER BY leave_type")],
+            "degrees": ["Bachelor", "Master", "PhD"], "employment_types": ["Regular", "Contract", "Intern"],
+            "job_families": col("SELECT DISTINCT job_family FROM career_history ORDER BY 1"),
+            "jurisdictions": col("SELECT DISTINCT jurisdiction FROM patents ORDER BY 1"),
+            "comp_change_types": PC.comp_types(conn), "grades": PC.grades(conn), "achievement_types": PC.ACH_TYPES,
+            "publication_types": col("SELECT DISTINCT type FROM publications ORDER BY 1"), "discipline_stages": PC.DISC_STAGES}
+
+
+# ------------------------------------------------------------------ record edits (direct save + audit)
+@router.put("/employees/{eid}/basic", dependencies=W)
+def save_basic(eid: str, body: dict = Body(...), user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    return _errors(lambda: REC.save_basic(conn, user, eid, body))
+
+
+@router.put("/employees/{eid}/restricted", dependencies=W)
+def save_restricted(eid: str, body: dict = Body(...), user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    return _errors(lambda: REC.save_restricted(conn, user, eid, body))
+
+
+@router.post("/employees/{eid}/records/{kind}", dependencies=W)
+def add_record(eid: str, kind: str, body: dict = Body(...), user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    return _errors(lambda: REC.save_record(conn, user, eid, kind, body))
+
+
+@router.put("/employees/{eid}/records/{kind}/{rid}", dependencies=W)
+def edit_record(eid: str, kind: str, rid: str, body: dict = Body(...), user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    return _errors(lambda: REC.save_record(conn, user, eid, kind, body, rid))
+
+
+@router.post("/employees/{eid}/records/{kind}/{rid}/delete", dependencies=W)
+def delete_record(eid: str, kind: str, rid: str, body: dict = Body(...), user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    return _errors(lambda: REC.delete_record(conn, user, eid, kind, rid, body.get("reason")))
 
 
 @router.get("/employees/{eid}")
@@ -127,10 +189,12 @@ def employee(eid: str, as_of: str | None = None, user: Principal = Depends(curre
         raise HTTPException(404, "employee not found")
     if out.get("forbidden"):
         raise HTTPException(403, "no access to this employee")
-    if "restricted" in out or "military" in out:
+    viewed = [s for s in ("restricted", "military") if s in out]
+    if any(x.get("interview_access") == "FULL" and x.get("interview") for x in out.get("exits", [])):
+        viewed.append("exit_interview")
+    if viewed:
         with transaction(conn):
-            audit(conn, user.user_id, "VIEW_RESTRICTED", "employees", eid, None, {"sections": [s for s in ("restricted", "military") if s in out]},
-                  correlation_id=uuid.uuid4().hex)
+            audit(conn, user.user_id, "VIEW_RESTRICTED", "employees", eid, None, {"sections": viewed}, correlation_id=uuid.uuid4().hex)
     return out
 
 
@@ -142,6 +206,20 @@ def orgs(as_of: str | None = None, user: Principal = Depends(require("org")), co
 @router.get("/org/chart")
 def org_chart(as_of: str | None = None, user: Principal = Depends(require("org")), conn=Depends(get_conn)):
     return PE.org_chart(conn, _date(conn, as_of))
+
+
+@router.get("/org/compare")
+def org_compare(date_from: str = Query(..., alias="from"), date_to: str = Query(..., alias="to"),
+                user: Principal = Depends(require("org")), conn=Depends(get_conn)):
+    return PE.compare_trees(PE.org_chart(conn, _date(conn, date_from)), PE.org_chart(conn, _date(conn, date_to)))
+
+
+@router.get("/org/{org_id}")
+def org_detail(org_id: str, as_of: str | None = None, user: Principal = Depends(require("org")), conn=Depends(get_conn)):
+    out = PE.org_detail(conn, user, org_id, _date(conn, as_of))
+    if out is None:
+        raise HTTPException(404, "조직 없음")
+    return out
 
 
 # ------------------------------------------------------------------ quality / audit
@@ -183,7 +261,22 @@ def hr_requests(status: str | None = None, user: Principal = Depends(current_use
     if status:
         sql += " AND status=?"
         p.append(status)
-    return [dict(r) for r in conn.execute(sql + " ORDER BY requested_at DESC", p)]
+    out = []
+    for r in conn.execute(sql + " ORDER BY requested_at DESC", p):
+        x = dict(r)
+        x["summary"] = CH.describe(x["type"], json.loads(x["payload_json"]))
+        e = x["employee_id"] and conn.execute("SELECT display_name FROM employees WHERE employee_id=?", (x["employee_id"],)).fetchone()
+        x["employee_name"] = e[0] if e else None
+        res = json.loads(x["result_json"]) if x["result_json"] else {}
+        x["result_employee_id"] = res.get("employee_id")
+        x["error"] = res.get("error")
+        out.append(x)
+    return out
+
+
+@router.post("/corehr/preview", dependencies=W)
+def hr_preview(body: dict = Body(...), user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    return _errors(lambda: CH.preview(conn, user, body.get("type"), body.get("payload") or {}))
 
 
 @router.post("/corehr/requests", dependencies=W)
@@ -262,9 +355,12 @@ XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
 
 @router.get("/excel/export")
 def excel_export(as_of: str | None = None, status: str = "ACTIVE", country: str | None = None, org_id: str | None = None,
-                 sheets: str = "assignments,education,career", user: Principal = Depends(require("excel.export")), conn=Depends(get_conn)):
+                 sheets: str = "assignments,education,career", office: str | None = None, ids: str | None = None,
+                 user: Principal = Depends(require("excel.export")), conn=Depends(get_conn)):
     d = _date(conn, as_of)
-    data, info = XL.export_workbook(conn, user, d, status, country, org_id, [s.strip() for s in sheets.split(",") if s.strip()])
+    idset = {i for i in (ids or "").split(",") if re.fullmatch(r"NX\d{4}", i)} or None
+    data, info = XL.export_workbook(conn, user, d, status, country, org_id, [s.strip() for s in sheets.split(",") if s.strip()],
+                                    office=office, ids_filter=idset)
     with transaction(conn):
         audit(conn, user.user_id, "EXCEL_EXPORT", "employees", None, None, {"as_of": d, "status": status, "country": country, "org_id": org_id, **info},
               correlation_id=uuid.uuid4().hex)
@@ -276,15 +372,31 @@ def excel_template(user: Principal = Depends(require("excel.import"))):
     return Response(XL.comp_template(), media_type=XLSX, headers={"Content-Disposition": 'attachment; filename="compensation_import_template.xlsx"'})
 
 
+@router.get("/excel/templates/org")
+def excel_org_template(user: Principal = Depends(require("org.request"))):
+    return Response(XL.org_template(), media_type=XLSX, headers={"Content-Disposition": 'attachment; filename="org_reorg_template.xlsx"'})
+
+
 @router.post("/excel/imports", dependencies=W)
-async def excel_upload(request: Request, user: Principal = Depends(require("excel.import")), conn=Depends(get_conn)):
+async def excel_upload(request: Request, user: Principal = Depends(current_user), conn=Depends(get_conn)):
     data = await request.body()
     name = request.headers.get("X-Filename", "upload.xlsx")
+    if request.headers.get("X-Module", "compensation") == "org_reorg":
+        return _errors(lambda: XL.stage_org_import(conn, user, name, data))
+    if not user.can("excel.import"):
+        raise HTTPException(403, "permission 'excel.import' required")
     return _errors(lambda: XL.stage_comp_import(conn, user, name, data))
 
 
+@router.post("/excel/imports/{bid}/submit", dependencies=W)
+def excel_submit(bid: str, user: Principal = Depends(require("org.request")), conn=Depends(get_conn)):
+    return _errors(lambda: XL.submit_org_import(conn, user, bid))
+
+
 @router.get("/excel/imports/{bid}")
-def excel_preview(bid: str, user: Principal = Depends(require("excel.import")), conn=Depends(get_conn)):
+def excel_preview(bid: str, user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    if not (user.can("excel.import") or user.can("org.request")):
+        raise HTTPException(403, "permission 'excel.import' required")
     return _errors(lambda: XL.batch_preview(conn, bid))
 
 
@@ -312,10 +424,11 @@ def review_transition(rid: str, body: dict = Body(...), user: Principal = Depend
     if FLOW.get(r["status"]) != body.get("to"):
         raise HTTPException(422, f"허용 전환: {r['status']} → {FLOW.get(r['status'])}")
     grade = body.get("final_grade")
-    if body["to"] == "FINAL" and grade not in ("S", "A", "B", "C", "D"):
-        raise HTTPException(422, "FINAL 확정에는 final_grade(S/A/B/C/D) 필요")
+    if body["to"] == "FINAL" and grade not in PC.grades(conn):
+        raise HTTPException(422, f"FINAL 확정에는 final_grade({'/'.join(PC.grades(conn))}) 필요")
     with transaction(conn):
         if body["to"] == "FINAL":
+            PC.finalize_snapshot(conn, user, rid)
             conn.execute("UPDATE performance_reviews SET status='FINAL', final_grade=?, finalized_date=? WHERE review_id=?", (grade, PE.business_date(conn), rid))
         else:
             conn.execute("UPDATE performance_reviews SET status=? WHERE review_id=?", (body["to"], rid))
@@ -328,7 +441,7 @@ def review_correction(rid: str, body: dict = Body(...), user: Principal = Depend
     r = row(conn, "performance_reviews", "review_id", rid)
     if not r or r["status"] != "FINAL":
         raise HTTPException(422, "정정은 FINAL 평가만")
-    if body.get("final_grade") not in ("S", "A", "B", "C", "D") or not body.get("reason"):
+    if body.get("final_grade") not in PC.grades(conn) or not body.get("reason"):
         raise HTTPException(422, "final_grade와 reason 필수")
     n = r["revision_no"] + 1
     after = {**r, "final_grade": body["final_grade"], "revision_no": n}
@@ -338,6 +451,142 @@ def review_correction(rid: str, body: dict = Body(...), user: Principal = Depend
         conn.execute("UPDATE performance_reviews SET final_grade=?, revision_no=? WHERE review_id=?", (body["final_grade"], n, rid))
         audit(conn, user.user_id, "REVIEW_CORRECTION", "performance_reviews", rid, r, after, reason=body["reason"], correlation_id=rid)
     return row(conn, "performance_reviews", "review_id", rid)
+
+
+@router.get("/performance/list")
+def review_list(year: int, status: str | None = None, q: str | None = None, user: Principal = Depends(require("performance.view")), conn=Depends(get_conn)):
+    return {"rows": PC.review_list(conn, user, year, status, q), "grades": PC.grades(conn),
+            "years": [r[0] for r in conn.execute("SELECT DISTINCT year FROM performance_reviews ORDER BY year DESC")]}
+
+
+@router.get("/performance/reviews/{rid}")
+def review_detail(rid: str, user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    return _errors(lambda: PC.review_detail(conn, user, rid))
+
+
+@router.put("/performance/reviews/{rid}", dependencies=W)
+def review_save(rid: str, body: dict = Body(...), user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    return _errors(lambda: PC.save_review(conn, user, rid, body))
+
+
+@router.post("/performance/reviews/{rid}/evidence", dependencies=W)
+def review_evidence(rid: str, body: dict = Body(...), user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    return _errors(lambda: PC.link_evidence(conn, user, rid, body))
+
+
+# ------------------------------------------------------------------ compensation
+@router.get("/comp/types")
+def comp_types(user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    return PC.comp_types(conn)
+
+
+@router.get("/comp/changes/{comp_id}")
+def comp_change(comp_id: str, user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    return _errors(lambda: PC.comp_detail(conn, user, comp_id))
+
+
+@router.post("/comp/bonus", dependencies=W)
+def bonus_create(body: dict = Body(...), user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    return _errors(lambda: PC.create_bonus(conn, user, body))
+
+
+@router.post("/employees/{eid}/allowances", dependencies=W)
+def allowance_add(eid: str, body: dict = Body(...), user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    return _errors(lambda: PC.add_allowance(conn, user, eid, body))
+
+
+@router.post("/allowances/{aid}/end", dependencies=W)
+def allowance_end(aid: str, body: dict = Body(...), user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    return _errors(lambda: PC.end_allowance(conn, user, aid, body))
+
+
+@router.get("/comp/rounds")
+def round_list(user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    return _errors(lambda: PC.rounds(conn, user))
+
+
+@router.post("/comp/rounds", dependencies=W)
+def round_create(body: dict = Body(...), user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    return _errors(lambda: PC.create_round(conn, user, body))
+
+
+@router.get("/comp/rounds/{rid}")
+def round_get(rid: str, user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    return _errors(lambda: PC.round_view(conn, user, rid))
+
+
+@router.put("/comp/rounds/{rid}/lines", dependencies=W)
+def round_lines(rid: str, body: dict = Body(...), user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    return _errors(lambda: PC.update_lines(conn, user, rid, body.get("lines") or []))
+
+
+@router.post("/comp/rounds/{rid}/submit", dependencies=W)
+def round_submit(rid: str, user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    return _errors(lambda: PC.submit_round(conn, user, rid))
+
+
+@router.post("/comp/rounds/{rid}/cancel", dependencies=W)
+def round_cancel(rid: str, user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    return _errors(lambda: PC.cancel_round(conn, user, rid))
+
+
+@router.get("/comp/rounds/{rid}/excel")
+def round_excel(rid: str, user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    data = _errors(lambda: PC.round_sheet(conn, user, rid))
+    return Response(data, media_type=XLSX, headers={"Content-Disposition": f'attachment; filename="salary_round_{rid}.xlsx"', "Cache-Control": "no-store"})
+
+
+@router.post("/comp/rounds/{rid}/excel", dependencies=W)
+async def round_excel_upload(rid: str, request: Request, commit: int = 0, user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    data = await request.body()
+    return _errors(lambda: PC.round_import(conn, user, rid, data, bool(commit)))
+
+
+@router.get("/excel/templates/reviews")
+def review_excel(year: int, user: Principal = Depends(require("performance.manage")), conn=Depends(get_conn)):
+    return Response(PC.review_template(conn, user, year), media_type=XLSX, headers={"Content-Disposition": f'attachment; filename="reviews_{year}.xlsx"', "Cache-Control": "no-store"})
+
+
+@router.post("/excel/reviews", dependencies=W)
+async def review_excel_upload(request: Request, commit: int = 0, user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    data = await request.body()
+    return _errors(lambda: PC.review_import(conn, user, data, bool(commit)))
+
+
+@router.get("/analytics/perfcomp")
+def perfcomp_analytics(as_of: str | None = None, user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    return _errors(lambda: PC.analytics(conn, user, _date(conn, as_of)))
+
+
+# ------------------------------------------------------------------ evidence / awards / discipline
+@router.post("/evidence/achievements", dependencies=W)
+def achievement_create(body: dict = Body(...), user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    return _errors(lambda: PC.create_achievement(conn, user, body))
+
+
+@router.post("/research/publications", dependencies=W)
+def publication_create(body: dict = Body(...), user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    return _errors(lambda: PC.create_publication(conn, user, body))
+
+
+@router.post("/employees/{eid}/awards", dependencies=W)
+def award_create(eid: str, body: dict = Body(...), user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    return _errors(lambda: PC.create_award(conn, user, eid, body))
+
+
+@router.post("/awards/{aid}/cancel", dependencies=W)
+def award_cancel(aid: str, body: dict = Body(...), user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    return _errors(lambda: PC.cancel_award(conn, user, aid, body))
+
+
+@router.post("/employees/{eid}/discipline", dependencies=W)
+def discipline_create(eid: str, body: dict = Body(...), user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    return _errors(lambda: PC.save_discipline(conn, user, eid, body))
+
+
+@router.put("/employees/{eid}/discipline/{case_id}", dependencies=W)
+def discipline_revise(eid: str, case_id: str, body: dict = Body(...), user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    return _errors(lambda: PC.save_discipline(conn, user, eid, body, case_id))
 
 
 # ------------------------------------------------------------------ recruiting / research
@@ -362,6 +611,113 @@ def req_timeline(rid: str, user: Principal = Depends(require("recruiting")), con
         JOIN candidates c USING(candidate_id) WHERE e.requisition_id=? ORDER BY e.candidate_id, e.event_date, e.stage_event_id""", (rid,))]
 
 
+# lightweight recruiting (V2_PRODUCT_SPEC §10)
+@router.get("/recruiting/tos")
+def rc_tos(view: str = "active", plan: str | None = None, user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    return _errors(lambda: RC.to_list(conn, user, view, plan))
+
+
+@router.get("/recruiting/tos/{gid}")
+def rc_to(gid: str, user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    return _errors(lambda: RC.to_detail(conn, user, gid))
+
+
+@router.post("/recruiting/tos/{gid}/participants", dependencies=W)
+def rc_participant(gid: str, body: dict = Body(...), user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    return _errors(lambda: RC.set_participant(conn, user, gid, body))
+
+
+@router.put("/recruiting/tos/{gid}/funnel", dependencies=W)
+def rc_funnel(gid: str, body: dict = Body(...), user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    return _errors(lambda: RC.save_funnel(conn, user, gid, body))
+
+
+@router.post("/recruiting/requisitions/{rid}/status", dependencies=W)
+def rc_status(rid: str, body: dict = Body(...), user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    return _errors(lambda: RC.change_status(conn, user, rid, body))
+
+
+@router.post("/recruiting/requisitions/{rid}/candidates", dependencies=W)
+def rc_cand_add(rid: str, body: dict = Body(...), user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    return _errors(lambda: RC.add_candidate(conn, user, rid, body))
+
+
+@router.post("/recruiting/candidates/{cid}/stage", dependencies=W)
+def rc_cand_stage(cid: str, body: dict = Body(...), user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    return _errors(lambda: RC.move_candidate(conn, user, cid, body))
+
+
+@router.post("/recruiting/requisitions/{rid}/offers", dependencies=W)
+def rc_offer(rid: str, body: dict = Body(...), user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    return _errors(lambda: RC.create_offer(conn, user, rid, body))
+
+
+@router.post("/recruiting/offers/{oid}/response", dependencies=W)
+def rc_offer_resp(oid: str, body: dict = Body(...), user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    return _errors(lambda: RC.respond_offer(conn, user, oid, body))
+
+
+@router.post("/recruiting/to-requests/validate", dependencies=W)
+def rc_to_validate(body: dict = Body(...), user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    def go():
+        if not user.can("recruiting.edit"):
+            raise PermissionError("recruiting.edit")
+        return RC.validate_to(conn, body)
+    return _errors(go)
+
+
+@router.get("/recruiting/channels")
+def rc_channels(user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    return _errors(lambda: RC.channels_view(conn, user))
+
+
+@router.post("/recruiting/channels", dependencies=W)
+def rc_channel_add(body: dict = Body(...), user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    return _errors(lambda: RC.add_channel(conn, user, body))
+
+
+@router.post("/recruiting/contracts", dependencies=W)
+def rc_contract_add(body: dict = Body(...), user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    return _errors(lambda: RC.add_contract(conn, user, body))
+
+
+@router.post("/recruiting/costs", dependencies=W)
+def rc_cost_add(body: dict = Body(...), user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    return _errors(lambda: RC.add_cost(conn, user, body))
+
+
+@router.post("/recruiting/costs/{cost}/cancel", dependencies=W)
+def rc_cost_cancel(cost: str, body: dict = Body(...), user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    return _errors(lambda: RC.cancel_cost(conn, user, cost, body.get("reason")))
+
+
+@router.get("/recruiting/refunds")
+def rc_refunds(user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    return _errors(lambda: {"rows": RC.refund_cases(conn, user), "status_ko": RC.REFUND_STATUS_KO, "remedy_ko": RC.REMEDY_KO,
+                            "can_edit": user.can("recruiting.edit"),
+                            "note": "예상 환급은 검토용 계산값입니다. HR이 확정한 환급액만 순비용에서 차감합니다."})
+
+
+@router.get("/recruiting/refund-estimate")
+def rc_refund_estimate(contract_id: str, hire_date: str, exit_date: str, fee_krw: int, user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    from .services.refunds import estimate
+
+    def go():
+        RC._can_view(user)
+        return estimate(conn, contract_id, hire_date, exit_date, fee_krw)
+    return _errors(go)
+
+
+@router.post("/recruiting/refunds/{case_id}/confirm", dependencies=W)
+def rc_refund_confirm(case_id: str, body: dict = Body(...), user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    return _errors(lambda: RC.confirm_refund(conn, user, case_id, body))
+
+
+@router.get("/analytics/recruiting")
+def rc_analytics(user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    return _errors(lambda: RC.analytics(conn, user))
+
+
 @router.get("/recruiting/summary")
 def recruiting_summary(user: Principal = Depends(require("recruiting")), conn=Depends(get_conn)):
     return AN.recruiting(conn, PE.business_date(conn))
@@ -376,7 +732,65 @@ def research_summary(user: Principal = Depends(require("research")), conn=Depend
     return out
 
 
+@router.get("/settings")
+def settings_view(user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    if not (user.can("settings.edit") or user.can("comp.request")):
+        raise HTTPException(403, "settings.edit")
+    return {"settings": [dict(r) for r in conn.execute("SELECT key, value, description, source FROM app_settings ORDER BY source, key")],
+            "grades": PC.grades(conn), "comp_change_types": PC.comp_types(conn),
+            "exit_reasons": EX.categories(conn), "can_edit_exit_reasons": user.can("settings.edit")}
+
+
+@router.get("/exit-reasons")
+def exit_reasons(user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    return EX.categories(conn)
+
+
+@router.post("/exit-reasons", dependencies=W)
+def exit_reason_add(body: dict = Body(...), user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    return _errors(lambda: EX.add_category(conn, user, body.get("parent_code"), body.get("name")))
+
+
+@router.put("/employees/{eid}/exit-interview/{spell_id}", dependencies=W)
+def exit_interview_save(eid: str, spell_id: str, body: dict = Body(...), user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    return _errors(lambda: EX.save_interview(conn, user, eid, spell_id, body))
+
+
+@router.get("/analytics/attrition")
+def attrition(user: Principal = Depends(require("analytics")), conn=Depends(get_conn)):
+    return EX.attrition(conn, PE.business_date(conn), k=int(setting(conn, "min_group_size_sensitive")), early_months=int(setting(conn, "early_exit_months")))
+
+
+@router.post("/research/patents", dependencies=W)
+def patent_create(body: dict = Body(...), user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    return _errors(lambda: REC.create_patent(conn, user, body))
+
+
+@router.get("/leaves")
+def leaves(status: str | None = None, user: Principal = Depends(require("corehr.request")), conn=Depends(get_conn)):
+    d = PE.business_date(conn)
+    sql = """SELECT l.*, e.display_name, t.name_ko, t.restricted FROM leave_records l JOIN employees e USING(employee_id) JOIN leave_types t USING(leave_type)"""
+    rows = [dict(r) for r in conn.execute(sql + " ORDER BY l.start_date DESC")]
+    out = []
+    for r in rows:
+        r["current"] = r["status"] == "APPROVED" and r["start_date"] <= d < (r["actual_return_date"] or r["planned_return_date"])
+        if status == "CURRENT" and not r["current"]:
+            continue
+        if status and status not in ("CURRENT",) and r["status"] != status:
+            continue
+        if r["restricted"] and "leave_medical" not in user.sections_for(conn, r["employee_id"], d):
+            r["leave_type"], r["name_ko"] = "RESTRICTED", "제한(열람 권한 필요)"
+        out.append(r)
+    return {"as_of": d, "rows": out}
+
+
 # ------------------------------------------------------------------ analytics
+@router.get("/analytics/workforce")
+def analytics_workforce(org_id: str | None = None, as_of: str | None = None, user: Principal = Depends(require("analytics")), conn=Depends(get_conn)):
+    from .services.workforce import workforce
+    return workforce(conn, as_of or PE.business_date(conn), org_id or None)
+
+
 @router.get("/analytics/latest")
 def analytics_latest(user: Principal = Depends(require("analytics")), conn=Depends(get_conn)):
     snap = AN.latest(conn)

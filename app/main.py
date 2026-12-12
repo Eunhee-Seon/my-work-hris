@@ -16,7 +16,9 @@ app.include_router(router)
 async def security_headers(request, call_next):
     resp = await call_next(request)
     resp.headers["X-Content-Type-Options"] = "nosniff"
-    resp.headers["X-Frame-Options"] = "DENY"
+    # Employee 360 modal frames employee.html from the same origin; any other site still cannot frame the app (clickjacking).
+    resp.headers["X-Frame-Options"] = "SAMEORIGIN"
+    resp.headers["Content-Security-Policy"] = "frame-ancestors 'self'"
     resp.headers["Referrer-Policy"] = "same-origin"
     if request.url.path.startswith("/api/"):
         resp.headers.setdefault("Cache-Control", "no-store")

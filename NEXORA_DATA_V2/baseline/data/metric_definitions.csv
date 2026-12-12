@@ -1,0 +1,14 @@
+﻿metric_id,metric_name,calculation,source_tables,unit,limitation
+HC,재직자 수,"기준일 입사일<=기준일, 퇴사일 공란 또는 퇴사일>기준일; 사번 distinct",employees,명,휴직 포함; 겸직 중복 제외
+HIRES,입사자,기간 내 hire_date,employees,명,재입사 모델 제외
+EXITS,퇴사자,기간 내 exit_date,employees,명,퇴사일은 재직 종료 효력일
+TURNOVER,퇴사율,기간 퇴사자 / ((기초+기말 재직자)/2),employees,%,분모 0이면 null; 기간 명시
+BASE,연간 기본급 Run-rate,기준일 재직자의 유효 annual_base_krw 합계,compensation_history;employees,KRW/year,실지급 인건비 아님; 고정 가상 환율
+PBB,연간 목표 성과급,기준일 유효 annual_pbb_target_krw 합계,compensation_history;employees,KRW/year,실지급 아님
+STOCK,스톡 보유 비율,기준일 재직자 중 활성 grant 1개 이상 / 재직자,stock_grants;employees,%,부여수량 기준; 평가액 아님
+TO,승인 채용 목표,plan_id=2027-Q1-41의 승인 requisition 수,requisitions,명,1 requisition=1 head
+FILL,충원율,해당 plan의 Filled / 전체 승인 TO,requisitions,%,Accepted는 별도; 현 계획은 입사 전
+TTH,채용 소요기간,승인일부터 Accepted까지 경과일 중앙값,requisitions;candidate_stage_events,일,오퍼 수락 이벤트가 있는 건만
+FORECAST,인력 전망,기준 HC + 기간 내 확정입사 - 확정퇴사 + 미확정 TO 시나리오,planned_events;requisitions,명,중복 방지; 확률은 가정; 확정 퇴사 외 미예정 이탈 미반영
+CONTRIB,조직별 순증감,기말 조직별 HC - 기초 조직별 HC,assignments;employees,명,입사/퇴사/이동 분리; 겸직 제외
+LEAVE,휴직 재직자,"휴직 시작<=기준일<복직 예정일, 재직자 distinct",leave_history;employees,명,계약상 HC 포함; 가용 인원 별도

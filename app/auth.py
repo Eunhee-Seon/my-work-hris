@@ -39,28 +39,29 @@ def verify_password(pw: str, stored: str) -> bool:
 
 # ------------------------------------------------------------------ permission matrix
 SECTIONS = ["basic", "org_history", "education_career", "leave", "leave_medical", "compensation", "stock", "bonus",
-            "performance", "research", "learning", "military", "restricted", "certificates", "recruiting_ref"]
+            "performance", "research", "learning", "military", "restricted", "certificates", "recruiting_ref", "exit_summary", "exit_interview", "awards", "discipline"]
 
 ROLE_SECTIONS = {
     "HR_ADMIN": {"basic", "org_history", "education_career", "leave", "leave_medical", "research", "learning", "military",
-                 "restricted", "certificates", "recruiting_ref"},
-    "HR_OPS": {"basic", "org_history", "education_career", "leave", "research", "learning", "certificates", "recruiting_ref"},
-    "COMP_HR": {"basic", "org_history", "compensation", "stock", "bonus", "performance"},
+                 "restricted", "certificates", "recruiting_ref", "exit_summary", "exit_interview", "awards", "discipline"},
+    "HR_OPS": {"basic", "org_history", "education_career", "leave", "research", "learning", "certificates", "recruiting_ref", "exit_summary", "awards"},
+    "COMP_HR": {"basic", "org_history", "compensation", "stock", "bonus", "performance", "research", "awards"},
     "RECRUITER": {"basic", "recruiting_ref"},
-    "MANAGER": {"basic", "org_history", "education_career", "performance", "research", "learning"},
+    "MANAGER": {"basic", "org_history", "education_career", "performance", "research", "learning", "awards"},
     "EXEC_FINANCE": set(),
     "EMPLOYEE": {"basic", "org_history", "education_career", "leave", "compensation", "stock", "bonus", "performance",
-                 "research", "learning", "certificates"},
+                 "research", "learning", "certificates", "awards"},
     "PUBLIC": set(),
 }
 ROLE_ACTIONS = {
     "HR_ADMIN": {"directory", "org", "quality", "corehr.request", "corehr.approve", "cert.review", "cert.issue",
-                 "excel.export", "excel.import", "analytics", "audit.view", "recruiting", "research", "performance.view"},
+                 "excel.export", "excel.import", "analytics", "audit.view", "recruiting", "research", "performance.view",
+                 "employee.edit", "restricted.edit", "org.request", "research.edit", "settings.edit", "award.edit", "discipline.edit", "evidence.edit", "recruiting.edit"},
     "HR_OPS": {"directory", "org", "quality", "corehr.request", "cert.review", "cert.issue", "excel.export", "analytics",
-               "recruiting", "research"},
+               "recruiting", "research", "employee.edit", "org.request", "research.edit", "award.edit", "evidence.edit"},
     "COMP_HR": {"directory", "org", "comp.view", "comp.request", "performance.view", "performance.manage",
-                "excel.export", "excel.import", "analytics", "analytics.comp"},
-    "RECRUITER": {"directory", "org", "recruiting"},
+                "excel.export", "excel.import", "analytics", "analytics.comp", "evidence.edit"},
+    "RECRUITER": {"directory", "org", "recruiting", "recruiting.edit"},
     "MANAGER": {"directory", "org", "performance.view", "research"},
     "EXEC_FINANCE": {"org", "analytics", "analytics.comp"},
     "EMPLOYEE": {"cert.request", "self"},

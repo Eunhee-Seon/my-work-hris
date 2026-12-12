@@ -1,0 +1,12 @@
+﻿event_id,event_type,effective_date,employee_id,requisition_id,org_id,headcount_delta,certainty,status
+EV001,Planned hire,2027-03-16,,RQ0223,HWV,1,Confirmed,Scheduled
+EV002,Planned hire,2027-01-20,,RQ0224,SWQ,1,Confirmed,Scheduled
+EV003,Planned hire,2027-03-11,,RQ0225,SWD,1,Confirmed,Scheduled
+EV004,Planned hire,2027-01-18,,RQ0226,DSR,1,Confirmed,Scheduled
+EV005,Planned hire,2027-02-18,,RQ0227,SWQ,1,Confirmed,Scheduled
+EV006,Planned hire,2027-02-01,,RQ0228,DSR,1,Confirmed,Scheduled
+EV007,Planned hire,2027-03-08,,RQ0229,HWV,1,Confirmed,Scheduled
+EV008,Planned exit,2027-01-10,NX0113,,HR,-1,Confirmed,Scheduled
+EV009,Planned exit,2027-01-02,NX0182,,AIM,-1,Confirmed,Scheduled
+EV010,Planned exit,2027-03-14,NX0199,,HWA,-1,Confirmed,Scheduled
+EV011,Planned exit,2027-02-09,NX0172,,ENT,-1,Confirmed,Scheduled

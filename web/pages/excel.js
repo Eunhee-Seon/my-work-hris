@@ -1,4 +1,4 @@
-App.page({title: 'Excel 내보내기 · 가져오기', unit: '행', source: 'DB → xlsx / xlsx → staging → DB', render: async (el, {me, asOf}) => {
+App.page({title: 'Excel 일괄 처리', crumb: ['데이터 및 시스템 관리', 'Excel 일괄 처리'], desc: '조직개편 Excel은 조직 관리 화면에서 업로드합니다. 직원 선택 추출은 임직원 관리에서 합니다', render: async (el, {me, asOf}) => {
   el.innerHTML = `${me.actions.includes('excel.export') ? `<div class="panel"><h2>내보내기</h2><div class="sub">인사 마스터 1행/사번 + 다대다 데이터는 별도 시트. 권한 없는 시트는 제외되고 README 시트에 기록. 수식 주입 방지, 다운로드 감사 기록</div>
     <form class="inline" id="ex"><label>기준일<input type="date" name="as_of" value="${App.esc(asOf)}"></label><label>상태<select name="status"><option value="ACTIVE">재직</option><option value="TERMINATED">퇴사</option><option value="ALL">전체</option></select></label>
     <label>국가<select name="country"><option value="">전체</option><option>KR</option><option>US</option></select></label><label>조직 (하위 포함)<input name="org_id" placeholder="예: HW"></label>

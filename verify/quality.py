@@ -84,11 +84,12 @@ def _primary_covers_spell(conn):
     return bad
 
 
-def _leave_weekdays(conn):
+def _leave_weekdays(conn, cutoff):
     """Months where seed attendance leave_days < weekdays actually on leave (decision: WARN only)."""
     bad = []
     for lv in conn.execute("SELECT * FROM leave_records WHERE status IN ('APPROVED','RETURNED')"):
         d, end = date.fromisoformat(lv["start_date"]), date.fromisoformat(lv["actual_return_date"] or lv["planned_return_date"])
+        end = min(end, date.fromisoformat(cutoff) + timedelta(days=1))  # attendance exists only up to the business date
         per = {}
         while d < end:
             if d.weekday() < 5:
@@ -106,6 +107,9 @@ def _seed_reconcile(conn, fields=None, exclude=()):
     """DB-derived current values must equal the seed employees.csv snapshot (as of its as_of_date)."""
     bad = []
     touched = {r[0] for r in conn.execute("SELECT employee_id FROM hr_change_requests WHERE status='APPLIED' AND employee_id IS NOT NULL")}
+    # any employee whose records were written by the app (record edits, reorg moves, leadership) is legitimately different now
+    touched |= {r[0] for r in conn.execute("""SELECT DISTINCT json_extract(COALESCE(after_json, before_json), '$.employee_id') FROM audit_logs
+                                              WHERE actor_user_id IS NOT NULL AND json_valid(COALESCE(after_json, before_json))""") if r[0]}
     for s in conn.execute("SELECT * FROM seed_employee_snapshot"):
         if s["employee_id"] in touched:      # legitimately changed after the seed snapshot
             continue
@@ -181,13 +185,67 @@ def rules(conn, cutoff):
         ("SEED_SNAPSHOT_RECONCILE", "FAIL", "DB 파생 현재값 = 시드 employees.csv 스냅샷", lambda: _seed_reconcile(conn, exclude=("position",))),
         ("SEED_POSITION_CONFLICT", "INFO", "시드 employees.position ≠ org_leadership 직책 — 확인 완료: HR은 팀 단위, 리더 이력(Team Lead)이 정답", lambda: _seed_reconcile(conn, fields=("position",))),
         ("STOCK_VESTING_FORMULA", "FAIL", "스케줄 계산 베스팅 = 시드 vested_shares_at_cutoff", lambda: _vesting_reconcile(conn)),
+        # V2 performance <-> compensation (0008)
+        ("COMP_DETAIL_EMPLOYEE_MATCH", "FAIL", "보상 변경 상세·연계 평가의 직원 = 보상 이력 직원", lambda: _rows(conn, """SELECT d.comp_id FROM comp_change_details d JOIN compensation_history c USING(comp_id)
+               LEFT JOIN performance_reviews r ON r.review_id=d.review_id WHERE d.employee_id<>c.employee_id OR (d.review_id IS NOT NULL AND (r.employee_id IS NOT c.employee_id OR r.status IS NOT 'FINAL'))""")),
+        ("COMP_DETAIL_REVIEW_YEAR", "FAIL", "연계 평가연도 < 보상 반영(효력)연도 또는 같은 해 (평가연도·반영연도 구분)", lambda: _rows(conn, """SELECT d.comp_id FROM comp_change_details d JOIN compensation_history c USING(comp_id)
+               JOIN performance_reviews r ON r.review_id=d.review_id WHERE CAST(substr(c.valid_from,1,4) AS INTEGER) < r.year""")),
+        ("COMP_DETAIL_PCT_INPUT", "FAIL", "사유별 금액 합 = 기본연봉 변경액(입력된 경우)", lambda: [x for x in _rows(conn, """SELECT d.comp_id, d.reason_amounts, c.annual_base - p.annual_base delta FROM comp_change_details d
+               JOIN compensation_history c USING(comp_id) JOIN compensation_history p ON p.employee_id=c.employee_id AND p.valid_to=c.valid_from WHERE d.reason_amounts IS NOT NULL""")
+               if sum(json.loads(x["reason_amounts"]).values()) != x["delta"]]),
+        ("ROUND_APPLIED_MATCH", "FAIL", "반영 완료 연봉조정: 변경 대상자마다 효력일 보상 이력 = 입력값", lambda: _rows(conn, """SELECT l.round_id, l.employee_id FROM salary_round_lines l JOIN salary_rounds s USING(round_id)
+               LEFT JOIN compensation_history c ON c.comp_id=l.result_comp_id WHERE s.status='APPLIED' AND (l.new_base IS NOT NULL OR l.new_pbb_target IS NOT NULL)
+               AND (c.comp_id IS NULL OR c.valid_from<>s.effective_date OR c.annual_base<>COALESCE(l.new_base,l.current_base) OR c.annual_pbb_target<>COALESCE(l.new_pbb_target,l.current_pbb))""")),
+        ("ROUND_NOT_APPLIED_NO_COMP", "FAIL", "승인 전(초안·검토·취소) 연봉조정은 보상 이력을 만들지 않음", lambda: _rows(conn, """SELECT d.comp_id FROM comp_change_details d JOIN salary_rounds s USING(round_id) WHERE s.status<>'APPLIED'
+               UNION ALL SELECT l.round_id FROM salary_round_lines l JOIN salary_rounds s USING(round_id) WHERE s.status<>'APPLIED' AND l.result_comp_id IS NOT NULL""")),
+        ("BONUS_TARGET_ACTUAL_SPLIT", "FAIL", "PBB 실지급 기록은 평가 1건당 1건, 목표액은 보상 이력/등록값으로 별도 보관", lambda: _rows(conn, "SELECT review_id FROM bonus_payments GROUP BY review_id HAVING COUNT(*)>1")),
+        ("EVIDENCE_LINK_MEMBER", "FAIL", "평가 참조 성과자료에 평가 대상자가 참여", lambda: _rows(conn, """SELECT l.review_id, l.evidence_type, l.evidence_id FROM review_evidence_links l JOIN performance_reviews r USING(review_id) WHERE NOT (
+               (l.evidence_type='PATENT' AND EXISTS (SELECT 1 FROM patent_inventors x WHERE x.patent_id=l.evidence_id AND x.employee_id=r.employee_id)) OR
+               (l.evidence_type='PUBLICATION' AND EXISTS (SELECT 1 FROM publication_authors x WHERE x.publication_id=l.evidence_id AND x.employee_id=r.employee_id)) OR
+               (l.evidence_type='PROJECT' AND EXISTS (SELECT 1 FROM project_members x WHERE x.project_id=l.evidence_id AND x.employee_id=r.employee_id)) OR
+               (l.evidence_type='ACHIEVEMENT' AND EXISTS (SELECT 1 FROM achievement_members x WHERE x.achievement_id=l.evidence_id AND x.employee_id=r.employee_id)) OR
+               (l.evidence_type='AWARD' AND EXISTS (SELECT 1 FROM awards x WHERE x.award_id=l.evidence_id AND x.employee_id=r.employee_id)))""")),
+        ("RESEARCH_NO_DUPLICATE", "FAIL", "같은 특허·논문 중복 등록 없음(공동 참여는 한 기록에 연결)", lambda: _rows(conn, """SELECT lower(trim(title)) t, filed_date FROM patents GROUP BY 1,2 HAVING COUNT(*)>1
+               UNION ALL SELECT lower(trim(title)), published_date FROM publications GROUP BY 1,2 HAVING COUNT(*)>1""")),
+        ("DISCIPLINE_STATE", "FAIL", "확정 징계는 의결일·효력일·결정권자 보유, 변경 차수 = 변경 이력 수", lambda: _rows(conn, """SELECT c.case_id FROM disciplinary_cases c WHERE (c.stage='CONFIRMED' AND (c.decision_date IS NULL OR c.effective_date IS NULL OR c.decided_by IS NULL))
+               OR c.revision_no <> (SELECT COUNT(*) FROM disciplinary_revisions r WHERE r.case_id=c.case_id)""")),
+        ("TO_GROUP_COUNT", "FAIL", "TO 그룹의 채용 건수 = 승인 인원, 그룹 조직·직무 = 소속 채용 건", lambda: _rows(conn, """SELECT g.group_id FROM to_groups g
+               WHERE g.approved_count <> (SELECT COUNT(*) FROM req_group_members m WHERE m.group_id=g.group_id)
+               OR EXISTS (SELECT 1 FROM req_group_members m JOIN requisitions r USING(requisition_id) WHERE m.group_id=g.group_id AND (r.org_id<>g.org_id OR r.job_title<>g.job_title))""")),
+        ("OFFER_ACCEPTED_MATCH", "FAIL", "수락 오퍼의 후보자 = TO의 수락 후보자, 수락·충원 TO는 수락 오퍼 1건 이하", lambda: _rows(conn, """SELECT o.offer_id FROM offers o JOIN requisitions r USING(requisition_id)
+               WHERE o.status='ACCEPTED' AND o.post_accept_status IS NOT 'NO_SHOW' AND (r.accepted_candidate_id IS NOT o.candidate_id OR r.status NOT IN ('Accepted','Filled'))
+               UNION ALL SELECT requisition_id FROM offers WHERE status='ACCEPTED' AND post_accept_status IS NOT 'NO_SHOW' GROUP BY requisition_id HAVING COUNT(*)>1""")),
+        ("OFFER_NO_SHOW_SEPARATE", "FAIL", "오퍼 수락 후 입사 포기는 거절과 구분되고, 해당 후보자는 입사·TO 충원 기록이 없음", lambda: _rows(conn, """SELECT o.offer_id FROM offers o
+               JOIN candidates c USING(candidate_id) JOIN requisitions r ON r.requisition_id=o.requisition_id
+               WHERE o.post_accept_status='NO_SHOW' AND (o.status<>'ACCEPTED' OR c.current_stage IN ('Joined','Accepted')
+                     OR r.accepted_candidate_id IS o.candidate_id OR o.decline_reason IS NOT NULL OR o.no_show_reason IS NULL)""")),
+        ("REFUND_CONFIRMED_ONLY", "FAIL", "순비용에서 차감되는 환급 = HR 확정 환급액만 (예상 환급은 차감 안 함), 확정액 ≤ 비용", lambda: _rows(conn, """SELECT f.refund_case_id FROM recruit_refund_cases f
+               JOIN recruit_costs k ON k.cost_id=f.cost_id
+               WHERE COALESCE(f.confirmed_refund_krw,0) > k.amount
+                  OR COALESCE(f.confirmed_refund_krw,0) <> COALESCE((SELECT SUM(x.amount) FROM recruit_costs x WHERE x.refund_case_id=f.refund_case_id AND x.cost_type='REFUND' AND x.status='ACTIVE'),0)""")),
+        ("REQ_HOLD_SEQUENCE", "FAIL", "TO 보류·재개 기록이 번갈아 있음 (보류 중 재보류·보류 없는 재개 없음), 승인일 이후", lambda: _hold_sequence(conn)),
+        ("RECRUIT_COST_TARGET", "FAIL", "직접 비용·환불은 TO 귀속, 공통 비용은 미귀속, 취소 건은 사유 보유", lambda: _rows(conn, """SELECT cost_id FROM recruit_costs
+               WHERE (cost_type IN ('DIRECT','REFUND') AND requisition_id IS NULL) OR (cost_type='SHARED' AND requisition_id IS NOT NULL) OR (status='CANCELLED' AND cancel_reason IS NULL)""")),
+        ("REVIEW_FINAL_SNAPSHOT", "INFO", "앱에서 확정한 평가는 당시 조직 스냅샷 보유 (시드 확정 평가는 발령 이력에서 파생 표시)", lambda: _rows(conn, """SELECT r.review_id FROM performance_reviews r LEFT JOIN review_details d USING(review_id)
+               WHERE r.status='FINAL' AND d.review_id IS NULL AND r.data_source<>'SYNTHETIC' AND r.review_id IN (SELECT entity_id FROM audit_logs WHERE action='REVIEW_FINAL')""")),
         # warnings / info
         ("OT_OVER_FIXED_CAP", "WARN", "월 OT > 기본급 포함 고정 OT 한도(주 12h × 소정근무일/5) → 별도 정산 대상", lambda: _rows(conn, "SELECT employee_id, month, overtime_hours FROM attendance_monthly WHERE overtime_hours > CAST((SELECT value FROM app_settings WHERE key='base_includes_fixed_ot_hours_per_week') AS REAL) * scheduled_weekdays / 5.0")),
-        ("ATTENDANCE_LEAVE_MISMATCH", "WARN", "근태 leave_days < 실제 휴직 평일 (시드 한계 B1, 근태는 조회 전용)", lambda: _leave_weekdays(conn)),
+        ("ATTENDANCE_LEAVE_MISMATCH", "WARN", "근태 leave_days < 실제 휴직 평일 (시드 한계 B1, 근태는 조회 전용)", lambda: _leave_weekdays(conn, cutoff)),
         ("VISA_EXPIRING_90D", "WARN", "재직자 비자 90일 내 만료", lambda: _rows(conn, f"SELECT r.employee_id, r.visa_expiry FROM restricted_personal r WHERE r.visa_expiry IS NOT NULL AND r.visa_expiry < date(:d,'+90 day') AND r.employee_id IN ({M.ACTIVE})", {"d": cutoff})),
         ("ORG_LEADER_GAP", "INFO", "신설 후 첫 리더 전 공백(미확인 표시 대상)", lambda: _rows(conn, "SELECT o.org_id, o.established_date, MIN(l.valid_from) first_leader FROM organizations o LEFT JOIN org_leadership l USING(org_id) GROUP BY o.org_id HAVING first_leader IS NULL OR first_leader > o.established_date")),
         ("LEAVE_POLICY_PARAMS_MISSING", "INFO", "휴직 정책 파라미터 미입력(HR 입력 필요)", lambda: _rows(conn, "SELECT policy_id FROM leave_policies WHERE max_days IS NULL OR paid IS NULL")),
     ]
+
+
+def _hold_sequence(conn):
+    bad, state = [], {}
+    for e in conn.execute("""SELECT e.requisition_id, e.event, e.event_date, r.approved_date FROM req_status_events e JOIN requisitions r USING(requisition_id)
+                             WHERE e.event IN ('HOLD','RESUME') ORDER BY e.requisition_id, e.event_date, e.changed_at"""):
+        on = state.get(e["requisition_id"], False)
+        if (e["event"] == "HOLD") == on or e["event_date"] < e["approved_date"]:
+            bad.append({"requisition_id": e["requisition_id"], "event": e["event"], "date": e["event_date"]})
+        state[e["requisition_id"]] = e["event"] == "HOLD"
+    return bad
 
 
 def run_quality(conn, persist: bool = False, as_of: str | None = None) -> dict:

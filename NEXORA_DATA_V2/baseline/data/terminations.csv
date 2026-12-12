@@ -1,0 +1,46 @@
+﻿employee_id,exit_date,exit_type,exit_reason,last_org_id
+NX0005,2023-08-15,Voluntary,Business needs,SWD
+NX0006,2023-03-26,Voluntary,Business needs,HWA
+NX0007,2023-10-29,Voluntary,Personal reasons,SWD
+NX0008,2022-12-29,Voluntary,Career opportunity,SWF
+NX0013,2023-09-02,Voluntary,Relocation,SWF
+NX0014,2022-12-14,Voluntary,Relocation,SWD
+NX0016,2023-08-28,Voluntary,Business needs,SWF
+NX0017,2025-03-11,Voluntary,Career opportunity,SWF
+NX0018,2024-12-20,Voluntary,Career opportunity,SWF
+NX0019,2026-03-09,Voluntary,Role mismatch,HWD
+NX0020,2023-05-19,Contractual,Role mismatch,SWF
+NX0021,2023-04-09,Voluntary,Business needs,HWD
+NX0022,2025-03-16,Voluntary,Career opportunity,HWD
+NX0026,2024-01-26,Voluntary,Relocation,SWD
+NX0027,2024-12-31,Voluntary,Relocation,SWD
+NX0029,2025-12-15,Voluntary,Role mismatch,HWD
+NX0037,2024-11-16,Voluntary,Career opportunity,HWA
+NX0040,2024-05-05,Voluntary,Business needs,SWR
+NX0044,2024-06-03,Voluntary,Relocation,HWV
+NX0046,2024-01-12,Voluntary,Role mismatch,HWV
+NX0047,2025-12-02,Voluntary,Relocation,HWV
+NX0048,2024-09-11,Voluntary,Personal reasons,BD
+NX0049,2024-09-14,Voluntary,Business needs,SWR
+NX0050,2026-02-25,Voluntary,Relocation,SWF
+NX0051,2026-11-20,Contractual,Relocation,SWR
+NX0060,2025-03-22,Voluntary,Personal reasons,SWR
+NX0066,2025-08-05,Voluntary,Business needs,HWA
+NX0068,2025-09-16,Voluntary,Role mismatch,HWA
+NX0070,2026-07-04,Voluntary,Business needs,HWD
+NX0072,2026-03-30,Voluntary,Relocation,SWQ
+NX0077,2026-05-20,Voluntary,Business needs,SWF
+NX0080,2026-12-06,Voluntary,Business needs,HWD
+NX0082,2025-01-22,Voluntary,Business needs,SWR
+NX0085,2025-06-06,Involuntary,Career opportunity,HWB
+NX0089,2025-10-19,Voluntary,Business needs,SWQ
+NX0090,2025-11-02,Voluntary,Personal reasons,HWA
+NX0093,2025-06-23,Voluntary,Career opportunity,SWR
+NX0094,2025-11-10,Voluntary,Role mismatch,HWV
+NX0100,2026-09-14,Voluntary,Personal reasons,HWA
+NX0109,2026-06-13,Voluntary,Role mismatch,DSR
+NX0112,2026-06-14,Voluntary,Career opportunity,SWD
+NX0128,2026-10-05,Involuntary,Personal reasons,DSR
+NX0131,2026-09-01,Voluntary,Relocation,AIO
+NX0132,2026-09-16,Voluntary,Personal reasons,DSR
+NX0142,2026-05-09,Voluntary,Career opportunity,ENT

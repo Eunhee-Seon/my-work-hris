@@ -1,0 +1,430 @@
+﻿employee_id,degree,school_code,start_date,end_date,school_name,lab_name,advisor_name,data_source
+NX0001,Bachelor,SYN-UNI-C,1996-04-03,2000-04-03,Hanbit International University (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0002,Bachelor,SYN-UNI-C,1998-05-03,2002-05-03,Hanbit International University (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0002,Master,SYN-UNI-C,2002-05-03,2004-05-03,Hanbit International University (가상 SYN-UNI-C),Applied Systems Lab (가상),가상 지도교수 NX0002-2,SYNTHETIC_V2
+NX0003,Bachelor,SYN-UNI-D,1997-12-03,2001-12-03,Hanbit International University (가상 SYN-UNI-D),,,SYNTHETIC_V2
+NX0004,Bachelor,SYN-UNI-B,1999-04-29,2003-04-29,Nexora Institute of Technology (가상 SYN-UNI-B),,,SYNTHETIC_V2
+NX0004,Master,SYN-UNI-A,2003-04-29,2005-04-29,Nexora Institute of Technology (가상 SYN-UNI-A),Synthetic Systems Lab,가상 지도교수 NX0004-2,SYNTHETIC_V2
+NX0004,PhD,SYN-UNI-B,2005-04-29,2009-04-29,Nexora Institute of Technology (가상 SYN-UNI-B),Synthetic VLSI Lab,가상 지도교수 NX0004-3,SYNTHETIC_V2
+NX0005,Bachelor,SYN-UNI-C,2012-11-20,2016-11-20,Nexora Institute of Technology (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0005,Master,SYN-UNI-B,2016-11-20,2018-11-20,Nexora Institute of Technology (가상 SYN-UNI-B),Synthetic Systems Lab,가상 지도교수 NX0005-2,SYNTHETIC_V2
+NX0006,Bachelor,SYN-UNI-B,2011-06-26,2015-06-26,Nexora Institute of Technology (가상 SYN-UNI-B),,,SYNTHETIC_V2
+NX0006,Master,SYN-UNI-B,2015-06-26,2017-06-26,Nexora Institute of Technology (가상 SYN-UNI-B),Synthetic VLSI Lab,가상 지도교수 NX0006-2,SYNTHETIC_V2
+NX0007,Bachelor,SYN-UNI-B,2010-02-19,2014-02-19,Nexora Institute of Technology (가상 SYN-UNI-B),,,SYNTHETIC_V2
+NX0007,Master,SYN-UNI-A,2014-02-19,2016-02-19,Nexora Institute of Technology (가상 SYN-UNI-A),Synthetic VLSI Lab,가상 지도교수 NX0007-2,SYNTHETIC_V2
+NX0007,PhD,SYN-UNI-B,2016-02-19,2020-02-19,Nexora Institute of Technology (가상 SYN-UNI-B),Synthetic VLSI Lab,가상 지도교수 NX0007-3,SYNTHETIC_V2
+NX0008,Bachelor,SYN-UNI-C,2009-10-12,2013-10-12,Nexora Institute of Technology (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0008,Master,SYN-UNI-C,2013-10-12,2015-10-12,Nexora Institute of Technology (가상 SYN-UNI-C),Synthetic AI Lab,가상 지도교수 NX0008-2,SYNTHETIC_V2
+NX0009,Bachelor,SYN-UNI-B,2010-02-20,2014-02-20,Nexora Institute of Technology (가상 SYN-UNI-B),,,SYNTHETIC_V2
+NX0009,Master,SYN-UNI-C,2014-02-20,2016-02-20,Nexora Institute of Technology (가상 SYN-UNI-C),Synthetic AI Lab,가상 지도교수 NX0009-2,SYNTHETIC_V2
+NX0010,Bachelor,SYN-UNI-D,2005-11-20,2009-11-20,Nexora Institute of Technology (가상 SYN-UNI-D),,,SYNTHETIC_V2
+NX0010,Master,SYN-UNI-D,2009-11-20,2011-11-20,Nexora Institute of Technology (가상 SYN-UNI-D),Synthetic VLSI Lab,가상 지도교수 NX0010-2,SYNTHETIC_V2
+NX0010,PhD,SYN-UNI-B,2011-11-20,2015-11-20,Nexora Institute of Technology (가상 SYN-UNI-B),Synthetic VLSI Lab,가상 지도교수 NX0010-3,SYNTHETIC_V2
+NX0011,Bachelor,SYN-UNI-A,2003-01-06,2007-01-06,Nexora Institute of Technology (가상 SYN-UNI-A),,,SYNTHETIC_V2
+NX0011,Master,SYN-UNI-B,2007-01-06,2009-01-06,Nexora Institute of Technology (가상 SYN-UNI-B),Synthetic Systems Lab,가상 지도교수 NX0011-2,SYNTHETIC_V2
+NX0011,PhD,SYN-UNI-B,2009-01-06,2013-01-06,Nexora Institute of Technology (가상 SYN-UNI-B),Synthetic VLSI Lab,가상 지도교수 NX0011-3,SYNTHETIC_V2
+NX0012,Bachelor,SYN-UNI-A,2003-08-18,2007-08-18,Nexora Institute of Technology (가상 SYN-UNI-A),,,SYNTHETIC_V2
+NX0012,Master,SYN-UNI-B,2007-08-18,2009-08-18,Nexora Institute of Technology (가상 SYN-UNI-B),Synthetic VLSI Lab,가상 지도교수 NX0012-2,SYNTHETIC_V2
+NX0013,Bachelor,SYN-UNI-D,2005-06-01,2009-06-01,Nexora Institute of Technology (가상 SYN-UNI-D),,,SYNTHETIC_V2
+NX0013,Master,SYN-UNI-A,2009-06-01,2011-06-01,Nexora Institute of Technology (가상 SYN-UNI-A),Synthetic AI Lab,가상 지도교수 NX0013-2,SYNTHETIC_V2
+NX0014,Bachelor,SYN-UNI-B,2010-08-05,2014-08-05,Nexora Institute of Technology (가상 SYN-UNI-B),,,SYNTHETIC_V2
+NX0014,Master,SYN-UNI-B,2014-08-05,2016-08-05,Nexora Institute of Technology (가상 SYN-UNI-B),Synthetic VLSI Lab,가상 지도교수 NX0014-2,SYNTHETIC_V2
+NX0014,PhD,SYN-UNI-C,2016-08-05,2020-08-05,Nexora Institute of Technology (가상 SYN-UNI-C),Synthetic VLSI Lab,가상 지도교수 NX0014-3,SYNTHETIC_V2
+NX0015,Bachelor,SYN-UNI-A,2009-05-08,2013-05-08,Nexora Institute of Technology (가상 SYN-UNI-A),,,SYNTHETIC_V2
+NX0016,Bachelor,SYN-UNI-A,2013-08-03,2017-08-03,Nexora Institute of Technology (가상 SYN-UNI-A),,,SYNTHETIC_V2
+NX0017,Bachelor,SYN-UNI-A,2009-11-30,2013-11-30,Nexora Institute of Technology (가상 SYN-UNI-A),,,SYNTHETIC_V2
+NX0017,Master,SYN-UNI-B,2013-11-30,2015-11-30,Nexora Institute of Technology (가상 SYN-UNI-B),Synthetic VLSI Lab,가상 지도교수 NX0017-2,SYNTHETIC_V2
+NX0018,Bachelor,SYN-UNI-A,2003-05-28,2007-05-28,Nexora Institute of Technology (가상 SYN-UNI-A),,,SYNTHETIC_V2
+NX0018,Master,SYN-UNI-A,2007-05-28,2009-05-28,Nexora Institute of Technology (가상 SYN-UNI-A),Synthetic VLSI Lab,가상 지도교수 NX0018-2,SYNTHETIC_V2
+NX0019,Bachelor,SYN-UNI-C,2009-09-25,2013-09-25,Nexora Institute of Technology (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0019,Master,SYN-UNI-B,2013-09-25,2015-09-25,Nexora Institute of Technology (가상 SYN-UNI-B),Synthetic VLSI Lab,가상 지도교수 NX0019-2,SYNTHETIC_V2
+NX0020,Bachelor,SYN-UNI-B,2003-04-19,2007-04-19,Nexora Institute of Technology (가상 SYN-UNI-B),,,SYNTHETIC_V2
+NX0020,Master,SYN-UNI-B,2007-04-19,2009-04-19,Nexora Institute of Technology (가상 SYN-UNI-B),Synthetic AI Lab,가상 지도교수 NX0020-2,SYNTHETIC_V2
+NX0021,Bachelor,SYN-UNI-B,2011-07-30,2015-07-30,Nexora Institute of Technology (가상 SYN-UNI-B),,,SYNTHETIC_V2
+NX0022,Bachelor,SYN-UNI-D,2008-11-06,2012-11-06,Nexora Institute of Technology (가상 SYN-UNI-D),,,SYNTHETIC_V2
+NX0023,Bachelor,SYN-UNI-D,2011-04-19,2015-04-19,Hanbit International University (가상 SYN-UNI-D),,,SYNTHETIC_V2
+NX0024,Bachelor,SYN-UNI-C,2006-05-23,2010-05-23,Nexora Institute of Technology (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0024,Master,SYN-UNI-C,2010-05-23,2012-05-23,Nexora Institute of Technology (가상 SYN-UNI-C),Synthetic AI Lab,가상 지도교수 NX0024-2,SYNTHETIC_V2
+NX0024,PhD,SYN-UNI-A,2012-05-23,2016-05-23,Nexora Institute of Technology (가상 SYN-UNI-A),Synthetic VLSI Lab,가상 지도교수 NX0024-3,SYNTHETIC_V2
+NX0025,Bachelor,SYN-UNI-B,2016-07-03,2020-07-03,Nexora Institute of Technology (가상 SYN-UNI-B),,,SYNTHETIC_V2
+NX0025,Master,SYN-UNI-A,2020-07-03,2022-07-03,Nexora Institute of Technology (가상 SYN-UNI-A),Synthetic Systems Lab,가상 지도교수 NX0025-2,SYNTHETIC_V2
+NX0026,Bachelor,SYN-UNI-C,2008-06-16,2012-06-16,Nexora Institute of Technology (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0026,Master,SYN-UNI-C,2012-06-16,2014-06-16,Nexora Institute of Technology (가상 SYN-UNI-C),Synthetic VLSI Lab,가상 지도교수 NX0026-2,SYNTHETIC_V2
+NX0027,Bachelor,SYN-UNI-A,2006-04-02,2010-04-02,Nexora Institute of Technology (가상 SYN-UNI-A),,,SYNTHETIC_V2
+NX0027,Master,SYN-UNI-C,2010-04-02,2012-04-02,Nexora Institute of Technology (가상 SYN-UNI-C),Synthetic Systems Lab,가상 지도교수 NX0027-2,SYNTHETIC_V2
+NX0028,Bachelor,SYN-UNI-D,2009-01-31,2013-01-31,Nexora Institute of Technology (가상 SYN-UNI-D),,,SYNTHETIC_V2
+NX0029,Bachelor,SYN-UNI-B,2012-09-09,2016-09-09,Nexora Institute of Technology (가상 SYN-UNI-B),,,SYNTHETIC_V2
+NX0029,Master,SYN-UNI-D,2016-09-09,2018-09-09,Nexora Institute of Technology (가상 SYN-UNI-D),Synthetic Systems Lab,가상 지도교수 NX0029-2,SYNTHETIC_V2
+NX0029,PhD,SYN-UNI-C,2018-09-09,2022-09-09,Nexora Institute of Technology (가상 SYN-UNI-C),Synthetic Systems Lab,가상 지도교수 NX0029-3,SYNTHETIC_V2
+NX0030,Bachelor,SYN-UNI-C,2012-05-26,2016-05-26,Hanbit International University (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0031,Bachelor,SYN-UNI-A,2007-08-17,2011-08-17,Nexora Institute of Technology (가상 SYN-UNI-A),,,SYNTHETIC_V2
+NX0031,Master,SYN-UNI-C,2011-08-17,2013-08-17,Nexora Institute of Technology (가상 SYN-UNI-C),Synthetic Systems Lab,가상 지도교수 NX0031-2,SYNTHETIC_V2
+NX0031,PhD,SYN-UNI-D,2013-08-17,2017-08-17,Nexora Institute of Technology (가상 SYN-UNI-D),Synthetic Systems Lab,가상 지도교수 NX0031-3,SYNTHETIC_V2
+NX0032,Bachelor,SYN-UNI-C,2018-09-26,2022-09-26,Nexora Institute of Technology (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0033,Bachelor,SYN-UNI-B,2006-11-09,2010-11-09,Nexora Institute of Technology (가상 SYN-UNI-B),,,SYNTHETIC_V2
+NX0033,Master,SYN-UNI-C,2010-11-09,2012-11-09,Nexora Institute of Technology (가상 SYN-UNI-C),Synthetic VLSI Lab,가상 지도교수 NX0033-2,SYNTHETIC_V2
+NX0033,PhD,SYN-UNI-A,2012-11-09,2016-11-09,Nexora Institute of Technology (가상 SYN-UNI-A),Synthetic Systems Lab,가상 지도교수 NX0033-3,SYNTHETIC_V2
+NX0034,Bachelor,SYN-UNI-D,2016-06-30,2020-06-30,Nexora Institute of Technology (가상 SYN-UNI-D),,,SYNTHETIC_V2
+NX0034,Master,SYN-UNI-C,2020-06-30,2022-06-30,Nexora Institute of Technology (가상 SYN-UNI-C),Synthetic VLSI Lab,가상 지도교수 NX0034-2,SYNTHETIC_V2
+NX0035,Bachelor,SYN-UNI-D,2006-09-05,2010-09-05,Nexora Institute of Technology (가상 SYN-UNI-D),,,SYNTHETIC_V2
+NX0035,Master,SYN-UNI-D,2010-09-05,2012-09-05,Nexora Institute of Technology (가상 SYN-UNI-D),Synthetic VLSI Lab,가상 지도교수 NX0035-2,SYNTHETIC_V2
+NX0035,PhD,SYN-UNI-A,2012-09-05,2016-09-05,Nexora Institute of Technology (가상 SYN-UNI-A),Synthetic VLSI Lab,가상 지도교수 NX0035-3,SYNTHETIC_V2
+NX0036,Bachelor,SYN-UNI-B,2011-02-12,2015-02-12,Hanbit International University (가상 SYN-UNI-B),,,SYNTHETIC_V2
+NX0036,Master,SYN-UNI-D,2015-02-12,2017-02-12,Hanbit International University (가상 SYN-UNI-D),Applied Systems Lab (가상),가상 지도교수 NX0036-2,SYNTHETIC_V2
+NX0037,Bachelor,SYN-UNI-B,2013-09-11,2017-09-11,Nexora Institute of Technology (가상 SYN-UNI-B),,,SYNTHETIC_V2
+NX0038,Bachelor,SYN-UNI-D,2004-12-23,2008-12-23,Nexora Institute of Technology (가상 SYN-UNI-D),,,SYNTHETIC_V2
+NX0038,Master,SYN-UNI-A,2008-12-23,2010-12-23,Nexora Institute of Technology (가상 SYN-UNI-A),Synthetic VLSI Lab,가상 지도교수 NX0038-2,SYNTHETIC_V2
+NX0038,PhD,SYN-UNI-A,2010-12-23,2014-12-23,Nexora Institute of Technology (가상 SYN-UNI-A),Synthetic AI Lab,가상 지도교수 NX0038-3,SYNTHETIC_V2
+NX0039,Bachelor,SYN-UNI-A,2011-02-17,2015-02-17,Nexora Institute of Technology (가상 SYN-UNI-A),,,SYNTHETIC_V2
+NX0040,Bachelor,SYN-UNI-C,2011-06-20,2015-06-20,Nexora Institute of Technology (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0041,Bachelor,SYN-UNI-D,2004-11-27,2008-11-27,Nexora Institute of Technology (가상 SYN-UNI-D),,,SYNTHETIC_V2
+NX0041,Master,SYN-UNI-D,2008-11-27,2010-11-27,Nexora Institute of Technology (가상 SYN-UNI-D),Synthetic Systems Lab,가상 지도교수 NX0041-2,SYNTHETIC_V2
+NX0041,PhD,SYN-UNI-D,2010-11-27,2014-11-27,Nexora Institute of Technology (가상 SYN-UNI-D),Synthetic AI Lab,가상 지도교수 NX0041-3,SYNTHETIC_V2
+NX0042,Bachelor,SYN-UNI-C,2019-11-15,2023-11-15,Nexora Institute of Technology (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0043,Bachelor,SYN-UNI-B,2008-03-08,2012-03-08,Nexora Institute of Technology (가상 SYN-UNI-B),,,SYNTHETIC_V2
+NX0044,Bachelor,SYN-UNI-C,2008-10-26,2012-10-26,Nexora Institute of Technology (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0044,Master,SYN-UNI-B,2012-10-26,2014-10-26,Nexora Institute of Technology (가상 SYN-UNI-B),Synthetic Systems Lab,가상 지도교수 NX0044-2,SYNTHETIC_V2
+NX0045,Bachelor,SYN-UNI-D,2013-08-12,2017-08-12,Nexora Institute of Technology (가상 SYN-UNI-D),,,SYNTHETIC_V2
+NX0045,Master,SYN-UNI-D,2017-08-12,2019-08-12,Nexora Institute of Technology (가상 SYN-UNI-D),Synthetic AI Lab,가상 지도교수 NX0045-2,SYNTHETIC_V2
+NX0046,Bachelor,SYN-UNI-C,2005-11-15,2009-11-15,Nexora Institute of Technology (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0046,Master,SYN-UNI-B,2009-11-15,2011-11-15,Nexora Institute of Technology (가상 SYN-UNI-B),Synthetic Systems Lab,가상 지도교수 NX0046-2,SYNTHETIC_V2
+NX0047,Bachelor,SYN-UNI-D,2010-03-07,2014-03-07,Nexora Institute of Technology (가상 SYN-UNI-D),,,SYNTHETIC_V2
+NX0047,Master,SYN-UNI-B,2014-03-07,2016-03-07,Nexora Institute of Technology (가상 SYN-UNI-B),Synthetic VLSI Lab,가상 지도교수 NX0047-2,SYNTHETIC_V2
+NX0048,Bachelor,SYN-UNI-C,2014-05-24,2018-05-24,Hanbit International University (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0049,Bachelor,SYN-UNI-A,2008-09-18,2012-09-18,Nexora Institute of Technology (가상 SYN-UNI-A),,,SYNTHETIC_V2
+NX0049,Master,SYN-UNI-C,2012-09-18,2014-09-18,Nexora Institute of Technology (가상 SYN-UNI-C),Synthetic Systems Lab,가상 지도교수 NX0049-2,SYNTHETIC_V2
+NX0049,PhD,SYN-UNI-C,2014-09-18,2018-09-18,Nexora Institute of Technology (가상 SYN-UNI-C),Synthetic VLSI Lab,가상 지도교수 NX0049-3,SYNTHETIC_V2
+NX0050,Bachelor,SYN-UNI-A,2007-07-11,2011-07-11,Nexora Institute of Technology (가상 SYN-UNI-A),,,SYNTHETIC_V2
+NX0050,Master,SYN-UNI-C,2011-07-11,2013-07-11,Nexora Institute of Technology (가상 SYN-UNI-C),Synthetic Systems Lab,가상 지도교수 NX0050-2,SYNTHETIC_V2
+NX0051,Bachelor,SYN-UNI-D,2003-08-17,2007-08-17,Nexora Institute of Technology (가상 SYN-UNI-D),,,SYNTHETIC_V2
+NX0051,Master,SYN-UNI-C,2007-08-17,2009-08-17,Nexora Institute of Technology (가상 SYN-UNI-C),Synthetic AI Lab,가상 지도교수 NX0051-2,SYNTHETIC_V2
+NX0051,PhD,SYN-UNI-D,2009-08-17,2013-08-17,Nexora Institute of Technology (가상 SYN-UNI-D),Synthetic AI Lab,가상 지도교수 NX0051-3,SYNTHETIC_V2
+NX0052,Bachelor,SYN-UNI-C,2013-11-03,2017-11-03,Nexora Institute of Technology (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0053,Bachelor,SYN-UNI-D,2005-10-11,2009-10-11,Nexora Institute of Technology (가상 SYN-UNI-D),,,SYNTHETIC_V2
+NX0053,Master,SYN-UNI-B,2009-10-11,2011-10-11,Nexora Institute of Technology (가상 SYN-UNI-B),Synthetic VLSI Lab,가상 지도교수 NX0053-2,SYNTHETIC_V2
+NX0054,Bachelor,SYN-UNI-A,2017-09-04,2021-09-04,Nexora Institute of Technology (가상 SYN-UNI-A),,,SYNTHETIC_V2
+NX0055,Bachelor,SYN-UNI-D,2009-07-24,2013-07-24,Nexora Institute of Technology (가상 SYN-UNI-D),,,SYNTHETIC_V2
+NX0055,Master,SYN-UNI-C,2013-07-24,2015-07-24,Nexora Institute of Technology (가상 SYN-UNI-C),Synthetic VLSI Lab,가상 지도교수 NX0055-2,SYNTHETIC_V2
+NX0056,Bachelor,SYN-UNI-C,2011-04-18,2015-04-18,Hanbit International University (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0056,Master,SYN-UNI-A,2015-04-18,2017-04-18,Hanbit International University (가상 SYN-UNI-A),Applied Systems Lab (가상),가상 지도교수 NX0056-2,SYNTHETIC_V2
+NX0057,Bachelor,SYN-UNI-C,2015-07-26,2019-07-26,Nexora Institute of Technology (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0057,Master,SYN-UNI-C,2019-07-26,2021-07-26,Nexora Institute of Technology (가상 SYN-UNI-C),Synthetic VLSI Lab,가상 지도교수 NX0057-2,SYNTHETIC_V2
+NX0058,Bachelor,SYN-UNI-D,2007-05-06,2011-05-06,Nexora Institute of Technology (가상 SYN-UNI-D),,,SYNTHETIC_V2
+NX0058,Master,SYN-UNI-A,2011-05-06,2013-05-06,Nexora Institute of Technology (가상 SYN-UNI-A),Synthetic VLSI Lab,가상 지도교수 NX0058-2,SYNTHETIC_V2
+NX0059,Bachelor,SYN-UNI-B,2005-12-04,2009-12-04,Nexora Institute of Technology (가상 SYN-UNI-B),,,SYNTHETIC_V2
+NX0059,Master,SYN-UNI-A,2009-12-04,2011-12-04,Nexora Institute of Technology (가상 SYN-UNI-A),Synthetic Systems Lab,가상 지도교수 NX0059-2,SYNTHETIC_V2
+NX0060,Bachelor,SYN-UNI-B,2009-05-23,2013-05-23,Nexora Institute of Technology (가상 SYN-UNI-B),,,SYNTHETIC_V2
+NX0060,Master,SYN-UNI-D,2013-05-23,2015-05-23,Nexora Institute of Technology (가상 SYN-UNI-D),Synthetic VLSI Lab,가상 지도교수 NX0060-2,SYNTHETIC_V2
+NX0061,Bachelor,SYN-UNI-A,2015-11-10,2019-11-10,Nexora Institute of Technology (가상 SYN-UNI-A),,,SYNTHETIC_V2
+NX0061,Master,SYN-UNI-A,2019-11-10,2021-11-10,Nexora Institute of Technology (가상 SYN-UNI-A),Synthetic VLSI Lab,가상 지도교수 NX0061-2,SYNTHETIC_V2
+NX0062,Bachelor,SYN-UNI-D,2011-12-23,2015-12-23,Hanbit International University (가상 SYN-UNI-D),,,SYNTHETIC_V2
+NX0063,Bachelor,SYN-UNI-B,2015-03-15,2019-03-15,Nexora Institute of Technology (가상 SYN-UNI-B),,,SYNTHETIC_V2
+NX0063,Master,SYN-UNI-D,2019-03-15,2021-03-15,Nexora Institute of Technology (가상 SYN-UNI-D),Synthetic AI Lab,가상 지도교수 NX0063-2,SYNTHETIC_V2
+NX0064,Bachelor,SYN-UNI-D,2015-11-10,2019-11-10,Nexora Institute of Technology (가상 SYN-UNI-D),,,SYNTHETIC_V2
+NX0064,Master,SYN-UNI-A,2019-11-10,2021-11-10,Nexora Institute of Technology (가상 SYN-UNI-A),Synthetic AI Lab,가상 지도교수 NX0064-2,SYNTHETIC_V2
+NX0065,Bachelor,SYN-UNI-C,2005-05-23,2009-05-23,Nexora Institute of Technology (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0065,Master,SYN-UNI-A,2009-05-23,2011-05-23,Nexora Institute of Technology (가상 SYN-UNI-A),Synthetic Systems Lab,가상 지도교수 NX0065-2,SYNTHETIC_V2
+NX0066,Bachelor,SYN-UNI-B,2008-02-17,2012-02-17,Nexora Institute of Technology (가상 SYN-UNI-B),,,SYNTHETIC_V2
+NX0066,Master,SYN-UNI-A,2012-02-17,2014-02-17,Nexora Institute of Technology (가상 SYN-UNI-A),Synthetic AI Lab,가상 지도교수 NX0066-2,SYNTHETIC_V2
+NX0066,PhD,SYN-UNI-D,2014-02-17,2018-02-17,Nexora Institute of Technology (가상 SYN-UNI-D),Synthetic VLSI Lab,가상 지도교수 NX0066-3,SYNTHETIC_V2
+NX0067,Bachelor,SYN-UNI-B,2007-08-26,2011-08-26,Nexora Institute of Technology (가상 SYN-UNI-B),,,SYNTHETIC_V2
+NX0067,Master,SYN-UNI-D,2011-08-26,2013-08-26,Nexora Institute of Technology (가상 SYN-UNI-D),Synthetic Systems Lab,가상 지도교수 NX0067-2,SYNTHETIC_V2
+NX0068,Bachelor,SYN-UNI-A,2016-05-23,2020-05-23,Nexora Institute of Technology (가상 SYN-UNI-A),,,SYNTHETIC_V2
+NX0068,Master,SYN-UNI-C,2020-05-23,2022-05-23,Nexora Institute of Technology (가상 SYN-UNI-C),Synthetic VLSI Lab,가상 지도교수 NX0068-2,SYNTHETIC_V2
+NX0069,Bachelor,SYN-UNI-C,2014-01-03,2018-01-03,Hanbit International University (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0070,Bachelor,SYN-UNI-D,2015-08-11,2019-08-11,Nexora Institute of Technology (가상 SYN-UNI-D),,,SYNTHETIC_V2
+NX0070,Master,SYN-UNI-D,2019-08-11,2021-08-11,Nexora Institute of Technology (가상 SYN-UNI-D),Synthetic VLSI Lab,가상 지도교수 NX0070-2,SYNTHETIC_V2
+NX0071,Bachelor,SYN-UNI-B,2007-08-20,2011-08-20,Nexora Institute of Technology (가상 SYN-UNI-B),,,SYNTHETIC_V2
+NX0072,Bachelor,SYN-UNI-A,2010-12-14,2014-12-14,Nexora Institute of Technology (가상 SYN-UNI-A),,,SYNTHETIC_V2
+NX0072,Master,SYN-UNI-C,2014-12-14,2016-12-14,Nexora Institute of Technology (가상 SYN-UNI-C),Synthetic VLSI Lab,가상 지도교수 NX0072-2,SYNTHETIC_V2
+NX0073,Bachelor,SYN-UNI-C,2017-01-28,2021-01-28,Nexora Institute of Technology (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0073,Master,SYN-UNI-C,2021-01-28,2023-01-28,Nexora Institute of Technology (가상 SYN-UNI-C),Synthetic VLSI Lab,가상 지도교수 NX0073-2,SYNTHETIC_V2
+NX0074,Bachelor,SYN-UNI-C,2012-03-04,2016-03-04,Nexora Institute of Technology (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0074,Master,SYN-UNI-B,2016-03-04,2018-03-04,Nexora Institute of Technology (가상 SYN-UNI-B),Synthetic AI Lab,가상 지도교수 NX0074-2,SYNTHETIC_V2
+NX0075,Bachelor,SYN-UNI-B,2019-01-17,2023-01-17,Nexora Institute of Technology (가상 SYN-UNI-B),,,SYNTHETIC_V2
+NX0076,Bachelor,SYN-UNI-B,2015-08-14,2019-08-14,Nexora Institute of Technology (가상 SYN-UNI-B),,,SYNTHETIC_V2
+NX0076,Master,SYN-UNI-D,2019-08-14,2021-08-14,Nexora Institute of Technology (가상 SYN-UNI-D),Synthetic AI Lab,가상 지도교수 NX0076-2,SYNTHETIC_V2
+NX0077,Bachelor,SYN-UNI-C,2007-09-12,2011-09-12,Nexora Institute of Technology (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0077,Master,SYN-UNI-D,2011-09-12,2013-09-12,Nexora Institute of Technology (가상 SYN-UNI-D),Synthetic AI Lab,가상 지도교수 NX0077-2,SYNTHETIC_V2
+NX0078,Bachelor,SYN-UNI-C,2014-04-02,2018-04-02,Hanbit International University (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0079,Bachelor,SYN-UNI-C,2015-01-14,2019-01-14,Hanbit International University (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0079,Master,SYN-UNI-C,2019-01-14,2021-01-14,Hanbit International University (가상 SYN-UNI-C),Applied Systems Lab (가상),가상 지도교수 NX0079-2,SYNTHETIC_V2
+NX0080,Bachelor,SYN-UNI-D,2014-11-09,2018-11-09,Nexora Institute of Technology (가상 SYN-UNI-D),,,SYNTHETIC_V2
+NX0080,Master,SYN-UNI-D,2018-11-09,2020-11-09,Nexora Institute of Technology (가상 SYN-UNI-D),Synthetic VLSI Lab,가상 지도교수 NX0080-2,SYNTHETIC_V2
+NX0081,Bachelor,SYN-UNI-D,2012-07-18,2016-07-18,Nexora Institute of Technology (가상 SYN-UNI-D),,,SYNTHETIC_V2
+NX0081,Master,SYN-UNI-C,2016-07-18,2018-07-18,Nexora Institute of Technology (가상 SYN-UNI-C),Synthetic Systems Lab,가상 지도교수 NX0081-2,SYNTHETIC_V2
+NX0082,Bachelor,SYN-UNI-A,2014-09-13,2018-09-13,Nexora Institute of Technology (가상 SYN-UNI-A),,,SYNTHETIC_V2
+NX0082,Master,SYN-UNI-B,2018-09-13,2020-09-13,Nexora Institute of Technology (가상 SYN-UNI-B),Synthetic VLSI Lab,가상 지도교수 NX0082-2,SYNTHETIC_V2
+NX0083,Bachelor,SYN-UNI-C,2009-01-08,2013-01-08,Nexora Institute of Technology (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0083,Master,SYN-UNI-C,2013-01-08,2015-01-08,Nexora Institute of Technology (가상 SYN-UNI-C),Synthetic AI Lab,가상 지도교수 NX0083-2,SYNTHETIC_V2
+NX0084,Bachelor,SYN-UNI-A,2017-08-21,2021-08-21,Nexora Institute of Technology (가상 SYN-UNI-A),,,SYNTHETIC_V2
+NX0085,Bachelor,SYN-UNI-A,2011-10-31,2015-10-31,Nexora Institute of Technology (가상 SYN-UNI-A),,,SYNTHETIC_V2
+NX0085,Master,SYN-UNI-C,2015-10-31,2017-10-31,Nexora Institute of Technology (가상 SYN-UNI-C),Synthetic Systems Lab,가상 지도교수 NX0085-2,SYNTHETIC_V2
+NX0086,Bachelor,SYN-UNI-C,2014-06-14,2018-06-14,Nexora Institute of Technology (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0086,Master,SYN-UNI-A,2018-06-14,2020-06-14,Nexora Institute of Technology (가상 SYN-UNI-A),Synthetic Systems Lab,가상 지도교수 NX0086-2,SYNTHETIC_V2
+NX0087,Bachelor,SYN-UNI-B,2017-07-23,2021-07-23,Nexora Institute of Technology (가상 SYN-UNI-B),,,SYNTHETIC_V2
+NX0087,Master,SYN-UNI-A,2021-07-23,2023-07-23,Nexora Institute of Technology (가상 SYN-UNI-A),Synthetic Systems Lab,가상 지도교수 NX0087-2,SYNTHETIC_V2
+NX0088,Bachelor,SYN-UNI-C,2017-04-11,2021-04-11,Nexora Institute of Technology (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0088,Master,SYN-UNI-C,2021-04-11,2023-04-11,Nexora Institute of Technology (가상 SYN-UNI-C),Synthetic AI Lab,가상 지도교수 NX0088-2,SYNTHETIC_V2
+NX0089,Bachelor,SYN-UNI-C,2008-12-16,2012-12-16,Nexora Institute of Technology (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0089,Master,SYN-UNI-C,2012-12-16,2014-12-16,Nexora Institute of Technology (가상 SYN-UNI-C),Synthetic Systems Lab,가상 지도교수 NX0089-2,SYNTHETIC_V2
+NX0090,Bachelor,SYN-UNI-A,2014-11-20,2018-11-20,Nexora Institute of Technology (가상 SYN-UNI-A),,,SYNTHETIC_V2
+NX0090,Master,SYN-UNI-C,2018-11-20,2020-11-20,Nexora Institute of Technology (가상 SYN-UNI-C),Synthetic VLSI Lab,가상 지도교수 NX0090-2,SYNTHETIC_V2
+NX0091,Bachelor,SYN-UNI-C,2012-02-17,2016-02-17,Hanbit International University (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0091,Master,SYN-UNI-D,2016-02-17,2018-02-17,Hanbit International University (가상 SYN-UNI-D),Applied Systems Lab (가상),가상 지도교수 NX0091-2,SYNTHETIC_V2
+NX0092,Bachelor,SYN-UNI-D,2019-02-19,2023-02-19,Nexora Institute of Technology (가상 SYN-UNI-D),,,SYNTHETIC_V2
+NX0093,Bachelor,SYN-UNI-C,2007-05-11,2011-05-11,Nexora Institute of Technology (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0093,Master,SYN-UNI-C,2011-05-11,2013-05-11,Nexora Institute of Technology (가상 SYN-UNI-C),Synthetic Systems Lab,가상 지도교수 NX0093-2,SYNTHETIC_V2
+NX0093,PhD,SYN-UNI-D,2013-05-11,2017-05-11,Nexora Institute of Technology (가상 SYN-UNI-D),Synthetic Systems Lab,가상 지도교수 NX0093-3,SYNTHETIC_V2
+NX0094,Bachelor,SYN-UNI-B,2006-03-30,2010-03-30,Nexora Institute of Technology (가상 SYN-UNI-B),,,SYNTHETIC_V2
+NX0094,Master,SYN-UNI-B,2010-03-30,2012-03-30,Nexora Institute of Technology (가상 SYN-UNI-B),Synthetic Systems Lab,가상 지도교수 NX0094-2,SYNTHETIC_V2
+NX0094,PhD,SYN-UNI-D,2012-03-30,2016-03-30,Nexora Institute of Technology (가상 SYN-UNI-D),Synthetic Systems Lab,가상 지도교수 NX0094-3,SYNTHETIC_V2
+NX0095,Bachelor,SYN-UNI-C,2014-07-02,2018-07-02,Hanbit International University (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0096,Bachelor,SYN-UNI-C,2007-11-04,2011-11-04,Nexora Institute of Technology (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0096,Master,SYN-UNI-C,2011-11-04,2013-11-04,Nexora Institute of Technology (가상 SYN-UNI-C),Synthetic Systems Lab,가상 지도교수 NX0096-2,SYNTHETIC_V2
+NX0097,Bachelor,SYN-UNI-B,2007-09-23,2011-09-23,Nexora Institute of Technology (가상 SYN-UNI-B),,,SYNTHETIC_V2
+NX0097,Master,SYN-UNI-C,2011-09-23,2013-09-23,Nexora Institute of Technology (가상 SYN-UNI-C),Synthetic AI Lab,가상 지도교수 NX0097-2,SYNTHETIC_V2
+NX0097,PhD,SYN-UNI-D,2013-09-23,2017-09-23,Nexora Institute of Technology (가상 SYN-UNI-D),Synthetic AI Lab,가상 지도교수 NX0097-3,SYNTHETIC_V2
+NX0098,Bachelor,SYN-UNI-B,2005-09-08,2009-09-08,Nexora Institute of Technology (가상 SYN-UNI-B),,,SYNTHETIC_V2
+NX0098,Master,SYN-UNI-D,2009-09-08,2011-09-08,Nexora Institute of Technology (가상 SYN-UNI-D),Synthetic AI Lab,가상 지도교수 NX0098-2,SYNTHETIC_V2
+NX0098,PhD,SYN-UNI-A,2011-09-08,2015-09-08,Nexora Institute of Technology (가상 SYN-UNI-A),Synthetic VLSI Lab,가상 지도교수 NX0098-3,SYNTHETIC_V2
+NX0099,Bachelor,SYN-UNI-B,2006-07-17,2010-07-17,Nexora Institute of Technology (가상 SYN-UNI-B),,,SYNTHETIC_V2
+NX0099,Master,SYN-UNI-B,2010-07-17,2012-07-17,Nexora Institute of Technology (가상 SYN-UNI-B),Synthetic AI Lab,가상 지도교수 NX0099-2,SYNTHETIC_V2
+NX0099,PhD,SYN-UNI-B,2012-07-17,2016-07-17,Nexora Institute of Technology (가상 SYN-UNI-B),Synthetic Systems Lab,가상 지도교수 NX0099-3,SYNTHETIC_V2
+NX0100,Bachelor,SYN-UNI-D,2017-03-04,2021-03-04,Nexora Institute of Technology (가상 SYN-UNI-D),,,SYNTHETIC_V2
+NX0100,Master,SYN-UNI-D,2021-03-04,2023-03-04,Nexora Institute of Technology (가상 SYN-UNI-D),Synthetic AI Lab,가상 지도교수 NX0100-2,SYNTHETIC_V2
+NX0101,Bachelor,SYN-UNI-C,2010-02-02,2014-02-02,Nexora Institute of Technology (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0102,Bachelor,SYN-UNI-C,2016-11-19,2020-11-19,Nexora Institute of Technology (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0102,Master,SYN-UNI-C,2020-11-19,2022-11-19,Nexora Institute of Technology (가상 SYN-UNI-C),Synthetic Systems Lab,가상 지도교수 NX0102-2,SYNTHETIC_V2
+NX0103,Bachelor,SYN-UNI-B,2015-05-12,2019-05-12,Hanbit International University (가상 SYN-UNI-B),,,SYNTHETIC_V2
+NX0104,Bachelor,SYN-UNI-D,2007-02-01,2011-02-01,Nexora Institute of Technology (가상 SYN-UNI-D),,,SYNTHETIC_V2
+NX0104,Master,SYN-UNI-C,2011-02-01,2013-02-01,Nexora Institute of Technology (가상 SYN-UNI-C),Synthetic VLSI Lab,가상 지도교수 NX0104-2,SYNTHETIC_V2
+NX0105,Bachelor,SYN-UNI-C,2015-02-25,2019-02-25,Nexora Institute of Technology (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0105,Master,SYN-UNI-C,2019-02-25,2021-02-25,Nexora Institute of Technology (가상 SYN-UNI-C),Synthetic Systems Lab,가상 지도교수 NX0105-2,SYNTHETIC_V2
+NX0106,Bachelor,SYN-UNI-B,2013-12-27,2017-12-27,Nexora Institute of Technology (가상 SYN-UNI-B),,,SYNTHETIC_V2
+NX0106,Master,SYN-UNI-B,2017-12-27,2019-12-27,Nexora Institute of Technology (가상 SYN-UNI-B),Synthetic AI Lab,가상 지도교수 NX0106-2,SYNTHETIC_V2
+NX0106,PhD,SYN-UNI-D,2019-12-27,2023-12-27,Nexora Institute of Technology (가상 SYN-UNI-D),Synthetic VLSI Lab,가상 지도교수 NX0106-3,SYNTHETIC_V2
+NX0107,Bachelor,SYN-UNI-A,2012-03-20,2016-03-20,Hanbit International University (가상 SYN-UNI-A),,,SYNTHETIC_V2
+NX0107,Master,SYN-UNI-B,2016-03-20,2018-03-20,Nexora Institute of Technology (가상 SYN-UNI-B),Applied Systems Lab (가상),가상 지도교수 NX0107-2,SYNTHETIC_V2
+NX0108,Bachelor,SYN-UNI-C,2013-06-08,2017-06-08,Nexora Institute of Technology (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0108,Master,SYN-UNI-C,2017-06-08,2019-06-08,Nexora Institute of Technology (가상 SYN-UNI-C),Synthetic Systems Lab,가상 지도교수 NX0108-2,SYNTHETIC_V2
+NX0108,PhD,SYN-UNI-D,2019-06-08,2023-06-08,Nexora Institute of Technology (가상 SYN-UNI-D),Synthetic Systems Lab,가상 지도교수 NX0108-3,SYNTHETIC_V2
+NX0109,Bachelor,SYN-UNI-A,2007-07-20,2011-07-20,Nexora Institute of Technology (가상 SYN-UNI-A),,,SYNTHETIC_V2
+NX0109,Master,SYN-UNI-D,2011-07-20,2013-07-20,Nexora Institute of Technology (가상 SYN-UNI-D),Synthetic AI Lab,가상 지도교수 NX0109-2,SYNTHETIC_V2
+NX0110,Bachelor,SYN-UNI-D,2019-07-09,2023-07-09,Hanbit International University (가상 SYN-UNI-D),,,SYNTHETIC_V2
+NX0111,Bachelor,SYN-UNI-C,2016-05-10,2020-05-10,Nexora Institute of Technology (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0112,Bachelor,SYN-UNI-C,2015-12-24,2019-12-24,Nexora Institute of Technology (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0112,Master,SYN-UNI-C,2019-12-24,2021-12-24,Nexora Institute of Technology (가상 SYN-UNI-C),Synthetic Systems Lab,가상 지도교수 NX0112-2,SYNTHETIC_V2
+NX0113,Bachelor,SYN-UNI-B,2018-01-27,2022-01-27,Hanbit International University (가상 SYN-UNI-B),,,SYNTHETIC_V2
+NX0113,Master,SYN-UNI-D,2022-01-27,2024-01-27,Nexora Institute of Technology (가상 SYN-UNI-D),Applied Systems Lab (가상),가상 지도교수 NX0113-2,SYNTHETIC_V2
+NX0114,Bachelor,SYN-UNI-D,2011-02-13,2015-02-13,Nexora Institute of Technology (가상 SYN-UNI-D),,,SYNTHETIC_V2
+NX0114,Master,SYN-UNI-D,2015-02-13,2017-02-13,Nexora Institute of Technology (가상 SYN-UNI-D),Synthetic AI Lab,가상 지도교수 NX0114-2,SYNTHETIC_V2
+NX0115,Bachelor,SYN-UNI-C,2012-03-15,2016-03-15,Nexora Institute of Technology (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0116,Bachelor,SYN-UNI-C,2017-04-09,2021-04-09,Nexora Institute of Technology (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0116,Master,SYN-UNI-A,2021-04-09,2023-04-09,Nexora Institute of Technology (가상 SYN-UNI-A),Synthetic Systems Lab,가상 지도교수 NX0116-2,SYNTHETIC_V2
+NX0117,Bachelor,SYN-UNI-B,2011-01-25,2015-01-25,Nexora Institute of Technology (가상 SYN-UNI-B),,,SYNTHETIC_V2
+NX0118,Bachelor,SYN-UNI-B,2015-10-10,2019-10-10,Nexora Institute of Technology (가상 SYN-UNI-B),,,SYNTHETIC_V2
+NX0119,Bachelor,SYN-UNI-B,2016-07-11,2020-07-11,Hanbit International University (가상 SYN-UNI-B),,,SYNTHETIC_V2
+NX0120,Bachelor,SYN-UNI-D,2005-11-30,2009-11-30,Nexora Institute of Technology (가상 SYN-UNI-D),,,SYNTHETIC_V2
+NX0120,Master,SYN-UNI-B,2009-11-30,2011-11-30,Nexora Institute of Technology (가상 SYN-UNI-B),Synthetic AI Lab,가상 지도교수 NX0120-2,SYNTHETIC_V2
+NX0120,PhD,SYN-UNI-C,2011-11-30,2015-11-30,Nexora Institute of Technology (가상 SYN-UNI-C),Synthetic VLSI Lab,가상 지도교수 NX0120-3,SYNTHETIC_V2
+NX0121,Bachelor,SYN-UNI-A,2008-08-01,2012-08-01,Nexora Institute of Technology (가상 SYN-UNI-A),,,SYNTHETIC_V2
+NX0122,Bachelor,SYN-UNI-B,2009-08-26,2013-08-26,Nexora Institute of Technology (가상 SYN-UNI-B),,,SYNTHETIC_V2
+NX0122,Master,SYN-UNI-C,2013-08-26,2015-08-26,Nexora Institute of Technology (가상 SYN-UNI-C),Synthetic VLSI Lab,가상 지도교수 NX0122-2,SYNTHETIC_V2
+NX0123,Bachelor,SYN-UNI-C,2012-06-04,2016-06-04,Hanbit International University (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0124,Bachelor,SYN-UNI-C,2018-05-16,2022-05-16,Nexora Institute of Technology (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0125,Bachelor,SYN-UNI-A,2016-11-05,2020-11-05,Nexora Institute of Technology (가상 SYN-UNI-A),,,SYNTHETIC_V2
+NX0125,Master,SYN-UNI-C,2020-11-05,2022-11-05,Nexora Institute of Technology (가상 SYN-UNI-C),Synthetic Systems Lab,가상 지도교수 NX0125-2,SYNTHETIC_V2
+NX0126,Bachelor,SYN-UNI-A,2002-09-07,2006-09-07,Nexora Institute of Technology (가상 SYN-UNI-A),,,SYNTHETIC_V2
+NX0126,Master,SYN-UNI-C,2006-09-07,2008-09-07,Nexora Institute of Technology (가상 SYN-UNI-C),Synthetic Systems Lab,가상 지도교수 NX0126-2,SYNTHETIC_V2
+NX0126,PhD,SYN-UNI-C,2008-09-07,2012-09-07,Nexora Institute of Technology (가상 SYN-UNI-C),Synthetic Systems Lab,가상 지도교수 NX0126-3,SYNTHETIC_V2
+NX0127,Bachelor,SYN-UNI-B,2007-05-30,2011-05-30,Nexora Institute of Technology (가상 SYN-UNI-B),,,SYNTHETIC_V2
+NX0127,Master,SYN-UNI-B,2011-05-30,2013-05-30,Nexora Institute of Technology (가상 SYN-UNI-B),Synthetic Systems Lab,가상 지도교수 NX0127-2,SYNTHETIC_V2
+NX0128,Bachelor,SYN-UNI-C,2007-11-03,2011-11-03,Nexora Institute of Technology (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0128,Master,SYN-UNI-A,2011-11-03,2013-11-03,Nexora Institute of Technology (가상 SYN-UNI-A),Synthetic AI Lab,가상 지도교수 NX0128-2,SYNTHETIC_V2
+NX0129,Bachelor,SYN-UNI-C,2009-09-23,2013-09-23,Nexora Institute of Technology (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0129,Master,SYN-UNI-A,2013-09-23,2015-09-23,Nexora Institute of Technology (가상 SYN-UNI-A),Synthetic VLSI Lab,가상 지도교수 NX0129-2,SYNTHETIC_V2
+NX0130,Bachelor,SYN-UNI-B,2014-12-16,2018-12-16,Nexora Institute of Technology (가상 SYN-UNI-B),,,SYNTHETIC_V2
+NX0131,Bachelor,SYN-UNI-B,2008-01-21,2012-01-21,Nexora Institute of Technology (가상 SYN-UNI-B),,,SYNTHETIC_V2
+NX0131,Master,SYN-UNI-A,2012-01-21,2014-01-21,Nexora Institute of Technology (가상 SYN-UNI-A),Synthetic VLSI Lab,가상 지도교수 NX0131-2,SYNTHETIC_V2
+NX0132,Bachelor,SYN-UNI-A,2010-04-30,2014-04-30,Nexora Institute of Technology (가상 SYN-UNI-A),,,SYNTHETIC_V2
+NX0133,Bachelor,SYN-UNI-B,2012-05-18,2016-05-18,Nexora Institute of Technology (가상 SYN-UNI-B),,,SYNTHETIC_V2
+NX0134,Bachelor,SYN-UNI-B,2015-02-08,2019-02-08,Nexora Institute of Technology (가상 SYN-UNI-B),,,SYNTHETIC_V2
+NX0134,Master,SYN-UNI-D,2019-02-08,2021-02-08,Nexora Institute of Technology (가상 SYN-UNI-D),Synthetic AI Lab,가상 지도교수 NX0134-2,SYNTHETIC_V2
+NX0135,Bachelor,SYN-UNI-C,2017-05-07,2021-05-07,Hanbit International University (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0135,Master,SYN-UNI-D,2021-05-07,2023-05-07,Hanbit International University (가상 SYN-UNI-D),Applied Systems Lab (가상),가상 지도교수 NX0135-2,SYNTHETIC_V2
+NX0136,Bachelor,SYN-UNI-A,2007-10-03,2011-10-03,Nexora Institute of Technology (가상 SYN-UNI-A),,,SYNTHETIC_V2
+NX0136,Master,SYN-UNI-B,2011-10-03,2013-10-03,Nexora Institute of Technology (가상 SYN-UNI-B),Synthetic AI Lab,가상 지도교수 NX0136-2,SYNTHETIC_V2
+NX0137,Bachelor,SYN-UNI-B,2015-12-04,2019-12-04,Nexora Institute of Technology (가상 SYN-UNI-B),,,SYNTHETIC_V2
+NX0137,Master,SYN-UNI-C,2019-12-04,2021-12-04,Nexora Institute of Technology (가상 SYN-UNI-C),Synthetic VLSI Lab,가상 지도교수 NX0137-2,SYNTHETIC_V2
+NX0138,Bachelor,SYN-UNI-C,2008-09-27,2012-09-27,Nexora Institute of Technology (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0138,Master,SYN-UNI-D,2012-09-27,2014-09-27,Nexora Institute of Technology (가상 SYN-UNI-D),Synthetic VLSI Lab,가상 지도교수 NX0138-2,SYNTHETIC_V2
+NX0139,Bachelor,SYN-UNI-A,2013-01-17,2017-01-17,Nexora Institute of Technology (가상 SYN-UNI-A),,,SYNTHETIC_V2
+NX0139,Master,SYN-UNI-C,2017-01-17,2019-01-17,Nexora Institute of Technology (가상 SYN-UNI-C),Synthetic AI Lab,가상 지도교수 NX0139-2,SYNTHETIC_V2
+NX0140,Bachelor,SYN-UNI-D,2015-10-29,2019-10-29,Hanbit International University (가상 SYN-UNI-D),,,SYNTHETIC_V2
+NX0141,Bachelor,SYN-UNI-A,2007-09-04,2011-09-04,Nexora Institute of Technology (가상 SYN-UNI-A),,,SYNTHETIC_V2
+NX0141,Master,SYN-UNI-C,2011-09-04,2013-09-04,Nexora Institute of Technology (가상 SYN-UNI-C),Synthetic AI Lab,가상 지도교수 NX0141-2,SYNTHETIC_V2
+NX0141,PhD,SYN-UNI-C,2013-09-04,2017-09-04,Nexora Institute of Technology (가상 SYN-UNI-C),Synthetic Systems Lab,가상 지도교수 NX0141-3,SYNTHETIC_V2
+NX0142,Bachelor,SYN-UNI-D,2015-04-02,2019-04-02,Hanbit International University (가상 SYN-UNI-D),,,SYNTHETIC_V2
+NX0143,Bachelor,SYN-UNI-A,2011-06-21,2015-06-21,Nexora Institute of Technology (가상 SYN-UNI-A),,,SYNTHETIC_V2
+NX0143,Master,SYN-UNI-D,2015-06-21,2017-06-21,Nexora Institute of Technology (가상 SYN-UNI-D),Synthetic AI Lab,가상 지도교수 NX0143-2,SYNTHETIC_V2
+NX0144,Bachelor,SYN-UNI-A,2015-01-26,2019-01-26,Nexora Institute of Technology (가상 SYN-UNI-A),,,SYNTHETIC_V2
+NX0144,Master,SYN-UNI-A,2019-01-26,2021-01-26,Nexora Institute of Technology (가상 SYN-UNI-A),Synthetic AI Lab,가상 지도교수 NX0144-2,SYNTHETIC_V2
+NX0145,Bachelor,SYN-UNI-C,2006-10-28,2010-10-28,Nexora Institute of Technology (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0145,Master,SYN-UNI-C,2010-10-28,2012-10-28,Nexora Institute of Technology (가상 SYN-UNI-C),Synthetic Systems Lab,가상 지도교수 NX0145-2,SYNTHETIC_V2
+NX0146,Bachelor,SYN-UNI-C,2006-10-26,2010-10-26,Nexora Institute of Technology (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0146,Master,SYN-UNI-D,2010-10-26,2012-10-26,Nexora Institute of Technology (가상 SYN-UNI-D),Synthetic AI Lab,가상 지도교수 NX0146-2,SYNTHETIC_V2
+NX0146,PhD,SYN-UNI-D,2012-10-26,2016-10-26,Nexora Institute of Technology (가상 SYN-UNI-D),Synthetic VLSI Lab,가상 지도교수 NX0146-3,SYNTHETIC_V2
+NX0147,Bachelor,SYN-UNI-B,2006-03-26,2010-03-26,Nexora Institute of Technology (가상 SYN-UNI-B),,,SYNTHETIC_V2
+NX0147,Master,SYN-UNI-A,2010-03-26,2012-03-26,Nexora Institute of Technology (가상 SYN-UNI-A),Synthetic AI Lab,가상 지도교수 NX0147-2,SYNTHETIC_V2
+NX0147,PhD,SYN-UNI-C,2012-03-26,2016-03-26,Nexora Institute of Technology (가상 SYN-UNI-C),Synthetic Systems Lab,가상 지도교수 NX0147-3,SYNTHETIC_V2
+NX0148,Bachelor,SYN-UNI-B,2019-03-27,2023-03-27,Nexora Institute of Technology (가상 SYN-UNI-B),,,SYNTHETIC_V2
+NX0149,Bachelor,SYN-UNI-B,2010-11-19,2014-11-19,Nexora Institute of Technology (가상 SYN-UNI-B),,,SYNTHETIC_V2
+NX0149,Master,SYN-UNI-C,2014-11-19,2016-11-19,Nexora Institute of Technology (가상 SYN-UNI-C),Synthetic VLSI Lab,가상 지도교수 NX0149-2,SYNTHETIC_V2
+NX0149,PhD,SYN-UNI-C,2016-11-19,2020-11-19,Nexora Institute of Technology (가상 SYN-UNI-C),Synthetic AI Lab,가상 지도교수 NX0149-3,SYNTHETIC_V2
+NX0150,Bachelor,SYN-UNI-C,2012-11-05,2016-11-05,Nexora Institute of Technology (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0150,Master,SYN-UNI-C,2016-11-05,2018-11-05,Nexora Institute of Technology (가상 SYN-UNI-C),Synthetic VLSI Lab,가상 지도교수 NX0150-2,SYNTHETIC_V2
+NX0151,Bachelor,SYN-UNI-C,2018-04-13,2022-04-13,Nexora Institute of Technology (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0151,Master,SYN-UNI-D,2022-04-13,2024-04-13,Nexora Institute of Technology (가상 SYN-UNI-D),Synthetic VLSI Lab,가상 지도교수 NX0151-2,SYNTHETIC_V2
+NX0152,Bachelor,SYN-UNI-B,2009-12-02,2013-12-02,Nexora Institute of Technology (가상 SYN-UNI-B),,,SYNTHETIC_V2
+NX0152,Master,SYN-UNI-C,2013-12-02,2015-12-02,Nexora Institute of Technology (가상 SYN-UNI-C),Synthetic VLSI Lab,가상 지도교수 NX0152-2,SYNTHETIC_V2
+NX0153,Bachelor,SYN-UNI-D,2019-09-26,2023-09-26,Nexora Institute of Technology (가상 SYN-UNI-D),,,SYNTHETIC_V2
+NX0153,Master,SYN-UNI-A,2023-09-26,2025-09-26,Nexora Institute of Technology (가상 SYN-UNI-A),Synthetic VLSI Lab,가상 지도교수 NX0153-2,SYNTHETIC_V2
+NX0154,Bachelor,SYN-UNI-D,2013-05-19,2017-05-19,Nexora Institute of Technology (가상 SYN-UNI-D),,,SYNTHETIC_V2
+NX0155,Bachelor,SYN-UNI-A,2009-11-23,2013-11-23,Nexora Institute of Technology (가상 SYN-UNI-A),,,SYNTHETIC_V2
+NX0155,Master,SYN-UNI-D,2013-11-23,2015-11-23,Nexora Institute of Technology (가상 SYN-UNI-D),Synthetic Systems Lab,가상 지도교수 NX0155-2,SYNTHETIC_V2
+NX0156,Bachelor,SYN-UNI-A,2022-06-19,2026-06-19,Nexora Institute of Technology (가상 SYN-UNI-A),,,SYNTHETIC_V2
+NX0157,Bachelor,SYN-UNI-C,2014-09-11,2018-09-11,Nexora Institute of Technology (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0157,Master,SYN-UNI-C,2018-09-11,2020-09-11,Nexora Institute of Technology (가상 SYN-UNI-C),Synthetic VLSI Lab,가상 지도교수 NX0157-2,SYNTHETIC_V2
+NX0158,Bachelor,SYN-UNI-A,2007-06-12,2011-06-12,Nexora Institute of Technology (가상 SYN-UNI-A),,,SYNTHETIC_V2
+NX0158,Master,SYN-UNI-A,2011-06-12,2013-06-12,Nexora Institute of Technology (가상 SYN-UNI-A),Synthetic VLSI Lab,가상 지도교수 NX0158-2,SYNTHETIC_V2
+NX0159,Bachelor,SYN-UNI-A,2012-06-27,2016-06-27,Nexora Institute of Technology (가상 SYN-UNI-A),,,SYNTHETIC_V2
+NX0159,Master,SYN-UNI-C,2016-06-27,2018-06-27,Nexora Institute of Technology (가상 SYN-UNI-C),Synthetic Systems Lab,가상 지도교수 NX0159-2,SYNTHETIC_V2
+NX0160,Bachelor,SYN-UNI-B,2020-03-01,2024-03-01,Hanbit International University (가상 SYN-UNI-B),,,SYNTHETIC_V2
+NX0161,Bachelor,SYN-UNI-B,2009-06-04,2013-06-04,Nexora Institute of Technology (가상 SYN-UNI-B),,,SYNTHETIC_V2
+NX0161,Master,SYN-UNI-B,2013-06-04,2015-06-04,Nexora Institute of Technology (가상 SYN-UNI-B),Synthetic Systems Lab,가상 지도교수 NX0161-2,SYNTHETIC_V2
+NX0162,Bachelor,SYN-UNI-B,2014-11-26,2018-11-26,Nexora Institute of Technology (가상 SYN-UNI-B),,,SYNTHETIC_V2
+NX0163,Bachelor,SYN-UNI-D,2008-03-05,2012-03-05,Nexora Institute of Technology (가상 SYN-UNI-D),,,SYNTHETIC_V2
+NX0163,Master,SYN-UNI-C,2012-03-05,2014-03-05,Nexora Institute of Technology (가상 SYN-UNI-C),Synthetic VLSI Lab,가상 지도교수 NX0163-2,SYNTHETIC_V2
+NX0164,Bachelor,SYN-UNI-D,2016-05-12,2020-05-12,Nexora Institute of Technology (가상 SYN-UNI-D),,,SYNTHETIC_V2
+NX0165,Bachelor,SYN-UNI-C,2007-08-12,2011-08-12,Nexora Institute of Technology (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0165,Master,SYN-UNI-B,2011-08-12,2013-08-12,Nexora Institute of Technology (가상 SYN-UNI-B),Synthetic AI Lab,가상 지도교수 NX0165-2,SYNTHETIC_V2
+NX0166,Bachelor,SYN-UNI-D,2011-08-27,2015-08-27,Hanbit International University (가상 SYN-UNI-D),,,SYNTHETIC_V2
+NX0167,Bachelor,SYN-UNI-C,2019-03-18,2023-03-18,Nexora Institute of Technology (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0167,Master,SYN-UNI-B,2023-03-18,2025-03-18,Nexora Institute of Technology (가상 SYN-UNI-B),Synthetic AI Lab,가상 지도교수 NX0167-2,SYNTHETIC_V2
+NX0168,Bachelor,SYN-UNI-A,2010-10-13,2014-10-13,Nexora Institute of Technology (가상 SYN-UNI-A),,,SYNTHETIC_V2
+NX0168,Master,SYN-UNI-A,2014-10-13,2016-10-13,Nexora Institute of Technology (가상 SYN-UNI-A),Synthetic VLSI Lab,가상 지도교수 NX0168-2,SYNTHETIC_V2
+NX0168,PhD,SYN-UNI-A,2016-10-13,2020-10-13,Nexora Institute of Technology (가상 SYN-UNI-A),Synthetic AI Lab,가상 지도교수 NX0168-3,SYNTHETIC_V2
+NX0169,Bachelor,SYN-UNI-D,2014-01-21,2018-01-21,Nexora Institute of Technology (가상 SYN-UNI-D),,,SYNTHETIC_V2
+NX0169,Master,SYN-UNI-C,2018-01-21,2020-01-21,Nexora Institute of Technology (가상 SYN-UNI-C),Synthetic AI Lab,가상 지도교수 NX0169-2,SYNTHETIC_V2
+NX0170,Bachelor,SYN-UNI-D,2012-02-07,2016-02-07,Hanbit International University (가상 SYN-UNI-D),,,SYNTHETIC_V2
+NX0170,Master,SYN-UNI-D,2016-02-07,2018-02-07,Hanbit International University (가상 SYN-UNI-D),Applied Systems Lab (가상),가상 지도교수 NX0170-2,SYNTHETIC_V2
+NX0171,Bachelor,SYN-UNI-B,2020-05-25,2024-05-25,Nexora Institute of Technology (가상 SYN-UNI-B),,,SYNTHETIC_V2
+NX0172,Bachelor,SYN-UNI-A,2019-04-22,2023-04-22,Hanbit International University (가상 SYN-UNI-A),,,SYNTHETIC_V2
+NX0173,Bachelor,SYN-UNI-D,2018-10-19,2022-10-19,Nexora Institute of Technology (가상 SYN-UNI-D),,,SYNTHETIC_V2
+NX0174,Bachelor,SYN-UNI-B,2007-06-16,2011-06-16,Nexora Institute of Technology (가상 SYN-UNI-B),,,SYNTHETIC_V2
+NX0174,Master,SYN-UNI-A,2011-06-16,2013-06-16,Nexora Institute of Technology (가상 SYN-UNI-A),Synthetic Systems Lab,가상 지도교수 NX0174-2,SYNTHETIC_V2
+NX0175,Bachelor,SYN-UNI-D,2016-06-09,2020-06-09,Nexora Institute of Technology (가상 SYN-UNI-D),,,SYNTHETIC_V2
+NX0175,Master,SYN-UNI-D,2020-06-09,2022-06-09,Nexora Institute of Technology (가상 SYN-UNI-D),Synthetic Systems Lab,가상 지도교수 NX0175-2,SYNTHETIC_V2
+NX0176,Bachelor,SYN-UNI-C,2010-11-10,2014-11-10,Nexora Institute of Technology (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0176,Master,SYN-UNI-A,2014-11-10,2016-11-10,Nexora Institute of Technology (가상 SYN-UNI-A),Synthetic Systems Lab,가상 지도교수 NX0176-2,SYNTHETIC_V2
+NX0176,PhD,SYN-UNI-B,2016-11-10,2020-11-10,Nexora Institute of Technology (가상 SYN-UNI-B),Synthetic VLSI Lab,가상 지도교수 NX0176-3,SYNTHETIC_V2
+NX0177,Bachelor,SYN-UNI-A,2012-06-21,2016-06-21,Nexora Institute of Technology (가상 SYN-UNI-A),,,SYNTHETIC_V2
+NX0177,Master,SYN-UNI-B,2016-06-21,2018-06-21,Nexora Institute of Technology (가상 SYN-UNI-B),Synthetic Systems Lab,가상 지도교수 NX0177-2,SYNTHETIC_V2
+NX0177,PhD,SYN-UNI-C,2018-06-21,2022-06-21,Nexora Institute of Technology (가상 SYN-UNI-C),Synthetic Systems Lab,가상 지도교수 NX0177-3,SYNTHETIC_V2
+NX0178,Bachelor,SYN-UNI-C,2007-07-28,2011-07-28,Hanbit International University (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0178,Master,SYN-UNI-C,2011-07-28,2013-07-28,Hanbit International University (가상 SYN-UNI-C),Applied Systems Lab (가상),가상 지도교수 NX0178-2,SYNTHETIC_V2
+NX0178,PhD,SYN-UNI-D,2013-07-28,2017-07-28,Hanbit International University (가상 SYN-UNI-D),Applied Systems Lab (가상),가상 지도교수 NX0178-3,SYNTHETIC_V2
+NX0179,Bachelor,SYN-UNI-C,2022-04-19,2026-04-19,Nexora Institute of Technology (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0180,Bachelor,SYN-UNI-A,2018-11-02,2022-11-02,Hanbit International University (가상 SYN-UNI-A),,,SYNTHETIC_V2
+NX0180,Master,SYN-UNI-D,2022-11-02,2024-11-02,Hanbit International University (가상 SYN-UNI-D),Applied Systems Lab (가상),가상 지도교수 NX0180-2,SYNTHETIC_V2
+NX0181,Bachelor,SYN-UNI-D,2020-07-03,2024-07-03,Hanbit International University (가상 SYN-UNI-D),,,SYNTHETIC_V2
+NX0182,Bachelor,SYN-UNI-D,2013-07-11,2017-07-11,Nexora Institute of Technology (가상 SYN-UNI-D),,,SYNTHETIC_V2
+NX0182,Master,SYN-UNI-D,2017-07-11,2019-07-11,Nexora Institute of Technology (가상 SYN-UNI-D),Synthetic Systems Lab,가상 지도교수 NX0182-2,SYNTHETIC_V2
+NX0183,Bachelor,SYN-UNI-C,2009-09-14,2013-09-14,Nexora Institute of Technology (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0183,Master,SYN-UNI-A,2013-09-14,2015-09-14,Nexora Institute of Technology (가상 SYN-UNI-A),Synthetic Systems Lab,가상 지도교수 NX0183-2,SYNTHETIC_V2
+NX0184,Bachelor,SYN-UNI-C,2003-08-17,2007-08-17,Nexora Institute of Technology (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0184,Master,SYN-UNI-A,2007-08-17,2009-08-17,Nexora Institute of Technology (가상 SYN-UNI-A),Synthetic Systems Lab,가상 지도교수 NX0184-2,SYNTHETIC_V2
+NX0184,PhD,SYN-UNI-A,2009-08-17,2013-08-17,Nexora Institute of Technology (가상 SYN-UNI-A),Synthetic VLSI Lab,가상 지도교수 NX0184-3,SYNTHETIC_V2
+NX0185,Bachelor,SYN-UNI-A,2015-05-10,2019-05-10,Hanbit International University (가상 SYN-UNI-A),,,SYNTHETIC_V2
+NX0185,Master,SYN-UNI-D,2019-05-10,2021-05-10,Nexora Institute of Technology (가상 SYN-UNI-D),Applied Systems Lab (가상),가상 지도교수 NX0185-2,SYNTHETIC_V2
+NX0186,Bachelor,SYN-UNI-D,2018-04-18,2022-04-18,Nexora Institute of Technology (가상 SYN-UNI-D),,,SYNTHETIC_V2
+NX0186,Master,SYN-UNI-A,2022-04-18,2024-04-18,Nexora Institute of Technology (가상 SYN-UNI-A),Synthetic VLSI Lab,가상 지도교수 NX0186-2,SYNTHETIC_V2
+NX0187,Bachelor,SYN-UNI-A,2012-12-28,2016-12-28,Nexora Institute of Technology (가상 SYN-UNI-A),,,SYNTHETIC_V2
+NX0187,Master,SYN-UNI-D,2016-12-28,2018-12-28,Nexora Institute of Technology (가상 SYN-UNI-D),Synthetic VLSI Lab,가상 지도교수 NX0187-2,SYNTHETIC_V2
+NX0187,PhD,SYN-UNI-B,2018-12-28,2022-12-28,Nexora Institute of Technology (가상 SYN-UNI-B),Synthetic VLSI Lab,가상 지도교수 NX0187-3,SYNTHETIC_V2
+NX0188,Bachelor,SYN-UNI-B,2014-06-07,2018-06-07,Nexora Institute of Technology (가상 SYN-UNI-B),,,SYNTHETIC_V2
+NX0188,Master,SYN-UNI-C,2018-06-07,2020-06-07,Nexora Institute of Technology (가상 SYN-UNI-C),Synthetic Systems Lab,가상 지도교수 NX0188-2,SYNTHETIC_V2
+NX0188,PhD,SYN-UNI-D,2020-06-07,2024-06-07,Nexora Institute of Technology (가상 SYN-UNI-D),Synthetic AI Lab,가상 지도교수 NX0188-3,SYNTHETIC_V2
+NX0189,Bachelor,SYN-UNI-C,2015-05-24,2019-05-24,Nexora Institute of Technology (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0190,Bachelor,SYN-UNI-D,2016-11-02,2020-11-02,Nexora Institute of Technology (가상 SYN-UNI-D),,,SYNTHETIC_V2
+NX0190,Master,SYN-UNI-D,2020-11-02,2022-11-02,Hanbit International University (가상 SYN-UNI-D),Applied Systems Lab (가상),가상 지도교수 NX0190-2,SYNTHETIC_V2
+NX0191,Bachelor,SYN-UNI-D,2004-04-08,2008-04-08,Nexora Institute of Technology (가상 SYN-UNI-D),,,SYNTHETIC_V2
+NX0191,Master,SYN-UNI-B,2008-04-08,2010-04-08,Nexora Institute of Technology (가상 SYN-UNI-B),Synthetic Systems Lab,가상 지도교수 NX0191-2,SYNTHETIC_V2
+NX0191,PhD,SYN-UNI-A,2010-04-08,2014-04-08,Nexora Institute of Technology (가상 SYN-UNI-A),Synthetic VLSI Lab,가상 지도교수 NX0191-3,SYNTHETIC_V2
+NX0192,Bachelor,SYN-UNI-A,2015-10-22,2019-10-22,Nexora Institute of Technology (가상 SYN-UNI-A),,,SYNTHETIC_V2
+NX0193,Bachelor,SYN-UNI-A,2013-12-27,2017-12-27,Nexora Institute of Technology (가상 SYN-UNI-A),,,SYNTHETIC_V2
+NX0193,Master,SYN-UNI-C,2017-12-27,2019-12-27,Nexora Institute of Technology (가상 SYN-UNI-C),Synthetic AI Lab,가상 지도교수 NX0193-2,SYNTHETIC_V2
+NX0194,Bachelor,SYN-UNI-D,2012-06-15,2016-06-15,Nexora Institute of Technology (가상 SYN-UNI-D),,,SYNTHETIC_V2
+NX0194,Master,SYN-UNI-A,2016-06-15,2018-06-15,Nexora Institute of Technology (가상 SYN-UNI-A),Synthetic AI Lab,가상 지도교수 NX0194-2,SYNTHETIC_V2
+NX0195,Bachelor,SYN-UNI-A,2004-09-29,2008-09-29,Nexora Institute of Technology (가상 SYN-UNI-A),,,SYNTHETIC_V2
+NX0195,Master,SYN-UNI-D,2008-09-29,2010-09-29,Nexora Institute of Technology (가상 SYN-UNI-D),Synthetic Systems Lab,가상 지도교수 NX0195-2,SYNTHETIC_V2
+NX0195,PhD,SYN-UNI-C,2010-09-29,2014-09-29,Nexora Institute of Technology (가상 SYN-UNI-C),Synthetic AI Lab,가상 지도교수 NX0195-3,SYNTHETIC_V2
+NX0196,Bachelor,SYN-UNI-A,2012-02-28,2016-02-28,Hanbit International University (가상 SYN-UNI-A),,,SYNTHETIC_V2
+NX0197,Bachelor,SYN-UNI-C,2015-11-22,2019-11-22,Nexora Institute of Technology (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0197,Master,SYN-UNI-D,2019-11-22,2021-11-22,Nexora Institute of Technology (가상 SYN-UNI-D),Synthetic VLSI Lab,가상 지도교수 NX0197-2,SYNTHETIC_V2
+NX0198,Bachelor,SYN-UNI-C,2011-02-28,2015-02-28,Nexora Institute of Technology (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0198,Master,SYN-UNI-D,2015-02-28,2017-02-28,Nexora Institute of Technology (가상 SYN-UNI-D),Synthetic VLSI Lab,가상 지도교수 NX0198-2,SYNTHETIC_V2
+NX0199,Bachelor,SYN-UNI-B,2006-05-02,2010-05-02,Nexora Institute of Technology (가상 SYN-UNI-B),,,SYNTHETIC_V2
+NX0199,Master,SYN-UNI-D,2010-05-02,2012-05-02,Nexora Institute of Technology (가상 SYN-UNI-D),Synthetic VLSI Lab,가상 지도교수 NX0199-2,SYNTHETIC_V2
+NX0199,PhD,SYN-UNI-A,2012-05-02,2016-05-02,Nexora Institute of Technology (가상 SYN-UNI-A),Synthetic Systems Lab,가상 지도교수 NX0199-3,SYNTHETIC_V2
+NX0200,Bachelor,SYN-UNI-C,2010-09-22,2014-09-22,Nexora Institute of Technology (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0200,Master,SYN-UNI-D,2014-09-22,2016-09-22,Nexora Institute of Technology (가상 SYN-UNI-D),Synthetic VLSI Lab,가상 지도교수 NX0200-2,SYNTHETIC_V2
+NX0201,Bachelor,SYN-UNI-D,2019-07-26,2023-07-26,Nexora Institute of Technology (가상 SYN-UNI-D),,,SYNTHETIC_V2
+NX0201,Master,SYN-UNI-B,2023-07-26,2025-07-26,Nexora Institute of Technology (가상 SYN-UNI-B),Synthetic VLSI Lab,가상 지도교수 NX0201-2,SYNTHETIC_V2
+NX0202,Bachelor,SYN-UNI-C,2018-01-04,2022-01-04,Hanbit International University (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0203,Bachelor,SYN-UNI-C,2015-11-04,2019-11-04,Nexora Institute of Technology (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0203,Master,SYN-UNI-B,2019-11-04,2021-11-04,Nexora Institute of Technology (가상 SYN-UNI-B),Synthetic AI Lab,가상 지도교수 NX0203-2,SYNTHETIC_V2
+NX0204,Bachelor,SYN-UNI-C,2010-01-23,2014-01-23,Nexora Institute of Technology (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0204,Master,SYN-UNI-A,2014-01-23,2016-01-23,Nexora Institute of Technology (가상 SYN-UNI-A),Synthetic Systems Lab,가상 지도교수 NX0204-2,SYNTHETIC_V2
+NX0204,PhD,SYN-UNI-D,2016-01-23,2020-01-23,Nexora Institute of Technology (가상 SYN-UNI-D),Synthetic Systems Lab,가상 지도교수 NX0204-3,SYNTHETIC_V2
+NX0205,Bachelor,SYN-UNI-A,2011-09-20,2015-09-20,Nexora Institute of Technology (가상 SYN-UNI-A),,,SYNTHETIC_V2
+NX0205,Master,SYN-UNI-B,2015-09-20,2017-09-20,Nexora Institute of Technology (가상 SYN-UNI-B),Synthetic VLSI Lab,가상 지도교수 NX0205-2,SYNTHETIC_V2
+NX0206,Bachelor,SYN-UNI-A,2020-03-07,2024-03-07,Nexora Institute of Technology (가상 SYN-UNI-A),,,SYNTHETIC_V2
+NX0206,Master,SYN-UNI-D,2024-03-07,2026-03-07,Nexora Institute of Technology (가상 SYN-UNI-D),Synthetic VLSI Lab,가상 지도교수 NX0206-2,SYNTHETIC_V2
+NX0207,Bachelor,SYN-UNI-B,2013-09-06,2017-09-06,Nexora Institute of Technology (가상 SYN-UNI-B),,,SYNTHETIC_V2
+NX0207,Master,SYN-UNI-B,2017-09-06,2019-09-06,Nexora Institute of Technology (가상 SYN-UNI-B),Synthetic VLSI Lab,가상 지도교수 NX0207-2,SYNTHETIC_V2
+NX0208,Bachelor,SYN-UNI-D,2021-03-18,2025-03-18,Hanbit International University (가상 SYN-UNI-D),,,SYNTHETIC_V2
+NX0209,Bachelor,SYN-UNI-B,2012-11-05,2016-11-05,Nexora Institute of Technology (가상 SYN-UNI-B),,,SYNTHETIC_V2
+NX0209,Master,SYN-UNI-A,2016-11-05,2018-11-05,Nexora Institute of Technology (가상 SYN-UNI-A),Synthetic VLSI Lab,가상 지도교수 NX0209-2,SYNTHETIC_V2
+NX0209,PhD,SYN-UNI-C,2018-11-05,2022-11-05,Nexora Institute of Technology (가상 SYN-UNI-C),Synthetic VLSI Lab,가상 지도교수 NX0209-3,SYNTHETIC_V2
+NX0210,Bachelor,SYN-UNI-D,2011-02-28,2015-02-28,Nexora Institute of Technology (가상 SYN-UNI-D),,,SYNTHETIC_V2
+NX0210,Master,SYN-UNI-B,2015-02-28,2017-02-28,Nexora Institute of Technology (가상 SYN-UNI-B),Synthetic AI Lab,가상 지도교수 NX0210-2,SYNTHETIC_V2
+NX0210,PhD,SYN-UNI-B,2017-02-28,2021-02-28,Nexora Institute of Technology (가상 SYN-UNI-B),Synthetic Systems Lab,가상 지도교수 NX0210-3,SYNTHETIC_V2
+NX0211,Bachelor,SYN-UNI-A,2007-02-12,2011-02-12,Nexora Institute of Technology (가상 SYN-UNI-A),,,SYNTHETIC_V2
+NX0211,Master,SYN-UNI-A,2011-02-12,2013-02-12,Nexora Institute of Technology (가상 SYN-UNI-A),Synthetic VLSI Lab,가상 지도교수 NX0211-2,SYNTHETIC_V2
+NX0211,PhD,SYN-UNI-A,2013-02-12,2017-02-12,Nexora Institute of Technology (가상 SYN-UNI-A),Synthetic VLSI Lab,가상 지도교수 NX0211-3,SYNTHETIC_V2
+NX0212,Bachelor,SYN-UNI-B,2010-01-06,2014-01-06,Nexora Institute of Technology (가상 SYN-UNI-B),,,SYNTHETIC_V2
+NX0213,Bachelor,SYN-UNI-A,2014-10-01,2018-10-01,Nexora Institute of Technology (가상 SYN-UNI-A),,,SYNTHETIC_V2
+NX0214,Bachelor,SYN-UNI-A,2015-08-29,2019-08-29,Nexora Institute of Technology (가상 SYN-UNI-A),,,SYNTHETIC_V2
+NX0214,Master,SYN-UNI-C,2019-08-29,2021-08-29,Nexora Institute of Technology (가상 SYN-UNI-C),Synthetic VLSI Lab,가상 지도교수 NX0214-2,SYNTHETIC_V2
+NX0215,Bachelor,SYN-UNI-C,2007-08-05,2011-08-05,Nexora Institute of Technology (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0215,Master,SYN-UNI-A,2011-08-05,2013-08-05,Nexora Institute of Technology (가상 SYN-UNI-A),Synthetic AI Lab,가상 지도교수 NX0215-2,SYNTHETIC_V2
+NX0216,Bachelor,SYN-UNI-B,2018-07-04,2022-07-04,Nexora Institute of Technology (가상 SYN-UNI-B),,,SYNTHETIC_V2
+NX0216,Master,SYN-UNI-A,2022-07-04,2024-07-04,Nexora Institute of Technology (가상 SYN-UNI-A),Synthetic AI Lab,가상 지도교수 NX0216-2,SYNTHETIC_V2
+NX0217,Bachelor,SYN-UNI-C,2020-02-02,2024-02-02,Nexora Institute of Technology (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0217,Master,SYN-UNI-D,2024-02-02,2026-02-02,Nexora Institute of Technology (가상 SYN-UNI-D),Synthetic AI Lab,가상 지도교수 NX0217-2,SYNTHETIC_V2
+NX0218,Bachelor,SYN-UNI-B,2016-03-01,2020-03-01,Nexora Institute of Technology (가상 SYN-UNI-B),,,SYNTHETIC_V2
+NX0218,Master,SYN-UNI-A,2020-03-01,2022-03-01,Nexora Institute of Technology (가상 SYN-UNI-A),Synthetic VLSI Lab,가상 지도교수 NX0218-2,SYNTHETIC_V2
+NX0219,Bachelor,SYN-UNI-C,2011-10-01,2015-10-01,Hanbit International University (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0220,Bachelor,SYN-UNI-C,2016-02-08,2020-02-08,Nexora Institute of Technology (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0220,Master,SYN-UNI-D,2020-02-08,2022-02-08,Nexora Institute of Technology (가상 SYN-UNI-D),Synthetic Systems Lab,가상 지도교수 NX0220-2,SYNTHETIC_V2
+NX0221,Bachelor,SYN-UNI-B,2018-02-15,2022-02-15,Nexora Institute of Technology (가상 SYN-UNI-B),,,SYNTHETIC_V2
+NX0222,Bachelor,SYN-UNI-D,2015-03-15,2019-03-15,Nexora Institute of Technology (가상 SYN-UNI-D),,,SYNTHETIC_V2
+NX0222,Master,SYN-UNI-D,2019-03-15,2021-03-15,Nexora Institute of Technology (가상 SYN-UNI-D),Synthetic VLSI Lab,가상 지도교수 NX0222-2,SYNTHETIC_V2
+NX0223,Bachelor,SYN-UNI-C,2013-02-07,2017-02-07,Nexora Institute of Technology (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0223,Master,SYN-UNI-D,2017-02-07,2019-02-07,Nexora Institute of Technology (가상 SYN-UNI-D),Synthetic Systems Lab,가상 지도교수 NX0223-2,SYNTHETIC_V2
+NX0224,Bachelor,SYN-UNI-C,2003-03-06,2007-03-06,Nexora Institute of Technology (가상 SYN-UNI-C),,,SYNTHETIC_V2
+NX0224,Master,SYN-UNI-C,2007-03-06,2009-03-06,Nexora Institute of Technology (가상 SYN-UNI-C),Synthetic AI Lab,가상 지도교수 NX0224-2,SYNTHETIC_V2
+NX0224,PhD,SYN-UNI-D,2009-03-06,2013-03-06,Nexora Institute of Technology (가상 SYN-UNI-D),Synthetic AI Lab,가상 지도교수 NX0224-3,SYNTHETIC_V2
+NX0225,Bachelor,SYN-UNI-C,2016-05-13,2020-05-13,Hanbit International University (가상 SYN-UNI-C),,,SYNTHETIC_V2

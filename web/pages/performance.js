@@ -1,27 +1,47 @@
-App.page({title: 'Performance', unit: '건', source: 'performance_reviews · performance_goals', render: async (el, {me}) => {
-  el.innerHTML = `<div class="panel"><form class="filters" id="f"><label>연도<select name="year">${[2026, 2025, 2024, 2023, 2022].map(y => `<option>${y}</option>`).join('')}</select></label><button class="primary">조회</button></form>
-    <div class="note">상태 전환 DRAFT → IN_REVIEW → CALIBRATION → FINAL. FINAL 이후 잠금 (정정은 사유와 함께 새 revision). 평가로 급여를 자동 결정하지 않음</div><div id="res"></div></div>`;
-  const f = document.getElementById('f'), mg = me.actions.includes('performance.manage');
-  const NEXT = {DRAFT: 'IN_REVIEW', IN_REVIEW: 'CALIBRATION', CALIBRATION: 'FINAL'};
-  async function load() {
-    const rows = await App.api('/api/performance/reviews?year=' + f.elements.year.value);
-    const cnt = {}; rows.forEach(r => cnt[r.status] = (cnt[r.status] || 0) + 1);
-    document.getElementById('res').innerHTML = `<div class="sub">${rows.length}건 (권한 범위) · ${Object.entries(cnt).map(([k, v]) => App.esc(k + ' ' + v)).join(' / ')}</div>` + App.table([
-      {key: 'review_id', label: 'ID'}, {key: 'employee_id', label: '사번', render: r => `<a href="employee.html?id=${App.esc(r.employee_id)}">${App.esc(r.employee_id)}</a>`}, {key: 'status', label: '상태', render: r => App.statusTag(r.status)},
-      {key: 'final_grade', label: '등급'}, {key: 'finalized_date', label: '확정일'}, {key: 'revision_no', label: '정정', num: 1},
-      {key: 'x', label: '', render: r => !mg ? '' : r.status === 'FINAL' ? `<button data-c="${App.esc(r.review_id)}">정정</button>` : `<button data-t="${App.esc(r.review_id)}" data-s="${App.esc(r.status)}">→ ${App.esc(NEXT[r.status])}</button>`}], rows);
-    document.querySelectorAll('[data-t]').forEach(b => b.onclick = async () => {
-      const to = NEXT[b.dataset.s], body = {to};
-      if (to === 'FINAL') { body.final_grade = prompt('확정 등급 S/A/B/C/D'); if (!body.final_grade) return; }
-      try { await App.api(`/api/performance/reviews/${b.dataset.t}/transition`, {method: 'POST', body}); } catch (x) { alert(x.message); }
-      load();
-    });
-    document.querySelectorAll('[data-c]').forEach(b => b.onclick = async () => {
-      const g = prompt('정정 등급 S/A/B/C/D'); const reason = g && prompt('정정 사유'); if (!reason) return;
-      try { await App.api(`/api/performance/reviews/${b.dataset.c}/correction`, {method: 'POST', body: {final_grade: g, reason}}); } catch (x) { alert(x.message); }
-      load();
-    });
-  }
-  f.onsubmit = e => { e.preventDefault(); load(); };
-  load();
-}});
+/* 평가 관리: 연도별 전사 평가 목록 (진행 중 / 확정 구분). 이름 -> 인사기록카드, 등급 -> 해당 평가 상세. 과거 평가는 평가 당시 소속으로 표시. */
+App.page({title: '평가 관리', crumb: ['평가 관리'], desc: '평가연도별 대상자 · 진행 상태 · 결과. 등급을 누르면 해당 평가 상세로 이동합니다',
+  actions: me => me.actions.includes('performance.manage') && me.actions.includes('excel.import') ? '<button id="xl">Excel 평가 결과 일괄 반영</button>' : '',
+  render: async (el, {me, today}) => {
+    const E = App.esc, F = App.fmt, qs = App.qs;
+    const first = await App.api(`/api/performance/list?year=${qs.get('year') || today.slice(0, 4)}`);
+    const years = first.years;
+    let year = +(qs.get('year') || years[0]), status = qs.get('status') || 'ALL', q = qs.get('q') || '';
+    el.innerHTML = `<div class="panel"><form class="filters" id="f"><label>평가연도<select name="year">${years.map(y => `<option ${y === year ? 'selected' : ''}>${y}</option>`).join('')}</select></label>
+      <label>진행 상태<select name="status"><option value="ALL">전체</option><option value="OPEN" ${status === 'OPEN' ? 'selected' : ''}>진행 중</option><option value="FINAL" ${status === 'FINAL' ? 'selected' : ''}>확정</option></select></label>
+      <label>검색<input name="q" value="${E(q)}" placeholder="이름·사번"></label><button class="primary">조회</button></form>
+      <div id="sum" class="kpirow"></div><div id="res"></div>
+      <div class="hint">평가 대상 기간: 해당 연도 1/1~12/31 (연 1회, 설정값). 확정된 평가는 잠기며 등급 변경은 정정 이력으로만 남습니다. 평가등급으로 인상률·PBB를 자동 결정하지 않습니다.</div></div>`;
+    const f = document.getElementById('f');
+    async function load() {
+      const d = year === +(qs.get('year') || years[0]) && !load.done ? first : await App.api(`/api/performance/list?year=${year}`);
+      load.done = true;
+      const all = d.rows, rows = all.filter(r => (status === 'ALL' || (status === 'FINAL') === (r.status === 'FINAL')) && (!q || (r.employee_id + ' ' + r.display_name).toLowerCase().includes(q.toLowerCase())));
+      const fin = all.filter(r => r.status === 'FINAL').length, dist = {};
+      all.filter(r => r.final_grade).forEach(r => dist[r.final_grade] = (dist[r.final_grade] || 0) + 1);
+      document.getElementById('sum').innerHTML = `<div>평가 대상자<b>${F(all.length)}</b></div><div>진행 중<b>${F(all.length - fin)}</b></div><div>확정<b>${F(fin)}</b></div>
+        <div>완료율<b>${all.length ? F(fin / all.length * 100, 1) : 0}%</b></div><div>등급 분포 (확정)<b style="font-size:14px">${d.grades.map(g => `${g} ${dist[g] || 0}`).join(' · ')}</b></div>`;
+      document.getElementById('res').innerHTML = App.table([{key: 'employee_id', label: '사번'}, {key: 'display_name', label: '이름', render: r => `<a href="employee.html?id=${encodeURIComponent(r.employee_id)}&tab=perf">${E(r.display_name)}</a>`},
+        {key: 'org_name_at_review', label: '평가 당시 조직'}, {key: 'job_title_at_review', label: '직무'}, {key: 'evaluators', label: '평가자', render: r => r.evaluators ? E(r.evaluators) : '<span class="blank">미등록</span>'},
+        {key: 'status', label: '상태', render: r => App.statusTag(r.status)}, {key: 'performance_score', label: '성과', num: 1}, {key: 'competency_score', label: '역량', num: 1},
+        {key: 'final_grade', label: '최종 등급', render: r => `<a href="review.html?id=${encodeURIComponent(r.review_id)}">${E(r.final_grade || (r.status === 'FINAL' ? '—' : '입력·확정'))}</a>`},
+        {key: 'finalized_date', label: '확정일'}, {key: 'revision_no', label: '정정', num: 1}], rows, {empty: '해당 없음'});
+    }
+    f.onsubmit = e => { e.preventDefault(); const v = App.form(f); year = +v.year; status = v.status; q = v.q || ''; history.replaceState(null, '', '?' + new URLSearchParams({year, status, ...(q ? {q} : {})})); load(); };
+    load();
+    const xb = document.getElementById('xl');
+    if (xb) xb.onclick = () => { let file = null;
+      const m = App.modal({title: `평가 결과 일괄 반영 — ${year}년`, wide: true, okLabel: '반영', footNote: '검증 → 변경 전후 확인 → 반영 · 오류가 있으면 전체 중단 · 같은 파일 재업로드 시 중복 없음',
+        body: `<div class="note">① 진행 중 평가 양식을 내려받아 점수·최종등급·평가자·의견을 입력합니다. 최종등급을 넣은 행은 확정(FINAL)됩니다. 확정된 평가는 이 방법으로 바꿀 수 없습니다(정정 절차).</div>
+          <p><a href="/api/excel/templates/reviews?year=${year}" class="btn sm">① 양식 내려받기 (${year} 진행 중)</a></p><input type="file" accept=".xlsx" data-file> <button type="button" class="sm" data-chk>② 검증</button><div data-res style="margin-top:10px"></div>`,
+        onOk: async () => { if (!file) { App.toast('먼저 검증하세요', true); return false; }
+          await App.api('/api/excel/reviews?commit=1', {method: 'POST', body: await file.arrayBuffer(), headers: {'Content-Type': 'application/octet-stream'}}); App.toast('반영했습니다'); load.done = true; load(); }});
+      m.body.querySelector('[data-chk]').onclick = async () => { const fl = m.body.querySelector('[data-file]').files[0]; if (!fl) return; const box = m.body.querySelector('[data-res]');
+        try { const res = await App.api('/api/excel/reviews', {method: 'POST', body: await fl.arrayBuffer(), headers: {'Content-Type': 'application/octet-stream'}});
+          file = res.counts.ERROR ? null : fl;
+          box.innerHTML = `<div class="${res.counts.ERROR ? 'errbox' : 'okmsg'}">${res.counts.ERROR ? `오류 ${res.counts.ERROR}행` : '검증 통과'} · 확정 ${res.counts.FINALIZE || 0} · 수정 ${res.counts.UPDATE || 0} · 변경 없음 ${res.counts.SAME || 0}</div>`
+            + App.table([{key: 'row_no', label: '행', num: 1}, {key: 'employee_id', label: '사번'}, {key: 'b', label: '현재', render: x => x.before ? `${E(App.L('status', x.before.status))} ${E(x.before.grade || '')}` : ''},
+              {key: 'a', label: '반영 후', render: x => `${x.after.grade ? '확정 ' + E(x.after.grade) : ''} ${x.after.perf ? '성과 ' + E(x.after.perf) : ''} ${x.after.comp ? '역량 ' + E(x.after.comp) : ''}`},
+              {key: 'action', label: '처리', render: x => E({FINALIZE: '확정', UPDATE: '수정', SAME: '변경 없음', ERROR: '오류'}[x.action])}, {key: 'errors', label: '오류', render: x => x.errors.map(E).join('<br>')}], res.rows.filter(x => x.action !== 'SAME'), {empty: '변경 없음'}); }
+        catch (e) { file = null; box.innerHTML = `<div class="errbox">${E(e.message)}</div>`; } };
+    };
+  }});

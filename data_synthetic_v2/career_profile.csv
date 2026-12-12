@@ -1,0 +1,373 @@
+employee_id,start_date,end_date,company_name,company_type,company_country,org_name,job_title,rank_title,responsibility,relevance,data_source
+NX0001,2000-04-03,2011-02-03,Marvell,LARGE_SEMI,US,Business Unit,"Director, Business Development",Director,사업 총괄 및 경영,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0001,2011-02-03,2022-01-03,SK hynix,LARGE_SEMI,KR,Business Unit,General Manager,부장,사업 총괄 및 경영,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0002,2004-09-03,2013-05-03,SK hynix,LARGE_SEMI,KR,Engineering,Engineering Manager,부장,기술 조직 총괄,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0002,2013-05-03,2022-01-03,Broadcom,LARGE_SEMI,US,Engineering,Engineering Director,Director,기술 조직 총괄,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0003,2002-01-03,2012-01-03,Deloitte,CONSULTING,US,Deal Advisory,Consultant,Consultant,고객사 재무실사·M&A 자문 프로젝트 수행,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0003,2012-01-03,2022-01-03,Accenture,CONSULTING,US,Deal Advisory,Senior Manager,Senior Manager,고객사 재무실사·M&A 자문 프로젝트 수행,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0004,2009-05-29,2015-10-29,Samsung Electronics,LARGE_TECH,KR,Platform Software Group,System Software Engineer,사원,"런타임·드라이버 API 개발, 메모리 관리 최적화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0004,2015-10-29,2022-03-29,Lumen Systems (fictional),STARTUP,US,Platform Software Group,System Software Engineer,Senior,"런타임·드라이버 API 개발, 메모리 관리 최적화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0005,2019-01-20,2022-11-20,Samsung Electronics,LARGE_TECH,KR,Firmware Team,Firmware Engineer,사원,"펌웨어·부트로더 개발, 디바이스 드라이버 연동",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0006,2017-06-26,2019-12-26,Micron,LARGE_SEMI,US,System Hardware Team,Hardware Engineer,Engineer,"보드·시스템 브링업, 신호 무결성 검증",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0006,2019-12-26,2022-07-26,Qualcomm,LARGE_SEMI,US,System Hardware Team,Hardware Engineer,Engineer,"보드·시스템 브링업, 신호 무결성 검증",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0007,2020-07-19,2022-05-19,DGIST,UNIVERSITY,KR,시스템 소프트웨어 연구실 (가상),Postdoctoral Researcher,,박사후 연구: 운영체제·시스템 소프트웨어 관련 과제 수행 및 논문 작성,박사 연구 분야 연계,SYNTHETIC_V2_REALISM
+NX0008,2015-11-12,2019-05-12,Packetry Labs (fictional),STARTUP,US,Firmware Team,Firmware Engineer,Engineer,"펌웨어·부트로더 개발, 디바이스 드라이버 연동",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0008,2019-05-12,2022-11-12,브릿지소프트 (가상),STARTUP,KR,펌웨어팀,Firmware Engineer,사원,"펌웨어·부트로더 개발, 디바이스 드라이버 연동",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0009,2016-02-20,2019-02-20,Kakao,LARGE_TECH,KR,Platform Software Group,System Software Engineer,사원,"런타임·드라이버 API 개발, 메모리 관리 최적화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0009,2019-02-20,2022-02-20,클라우드넷 (가상),STARTUP,KR,시스템 소프트웨어팀,System Software Engineer,사원,"런타임·드라이버 API 개발, 메모리 관리 최적화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0010,2016-03-20,2019-03-20,GIST,UNIVERSITY,KR,SoC 설계 연구실 (가상),Postdoctoral Researcher,,박사후 연구: SoC 설계·검증 관련 과제 수행 및 논문 작성,박사 연구 분야 연계,SYNTHETIC_V2_REALISM
+NX0010,2019-03-20,2022-03-20,Samsung Electronics DS부문,LARGE_SEMI,KR,설계검증팀,Design Verification Engineer,사원,"UVM 기반 검증 환경 구축, 커버리지 클로저",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0011,2013-04-06,2017-09-06,클라우드넷 (가상),STARTUP,KR,SW 품질팀,Software QA Engineer,사원,"테스트 계획 수립, 자동화 회귀 테스트 운영",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0011,2017-09-06,2022-02-06,Broadcom,LARGE_SEMI,US,Test Automation Group,Software QA Engineer,Senior,"테스트 계획 수립, 자동화 회귀 테스트 운영",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0012,2009-10-18,2016-04-18,Nimbus Silicon (fictional fabless),STARTUP,US,System Hardware Team,Hardware Engineer,Engineer,"보드·시스템 브링업, 신호 무결성 검증",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0012,2016-04-18,2022-10-18,Intel,LARGE_SEMI,US,System Hardware Team,Hardware Engineer,Senior,"보드·시스템 브링업, 신호 무결성 검증",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0013,2011-06-01,2016-11-01,SK텔레콤,LARGE_TECH,KR,시스템 소프트웨어팀,System Software Engineer,사원,"런타임·드라이버 API 개발, 메모리 관리 최적화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0013,2016-11-01,2022-04-01,임베디드원 (가상),SMB,KR,시스템 소프트웨어팀,System Software Engineer,선임,"런타임·드라이버 API 개발, 메모리 관리 최적화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0014,2020-11-05,2022-01-05,연세대학교,UNIVERSITY,KR,임베디드 시스템 연구실 (가상),Postdoctoral Researcher,,박사후 연구: 임베디드 시스템 관련 과제 수행 및 논문 작성,박사 연구 분야 연계,SYNTHETIC_V2_REALISM
+NX0015,2013-06-08,2018-02-08,한빛테크 (가상 중견기업),SMB,KR,재무기획팀,Financial Analyst,사원,"예산 편성, 월별 실적 분석",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0015,2018-02-08,2022-10-08,Deloitte,CONSULTING,US,Deal Advisory,Senior Consultant,Senior Consultant,고객사 재무실사·M&A 자문 프로젝트 수행,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0016,2017-10-03,2022-06-03,Amazon Web Services,BIGTECH,US,Firmware Team,Firmware Engineer,Engineer,"펌웨어·부트로더 개발, 디바이스 드라이버 연동",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0017,2016-02-29,2019-01-29,NAVER,LARGE_TECH,KR,Networking Software Group,Software Engineer (Networking),사원,"네트워크 스택·드라이버 개발, 성능 최적화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0017,2019-01-29,2022-01-30,Samsung Electronics,LARGE_TECH,KR,Networking Software Group,Software Engineer (Networking),사원,"네트워크 스택·드라이버 개발, 성능 최적화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0018,2009-07-28,2015-11-28,LG전자,LARGE_TECH,KR,펌웨어팀,Firmware Engineer,사원,"펌웨어·부트로더 개발, 디바이스 드라이버 연동",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0018,2015-11-28,2022-03-28,임베디드원 (가상),SMB,KR,펌웨어팀,Firmware Engineer,선임,"펌웨어·부트로더 개발, 디바이스 드라이버 연동",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0019,2016-02-25,2019-06-25,LX세미콘,MID_SEMI,KR,설계검증팀,Design Verification Engineer,사원,"UVM 기반 검증 환경 구축, 커버리지 클로저",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0019,2019-06-25,2022-10-25,Samsung Electronics DS부문,LARGE_SEMI,KR,설계검증팀,Design Verification Engineer,사원,"UVM 기반 검증 환경 구축, 커버리지 클로저",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0020,2009-09-19,2016-02-19,Google,BIGTECH,US,Test Automation Group,Software QA Engineer,Engineer,"테스트 계획 수립, 자동화 회귀 테스트 운영",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0020,2016-02-19,2022-07-19,클라우드넷 (가상),STARTUP,KR,SW 품질팀,Software QA Engineer,선임,"테스트 계획 수립, 자동화 회귀 테스트 운영",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0021,2015-08-30,2019-01-30,NVIDIA,LARGE_SEMI,US,RTL Design Team,RTL Design Engineer,Engineer,SystemVerilog RTL 설계 및 린트·CDC 검토,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0021,2019-01-30,2022-06-30,에이스IP (가상 팹리스),STARTUP,KR,IP 개발팀,RTL Design Engineer,사원,SystemVerilog RTL 설계 및 린트·CDC 검토,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0022,2012-12-06,2017-08-06,Corvid Semi (fictional),STARTUP,US,Design Verification Team,Design Verification Engineer,Engineer,"UVM 기반 검증 환경 구축, 커버리지 클로저",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0022,2017-08-06,2022-05-06,AMD,LARGE_SEMI,US,Design Verification Team,Design Verification Engineer,Senior,"UVM 기반 검증 환경 구축, 커버리지 클로저",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0023,2015-06-19,2018-09-19,Samsung Electronics,LARGE_TECH,KR,회계팀,Auditor,사원,"결산·세무 신고 지원, 내부통제",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0023,2018-09-19,2022-01-19,Accenture,CONSULTING,US,Risk Advisory,Senior Consultant,Senior Consultant,고객사 내부통제·리스크 자문 프로젝트 수행,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0024,2016-06-23,2019-06-23,Nimbus Silicon (fictional fabless),STARTUP,US,System Hardware Team,Hardware Engineer,Engineer,"보드·시스템 브링업, 신호 무결성 검증",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0024,2019-06-23,2022-06-23,LX세미콘,MID_SEMI,KR,시스템 하드웨어팀,Hardware Engineer,사원,"보드·시스템 브링업, 신호 무결성 검증",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0025,2022-11-03,2023-05-03,Amazon Web Services,BIGTECH,US,Networking Software Group,Software Engineer (Networking),Engineer,"네트워크 스택·드라이버 개발, 성능 최적화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0026,2014-08-16,2019-01-16,Amazon Web Services,BIGTECH,US,Firmware Team,Firmware Engineer,Engineer,"펌웨어·부트로더 개발, 디바이스 드라이버 연동",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0026,2019-01-16,2023-06-16,Google,BIGTECH,US,Firmware Team,Firmware Engineer,Senior,"펌웨어·부트로더 개발, 디바이스 드라이버 연동",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0027,2012-07-02,2017-10-02,클라우드넷 (가상),STARTUP,KR,네트워크 소프트웨어팀,Software Engineer (Networking),사원,"네트워크 스택·드라이버 개발, 성능 최적화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0027,2017-10-02,2023-02-02,LG전자,LARGE_TECH,KR,네트워크 소프트웨어팀,Software Engineer (Networking),선임,"네트워크 스택·드라이버 개발, 성능 최적화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0028,2013-05-31,2018-06-30,임베디드원 (가상),SMB,KR,네트워크 소프트웨어팀,Software Engineer (Networking),사원,"네트워크 스택·드라이버 개발, 성능 최적화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0028,2018-06-30,2023-07-31,Kakao,LARGE_TECH,KR,Networking Software Group,Software Engineer (Networking),선임,"네트워크 스택·드라이버 개발, 성능 최적화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0029,2022-09-09,2023-03-09,"University of California, Berkeley",UNIVERSITY,US,VLSI Design Lab (fictional),Postdoctoral Researcher,,박사후 연구: 디지털 VLSI 설계 관련 과제 수행 및 논문 작성,박사 연구 분야 연계,SYNTHETIC_V2_REALISM
+NX0030,2016-07-26,2019-12-26,Deloitte,CONSULTING,US,Strategy & Operations,Consultant,Consultant,고객사 전략·운영 개선 프로젝트 수행,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0030,2019-12-26,2023-06-26,Accenture,CONSULTING,US,Assurance,Senior Consultant,Senior Consultant,고객사 회계감사 프로젝트 수행,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0031,2017-11-17,2020-11-17,오픈스택웍스 (가상 SI),SMB,KR,인프라 운영팀,Site Reliability Engineer,사원,"서비스 신뢰성 지표 운영, 장애 대응 자동화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0031,2020-11-17,2023-11-17,SK텔레콤,LARGE_TECH,KR,인프라 운영팀,Site Reliability Engineer,사원,"서비스 신뢰성 지표 운영, 장애 대응 자동화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0032,2022-12-26,2023-08-26,임베디드원 (가상),SMB,KR,펌웨어팀,Firmware Engineer,사원,"펌웨어·부트로더 개발, 디바이스 드라이버 연동",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0033,2017-03-09,2020-03-09,성균관대학교,UNIVERSITY,KR,시스템 소프트웨어 연구실 (가상),Postdoctoral Researcher,,박사후 연구: 운영체제·시스템 소프트웨어 관련 과제 수행 및 논문 작성,박사 연구 분야 연계,SYNTHETIC_V2_REALISM
+NX0033,2020-03-09,2023-03-09,오픈스택웍스 (가상 SI),SMB,KR,인프라 운영팀,Site Reliability Engineer,사원,"서비스 신뢰성 지표 운영, 장애 대응 자동화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0034,2022-10-31,2023-10-31,SK텔레콤,LARGE_TECH,KR,네트워크 소프트웨어팀,Software Engineer (Networking),사원,"네트워크 스택·드라이버 개발, 성능 최적화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0035,2016-11-05,2019-12-05,삼성전자 System LSI,LARGE_SEMI,KR,시스템 하드웨어팀,Hardware Engineer,사원,"보드·시스템 브링업, 신호 무결성 검증",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0035,2019-12-05,2023-02-05,Samsung Electronics DS부문,LARGE_SEMI,KR,시스템 하드웨어팀,Hardware Engineer,사원,"보드·시스템 브링업, 신호 무결성 검증",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0036,2017-05-12,2020-08-12,Samsung Electronics,LARGE_TECH,KR,Enterprise Sales,Account Manager,사원,"주요 고객사 영업, 계약 협상",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0036,2020-08-12,2023-11-12,SK hynix,LARGE_SEMI,KR,Enterprise Sales,Account Manager,대리,"주요 고객사 영업, 계약 협상",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0037,2018-01-11,2020-09-11,AMD,LARGE_SEMI,US,ASIC Design Group,ASIC Design Engineer,Engineer,"ASIC 블록 마이크로아키텍처 설계, 합성·타이밍 클로저 협업",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0037,2020-09-11,2023-06-11,LX세미콘,MID_SEMI,KR,SoC 설계팀,ASIC Design Engineer,사원,"ASIC 블록 마이크로아키텍처 설계, 합성·타이밍 클로저 협업",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0038,2015-02-23,2019-02-23,Micron,LARGE_SEMI,US,Design Verification Team,Design Verification Engineer,Engineer,"UVM 기반 검증 환경 구축, 커버리지 클로저",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0038,2019-02-23,2023-02-23,Qualcomm,LARGE_SEMI,US,Design Verification Team,Design Verification Engineer,Senior,"UVM 기반 검증 환경 구축, 커버리지 클로저",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0039,2015-02-17,2019-01-17,LG전자,LARGE_TECH,KR,펌웨어팀,Firmware Engineer,사원,"펌웨어·부트로더 개발, 디바이스 드라이버 연동",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0039,2019-01-17,2023-01-17,Lumen Systems (fictional),STARTUP,US,Firmware Team,Firmware Engineer,Engineer,"펌웨어·부트로더 개발, 디바이스 드라이버 연동",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0040,2015-10-20,2019-10-20,Cisco,BIGTECH,US,Networking Software Group,Software Engineer (Networking),Engineer,"네트워크 스택·드라이버 개발, 성능 최적화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0040,2019-10-20,2023-10-20,Kakao,LARGE_TECH,KR,Networking Software Group,Software Engineer (Networking),선임,"네트워크 스택·드라이버 개발, 성능 최적화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0041,2015-01-27,2019-02-27,SK텔레콤,LARGE_TECH,KR,펌웨어팀,Firmware Engineer,사원,"펌웨어·부트로더 개발, 디바이스 드라이버 연동",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0041,2019-02-27,2023-04-27,Kakao,LARGE_TECH,KR,Firmware Team,Firmware Engineer,선임,"펌웨어·부트로더 개발, 디바이스 드라이버 연동",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0043,2012-03-08,2017-08-08,Kakao,LARGE_TECH,KR,Firmware Team,Firmware Engineer,사원,"펌웨어·부트로더 개발, 디바이스 드라이버 연동",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0043,2017-08-08,2023-01-08,SK hynix,LARGE_SEMI,KR,Firmware Team,Firmware Engineer,선임,"펌웨어·부트로더 개발, 디바이스 드라이버 연동",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0044,2015-03-26,2019-02-26,Nimbus Silicon (fictional fabless),STARTUP,US,System Hardware Team,Hardware Engineer,Engineer,"보드·시스템 브링업, 신호 무결성 검증",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0044,2019-02-26,2023-02-26,Micron,LARGE_SEMI,US,System Hardware Team,Hardware Engineer,Senior,"보드·시스템 브링업, 신호 무결성 검증",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0045,2019-12-12,2023-08-12,LX세미콘,MID_SEMI,KR,SoC 설계팀,ASIC Design Engineer,사원,"ASIC 블록 마이크로아키텍처 설계, 합성·타이밍 클로저 협업",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0046,2012-04-15,2018-01-15,에이스IP (가상 팹리스),STARTUP,KR,SoC 설계팀,ASIC Design Engineer,사원,"ASIC 블록 마이크로아키텍처 설계, 합성·타이밍 클로저 협업",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0046,2018-01-15,2023-10-15,Broadcom,LARGE_SEMI,US,ASIC Design Group,ASIC Design Engineer,Senior,"ASIC 블록 마이크로아키텍처 설계, 합성·타이밍 클로저 협업",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0047,2016-08-07,2020-03-07,에이스IP (가상 팹리스),STARTUP,KR,설계검증팀,Design Verification Engineer,사원,"UVM 기반 검증 환경 구축, 커버리지 클로저",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0047,2020-03-07,2023-11-07,삼성전자 System LSI,LARGE_SEMI,KR,설계검증팀,Design Verification Engineer,선임,"UVM 기반 검증 환경 구축, 커버리지 클로저",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0048,2018-06-24,2020-12-24,Accenture,CONSULTING,US,Strategy & Operations,Consultant,Consultant,고객사 전략·운영 개선 프로젝트 수행,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0048,2020-12-24,2023-07-24,Deloitte,CONSULTING,US,Assurance,Consultant,Consultant,고객사 회계감사 프로젝트 수행,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0049,2018-11-18,2023-02-18,Microsoft,BIGTECH,US,Platform Software Group,System Software Engineer,Engineer,"런타임·드라이버 API 개발, 메모리 관리 최적화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0050,2013-09-11,2018-06-11,브릿지소프트 (가상),STARTUP,KR,시스템 소프트웨어팀,System Software Engineer,사원,"런타임·드라이버 API 개발, 메모리 관리 최적화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0050,2018-06-11,2023-03-11,Google,BIGTECH,US,Platform Software Group,System Software Engineer,Senior,"런타임·드라이버 API 개발, 메모리 관리 최적화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0051,2014-01-17,2018-11-17,LG전자,LARGE_TECH,KR,네트워크 소프트웨어팀,Software Engineer (Networking),사원,"네트워크 스택·드라이버 개발, 성능 최적화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0051,2018-11-17,2023-09-17,Kakao,LARGE_TECH,KR,Networking Software Group,Software Engineer (Networking),선임,"네트워크 스택·드라이버 개발, 성능 최적화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0052,2017-11-03,2020-11-03,Samsung Electronics,LARGE_TECH,KR,Test Automation Group,Software QA Engineer,사원,"테스트 계획 수립, 자동화 회귀 테스트 운영",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0052,2020-11-03,2023-11-03,클라우드넷 (가상),STARTUP,KR,SW 품질팀,Software QA Engineer,사원,"테스트 계획 수립, 자동화 회귀 테스트 운영",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0053,2012-03-11,2017-09-11,에이스IP (가상 팹리스),STARTUP,KR,시스템 하드웨어팀,Hardware Engineer,사원,"보드·시스템 브링업, 신호 무결성 검증",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0053,2017-09-11,2023-03-11,SK hynix,LARGE_SEMI,KR,System Hardware Team,Hardware Engineer,선임,"보드·시스템 브링업, 신호 무결성 검증",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0054,2022-02-04,2023-11-04,LX세미콘,MID_SEMI,KR,SoC 설계팀,ASIC Design Engineer,사원,"ASIC 블록 마이크로아키텍처 설계, 합성·타이밍 클로저 협업",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0055,2015-10-24,2019-05-24,Samsung Electronics DS부문,LARGE_SEMI,KR,IP 개발팀,RTL Design Engineer,사원,SystemVerilog RTL 설계 및 린트·CDC 검토,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0055,2019-05-24,2023-01-24,세미로직 (가상 디자인하우스),SMB,KR,IP 개발팀,RTL Design Engineer,사원,SystemVerilog RTL 설계 및 린트·CDC 검토,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0056,2017-06-18,2020-06-18,Samsung Electronics,LARGE_TECH,KR,Field Application Engineering,Field Application Engineer,사원,"고객 기술 검증(PoC), 솔루션 제안",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0056,2020-06-18,2023-06-18,SK hynix,LARGE_SEMI,KR,Field Application Engineering,Field Application Engineer,대리,"고객 기술 검증(PoC), 솔루션 제안",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0057,2021-07-26,2023-02-26,임베디드원 (가상),SMB,KR,네트워크 소프트웨어팀,Software Engineer (Networking),사원,"네트워크 스택·드라이버 개발, 성능 최적화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0058,2013-05-06,2018-03-06,NVIDIA,LARGE_SEMI,US,ASIC Design Group,ASIC Design Engineer,Engineer,"ASIC 블록 마이크로아키텍처 설계, 합성·타이밍 클로저 협업",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0058,2018-03-06,2023-02-06,Qualcomm,LARGE_SEMI,US,ASIC Design Group,ASIC Design Engineer,Senior,"ASIC 블록 마이크로아키텍처 설계, 합성·타이밍 클로저 협업",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0059,2012-01-04,2017-12-04,Qualcomm,LARGE_SEMI,US,ASIC Design Group,ASIC Design Engineer,Engineer,"ASIC 블록 마이크로아키텍처 설계, 합성·타이밍 클로저 협업",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0059,2017-12-04,2023-11-04,Broadcom,LARGE_SEMI,US,ASIC Design Group,ASIC Design Engineer,Senior,"ASIC 블록 마이크로아키텍처 설계, 합성·타이밍 클로저 협업",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0060,2015-07-23,2019-11-23,Broadcom,LARGE_SEMI,US,Test Automation Group,Software QA Engineer,Engineer,"테스트 계획 수립, 자동화 회귀 테스트 운영",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0060,2019-11-23,2024-03-23,Lumen Systems (fictional),STARTUP,US,Test Automation Group,Software QA Engineer,Senior,"테스트 계획 수립, 자동화 회귀 테스트 운영",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0061,2022-01-10,2024-10-10,오픈스택웍스 (가상 SI),SMB,KR,인프라 운영팀,Site Reliability Engineer,사원,"서비스 신뢰성 지표 운영, 장애 대응 자동화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0062,2016-05-23,2020-07-23,세일즈브릿지 (가상),SMB,KR,기술영업팀,Field Application Engineer,사원,"고객 기술 검증(PoC), 솔루션 제안",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0062,2020-07-23,2024-09-23,Intel,LARGE_SEMI,US,Field Application Engineering,Field Application Engineer,Manager,"고객 기술 검증(PoC), 솔루션 제안",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0063,2021-04-15,2024-02-15,Lumen Systems (fictional),STARTUP,US,Test Automation Group,Software QA Engineer,Engineer,"테스트 계획 수립, 자동화 회귀 테스트 운영",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0064,2021-11-10,2024-09-10,Google,BIGTECH,US,SRE Team,Site Reliability Engineer,Engineer,"서비스 신뢰성 지표 운영, 장애 대응 자동화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0065,2011-07-23,2018-01-23,AMD,LARGE_SEMI,US,Design Verification Team,Design Verification Engineer,Engineer,"UVM 기반 검증 환경 구축, 커버리지 클로저",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0065,2018-01-23,2024-07-23,NVIDIA,LARGE_SEMI,US,Design Verification Team,Design Verification Engineer,Senior,"UVM 기반 검증 환경 구축, 커버리지 클로저",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0066,2018-05-17,2021-03-17,Nimbus Silicon (fictional fabless),STARTUP,US,System Hardware Team,Hardware Engineer,Engineer,"보드·시스템 브링업, 신호 무결성 검증",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0066,2021-03-17,2024-01-17,SK hynix,LARGE_SEMI,KR,System Hardware Team,Hardware Engineer,사원,"보드·시스템 브링업, 신호 무결성 검증",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0067,2013-10-26,2019-03-26,에이스IP (가상 팹리스),STARTUP,KR,시스템 하드웨어팀,Hardware Engineer,사원,"보드·시스템 브링업, 신호 무결성 검증",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0067,2019-03-26,2024-09-26,Samsung Electronics DS부문,LARGE_SEMI,KR,시스템 하드웨어팀,Hardware Engineer,선임,"보드·시스템 브링업, 신호 무결성 검증",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0068,2022-09-23,2024-11-23,세미로직 (가상 디자인하우스),SMB,KR,IP 개발팀,RTL Design Engineer,사원,SystemVerilog RTL 설계 및 린트·CDC 검토,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0069,2018-04-03,2021-04-03,Samsung Electronics,LARGE_TECH,KR,Product Marketing,Marketing Manager,사원,"제품 포지셔닝, 출시 커뮤니케이션",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0069,2021-04-03,2024-04-03,마켓핏 (가상 스타트업),STARTUP,KR,제품마케팅팀,Marketing Manager,대리,"제품 포지셔닝, 출시 커뮤니케이션",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0070,2021-11-11,2024-11-11,AMD,LARGE_SEMI,US,ASIC Design Group,ASIC Design Engineer,Engineer,"ASIC 블록 마이크로아키텍처 설계, 합성·타이밍 클로저 협업",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0071,2011-10-20,2018-02-20,SK hynix,LARGE_SEMI,KR,Design Verification Team,Design Verification Engineer,사원,"UVM 기반 검증 환경 구축, 커버리지 클로저",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0071,2018-02-20,2024-07-20,NVIDIA,LARGE_SEMI,US,Design Verification Team,Design Verification Engineer,Senior,"UVM 기반 검증 환경 구축, 커버리지 클로저",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0072,2017-05-14,2020-10-14,Kakao,LARGE_TECH,KR,Networking Software Group,Software Engineer (Networking),사원,"네트워크 스택·드라이버 개발, 성능 최적화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0072,2020-10-14,2024-03-14,NAVER,LARGE_TECH,KR,Networking Software Group,Software Engineer (Networking),사원,"네트워크 스택·드라이버 개발, 성능 최적화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0073,2023-05-28,2024-04-28,NVIDIA,LARGE_SEMI,US,ASIC Design Group,ASIC Design Engineer,Engineer,"ASIC 블록 마이크로아키텍처 설계, 합성·타이밍 클로저 협업",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0074,2018-05-04,2021-04-04,SK hynix,LARGE_SEMI,KR,Design Verification Team,Design Verification Engineer,사원,"UVM 기반 검증 환경 구축, 커버리지 클로저",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0074,2021-04-04,2024-04-04,세미로직 (가상 디자인하우스),SMB,KR,설계검증팀,Design Verification Engineer,사원,"UVM 기반 검증 환경 구축, 커버리지 클로저",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0075,2023-05-17,2024-11-17,NAVER,LARGE_TECH,KR,Platform Software Group,System Software Engineer,사원,"런타임·드라이버 API 개발, 메모리 관리 최적화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0076,2022-01-14,2024-11-14,NAVER,LARGE_TECH,KR,Networking Software Group,Software Engineer (Networking),사원,"네트워크 스택·드라이버 개발, 성능 최적화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0077,2013-12-12,2019-01-12,SK텔레콤,LARGE_TECH,KR,시스템 소프트웨어팀,System Software Engineer,사원,"런타임·드라이버 API 개발, 메모리 관리 최적화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0077,2019-01-12,2024-02-12,Amazon Web Services,BIGTECH,US,Platform Software Group,System Software Engineer,Senior,"런타임·드라이버 API 개발, 메모리 관리 최적화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0078,2018-04-02,2021-03-02,세일즈브릿지 (가상),SMB,KR,파트너영업팀,Channel Manager,사원,"파트너 프로그램 운영, 공동 영업",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0078,2021-03-02,2024-02-02,Dell Technologies,LARGE_TECH,US,Partner Sales,Channel Manager,Associate,"파트너 프로그램 운영, 공동 영업",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0079,2021-06-14,2024-11-14,삼정KPMG,CONSULTING,KR,Assurance,Consultant,Consultant,고객사 회계감사 프로젝트 수행,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0080,2020-12-09,2024-04-09,Nimbus Silicon (fictional fabless),STARTUP,US,Design Verification Team,Design Verification Engineer,Engineer,"UVM 기반 검증 환경 구축, 커버리지 클로저",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0081,2018-10-18,2021-07-18,NAVER,LARGE_TECH,KR,Test Automation Group,Software QA Engineer,사원,"테스트 계획 수립, 자동화 회귀 테스트 운영",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0081,2021-07-18,2024-05-18,임베디드원 (가상),SMB,KR,SW 품질팀,Software QA Engineer,사원,"테스트 계획 수립, 자동화 회귀 테스트 운영",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0082,2020-09-13,2024-06-13,오픈스택웍스 (가상 SI),SMB,KR,네트워크 소프트웨어팀,Software Engineer (Networking),사원,"네트워크 스택·드라이버 개발, 성능 최적화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0083,2015-04-08,2020-02-08,NAVER,LARGE_TECH,KR,Firmware Team,Firmware Engineer,사원,"펌웨어·부트로더 개발, 디바이스 드라이버 연동",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0083,2020-02-08,2024-12-08,임베디드원 (가상),SMB,KR,펌웨어팀,Firmware Engineer,선임,"펌웨어·부트로더 개발, 디바이스 드라이버 연동",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0084,2021-10-21,2024-08-21,임베디드원 (가상),SMB,KR,SW 품질팀,Software QA Engineer,사원,"테스트 계획 수립, 자동화 회귀 테스트 운영",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0085,2018-03-31,2021-06-30,세미로직 (가상 디자인하우스),SMB,KR,IP 개발팀,RTL Design Engineer,사원,SystemVerilog RTL 설계 및 린트·CDC 검토,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0085,2021-06-30,2024-10-31,NVIDIA,LARGE_SEMI,US,RTL Design Team,RTL Design Engineer,Engineer,SystemVerilog RTL 설계 및 린트·CDC 검토,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0086,2020-07-14,2024-06-14,SK hynix,LARGE_SEMI,KR,RTL Design Team,RTL Design Engineer,사원,SystemVerilog RTL 설계 및 린트·CDC 검토,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0087,2023-09-23,2024-02-23,Amazon Web Services,BIGTECH,US,Networking Software Group,Software Engineer (Networking),Engineer,"네트워크 스택·드라이버 개발, 성능 최적화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0088,2023-04-11,2024-06-11,클라우드넷 (가상),STARTUP,KR,SW 품질팀,Software QA Engineer,사원,"테스트 계획 수립, 자동화 회귀 테스트 운영",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0089,2015-02-16,2019-09-16,클라우드넷 (가상),STARTUP,KR,펌웨어팀,Firmware Engineer,사원,"펌웨어·부트로더 개발, 디바이스 드라이버 연동",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0089,2019-09-16,2024-04-16,Cisco,BIGTECH,US,Firmware Team,Firmware Engineer,Senior,"펌웨어·부트로더 개발, 디바이스 드라이버 연동",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0090,2021-01-20,2024-11-20,Intel,LARGE_SEMI,US,ASIC Design Group,ASIC Design Engineer,Engineer,"ASIC 블록 마이크로아키텍처 설계, 합성·타이밍 클로저 협업",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0091,2018-02-17,2021-02-17,Intel,LARGE_SEMI,US,Business Development,Business Development Manager,Associate,"신규 사업 기회 발굴, 제휴 협상",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0091,2021-02-17,2024-02-17,Marvell,LARGE_SEMI,US,Business Development,Business Development Manager,Associate,"신규 사업 기회 발굴, 제휴 협상",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0092,2023-04-19,2024-03-19,Microsoft,BIGTECH,US,Firmware Team,Firmware Engineer,Engineer,"펌웨어·부트로더 개발, 디바이스 드라이버 연동",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0093,2017-06-11,2020-12-11,오픈스택웍스 (가상 SI),SMB,KR,SW 품질팀,Software QA Engineer,사원,"테스트 계획 수립, 자동화 회귀 테스트 운영",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0093,2020-12-11,2024-06-11,SK텔레콤,LARGE_TECH,KR,SW 품질팀,Software QA Engineer,사원,"테스트 계획 수립, 자동화 회귀 테스트 운영",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0094,2016-06-30,2020-03-30,세미로직 (가상 디자인하우스),SMB,KR,설계검증팀,Design Verification Engineer,사원,"UVM 기반 검증 환경 구축, 커버리지 클로저",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0094,2020-03-30,2024-01-30,Corvid Semi (fictional),STARTUP,US,Design Verification Team,Design Verification Engineer,Senior,"UVM 기반 검증 환경 구축, 커버리지 클로저",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0095,2018-09-02,2021-09-02,Coupang,LARGE_TECH,KR,Talent Acquisition,Recruiter,사원,"엔지니어링 채용, 채용 채널 운영",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0095,2021-09-02,2024-09-02,Samsung Electronics,LARGE_TECH,KR,Talent Acquisition,Recruiter,대리,"엔지니어링 채용, 채용 채널 운영",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0096,2014-02-04,2019-05-04,Samsung Electronics DS부문,LARGE_SEMI,KR,IP 개발팀,RTL Design Engineer,사원,SystemVerilog RTL 설계 및 린트·CDC 검토,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0096,2019-05-04,2024-08-04,SK hynix,LARGE_SEMI,KR,RTL Design Team,RTL Design Engineer,선임,SystemVerilog RTL 설계 및 린트·CDC 검토,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0097,2018-01-23,2021-02-23,SK hynix,LARGE_SEMI,KR,RTL Design Team,RTL Design Engineer,사원,SystemVerilog RTL 설계 및 린트·CDC 검토,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0097,2021-02-23,2024-03-23,삼성전자 System LSI,LARGE_SEMI,KR,IP 개발팀,RTL Design Engineer,사원,SystemVerilog RTL 설계 및 린트·CDC 검토,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0098,2016-01-08,2020-03-08,SK hynix,LARGE_SEMI,KR,Design Verification Team,Design Verification Engineer,사원,"UVM 기반 검증 환경 구축, 커버리지 클로저",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0098,2020-03-08,2024-06-08,Micron,LARGE_SEMI,US,Design Verification Team,Design Verification Engineer,Senior,"UVM 기반 검증 환경 구축, 커버리지 클로저",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0099,2016-12-17,2021-05-17,클라우드넷 (가상),STARTUP,KR,네트워크 소프트웨어팀,Software Engineer (Networking),사원,"네트워크 스택·드라이버 개발, 성능 최적화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0099,2021-05-17,2025-10-17,SK텔레콤,LARGE_TECH,KR,네트워크 소프트웨어팀,Software Engineer (Networking),선임,"네트워크 스택·드라이버 개발, 성능 최적화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0100,2023-07-04,2025-10-04,SK hynix,LARGE_SEMI,KR,System Hardware Team,Hardware Engineer,사원,"보드·시스템 브링업, 신호 무결성 검증",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0101,2014-03-02,2019-08-02,Microsoft,BIGTECH,US,HR Business Partner,HR Specialist,Associate,"인사 운영, 제도 기획 지원",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0101,2019-08-02,2025-02-02,Accenture,CONSULTING,US,Assurance,Senior Consultant,Senior Consultant,고객사 회계감사 프로젝트 수행,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0102,2023-03-19,2025-10-19,클라우드넷 (가상),STARTUP,KR,데이터센터 인프라팀,Infrastructure Engineer,사원,데이터센터 서버·네트워크 구축 및 운영,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0103,2019-07-12,2022-07-12,삼일PwC,CONSULTING,KR,Deal Advisory,Consultant,Consultant,고객사 재무실사·M&A 자문 프로젝트 수행,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0103,2022-07-12,2025-07-12,Samsung Electronics,LARGE_TECH,KR,회계팀,Auditor,대리,"결산·세무 신고 지원, 내부통제",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0104,2013-05-01,2019-08-01,클라우드넷 (가상),STARTUP,KR,SW 품질팀,Software QA Engineer,사원,"테스트 계획 수립, 자동화 회귀 테스트 운영",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0104,2019-08-01,2025-12-01,오픈스택웍스 (가상 SI),SMB,KR,SW 품질팀,Software QA Engineer,선임,"테스트 계획 수립, 자동화 회귀 테스트 운영",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0105,2021-04-25,2025-07-25,Intel,LARGE_SEMI,US,Platform Software Group,System Software Engineer,Engineer,"런타임·드라이버 API 개발, 메모리 관리 최적화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0106,2023-12-27,2025-10-27,Georgia Institute of Technology,UNIVERSITY,US,Low-power Circuit Design Lab (fictional),Postdoctoral Researcher,,박사후 연구: 저전력 회로 설계 관련 과제 수행 및 논문 작성,박사 연구 분야 연계,SYNTHETIC_V2_REALISM
+NX0107,2018-05-20,2021-09-20,Dell Technologies,LARGE_TECH,US,Business Development,Business Development Manager,Associate,"신규 사업 기회 발굴, 제휴 협상",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0107,2021-09-20,2025-01-20,삼정KPMG,CONSULTING,KR,Assurance,Senior Consultant,Senior Consultant,고객사 회계감사 프로젝트 수행,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0108,2023-08-08,2025-06-08,LX세미콘,MID_SEMI,KR,SoC 설계팀,ASIC Design Engineer,사원,"ASIC 블록 마이크로아키텍처 설계, 합성·타이밍 클로저 협업",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0109,2013-07-20,2019-08-20,LG전자,LARGE_TECH,KR,인프라 운영팀,Site Reliability Engineer,사원,"서비스 신뢰성 지표 운영, 장애 대응 자동화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0109,2019-08-20,2025-09-20,클라우드넷 (가상),STARTUP,KR,인프라 운영팀,Site Reliability Engineer,선임,"서비스 신뢰성 지표 운영, 장애 대응 자동화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0110,2023-10-09,2025-01-09,삼일PwC,CONSULTING,KR,Assurance,Consultant,Consultant,고객사 회계감사 프로젝트 수행,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0111,2020-09-10,2023-03-10,SK hynix,LARGE_SEMI,KR,ASIC Design Group,ASIC Design Engineer,사원,"ASIC 블록 마이크로아키텍처 설계, 합성·타이밍 클로저 협업",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0111,2023-03-10,2025-10-10,Nimbus Silicon (fictional fabless),STARTUP,US,ASIC Design Group,ASIC Design Engineer,Engineer,"ASIC 블록 마이크로아키텍처 설계, 합성·타이밍 클로저 협업",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0112,2022-04-24,2025-09-24,Samsung Electronics,LARGE_TECH,KR,Firmware Team,Firmware Engineer,사원,"펌웨어·부트로더 개발, 디바이스 드라이버 연동",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0113,2024-02-27,2025-09-27,피플링크 (가상 서치펌),SMB,KR,채용팀,Recruiter,사원,"엔지니어링 채용, 채용 채널 운영",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0114,2017-06-13,2021-04-13,Marvell,LARGE_SEMI,US,Design Verification Team,Design Verification Engineer,Engineer,"UVM 기반 검증 환경 구축, 커버리지 클로저",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0114,2021-04-13,2025-03-13,Corvid Semi (fictional),STARTUP,US,Design Verification Team,Design Verification Engineer,Senior,"UVM 기반 검증 환경 구축, 커버리지 클로저",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0115,2016-06-15,2020-12-15,Cisco,BIGTECH,US,Networking Software Group,Software Engineer (Networking),Engineer,"네트워크 스택·드라이버 개발, 성능 최적화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0115,2020-12-15,2025-07-15,NAVER,LARGE_TECH,KR,Networking Software Group,Software Engineer (Networking),선임,"네트워크 스택·드라이버 개발, 성능 최적화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0116,2023-09-09,2025-06-09,SK텔레콤,LARGE_TECH,KR,데이터센터 인프라팀,Infrastructure Engineer,사원,데이터센터 서버·네트워크 구축 및 운영,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0117,2015-03-25,2020-06-25,Samsung Electronics DS부문,LARGE_SEMI,KR,SoC 설계팀,ASIC Design Engineer,사원,"ASIC 블록 마이크로아키텍처 설계, 합성·타이밍 클로저 협업",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0117,2020-06-25,2025-10-25,Micron,LARGE_SEMI,US,ASIC Design Group,ASIC Design Engineer,Senior,"ASIC 블록 마이크로아키텍처 설계, 합성·타이밍 클로저 협업",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0118,2020-02-10,2022-08-10,삼성전자 System LSI,LARGE_SEMI,KR,SoC 설계팀,ASIC Design Engineer,사원,"ASIC 블록 마이크로아키텍처 설계, 합성·타이밍 클로저 협업",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0118,2022-08-10,2025-02-10,Broadcom,LARGE_SEMI,US,ASIC Design Group,ASIC Design Engineer,Engineer,"ASIC 블록 마이크로아키텍처 설계, 합성·타이밍 클로저 협업",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0119,2020-07-11,2023-02-11,LG전자,LARGE_TECH,KR,채용팀,Recruiter,사원,"엔지니어링 채용, 채용 채널 운영",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0119,2023-02-11,2025-10-11,Coupang,LARGE_TECH,KR,Talent Acquisition,Recruiter,사원,"엔지니어링 채용, 채용 채널 운영",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0120,2015-12-30,2020-08-30,오픈스택웍스 (가상 SI),SMB,KR,데이터센터 인프라팀,Infrastructure Engineer,사원,데이터센터 서버·네트워크 구축 및 운영,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0120,2020-08-30,2025-05-30,브릿지소프트 (가상),STARTUP,KR,데이터센터 인프라팀,Infrastructure Engineer,선임,데이터센터 서버·네트워크 구축 및 운영,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0121,2012-08-01,2019-01-01,Kakao,LARGE_TECH,KR,Firmware Team,Firmware Engineer,사원,"펌웨어·부트로더 개발, 디바이스 드라이버 연동",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0121,2019-01-01,2025-06-01,Packetry Labs (fictional),STARTUP,US,Firmware Team,Firmware Engineer,Senior,"펌웨어·부트로더 개발, 디바이스 드라이버 연동",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0122,2015-11-26,2020-06-26,Intel,LARGE_SEMI,US,ASIC Design Group,ASIC Design Engineer,Engineer,"ASIC 블록 마이크로아키텍처 설계, 합성·타이밍 클로저 협업",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0122,2020-06-26,2025-02-26,Samsung Electronics DS부문,LARGE_SEMI,KR,SoC 설계팀,ASIC Design Engineer,선임,"ASIC 블록 마이크로아키텍처 설계, 합성·타이밍 클로저 협업",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0123,2016-10-04,2021-02-04,Deloitte,CONSULTING,US,Deal Advisory,Consultant,Consultant,고객사 재무실사·M&A 자문 프로젝트 수행,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0123,2021-02-04,2025-07-04,SK hynix,LARGE_SEMI,KR,Global Sourcing,Buyer,대리,"부품 구매, 공급사 관리",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0124,2022-09-16,2025-05-16,SK hynix,LARGE_SEMI,KR,Platform Software Group,System Software Engineer,사원,"런타임·드라이버 API 개발, 메모리 관리 최적화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0125,2023-03-05,2025-10-05,삼성전자 System LSI,LARGE_SEMI,KR,SoC 설계팀,ASIC Design Engineer,사원,"ASIC 블록 마이크로아키텍처 설계, 합성·타이밍 클로저 협업",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0126,2013-01-07,2019-06-07,삼성전자 System LSI,LARGE_SEMI,KR,시스템 하드웨어팀,Hardware Engineer,사원,"보드·시스템 브링업, 신호 무결성 검증",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0126,2019-06-07,2025-11-07,Samsung Electronics DS부문,LARGE_SEMI,KR,시스템 하드웨어팀,Hardware Engineer,선임,"보드·시스템 브링업, 신호 무결성 검증",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0127,2013-09-30,2019-09-30,Cisco,BIGTECH,US,Test Automation Group,Software QA Engineer,Engineer,"테스트 계획 수립, 자동화 회귀 테스트 운영",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0127,2019-09-30,2025-10-30,Amazon Web Services,BIGTECH,US,Test Automation Group,Software QA Engineer,Senior,"테스트 계획 수립, 자동화 회귀 테스트 운영",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0128,2014-04-03,2020-02-03,클라우드넷 (가상),STARTUP,KR,인프라 운영팀,Site Reliability Engineer,사원,"서비스 신뢰성 지표 운영, 장애 대응 자동화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0128,2020-02-03,2025-12-03,Samsung Electronics,LARGE_TECH,KR,SRE Team,Site Reliability Engineer,선임,"서비스 신뢰성 지표 운영, 장애 대응 자동화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0129,2016-01-23,2020-11-23,SK텔레콤,LARGE_TECH,KR,네트워크 소프트웨어팀,Software Engineer (Networking),사원,"네트워크 스택·드라이버 개발, 성능 최적화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0129,2020-11-23,2025-10-23,Cisco,BIGTECH,US,Networking Software Group,Software Engineer (Networking),Senior,"네트워크 스택·드라이버 개발, 성능 최적화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0130,2019-01-16,2022-01-16,NAVER Cloud,LARGE_TECH,KR,Inference Platform Team,ML Engineer,사원,"추론 서빙 최적화, 양자화·커널 튜닝",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0130,2022-01-16,2025-01-16,Samsung Research,LARGE_TECH,KR,Inference Platform Team,ML Engineer,사원,"추론 서빙 최적화, 양자화·커널 튜닝",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0131,2014-04-21,2019-09-21,Qualcomm,LARGE_SEMI,US,Inference Platform Team,ML Engineer,Engineer,"추론 서빙 최적화, 양자화·커널 튜닝",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0131,2019-09-21,2025-03-21,Google,BIGTECH,US,Inference Platform Team,ML Engineer,Senior,"추론 서빙 최적화, 양자화·커널 튜닝",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0132,2014-04-30,2019-09-30,NAVER,LARGE_TECH,KR,Customer Engineering,Field Deployment Engineer,사원,고객 환경 배포·통합 지원,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0132,2019-09-30,2025-03-30,오픈스택웍스 (가상 SI),SMB,KR,기술지원팀,Field Deployment Engineer,선임,고객 환경 배포·통합 지원,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0133,2016-09-18,2021-03-18,Packetry Labs (fictional),STARTUP,US,Test Automation Group,Software QA Engineer,Engineer,"테스트 계획 수립, 자동화 회귀 테스트 운영",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0133,2021-03-18,2025-10-18,임베디드원 (가상),SMB,KR,SW 품질팀,Software QA Engineer,선임,"테스트 계획 수립, 자동화 회귀 테스트 운영",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0134,2021-06-08,2025-07-08,Kakao,LARGE_TECH,KR,Firmware Team,Firmware Engineer,사원,"펌웨어·부트로더 개발, 디바이스 드라이버 연동",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0135,2023-09-07,2025-09-07,Deloitte,CONSULTING,US,Strategy & Operations,Consultant,Consultant,고객사 전략·운영 개선 프로젝트 수행,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0136,2014-03-03,2019-11-03,Google,BIGTECH,US,SRE Team,Site Reliability Engineer,Engineer,"서비스 신뢰성 지표 운영, 장애 대응 자동화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0136,2019-11-03,2025-08-03,Intel,LARGE_SEMI,US,SRE Team,Site Reliability Engineer,Senior,"서비스 신뢰성 지표 운영, 장애 대응 자동화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0137,2022-05-04,2025-03-04,LG전자,LARGE_TECH,KR,기술지원팀,Field Deployment Engineer,사원,고객 환경 배포·통합 지원,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0138,2014-10-27,2020-04-27,AMD,LARGE_SEMI,US,System Hardware Team,Hardware Engineer,Engineer,"보드·시스템 브링업, 신호 무결성 검증",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0138,2020-04-27,2025-10-27,삼성전자 System LSI,LARGE_SEMI,KR,시스템 하드웨어팀,Hardware Engineer,선임,"보드·시스템 브링업, 신호 무결성 검증",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0139,2019-01-17,2022-04-17,Amazon Web Services,BIGTECH,US,Test Automation Group,Software QA Engineer,Engineer,"테스트 계획 수립, 자동화 회귀 테스트 운영",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0139,2022-04-17,2025-08-17,Google,BIGTECH,US,Test Automation Group,Software QA Engineer,Engineer,"테스트 계획 수립, 자동화 회귀 테스트 운영",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0140,2019-11-29,2022-11-29,Intel,LARGE_SEMI,US,Demand Generation,Marketing Specialist,Associate,리드 생성 캠페인 운영,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0140,2022-11-29,2025-11-29,Cisco,BIGTECH,US,Demand Generation,Marketing Specialist,Associate,리드 생성 캠페인 운영,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0141,2017-10-04,2021-07-04,NVIDIA,LARGE_SEMI,US,ML Infrastructure,ML Infrastructure Engineer,Engineer,"분산 학습 인프라, 가속기 연동",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0141,2021-07-04,2025-04-04,Google,BIGTECH,US,ML Infrastructure,ML Infrastructure Engineer,Engineer,"분산 학습 인프라, 가속기 연동",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0142,2019-05-02,2022-04-02,세일즈브릿지 (가상),SMB,KR,기술영업팀,Field Application Engineer,사원,"고객 기술 검증(PoC), 솔루션 제안",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0142,2022-04-02,2025-04-02,Samsung Electronics,LARGE_TECH,KR,Field Application Engineering,Field Application Engineer,대리,"고객 기술 검증(PoC), 솔루션 제안",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0143,2017-11-21,2021-10-21,Corvid Semi (fictional),STARTUP,US,RTL Design Team,RTL Design Engineer,Engineer,SystemVerilog RTL 설계 및 린트·CDC 검토,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0143,2021-10-21,2025-10-21,SK hynix,LARGE_SEMI,KR,RTL Design Team,RTL Design Engineer,선임,SystemVerilog RTL 설계 및 린트·CDC 검토,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0144,2021-05-26,2025-08-26,SK텔레콤,LARGE_TECH,KR,펌웨어팀,Firmware Engineer,사원,"펌웨어·부트로더 개발, 디바이스 드라이버 연동",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0145,2012-11-28,2019-01-28,클라우드넷 (가상),STARTUP,KR,인프라 운영팀,Site Reliability Engineer,사원,"서비스 신뢰성 지표 운영, 장애 대응 자동화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0145,2019-01-28,2025-04-28,Packetry Labs (fictional),STARTUP,US,SRE Team,Site Reliability Engineer,Senior,"서비스 신뢰성 지표 운영, 장애 대응 자동화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0146,2017-01-26,2021-02-26,TensorForge (fictional),STARTUP,US,ML Platform,MLOps Engineer,Engineer,ML 파이프라인·모델 배포 자동화,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0146,2021-02-26,2025-03-26,Amazon Web Services,BIGTECH,US,ML Platform,MLOps Engineer,Senior,ML 파이프라인·모델 배포 자동화,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0147,2016-07-26,2020-10-26,Samsung Electronics DS부문,LARGE_SEMI,KR,시스템 하드웨어팀,Hardware Engineer,사원,"보드·시스템 브링업, 신호 무결성 검증",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0147,2020-10-26,2025-01-26,SK hynix,LARGE_SEMI,KR,System Hardware Team,Hardware Engineer,선임,"보드·시스템 브링업, 신호 무결성 검증",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0148,2023-03-27,2025-07-27,Kakao,LARGE_TECH,KR,Firmware Team,Firmware Engineer,사원,"펌웨어·부트로더 개발, 디바이스 드라이버 연동",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0149,2020-12-19,2025-06-19,NAVER Cloud,LARGE_TECH,KR,Inference Platform Team,ML Engineer,사원,"추론 서빙 최적화, 양자화·커널 튜닝",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0150,2018-11-05,2021-12-05,NAVER,LARGE_TECH,KR,Test Automation Group,Software QA Engineer,사원,"테스트 계획 수립, 자동화 회귀 테스트 운영",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0150,2021-12-05,2025-02-05,Amazon Web Services,BIGTECH,US,Test Automation Group,Software QA Engineer,Engineer,"테스트 계획 수립, 자동화 회귀 테스트 운영",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0151,2024-08-13,2025-02-13,Samsung Electronics DS부문,LARGE_SEMI,KR,IP 개발팀,RTL Design Engineer,사원,SystemVerilog RTL 설계 및 린트·CDC 검토,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0152,2016-02-02,2021-05-02,Intel,LARGE_SEMI,US,RTL Design Team,RTL Design Engineer,Engineer,SystemVerilog RTL 설계 및 린트·CDC 검토,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0152,2021-05-02,2026-08-02,Corvid Semi (fictional),STARTUP,US,RTL Design Team,RTL Design Engineer,Senior,SystemVerilog RTL 설계 및 린트·CDC 검토,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0153,2025-11-26,2026-02-26,Micron,LARGE_SEMI,US,System Hardware Team,Hardware Engineer,Engineer,"보드·시스템 브링업, 신호 무결성 검증",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0154,2017-08-19,2022-01-19,클라우드넷 (가상),STARTUP,KR,시스템 소프트웨어팀,System Software Engineer,사원,"런타임·드라이버 API 개발, 메모리 관리 최적화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0154,2022-01-19,2026-06-19,오픈스택웍스 (가상 SI),SMB,KR,시스템 소프트웨어팀,System Software Engineer,선임,"런타임·드라이버 API 개발, 메모리 관리 최적화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0155,2016-01-23,2021-02-23,칩웨이브 (가상 팹리스),STARTUP,KR,SoC 설계팀,ASIC Design Engineer,사원,"ASIC 블록 마이크로아키텍처 설계, 합성·타이밍 클로저 협업",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0155,2021-02-23,2026-03-23,Corvid Semi (fictional),STARTUP,US,ASIC Design Group,ASIC Design Engineer,Senior,"ASIC 블록 마이크로아키텍처 설계, 합성·타이밍 클로저 협업",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0156,2026-10-19,2026-11-19,SK hynix,LARGE_SEMI,KR,ASIC Design Group,ASIC Design Engineer,사원,"ASIC 블록 마이크로아키텍처 설계, 합성·타이밍 클로저 협업",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0157,2020-11-11,2023-09-11,NAVER,LARGE_TECH,KR,Firmware Team,Firmware Engineer,사원,"펌웨어·부트로더 개발, 디바이스 드라이버 연동",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0157,2023-09-11,2026-08-11,SK텔레콤,LARGE_TECH,KR,펌웨어팀,Firmware Engineer,사원,"펌웨어·부트로더 개발, 디바이스 드라이버 연동",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0158,2013-07-12,2019-12-12,SK hynix,LARGE_SEMI,KR,System Hardware Team,Hardware Engineer,사원,"보드·시스템 브링업, 신호 무결성 검증",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0158,2019-12-12,2026-05-12,Samsung Electronics DS부문,LARGE_SEMI,KR,시스템 하드웨어팀,Hardware Engineer,선임,"보드·시스템 브링업, 신호 무결성 검증",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0159,2018-09-27,2022-06-27,Samsung Research,LARGE_TECH,KR,Inference Platform Team,ML Engineer,사원,"추론 서빙 최적화, 양자화·커널 튜닝",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0159,2022-06-27,2026-04-27,딥노드 (가상 AI 스타트업),STARTUP,KR,AI 서빙팀,ML Engineer,선임,"추론 서빙 최적화, 양자화·커널 튜닝",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0160,2024-05-01,2026-03-01,세일즈브릿지 (가상),SMB,KR,파트너영업팀,Channel Manager,사원,"파트너 프로그램 운영, 공동 영업",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0161,2015-08-04,2020-11-04,LG전자,LARGE_TECH,KR,시스템 소프트웨어팀,System Software Engineer,사원,"런타임·드라이버 API 개발, 메모리 관리 최적화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0161,2020-11-04,2026-03-04,클라우드넷 (가상),STARTUP,KR,시스템 소프트웨어팀,System Software Engineer,선임,"런타임·드라이버 API 개발, 메모리 관리 최적화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0162,2018-11-26,2022-09-26,Qualcomm,LARGE_SEMI,US,ML Infrastructure,ML Infrastructure Engineer,Engineer,"분산 학습 인프라, 가속기 연동",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0162,2022-09-26,2026-07-26,Google,BIGTECH,US,ML Infrastructure,ML Infrastructure Engineer,Engineer,"분산 학습 인프라, 가속기 연동",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0163,2014-08-05,2020-06-05,Broadcom,LARGE_SEMI,US,Networking Software Group,Software Engineer (Networking),Engineer,"네트워크 스택·드라이버 개발, 성능 최적화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0163,2020-06-05,2026-05-05,SK hynix,LARGE_SEMI,KR,Networking Software Group,Software Engineer (Networking),선임,"네트워크 스택·드라이버 개발, 성능 최적화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0164,2020-10-12,2023-08-12,Google,BIGTECH,US,Networking Software Group,Software Engineer (Networking),Engineer,"네트워크 스택·드라이버 개발, 성능 최적화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0164,2023-08-12,2026-07-12,Packetry Labs (fictional),STARTUP,US,Networking Software Group,Software Engineer (Networking),Engineer,"네트워크 스택·드라이버 개발, 성능 최적화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0165,2013-12-12,2020-02-12,Lumen Systems (fictional),STARTUP,US,Customer Engineering,Field Deployment Engineer,Engineer,고객 환경 배포·통합 지원,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0165,2020-02-12,2026-04-12,Cisco,BIGTECH,US,Customer Engineering,Field Deployment Engineer,Senior,고객 환경 배포·통합 지원,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0166,2015-09-27,2021-01-27,Accenture,CONSULTING,US,Deal Advisory,Consultant,Consultant,고객사 재무실사·M&A 자문 프로젝트 수행,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0166,2021-01-27,2026-06-27,피플링크 (가상 서치펌),SMB,KR,채용팀,Recruiter,대리,"엔지니어링 채용, 채용 채널 운영",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0167,2025-08-18,2026-10-18,Samsung Electronics DS부문,LARGE_SEMI,KR,시스템 하드웨어팀,Hardware Engineer,사원,"보드·시스템 브링업, 신호 무결성 검증",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0168,2021-02-13,2023-11-13,University of Illinois Urbana-Champaign,UNIVERSITY,US,Operating Systems Lab (fictional),Postdoctoral Researcher,,박사후 연구: 운영체제·시스템 소프트웨어 관련 과제 수행 및 논문 작성,박사 연구 분야 연계,SYNTHETIC_V2_REALISM
+NX0168,2023-11-13,2026-08-13,브릿지소프트 (가상),STARTUP,KR,시스템 소프트웨어팀,System Software Engineer,사원,"런타임·드라이버 API 개발, 메모리 관리 최적화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0169,2020-01-21,2023-05-21,삼성전자 System LSI,LARGE_SEMI,KR,IP 개발팀,RTL Design Engineer,사원,SystemVerilog RTL 설계 및 린트·CDC 검토,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0169,2023-05-21,2026-09-21,Qualcomm,LARGE_SEMI,US,RTL Design Team,RTL Design Engineer,Engineer,SystemVerilog RTL 설계 및 린트·CDC 검토,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0170,2018-05-07,2022-05-07,Accenture,CONSULTING,US,Strategy & Operations,Consultant,Consultant,고객사 전략·운영 개선 프로젝트 수행,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0170,2022-05-07,2026-05-07,Coupang,LARGE_TECH,KR,HR Business Partner,HR Specialist,대리,"인사 운영, 제도 기획 지원",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0171,2024-08-25,2026-07-25,Samsung Research,LARGE_TECH,KR,ML Infrastructure,ML Infrastructure Engineer,사원,"분산 학습 인프라, 가속기 연동",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0172,2023-04-22,2026-10-22,Broadcom,LARGE_SEMI,US,Partner Sales,Channel Manager,Associate,"파트너 프로그램 운영, 공동 영업",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0173,2023-02-19,2026-01-19,Marvell,LARGE_SEMI,US,Field Application Engineering,Field Application Engineer,Associate,"고객 기술 검증(PoC), 솔루션 제안",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0174,2013-08-16,2020-03-16,Intel,LARGE_SEMI,US,Test Automation Group,Software QA Engineer,Engineer,"테스트 계획 수립, 자동화 회귀 테스트 운영",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0174,2020-03-16,2026-10-16,Google,BIGTECH,US,Test Automation Group,Software QA Engineer,Senior,"테스트 계획 수립, 자동화 회귀 테스트 운영",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0175,2022-11-09,2026-07-09,Cisco,BIGTECH,US,SRE Team,Site Reliability Engineer,Engineer,"서비스 신뢰성 지표 운영, 장애 대응 자동화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0176,2021-04-10,2023-12-10,Carnegie Mellon University,UNIVERSITY,US,SoC Design & Verification Lab (fictional),Postdoctoral Researcher,,박사후 연구: SoC 설계·검증 관련 과제 수행 및 논문 작성,박사 연구 분야 연계,SYNTHETIC_V2_REALISM
+NX0176,2023-12-10,2026-09-10,Marvell,LARGE_SEMI,US,ASIC Design Group,ASIC Design Engineer,Engineer,"ASIC 블록 마이크로아키텍처 설계, 합성·타이밍 클로저 협업",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0177,2022-08-21,2026-02-21,LG전자,LARGE_TECH,KR,기술지원팀,Field Deployment Engineer,사원,고객 환경 배포·통합 지원,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0178,2017-12-28,2021-12-28,Deloitte,CONSULTING,US,Deal Advisory,Consultant,Consultant,고객사 재무실사·M&A 자문 프로젝트 수행,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0178,2021-12-28,2026-01-28,한빛테크 (가상 중견기업),SMB,KR,구매팀,Buyer,대리,"부품 구매, 공급사 관리",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0179,2026-09-19,2026-10-19,Broadcom,LARGE_SEMI,US,Test Automation Group,Software QA Engineer,Engineer,"테스트 계획 수립, 자동화 회귀 테스트 운영",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0180,2025-03-02,2026-11-02,Intel,LARGE_SEMI,US,Enterprise Sales,Account Manager,Associate,"주요 고객사 영업, 계약 협상",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0181,2024-07-03,2026-08-03,한빛테크 (가상 중견기업),SMB,KR,구매팀,Buyer,사원,"부품 구매, 공급사 관리",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0182,2019-08-11,2023-01-11,Microsoft,BIGTECH,US,Inference Platform Team,ML Engineer,Engineer,"추론 서빙 최적화, 양자화·커널 튜닝",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0182,2023-01-11,2026-06-11,Amazon Web Services,BIGTECH,US,Inference Platform Team,ML Engineer,Engineer,"추론 서빙 최적화, 양자화·커널 튜닝",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0183,2016-01-14,2021-05-14,Samsung Electronics,LARGE_TECH,KR,Test Automation Group,Software QA Engineer,사원,"테스트 계획 수립, 자동화 회귀 테스트 운영",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0183,2021-05-14,2026-10-14,Cisco,BIGTECH,US,Test Automation Group,Software QA Engineer,Senior,"테스트 계획 수립, 자동화 회귀 테스트 운영",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0184,2013-11-17,2020-04-17,Marvell,LARGE_SEMI,US,RTL Design Team,RTL Design Engineer,Engineer,SystemVerilog RTL 설계 및 린트·CDC 검토,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0184,2020-04-17,2026-09-17,Nimbus Silicon (fictional fabless),STARTUP,US,RTL Design Team,RTL Design Engineer,Senior,SystemVerilog RTL 설계 및 린트·CDC 검토,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0185,2021-07-10,2024-01-10,세일즈브릿지 (가상),SMB,KR,영업팀,Account Manager,사원,"주요 고객사 영업, 계약 협상",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0185,2024-01-10,2026-07-10,Samsung Electronics,LARGE_TECH,KR,Enterprise Sales,Account Manager,사원,"주요 고객사 영업, 계약 협상",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0186,2024-08-18,2026-01-18,Google,BIGTECH,US,Test Automation Group,Software QA Engineer,Engineer,"테스트 계획 수립, 자동화 회귀 테스트 운영",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0187,2023-05-28,2026-08-28,Lumen Systems (fictional),STARTUP,US,Test Automation Group,Software QA Engineer,Engineer,"테스트 계획 수립, 자동화 회귀 테스트 운영",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0188,2024-09-07,2026-02-07,KAIST,UNIVERSITY,KR,소프트웨어 품질 연구실 (가상),Postdoctoral Researcher,,박사후 연구: 소프트웨어 공학·테스트 관련 과제 수행 및 논문 작성,박사 연구 분야 연계,SYNTHETIC_V2_REALISM
+NX0189,2019-10-24,2023-02-24,Corvid Semi (fictional),STARTUP,US,ASIC Design Group,ASIC Design Engineer,Engineer,"ASIC 블록 마이크로아키텍처 설계, 합성·타이밍 클로저 협업",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0189,2023-02-24,2026-07-24,Samsung Electronics DS부문,LARGE_SEMI,KR,SoC 설계팀,ASIC Design Engineer,사원,"ASIC 블록 마이크로아키텍처 설계, 합성·타이밍 클로저 협업",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0190,2023-04-02,2026-08-02,한빛테크 (가상 중견기업),SMB,KR,Strategy & Operations,Consultant,사원,"중장기 전략 수립, 시장 분석",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0191,2014-08-08,2020-07-08,Samsung Electronics DS부문,LARGE_SEMI,KR,시스템 하드웨어팀,Hardware Engineer,사원,"보드·시스템 브링업, 신호 무결성 검증",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0191,2020-07-08,2026-06-08,세미로직 (가상 디자인하우스),SMB,KR,시스템 하드웨어팀,Hardware Engineer,선임,"보드·시스템 브링업, 신호 무결성 검증",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0192,2020-02-22,2023-06-22,Microsoft,BIGTECH,US,Networking Software Group,Software Engineer (Networking),Engineer,"네트워크 스택·드라이버 개발, 성능 최적화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0192,2023-06-22,2026-11-22,Lumen Systems (fictional),STARTUP,US,Networking Software Group,Software Engineer (Networking),Engineer,"네트워크 스택·드라이버 개발, 성능 최적화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0193,2020-02-27,2023-02-27,오픈스택웍스 (가상 SI),SMB,KR,시스템 소프트웨어팀,System Software Engineer,사원,"런타임·드라이버 API 개발, 메모리 관리 최적화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0193,2023-02-27,2026-02-27,SK hynix,LARGE_SEMI,KR,Platform Software Group,System Software Engineer,사원,"런타임·드라이버 API 개발, 메모리 관리 최적화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0194,2018-11-15,2022-06-15,임베디드원 (가상),SMB,KR,데이터센터 인프라팀,Infrastructure Engineer,사원,데이터센터 서버·네트워크 구축 및 운영,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0194,2022-06-15,2026-01-15,Intel,LARGE_SEMI,US,Data Center Operations,Infrastructure Engineer,Senior,데이터센터 서버·네트워크 구축 및 운영,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0195,2014-12-29,2020-09-29,삼성전자 System LSI,LARGE_SEMI,KR,설계검증팀,Design Verification Engineer,사원,"UVM 기반 검증 환경 구축, 커버리지 클로저",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0195,2020-09-29,2026-07-29,Micron,LARGE_SEMI,US,Design Verification Team,Design Verification Engineer,Senior,"UVM 기반 검증 환경 구축, 커버리지 클로저",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0196,2016-02-28,2021-06-28,Intel,LARGE_SEMI,US,Product Marketing,Marketing Manager,Associate,"제품 포지셔닝, 출시 커뮤니케이션",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0196,2021-06-28,2026-10-28,마켓핏 (가상 스타트업),STARTUP,KR,제품마케팅팀,Marketing Manager,대리,"제품 포지셔닝, 출시 커뮤니케이션",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0197,2021-12-22,2026-03-22,Microsoft,BIGTECH,US,Networking Software Group,Software Engineer (Networking),Engineer,"네트워크 스택·드라이버 개발, 성능 최적화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0198,2017-06-30,2021-09-30,칩웨이브 (가상 팹리스),STARTUP,KR,SoC 설계팀,ASIC Design Engineer,사원,"ASIC 블록 마이크로아키텍처 설계, 합성·타이밍 클로저 협업",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0198,2021-09-30,2026-01-30,SK hynix,LARGE_SEMI,KR,ASIC Design Group,ASIC Design Engineer,선임,"ASIC 블록 마이크로아키텍처 설계, 합성·타이밍 클로저 협업",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0199,2016-06-02,2021-04-02,칩웨이브 (가상 팹리스),STARTUP,KR,IP 개발팀,RTL Design Engineer,사원,SystemVerilog RTL 설계 및 린트·CDC 검토,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0199,2021-04-02,2026-02-02,Samsung Electronics DS부문,LARGE_SEMI,KR,IP 개발팀,RTL Design Engineer,선임,SystemVerilog RTL 설계 및 린트·CDC 검토,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0200,2016-11-22,2021-11-22,NAVER,LARGE_TECH,KR,Firmware Team,Firmware Engineer,사원,"펌웨어·부트로더 개발, 디바이스 드라이버 연동",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0200,2021-11-22,2026-11-22,Amazon Web Services,BIGTECH,US,Firmware Team,Firmware Engineer,Senior,"펌웨어·부트로더 개발, 디바이스 드라이버 연동",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0201,2025-12-26,2026-08-26,Intel,LARGE_SEMI,US,Platform Software Group,System Software Engineer,Engineer,"런타임·드라이버 API 개발, 메모리 관리 최적화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0202,2022-02-04,2026-10-04,세일즈브릿지 (가상),SMB,KR,기술영업팀,Field Application Engineer,사원,"고객 기술 검증(PoC), 솔루션 제안",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0203,2022-04-04,2026-06-04,Lumen Systems (fictional),STARTUP,US,SRE Team,Site Reliability Engineer,Engineer,"서비스 신뢰성 지표 운영, 장애 대응 자동화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0204,2020-03-23,2023-02-23,Cornell University,UNIVERSITY,US,Software Engineering & Testing Lab (fictional),Postdoctoral Researcher,,박사후 연구: 소프트웨어 공학·테스트 관련 과제 수행 및 논문 작성,박사 연구 분야 연계,SYNTHETIC_V2_REALISM
+NX0204,2023-02-23,2026-01-23,Microsoft,BIGTECH,US,Data Center Operations,Infrastructure Engineer,Engineer,데이터센터 서버·네트워크 구축 및 운영,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0205,2017-12-20,2022-02-20,Corvid Semi (fictional),STARTUP,US,ASIC Design Group,ASIC Design Engineer,Engineer,"ASIC 블록 마이크로아키텍처 설계, 합성·타이밍 클로저 협업",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0205,2022-02-20,2026-04-20,에이스IP (가상 팹리스),STARTUP,KR,SoC 설계팀,ASIC Design Engineer,선임,"ASIC 블록 마이크로아키텍처 설계, 합성·타이밍 클로저 협업",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0206,2026-03-07,2026-07-07,SK hynix,LARGE_SEMI,KR,Data Center Operations,Infrastructure Engineer,사원,데이터센터 서버·네트워크 구축 및 운영,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0207,2020-01-06,2023-05-06,NAVER,LARGE_TECH,KR,Platform Software Group,System Software Engineer,사원,"런타임·드라이버 API 개발, 메모리 관리 최적화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0207,2023-05-06,2026-09-06,SK hynix,LARGE_SEMI,KR,Platform Software Group,System Software Engineer,사원,"런타임·드라이버 API 개발, 메모리 관리 최적화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0208,2025-03-18,2026-07-18,SK hynix,LARGE_SEMI,KR,전략기획팀,Consultant,사원,"중장기 전략 수립, 시장 분석",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0209,2023-02-05,2026-11-05,Kakao,LARGE_TECH,KR,SRE Team,Site Reliability Engineer,사원,"서비스 신뢰성 지표 운영, 장애 대응 자동화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0210,2021-06-30,2026-05-31,Marvell,LARGE_SEMI,US,RTL Design Team,RTL Design Engineer,Engineer,SystemVerilog RTL 설계 및 린트·CDC 검토,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0211,2017-07-12,2022-02-12,Marvell,LARGE_SEMI,US,System Hardware Team,Hardware Engineer,Engineer,"보드·시스템 브링업, 신호 무결성 검증",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0211,2022-02-12,2026-09-12,LX세미콘,MID_SEMI,KR,시스템 하드웨어팀,Hardware Engineer,선임,"보드·시스템 브링업, 신호 무결성 검증",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0212,2014-05-06,2020-06-06,Kakao,LARGE_TECH,KR,Test Automation Group,Software QA Engineer,사원,"테스트 계획 수립, 자동화 회귀 테스트 운영",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0212,2020-06-06,2026-08-06,오픈스택웍스 (가상 SI),SMB,KR,SW 품질팀,Software QA Engineer,선임,"테스트 계획 수립, 자동화 회귀 테스트 운영",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0213,2019-02-01,2022-12-01,Samsung Research,LARGE_TECH,KR,ML Platform,MLOps Engineer,사원,ML 파이프라인·모델 배포 자동화,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0213,2022-12-01,2026-10-01,NAVER Cloud,LARGE_TECH,KR,ML Platform,MLOps Engineer,선임,ML 파이프라인·모델 배포 자동화,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0214,2021-09-29,2024-03-29,Lumen Systems (fictional),STARTUP,US,Networking Software Group,Software Engineer (Networking),Engineer,"네트워크 스택·드라이버 개발, 성능 최적화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0214,2024-03-29,2026-09-29,Packetry Labs (fictional),STARTUP,US,Networking Software Group,Software Engineer (Networking),Engineer,"네트워크 스택·드라이버 개발, 성능 최적화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0215,2013-11-05,2020-03-05,Google,BIGTECH,US,SRE Team,Site Reliability Engineer,Engineer,"서비스 신뢰성 지표 운영, 장애 대응 자동화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0215,2020-03-05,2026-08-05,Packetry Labs (fictional),STARTUP,US,SRE Team,Site Reliability Engineer,Senior,"서비스 신뢰성 지표 운영, 장애 대응 자동화",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0216,2024-11-04,2026-06-04,Cisco,BIGTECH,US,Customer Engineering,Field Deployment Engineer,Engineer,고객 환경 배포·통합 지원,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0217,2026-04-02,2026-06-02,칩웨이브 (가상 팹리스),STARTUP,KR,시스템 하드웨어팀,Hardware Engineer,사원,"보드·시스템 브링업, 신호 무결성 검증",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0218,2022-04-01,2026-09-01,클라우드넷 (가상),STARTUP,KR,데이터센터 인프라팀,Infrastructure Engineer,사원,데이터센터 서버·네트워크 구축 및 운영,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0219,2016-02-01,2021-06-01,한빛테크 (가상 중견기업),SMB,KR,Strategy & Operations,Consultant,사원,"중장기 전략 수립, 시장 분석",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0219,2021-06-01,2026-11-01,Accenture,CONSULTING,US,Risk Advisory,Senior Consultant,Senior Consultant,고객사 내부통제·리스크 자문 프로젝트 수행,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0220,2022-07-08,2026-05-08,Samsung Research,LARGE_TECH,KR,ML Platform,MLOps Engineer,사원,ML 파이프라인·모델 배포 자동화,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0221,2022-07-15,2026-11-15,NAVER,LARGE_TECH,KR,Product Marketing,Marketing Manager,사원,"제품 포지셔닝, 출시 커뮤니케이션",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0222,2021-07-15,2024-01-15,Qualcomm,LARGE_SEMI,US,RTL Design Team,RTL Design Engineer,Engineer,SystemVerilog RTL 설계 및 린트·CDC 검토,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0222,2024-01-15,2026-07-15,Marvell,LARGE_SEMI,US,RTL Design Team,RTL Design Engineer,Engineer,SystemVerilog RTL 설계 및 린트·CDC 검토,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0223,2019-06-07,2022-10-07,Qualcomm,LARGE_SEMI,US,Inference Platform Team,ML Engineer,Engineer,"추론 서빙 최적화, 양자화·커널 튜닝",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0223,2022-10-07,2026-03-07,Google,BIGTECH,US,Inference Platform Team,ML Engineer,Engineer,"추론 서빙 최적화, 양자화·커널 튜닝",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0224,2013-04-06,2019-12-06,Samsung Research,LARGE_TECH,KR,ML Infrastructure,ML Infrastructure Engineer,사원,"분산 학습 인프라, 가속기 연동",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0224,2019-12-06,2026-08-06,NAVER Cloud,LARGE_TECH,KR,ML Infrastructure,ML Infrastructure Engineer,선임,"분산 학습 인프라, 가속기 연동",현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0225,2020-07-13,2023-04-13,마켓핏 (가상 스타트업),STARTUP,KR,마케팅팀,Marketing Specialist,사원,리드 생성 캠페인 운영,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM
+NX0225,2023-04-13,2026-02-13,Samsung Electronics,LARGE_TECH,KR,Demand Generation,Marketing Specialist,사원,리드 생성 캠페인 운영,현재 직무와 동일 계열,SYNTHETIC_V2_REALISM

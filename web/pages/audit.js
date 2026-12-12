@@ -1,4 +1,4 @@
-App.page({title: '감사 로그', unit: '건', source: 'audit_logs (append-only)', render: async (el) => {
+App.page({title: '감사 로그', crumb: ['데이터 및 시스템 관리', '감사 로그'], desc: '추가만 가능(수정·삭제 불가)한 변경·조회 기록', render: async (el) => {
   el.innerHTML = `<div class="panel"><form class="filters" id="f"><label>엔터티<input name="entity" placeholder="예: compensation_history"></label><button class="primary">조회</button></form><div id="res"></div></div>`;
   const f = document.getElementById('f');
   async function load() {

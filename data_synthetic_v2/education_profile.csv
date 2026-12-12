@@ -1,0 +1,430 @@
+employee_id,degree,start_date,end_date,school_name,school_country,department,major,specialization,lab_name,advisor_name,data_source
+NX0001,Bachelor,1996-04-03,2000-04-03,고려대학교,KR,경영학과,경영학,,,,SYNTHETIC_V2_REALISM
+NX0002,Bachelor,1998-05-03,2002-05-03,인하대학교,KR,경제학부,경제학,,,,SYNTHETIC_V2_REALISM
+NX0002,Master,2002-05-03,2004-05-03,인하대학교,KR,경영대학 경영학과,경영학,마케팅,,김재원 교수 (가상),SYNTHETIC_V2_REALISM
+NX0003,Bachelor,1997-12-03,2001-12-03,경희대학교,KR,경제학부,경제학,,,,SYNTHETIC_V2_REALISM
+NX0004,Bachelor,1999-04-29,2003-04-29,서울대학교,KR,컴퓨터공학부,컴퓨터과학,,,,SYNTHETIC_V2_REALISM
+NX0004,Master,2003-04-29,2005-04-29,서울대학교,KR,컴퓨터공학부,컴퓨터과학,소프트웨어 공학·테스트,소프트웨어 품질 연구실 (가상),정동건 교수 (가상),SYNTHETIC_V2_REALISM
+NX0004,PhD,2005-04-29,2009-04-29,Purdue University,US,Electrical and Computer Engineering,Electrical Engineering,Embedded Systems,Embedded Systems Lab (fictional),Prof. Daniel Lindqvist (fictional),SYNTHETIC_V2_REALISM
+NX0005,Bachelor,2012-11-20,2016-11-20,KAIST,KR,전기및전자공학부,컴퓨터공학,,,,SYNTHETIC_V2_REALISM
+NX0005,Master,2016-11-20,2018-11-20,POSTECH,KR,컴퓨터공학부,컴퓨터공학,소프트웨어 공학·테스트,소프트웨어 품질 연구실 (가상),김도윤 교수 (가상),SYNTHETIC_V2_REALISM
+NX0006,Bachelor,2011-06-26,2015-06-26,University of Minnesota,US,Electrical and Computer Engineering,Computer Engineering,,,,SYNTHETIC_V2_REALISM
+NX0006,Master,2015-06-26,2017-06-26,Georgia Institute of Technology,US,Computer Science,Computer Science,SoC Design & Verification,SoC Design & Verification Lab (fictional),Prof. Laura Lindqvist (fictional),SYNTHETIC_V2_REALISM
+NX0007,Bachelor,2010-02-19,2014-02-19,고려대학교,KR,컴퓨터공학부,컴퓨터공학,,,,SYNTHETIC_V2_REALISM
+NX0007,Master,2014-02-19,2016-02-19,고려대학교,KR,컴퓨터공학부,컴퓨터공학,임베디드 시스템,임베디드 시스템 연구실 (가상),임은지 교수 (가상),SYNTHETIC_V2_REALISM
+NX0007,PhD,2016-02-19,2020-02-19,성균관대학교,KR,컴퓨터공학부,컴퓨터공학,소프트웨어 공학·테스트,소프트웨어 품질 연구실 (가상),정수빈 교수 (가상),SYNTHETIC_V2_REALISM
+NX0008,Bachelor,2009-10-12,2013-10-12,서울대학교,KR,전기·정보공학부,전기전자공학,,,,SYNTHETIC_V2_REALISM
+NX0008,Master,2013-10-12,2015-10-12,서울대학교,KR,컴퓨터공학부,컴퓨터과학,분산 시스템,분산 컴퓨팅 연구실 (가상),권동건 교수 (가상),SYNTHETIC_V2_REALISM
+NX0009,Bachelor,2010-02-20,2014-02-20,GIST,KR,컴퓨터공학부,컴퓨터공학,,,,SYNTHETIC_V2_REALISM
+NX0009,Master,2014-02-20,2016-02-20,KAIST,KR,전기및전자공학부,컴퓨터공학,컴퓨터 네트워크,네트워크 시스템 연구실 (가상),황태현 교수 (가상),SYNTHETIC_V2_REALISM
+NX0010,Bachelor,2005-11-20,2009-11-20,GIST,KR,전자전기공학부,전기전자공학,,,,SYNTHETIC_V2_REALISM
+NX0010,Master,2009-11-20,2011-11-20,서울대학교,KR,컴퓨터공학부,컴퓨터과학,디지털 VLSI 설계,VLSI 시스템 연구실 (가상),조태현 교수 (가상),SYNTHETIC_V2_REALISM
+NX0010,PhD,2011-11-20,2015-11-20,연세대학교,KR,전자전기공학부,전기전자공학,고속 인터커넥트·SerDes,고속 인터페이스 연구실 (가상),서태현 교수 (가상),SYNTHETIC_V2_REALISM
+NX0011,Bachelor,2003-01-06,2007-01-06,홍익대학교,KR,컴퓨터공학부,컴퓨터공학,,,,SYNTHETIC_V2_REALISM
+NX0011,Master,2007-01-06,2009-01-06,홍익대학교,KR,컴퓨터공학과,컴퓨터과학,분산 시스템,분산 컴퓨팅 연구실 (가상),장민준 교수 (가상),SYNTHETIC_V2_REALISM
+NX0011,PhD,2009-01-06,2013-01-06,홍익대학교,KR,전자전기공학부,전기전자공학,스토리지 시스템,분산 컴퓨팅 연구실 (가상),장민준 교수 (가상),SYNTHETIC_V2_REALISM
+NX0012,Bachelor,2003-08-18,2007-08-18,연세대학교,KR,컴퓨터공학부,컴퓨터공학,,,,SYNTHETIC_V2_REALISM
+NX0012,Master,2007-08-18,2009-08-18,연세대학교,KR,전자전기공학부,전기전자공학,디지털 VLSI 설계,VLSI 시스템 연구실 (가상),윤상우 교수 (가상),SYNTHETIC_V2_REALISM
+NX0013,Bachelor,2005-06-01,2009-06-01,서강대학교,KR,전자전기공학부,전기전자공학,,,,SYNTHETIC_V2_REALISM
+NX0013,Master,2009-06-01,2011-06-01,서강대학교,KR,컴퓨터공학과,컴퓨터과학,운영체제·시스템 소프트웨어,시스템 소프트웨어 연구실 (가상),강서연 교수 (가상),SYNTHETIC_V2_REALISM
+NX0014,Bachelor,2010-08-05,2014-08-05,POSTECH,KR,컴퓨터공학부,컴퓨터공학,,,,SYNTHETIC_V2_REALISM
+NX0014,Master,2014-08-05,2016-08-05,POSTECH,KR,전자전기공학과,전기전자공학,분산 시스템,분산 컴퓨팅 연구실 (가상),조동건 교수 (가상),SYNTHETIC_V2_REALISM
+NX0014,PhD,2016-08-05,2020-08-05,POSTECH,KR,컴퓨터공학과,컴퓨터과학,임베디드 시스템,분산 컴퓨팅 연구실 (가상),조동건 교수 (가상),SYNTHETIC_V2_REALISM
+NX0015,Bachelor,2009-05-08,2013-05-08,New York University,US,Industrial and Systems Engineering,Industrial Engineering,,,,SYNTHETIC_V2_REALISM
+NX0016,Bachelor,2013-08-03,2017-08-03,University of Minnesota,US,Electrical and Computer Engineering,Electrical Engineering,,,,SYNTHETIC_V2_REALISM
+NX0017,Bachelor,2009-11-30,2013-11-30,UNIST,KR,컴퓨터공학과,컴퓨터과학,,,,SYNTHETIC_V2_REALISM
+NX0017,Master,2013-11-30,2015-11-30,고려대학교,KR,컴퓨터공학부,컴퓨터공학,컴퓨터 네트워크,네트워크 시스템 연구실 (가상),류은지 교수 (가상),SYNTHETIC_V2_REALISM
+NX0018,Bachelor,2003-05-28,2007-05-28,인하대학교,KR,컴퓨터공학과,컴퓨터과학,,,,SYNTHETIC_V2_REALISM
+NX0018,Master,2007-05-28,2009-05-28,인하대학교,KR,컴퓨터공학과,컴퓨터과학,스토리지 시스템,스토리지 시스템 연구실 (가상),이지훈 교수 (가상),SYNTHETIC_V2_REALISM
+NX0019,Bachelor,2009-09-25,2013-09-25,광운대학교,KR,컴퓨터공학부,컴퓨터공학,,,,SYNTHETIC_V2_REALISM
+NX0019,Master,2013-09-25,2015-09-25,DGIST,KR,컴퓨터공학과,컴퓨터과학,저전력 회로 설계,저전력 집적회로 연구실 (가상),박정민 교수 (가상),SYNTHETIC_V2_REALISM
+NX0020,Bachelor,2003-04-19,2007-04-19,POSTECH,KR,컴퓨터공학과,컴퓨터과학,,,,SYNTHETIC_V2_REALISM
+NX0020,Master,2007-04-19,2009-04-19,POSTECH,KR,컴퓨터공학과,컴퓨터과학,스토리지 시스템,스토리지 시스템 연구실 (가상),윤하은 교수 (가상),SYNTHETIC_V2_REALISM
+NX0021,Bachelor,2011-07-30,2015-07-30,한양대학교,KR,컴퓨터공학부,컴퓨터공학,,,,SYNTHETIC_V2_REALISM
+NX0022,Bachelor,2008-11-06,2012-11-06,국민대학교,KR,컴퓨터공학과,컴퓨터과학,,,,SYNTHETIC_V2_REALISM
+NX0023,Bachelor,2011-04-19,2015-04-19,서울대학교,KR,경제학부,경제학,,,,SYNTHETIC_V2_REALISM
+NX0024,Bachelor,2006-05-23,2010-05-23,한양대학교,KR,컴퓨터공학부,컴퓨터공학,,,,SYNTHETIC_V2_REALISM
+NX0024,Master,2010-05-23,2012-05-23,한양대학교,KR,전자전기공학부,전기전자공학,컴퓨터 구조,컴퓨터 구조 연구실 (가상),한지현 교수 (가상),SYNTHETIC_V2_REALISM
+NX0024,PhD,2012-05-23,2016-05-23,KAIST,KR,전기및전자공학부,컴퓨터공학,디지털 VLSI 설계,VLSI 시스템 연구실 (가상),윤지훈 교수 (가상),SYNTHETIC_V2_REALISM
+NX0025,Bachelor,2016-07-03,2020-07-03,고려대학교,KR,컴퓨터공학부,컴퓨터공학,,,,SYNTHETIC_V2_REALISM
+NX0025,Master,2020-07-03,2022-07-03,고려대학교,KR,컴퓨터공학과,컴퓨터과학,임베디드 시스템,임베디드 시스템 연구실 (가상),강동건 교수 (가상),SYNTHETIC_V2_REALISM
+NX0026,Bachelor,2008-06-16,2012-06-16,Stanford University,US,Electrical and Computer Engineering,Computer Engineering,,,,SYNTHETIC_V2_REALISM
+NX0026,Master,2012-06-16,2014-06-16,University of Texas at Austin,US,Electrical and Computer Engineering,Computer Engineering,Embedded Systems,Embedded Systems Lab (fictional),Prof. Daniel Brandt (fictional),SYNTHETIC_V2_REALISM
+NX0027,Bachelor,2006-04-02,2010-04-02,국민대학교,KR,전자전기공학부,전기전자공학,,,,SYNTHETIC_V2_REALISM
+NX0027,Master,2010-04-02,2012-04-02,국민대학교,KR,컴퓨터공학부,컴퓨터공학,소프트웨어 공학·테스트,소프트웨어 품질 연구실 (가상),최하은 교수 (가상),SYNTHETIC_V2_REALISM
+NX0028,Bachelor,2009-01-31,2013-01-31,부산대학교,KR,컴퓨터공학부,컴퓨터공학,,,,SYNTHETIC_V2_REALISM
+NX0029,Bachelor,2012-09-09,2016-09-09,University of Texas at Austin,US,Electrical and Computer Engineering,Electrical Engineering,,,,SYNTHETIC_V2_REALISM
+NX0029,Master,2016-09-09,2018-09-09,University of Wisconsin-Madison,US,Electrical and Computer Engineering,Computer Engineering,Computer Architecture,Computer Architecture Lab (fictional),Prof. Sarah Okafor (fictional),SYNTHETIC_V2_REALISM
+NX0029,PhD,2018-09-09,2022-09-09,"University of California, San Diego",US,Electrical and Computer Engineering,Electrical Engineering,High-speed Interconnect,High-speed Interconnect Lab (fictional),Prof. Daniel Mercer (fictional),SYNTHETIC_V2_REALISM
+NX0030,Bachelor,2012-05-26,2016-05-26,Indian Institute of Technology Madras,IN,Economics,Economics,,,,SYNTHETIC_V2_REALISM
+NX0031,Bachelor,2007-08-17,2011-08-17,건국대학교,KR,컴퓨터공학과,컴퓨터과학,,,,SYNTHETIC_V2_REALISM
+NX0031,Master,2011-08-17,2013-08-17,건국대학교,KR,전자전기공학부,전기전자공학,운영체제·시스템 소프트웨어,시스템 소프트웨어 연구실 (가상),한태현 교수 (가상),SYNTHETIC_V2_REALISM
+NX0031,PhD,2013-08-17,2017-08-17,고려대학교,KR,컴퓨터공학부,컴퓨터공학,소프트웨어 공학·테스트,소프트웨어 품질 연구실 (가상),최지훈 교수 (가상),SYNTHETIC_V2_REALISM
+NX0032,Bachelor,2018-09-26,2022-09-26,성균관대학교,KR,컴퓨터공학부,컴퓨터공학,,,,SYNTHETIC_V2_REALISM
+NX0033,Bachelor,2006-11-09,2010-11-09,광운대학교,KR,컴퓨터공학부,컴퓨터공학,,,,SYNTHETIC_V2_REALISM
+NX0033,Master,2010-11-09,2012-11-09,한양대학교,KR,컴퓨터공학부,컴퓨터공학,소프트웨어 공학·테스트,소프트웨어 품질 연구실 (가상),한태현 교수 (가상),SYNTHETIC_V2_REALISM
+NX0033,PhD,2012-11-09,2016-11-09,한양대학교,KR,컴퓨터공학부,컴퓨터공학,컴퓨터 네트워크,소프트웨어 품질 연구실 (가상),한태현 교수 (가상),SYNTHETIC_V2_REALISM
+NX0034,Bachelor,2016-06-30,2020-06-30,서울대학교,KR,전기·정보공학부,전기전자공학,,,,SYNTHETIC_V2_REALISM
+NX0034,Master,2020-06-30,2022-06-30,서울대학교,KR,컴퓨터공학부,컴퓨터과학,임베디드 시스템,임베디드 시스템 연구실 (가상),조동건 교수 (가상),SYNTHETIC_V2_REALISM
+NX0035,Bachelor,2006-09-05,2010-09-05,POSTECH,KR,컴퓨터공학과,컴퓨터과학,,,,SYNTHETIC_V2_REALISM
+NX0035,Master,2010-09-05,2012-09-05,POSTECH,KR,전자전기공학과,전기전자공학,고속 인터커넥트·SerDes,고속 인터페이스 연구실 (가상),최태현 교수 (가상),SYNTHETIC_V2_REALISM
+NX0035,PhD,2012-09-05,2016-09-05,POSTECH,KR,전자전기공학과,전기전자공학,디지털 VLSI 설계,고속 인터페이스 연구실 (가상),최태현 교수 (가상),SYNTHETIC_V2_REALISM
+NX0036,Bachelor,2011-02-12,2015-02-12,고려대학교,KR,경영대학 경영학과,경영학,,,,SYNTHETIC_V2_REALISM
+NX0036,Master,2015-02-12,2017-02-12,고려대학교,KR,경영대학 경영학과,경영학,기술 경영,,신하은 교수 (가상),SYNTHETIC_V2_REALISM
+NX0037,Bachelor,2013-09-11,2017-09-11,UNIST,KR,전자전기공학부,전기전자공학,,,,SYNTHETIC_V2_REALISM
+NX0038,Bachelor,2004-12-23,2008-12-23,UNIST,KR,전자전기공학부,전기전자공학,,,,SYNTHETIC_V2_REALISM
+NX0038,Master,2008-12-23,2010-12-23,UNIST,KR,컴퓨터공학과,컴퓨터과학,컴퓨터 구조,컴퓨터 구조 연구실 (가상),권지훈 교수 (가상),SYNTHETIC_V2_REALISM
+NX0038,PhD,2010-12-23,2014-12-23,POSTECH,KR,전자전기공학과,전기전자공학,디지털 VLSI 설계,VLSI 시스템 연구실 (가상),윤하은 교수 (가상),SYNTHETIC_V2_REALISM
+NX0039,Bachelor,2011-02-17,2015-02-17,건국대학교,KR,컴퓨터공학과,컴퓨터과학,,,,SYNTHETIC_V2_REALISM
+NX0040,Bachelor,2011-06-20,2015-06-20,중앙대학교,KR,컴퓨터공학부,컴퓨터공학,,,,SYNTHETIC_V2_REALISM
+NX0041,Bachelor,2004-11-27,2008-11-27,성균관대학교,KR,컴퓨터공학부,컴퓨터공학,,,,SYNTHETIC_V2_REALISM
+NX0041,Master,2008-11-27,2010-11-27,POSTECH,KR,컴퓨터공학과,컴퓨터과학,컴퓨터 네트워크,네트워크 시스템 연구실 (가상),박은지 교수 (가상),SYNTHETIC_V2_REALISM
+NX0041,PhD,2010-11-27,2014-11-27,POSTECH,KR,컴퓨터공학과,컴퓨터과학,컴퓨터 네트워크,네트워크 시스템 연구실 (가상),박은지 교수 (가상),SYNTHETIC_V2_REALISM
+NX0042,Bachelor,2019-11-15,2023-11-15,DGIST,KR,전자전기공학부,전기전자공학,,,,SYNTHETIC_V2_REALISM
+NX0043,Bachelor,2008-03-08,2012-03-08,고려대학교,KR,컴퓨터공학과,컴퓨터과학,,,,SYNTHETIC_V2_REALISM
+NX0044,Bachelor,2008-10-26,2012-10-26,Carnegie Mellon University,US,Computer Science,Computer Science,,,,SYNTHETIC_V2_REALISM
+NX0044,Master,2012-10-26,2014-10-26,Georgia Institute of Technology,US,Electrical and Computer Engineering,Electrical Engineering,High-speed Interconnect,High-speed Interconnect Lab (fictional),Prof. Sarah Mercer (fictional),SYNTHETIC_V2_REALISM
+NX0045,Bachelor,2013-08-12,2017-08-12,UNIST,KR,전자전기공학부,전기전자공학,,,,SYNTHETIC_V2_REALISM
+NX0045,Master,2017-08-12,2019-08-12,UNIST,KR,컴퓨터공학부,컴퓨터공학,저전력 회로 설계,저전력 집적회로 연구실 (가상),임재원 교수 (가상),SYNTHETIC_V2_REALISM
+NX0046,Bachelor,2005-11-15,2009-11-15,GIST,KR,전자전기공학부,전기전자공학,,,,SYNTHETIC_V2_REALISM
+NX0046,Master,2009-11-15,2011-11-15,고려대학교,KR,컴퓨터공학부,컴퓨터공학,고속 인터커넥트·SerDes,고속 인터페이스 연구실 (가상),류민준 교수 (가상),SYNTHETIC_V2_REALISM
+NX0047,Bachelor,2010-03-07,2014-03-07,서강대학교,KR,컴퓨터공학과,컴퓨터과학,,,,SYNTHETIC_V2_REALISM
+NX0047,Master,2014-03-07,2016-03-07,서울대학교,KR,컴퓨터공학부,컴퓨터과학,SoC 설계·검증,SoC 설계 연구실 (가상),송민준 교수 (가상),SYNTHETIC_V2_REALISM
+NX0048,Bachelor,2014-05-24,2018-05-24,"University of California, Los Angeles",US,School of Business,Business,,,,SYNTHETIC_V2_REALISM
+NX0049,Bachelor,2008-09-18,2012-09-18,부산대학교,KR,전자전기공학부,전기전자공학,,,,SYNTHETIC_V2_REALISM
+NX0049,Master,2012-09-18,2014-09-18,부산대학교,KR,컴퓨터공학과,컴퓨터과학,스토리지 시스템,스토리지 시스템 연구실 (가상),조은지 교수 (가상),SYNTHETIC_V2_REALISM
+NX0049,PhD,2014-09-18,2018-09-18,부산대학교,KR,컴퓨터공학부,컴퓨터공학,운영체제·시스템 소프트웨어,스토리지 시스템 연구실 (가상),조은지 교수 (가상),SYNTHETIC_V2_REALISM
+NX0050,Bachelor,2007-07-11,2011-07-11,DGIST,KR,컴퓨터공학과,컴퓨터과학,,,,SYNTHETIC_V2_REALISM
+NX0050,Master,2011-07-11,2013-07-11,DGIST,KR,컴퓨터공학과,컴퓨터과학,임베디드 시스템,임베디드 시스템 연구실 (가상),정상우 교수 (가상),SYNTHETIC_V2_REALISM
+NX0051,Bachelor,2003-08-17,2007-08-17,DGIST,KR,컴퓨터공학과,컴퓨터과학,,,,SYNTHETIC_V2_REALISM
+NX0051,Master,2007-08-17,2009-08-17,KAIST,KR,전기및전자공학부,컴퓨터공학,스토리지 시스템,스토리지 시스템 연구실 (가상),박서연 교수 (가상),SYNTHETIC_V2_REALISM
+NX0051,PhD,2009-08-17,2013-08-17,KAIST,KR,전기및전자공학부,컴퓨터공학,소프트웨어 공학·테스트,스토리지 시스템 연구실 (가상),박서연 교수 (가상),SYNTHETIC_V2_REALISM
+NX0052,Bachelor,2013-11-03,2017-11-03,홍익대학교,KR,컴퓨터공학부,컴퓨터공학,,,,SYNTHETIC_V2_REALISM
+NX0053,Bachelor,2005-10-11,2009-10-11,POSTECH,KR,전자전기공학과,전기전자공학,,,,SYNTHETIC_V2_REALISM
+NX0053,Master,2009-10-11,2011-10-11,POSTECH,KR,컴퓨터공학부,컴퓨터공학,컴퓨터 구조,컴퓨터 구조 연구실 (가상),윤성호 교수 (가상),SYNTHETIC_V2_REALISM
+NX0054,Bachelor,2017-09-04,2021-09-04,성균관대학교,KR,컴퓨터공학부,컴퓨터공학,,,,SYNTHETIC_V2_REALISM
+NX0055,Bachelor,2009-07-24,2013-07-24,전남대학교,KR,컴퓨터공학과,컴퓨터과학,,,,SYNTHETIC_V2_REALISM
+NX0055,Master,2013-07-24,2015-07-24,한양대학교,KR,컴퓨터공학과,컴퓨터과학,저전력 회로 설계,저전력 집적회로 연구실 (가상),권은지 교수 (가상),SYNTHETIC_V2_REALISM
+NX0056,Bachelor,2011-04-18,2015-04-18,고려대학교,KR,경영대학 경영학과,경영학,,,,SYNTHETIC_V2_REALISM
+NX0056,Master,2015-04-18,2017-04-18,고려대학교,KR,경제학부,경제학,마케팅,,정지훈 교수 (가상),SYNTHETIC_V2_REALISM
+NX0057,Bachelor,2015-07-26,2019-07-26,국민대학교,KR,컴퓨터공학과,컴퓨터과학,,,,SYNTHETIC_V2_REALISM
+NX0057,Master,2019-07-26,2021-07-26,국민대학교,KR,컴퓨터공학부,컴퓨터공학,소프트웨어 공학·테스트,소프트웨어 품질 연구실 (가상),한성호 교수 (가상),SYNTHETIC_V2_REALISM
+NX0058,Bachelor,2007-05-06,2011-05-06,Massachusetts Institute of Technology,US,Electrical and Computer Engineering,Computer Engineering,,,,SYNTHETIC_V2_REALISM
+NX0058,Master,2011-05-06,2013-05-06,University of Wisconsin-Madison,US,Electrical and Computer Engineering,Computer Engineering,SoC Design & Verification,SoC Design & Verification Lab (fictional),Prof. Elena Brandt (fictional),SYNTHETIC_V2_REALISM
+NX0059,Bachelor,2005-12-04,2009-12-04,San Jose State University,US,Electrical and Computer Engineering,Electrical Engineering,,,,SYNTHETIC_V2_REALISM
+NX0059,Master,2009-12-04,2011-12-04,Texas A&M University,US,Electrical and Computer Engineering,Electrical Engineering,High-speed Interconnect,High-speed Interconnect Lab (fictional),Prof. Markus Novak (fictional),SYNTHETIC_V2_REALISM
+NX0060,Bachelor,2009-05-23,2013-05-23,Carnegie Mellon University,US,Electrical and Computer Engineering,Computer Engineering,,,,SYNTHETIC_V2_REALISM
+NX0060,Master,2013-05-23,2015-05-23,"University of California, San Diego",US,Electrical and Computer Engineering,Electrical Engineering,Computer Networks,Computer Networks Lab (fictional),Prof. Wei Patel (fictional),SYNTHETIC_V2_REALISM
+NX0061,Bachelor,2015-11-10,2019-11-10,KAIST,KR,전기및전자공학부,전기전자공학,,,,SYNTHETIC_V2_REALISM
+NX0061,Master,2019-11-10,2021-11-10,KAIST,KR,전산학부,컴퓨터과학,임베디드 시스템,임베디드 시스템 연구실 (가상),신은지 교수 (가상),SYNTHETIC_V2_REALISM
+NX0062,Bachelor,2011-12-23,2015-12-23,한양대학교,KR,경영대학 경영학과,경영학,,,,SYNTHETIC_V2_REALISM
+NX0063,Bachelor,2015-03-15,2019-03-15,Stanford University,US,Computer Science,Computer Science,,,,SYNTHETIC_V2_REALISM
+NX0063,Master,2019-03-15,2021-03-15,"University of California, Berkeley",US,Electrical and Computer Engineering,Computer Engineering,Embedded Systems,Embedded Systems Lab (fictional),Prof. Elena Sorensen (fictional),SYNTHETIC_V2_REALISM
+NX0064,Bachelor,2015-11-10,2019-11-10,University of Illinois Urbana-Champaign,US,Computer Science,Computer Science,,,,SYNTHETIC_V2_REALISM
+NX0064,Master,2019-11-10,2021-11-10,Purdue University,US,Electrical and Computer Engineering,Electrical Engineering,Computer Networks,Computer Networks Lab (fictional),Prof. Wei Chen (fictional),SYNTHETIC_V2_REALISM
+NX0065,Bachelor,2005-05-23,2009-05-23,Karlsruher Institut für Technologie,DE,Electrical and Computer Engineering,Computer Engineering,,,,SYNTHETIC_V2_REALISM
+NX0065,Master,2009-05-23,2011-05-23,TU Dresden,DE,Electrical and Computer Engineering,Electrical Engineering,High-speed Interconnect,High-speed Interconnect Lab (fictional),Prof. Anna Hollis (fictional),SYNTHETIC_V2_REALISM
+NX0066,Bachelor,2008-02-17,2012-02-17,POSTECH,KR,전자전기공학과,전기전자공학,,,,SYNTHETIC_V2_REALISM
+NX0066,Master,2012-02-17,2014-02-17,POSTECH,KR,컴퓨터공학부,컴퓨터공학,저전력 회로 설계,저전력 집적회로 연구실 (가상),정재원 교수 (가상),SYNTHETIC_V2_REALISM
+NX0066,PhD,2014-02-17,2018-02-17,DGIST,KR,전자전기공학부,전기전자공학,저전력 회로 설계,저전력 집적회로 연구실 (가상),장재원 교수 (가상),SYNTHETIC_V2_REALISM
+NX0067,Bachelor,2007-08-26,2011-08-26,성균관대학교,KR,전자전기공학부,전기전자공학,,,,SYNTHETIC_V2_REALISM
+NX0067,Master,2011-08-26,2013-08-26,POSTECH,KR,컴퓨터공학과,컴퓨터과학,저전력 회로 설계,저전력 집적회로 연구실 (가상),김성호 교수 (가상),SYNTHETIC_V2_REALISM
+NX0068,Bachelor,2016-05-23,2020-05-23,광운대학교,KR,전자전기공학부,전기전자공학,,,,SYNTHETIC_V2_REALISM
+NX0068,Master,2020-05-23,2022-05-23,광운대학교,KR,컴퓨터공학부,컴퓨터공학,컴퓨터 구조,컴퓨터 구조 연구실 (가상),최성호 교수 (가상),SYNTHETIC_V2_REALISM
+NX0069,Bachelor,2014-01-03,2018-01-03,서강대학교,KR,경제학부,경제학,,,,SYNTHETIC_V2_REALISM
+NX0070,Bachelor,2015-08-11,2019-08-11,San Jose State University,US,Electrical and Computer Engineering,Computer Engineering,,,,SYNTHETIC_V2_REALISM
+NX0070,Master,2019-08-11,2021-08-11,Georgia Institute of Technology,US,Electrical and Computer Engineering,Computer Engineering,VLSI Design,VLSI Design Lab (fictional),Prof. Daniel Ramirez (fictional),SYNTHETIC_V2_REALISM
+NX0071,Bachelor,2007-08-20,2011-08-20,서강대학교,KR,전자전기공학부,전기전자공학,,,,SYNTHETIC_V2_REALISM
+NX0072,Bachelor,2010-12-14,2014-12-14,경희대학교,KR,컴퓨터공학부,컴퓨터공학,,,,SYNTHETIC_V2_REALISM
+NX0072,Master,2014-12-14,2016-12-14,KAIST,KR,전산학부,컴퓨터과학,스토리지 시스템,스토리지 시스템 연구실 (가상),신도윤 교수 (가상),SYNTHETIC_V2_REALISM
+NX0073,Bachelor,2017-01-28,2021-01-28,Technische Universität München,DE,Electrical and Computer Engineering,Electrical Engineering,,,,SYNTHETIC_V2_REALISM
+NX0073,Master,2021-01-28,2023-01-28,Karlsruher Institut für Technologie,DE,Computer Science,Computer Science,Low-power Circuit Design,Low-power Circuit Design Lab (fictional),Prof. Julia Okafor (fictional),SYNTHETIC_V2_REALISM
+NX0074,Bachelor,2012-03-04,2016-03-04,UNIST,KR,컴퓨터공학과,컴퓨터과학,,,,SYNTHETIC_V2_REALISM
+NX0074,Master,2016-03-04,2018-03-04,한양대학교,KR,컴퓨터공학부,컴퓨터공학,컴퓨터 구조,컴퓨터 구조 연구실 (가상),강상우 교수 (가상),SYNTHETIC_V2_REALISM
+NX0075,Bachelor,2019-01-17,2023-01-17,부산대학교,KR,전자전기공학부,전기전자공학,,,,SYNTHETIC_V2_REALISM
+NX0076,Bachelor,2015-08-14,2019-08-14,경북대학교,KR,컴퓨터공학부,컴퓨터공학,,,,SYNTHETIC_V2_REALISM
+NX0076,Master,2019-08-14,2021-08-14,서울대학교,KR,컴퓨터공학부,컴퓨터과학,소프트웨어 공학·테스트,소프트웨어 품질 연구실 (가상),장도윤 교수 (가상),SYNTHETIC_V2_REALISM
+NX0077,Bachelor,2007-09-12,2011-09-12,경희대학교,KR,전자전기공학부,전기전자공학,,,,SYNTHETIC_V2_REALISM
+NX0077,Master,2011-09-12,2013-09-12,서울대학교,KR,전기·정보공학부,전기전자공학,컴퓨터 네트워크,네트워크 시스템 연구실 (가상),홍상우 교수 (가상),SYNTHETIC_V2_REALISM
+NX0078,Bachelor,2014-04-02,2018-04-02,"University of California, Los Angeles",US,Economics,Economics,,,,SYNTHETIC_V2_REALISM
+NX0079,Bachelor,2015-01-14,2019-01-14,고려대학교,KR,경영대학 경영학과,경영학,,,,SYNTHETIC_V2_REALISM
+NX0079,Master,2019-01-14,2021-01-14,고려대학교,KR,경영대학 경영학과,경영학,전략,,오재원 교수 (가상),SYNTHETIC_V2_REALISM
+NX0080,Bachelor,2014-11-09,2018-11-09,Technische Universität München,DE,Electrical and Computer Engineering,Electrical Engineering,,,,SYNTHETIC_V2_REALISM
+NX0080,Master,2018-11-09,2020-11-09,University of Michigan,US,Computer Science,Computer Science,Low-power Circuit Design,Low-power Circuit Design Lab (fictional),Prof. Elena Chen (fictional),SYNTHETIC_V2_REALISM
+NX0081,Bachelor,2012-07-18,2016-07-18,UNIST,KR,컴퓨터공학부,컴퓨터공학,,,,SYNTHETIC_V2_REALISM
+NX0081,Master,2016-07-18,2018-07-18,서울대학교,KR,컴퓨터공학부,컴퓨터과학,스토리지 시스템,스토리지 시스템 연구실 (가상),김태현 교수 (가상),SYNTHETIC_V2_REALISM
+NX0082,Bachelor,2014-09-13,2018-09-13,경희대학교,KR,컴퓨터공학과,컴퓨터과학,,,,SYNTHETIC_V2_REALISM
+NX0082,Master,2018-09-13,2020-09-13,경희대학교,KR,컴퓨터공학과,컴퓨터과학,분산 시스템,분산 컴퓨팅 연구실 (가상),한하은 교수 (가상),SYNTHETIC_V2_REALISM
+NX0083,Bachelor,2009-01-08,2013-01-08,한양대학교,KR,컴퓨터공학과,컴퓨터과학,,,,SYNTHETIC_V2_REALISM
+NX0083,Master,2013-01-08,2015-01-08,고려대학교,KR,컴퓨터공학과,컴퓨터과학,소프트웨어 공학·테스트,소프트웨어 품질 연구실 (가상),정상우 교수 (가상),SYNTHETIC_V2_REALISM
+NX0084,Bachelor,2017-08-21,2021-08-21,DGIST,KR,컴퓨터공학과,컴퓨터과학,,,,SYNTHETIC_V2_REALISM
+NX0085,Bachelor,2011-10-31,2015-10-31,전남대학교,KR,컴퓨터공학과,컴퓨터과학,,,,SYNTHETIC_V2_REALISM
+NX0085,Master,2015-10-31,2017-10-31,전남대학교,KR,컴퓨터공학과,컴퓨터과학,컴퓨터 구조,컴퓨터 구조 연구실 (가상),최정민 교수 (가상),SYNTHETIC_V2_REALISM
+NX0086,Bachelor,2014-06-14,2018-06-14,인하대학교,KR,컴퓨터공학과,컴퓨터과학,,,,SYNTHETIC_V2_REALISM
+NX0086,Master,2018-06-14,2020-06-14,연세대학교,KR,전자전기공학부,전기전자공학,디지털 VLSI 설계,VLSI 시스템 연구실 (가상),황하은 교수 (가상),SYNTHETIC_V2_REALISM
+NX0087,Bachelor,2017-07-23,2021-07-23,한국항공대학교,KR,전자전기공학부,전기전자공학,,,,SYNTHETIC_V2_REALISM
+NX0087,Master,2021-07-23,2023-07-23,POSTECH,KR,전자전기공학과,전기전자공학,소프트웨어 공학·테스트,소프트웨어 품질 연구실 (가상),박태현 교수 (가상),SYNTHETIC_V2_REALISM
+NX0088,Bachelor,2017-04-11,2021-04-11,POSTECH,KR,컴퓨터공학부,컴퓨터공학,,,,SYNTHETIC_V2_REALISM
+NX0088,Master,2021-04-11,2023-04-11,POSTECH,KR,컴퓨터공학과,컴퓨터과학,컴퓨터 네트워크,네트워크 시스템 연구실 (가상),류정민 교수 (가상),SYNTHETIC_V2_REALISM
+NX0089,Bachelor,2008-12-16,2012-12-16,건국대학교,KR,컴퓨터공학부,컴퓨터공학,,,,SYNTHETIC_V2_REALISM
+NX0089,Master,2012-12-16,2014-12-16,KAIST,KR,전기및전자공학부,전기전자공학,임베디드 시스템,임베디드 시스템 연구실 (가상),권민준 교수 (가상),SYNTHETIC_V2_REALISM
+NX0090,Bachelor,2014-11-20,2018-11-20,GIST,KR,전자전기공학부,전기전자공학,,,,SYNTHETIC_V2_REALISM
+NX0090,Master,2018-11-20,2020-11-20,KAIST,KR,전기및전자공학부,전기전자공학,고속 인터커넥트·SerDes,고속 인터페이스 연구실 (가상),황지훈 교수 (가상),SYNTHETIC_V2_REALISM
+NX0091,Bachelor,2012-02-17,2016-02-17,San Jose State University,US,Business School (MBA),Management,,,,SYNTHETIC_V2_REALISM
+NX0091,Master,2016-02-17,2018-02-17,Arizona State University,US,Business School (MBA),Management,Technology Management,,Prof. Sarah Chen (fictional),SYNTHETIC_V2_REALISM
+NX0092,Bachelor,2019-02-19,2023-02-19,University of Toronto,CA,Electrical and Computer Engineering,Electrical Engineering,,,,SYNTHETIC_V2_REALISM
+NX0093,Bachelor,2007-05-11,2011-05-11,인하대학교,KR,컴퓨터공학부,컴퓨터공학,,,,SYNTHETIC_V2_REALISM
+NX0093,Master,2011-05-11,2013-05-11,서울대학교,KR,컴퓨터공학부,컴퓨터공학,임베디드 시스템,임베디드 시스템 연구실 (가상),최수빈 교수 (가상),SYNTHETIC_V2_REALISM
+NX0093,PhD,2013-05-11,2017-05-11,University of Illinois Urbana-Champaign,US,Computer Science,Computer Science,Computer Networks,Computer Networks Lab (fictional),Prof. Rahul Fischer (fictional),SYNTHETIC_V2_REALISM
+NX0094,Bachelor,2006-03-30,2010-03-30,POSTECH,KR,컴퓨터공학과,컴퓨터과학,,,,SYNTHETIC_V2_REALISM
+NX0094,Master,2010-03-30,2012-03-30,POSTECH,KR,컴퓨터공학과,컴퓨터과학,디지털 VLSI 설계,VLSI 시스템 연구실 (가상),최정민 교수 (가상),SYNTHETIC_V2_REALISM
+NX0094,PhD,2012-03-30,2016-03-30,POSTECH,KR,전자전기공학과,전기전자공학,저전력 회로 설계,VLSI 시스템 연구실 (가상),최정민 교수 (가상),SYNTHETIC_V2_REALISM
+NX0095,Bachelor,2014-07-02,2018-07-02,경희대학교,KR,경영학과,경영학,,,,SYNTHETIC_V2_REALISM
+NX0096,Bachelor,2007-11-04,2011-11-04,중앙대학교,KR,컴퓨터공학과,컴퓨터과학,,,,SYNTHETIC_V2_REALISM
+NX0096,Master,2011-11-04,2013-11-04,KAIST,KR,전기및전자공학부,컴퓨터공학,저전력 회로 설계,저전력 집적회로 연구실 (가상),정민준 교수 (가상),SYNTHETIC_V2_REALISM
+NX0097,Bachelor,2007-09-23,2011-09-23,UNIST,KR,컴퓨터공학부,컴퓨터공학,,,,SYNTHETIC_V2_REALISM
+NX0097,Master,2011-09-23,2013-09-23,POSTECH,KR,컴퓨터공학과,컴퓨터과학,디지털 VLSI 설계,VLSI 시스템 연구실 (가상),정민준 교수 (가상),SYNTHETIC_V2_REALISM
+NX0097,PhD,2013-09-23,2017-09-23,"University of California, Berkeley",US,Electrical and Computer Engineering,Computer Engineering,VLSI Design,VLSI Design Lab (fictional),Prof. David Mercer (fictional),SYNTHETIC_V2_REALISM
+NX0098,Bachelor,2005-09-08,2009-09-08,UNIST,KR,컴퓨터공학부,컴퓨터공학,,,,SYNTHETIC_V2_REALISM
+NX0098,Master,2009-09-08,2011-09-08,UNIST,KR,컴퓨터공학과,컴퓨터과학,SoC 설계·검증,SoC 설계 연구실 (가상),강정민 교수 (가상),SYNTHETIC_V2_REALISM
+NX0098,PhD,2011-09-08,2015-09-08,UNIST,KR,컴퓨터공학과,컴퓨터과학,SoC 설계·검증,SoC 설계 연구실 (가상),강정민 교수 (가상),SYNTHETIC_V2_REALISM
+NX0099,Bachelor,2006-07-17,2010-07-17,부산대학교,KR,컴퓨터공학부,컴퓨터공학,,,,SYNTHETIC_V2_REALISM
+NX0099,Master,2010-07-17,2012-07-17,부산대학교,KR,컴퓨터공학과,컴퓨터과학,스토리지 시스템,스토리지 시스템 연구실 (가상),황민준 교수 (가상),SYNTHETIC_V2_REALISM
+NX0099,PhD,2012-07-17,2016-07-17,KAIST,KR,전기및전자공학부,컴퓨터공학,임베디드 시스템,임베디드 시스템 연구실 (가상),황은지 교수 (가상),SYNTHETIC_V2_REALISM
+NX0100,Bachelor,2017-03-04,2021-03-04,광운대학교,KR,컴퓨터공학과,컴퓨터과학,,,,SYNTHETIC_V2_REALISM
+NX0100,Master,2021-03-04,2023-03-04,광운대학교,KR,컴퓨터공학부,컴퓨터공학,컴퓨터 구조,컴퓨터 구조 연구실 (가상),이영훈 교수 (가상),SYNTHETIC_V2_REALISM
+NX0101,Bachelor,2010-02-02,2014-02-02,BITS Pilani,IN,Industrial and Systems Engineering,Industrial Engineering,,,,SYNTHETIC_V2_REALISM
+NX0102,Bachelor,2016-11-19,2020-11-19,연세대학교,KR,컴퓨터공학부,컴퓨터공학,,,,SYNTHETIC_V2_REALISM
+NX0102,Master,2020-11-19,2022-11-19,KAIST,KR,전기및전자공학부,전기전자공학,분산 시스템,분산 컴퓨팅 연구실 (가상),안서연 교수 (가상),SYNTHETIC_V2_REALISM
+NX0103,Bachelor,2015-05-12,2019-05-12,한국외국어대학교,KR,경제학부,경제학,,,,SYNTHETIC_V2_REALISM
+NX0104,Bachelor,2007-02-01,2011-02-01,한양대학교,KR,컴퓨터공학부,컴퓨터공학,,,,SYNTHETIC_V2_REALISM
+NX0104,Master,2011-02-01,2013-02-01,한양대학교,KR,컴퓨터공학부,컴퓨터공학,소프트웨어 공학·테스트,소프트웨어 품질 연구실 (가상),김지현 교수 (가상),SYNTHETIC_V2_REALISM
+NX0105,Bachelor,2015-02-25,2019-02-25,한국항공대학교,KR,컴퓨터공학부,컴퓨터공학,,,,SYNTHETIC_V2_REALISM
+NX0105,Master,2019-02-25,2021-02-25,DGIST,KR,전자전기공학부,전기전자공학,운영체제·시스템 소프트웨어,시스템 소프트웨어 연구실 (가상),정하은 교수 (가상),SYNTHETIC_V2_REALISM
+NX0106,Bachelor,2013-12-27,2017-12-27,한양대학교,KR,컴퓨터공학과,컴퓨터과학,,,,SYNTHETIC_V2_REALISM
+NX0106,Master,2017-12-27,2019-12-27,POSTECH,KR,전자전기공학과,전기전자공학,디지털 VLSI 설계,VLSI 시스템 연구실 (가상),한도윤 교수 (가상),SYNTHETIC_V2_REALISM
+NX0106,PhD,2019-12-27,2023-12-27,KAIST,KR,전산학부,컴퓨터과학,고속 인터커넥트·SerDes,고속 인터페이스 연구실 (가상),장은지 교수 (가상),SYNTHETIC_V2_REALISM
+NX0107,Bachelor,2012-03-20,2016-03-20,중앙대학교,KR,경제학부,경제학,,,,SYNTHETIC_V2_REALISM
+NX0107,Master,2016-03-20,2018-03-20,서강대학교,KR,산업공학과,산업공학,기술 경영,,임지훈 교수 (가상),SYNTHETIC_V2_REALISM
+NX0108,Bachelor,2013-06-08,2017-06-08,연세대학교,KR,전자전기공학부,전기전자공학,,,,SYNTHETIC_V2_REALISM
+NX0108,Master,2017-06-08,2019-06-08,DGIST,KR,전자전기공학부,전기전자공학,SoC 설계·검증,SoC 설계 연구실 (가상),윤재원 교수 (가상),SYNTHETIC_V2_REALISM
+NX0108,PhD,2019-06-08,2023-06-08,KAIST,KR,전산학부,컴퓨터과학,고속 인터커넥트·SerDes,고속 인터페이스 연구실 (가상),박성호 교수 (가상),SYNTHETIC_V2_REALISM
+NX0109,Bachelor,2007-07-20,2011-07-20,전남대학교,KR,전자전기공학부,전기전자공학,,,,SYNTHETIC_V2_REALISM
+NX0109,Master,2011-07-20,2013-07-20,전남대학교,KR,전자전기공학부,전기전자공학,분산 시스템,분산 컴퓨팅 연구실 (가상),오서연 교수 (가상),SYNTHETIC_V2_REALISM
+NX0110,Bachelor,2019-07-09,2023-07-09,서강대학교,KR,경제학부,경제학,,,,SYNTHETIC_V2_REALISM
+NX0111,Bachelor,2016-05-10,2020-05-10,연세대학교,KR,컴퓨터공학과,컴퓨터과학,,,,SYNTHETIC_V2_REALISM
+NX0112,Bachelor,2015-12-24,2019-12-24,연세대학교,KR,컴퓨터공학과,컴퓨터과학,,,,SYNTHETIC_V2_REALISM
+NX0112,Master,2019-12-24,2021-12-24,연세대학교,KR,전자전기공학부,전기전자공학,임베디드 시스템,임베디드 시스템 연구실 (가상),김영훈 교수 (가상),SYNTHETIC_V2_REALISM
+NX0113,Bachelor,2018-01-27,2022-01-27,고려대학교,KR,경제학부,경제학,,,,SYNTHETIC_V2_REALISM
+NX0113,Master,2022-01-27,2024-01-27,경희대학교,KR,산업공학과,산업공학,인사·조직,,김지훈 교수 (가상),SYNTHETIC_V2_REALISM
+NX0114,Bachelor,2011-02-13,2015-02-13,경희대학교,KR,전자전기공학부,전기전자공학,,,,SYNTHETIC_V2_REALISM
+NX0114,Master,2015-02-13,2017-02-13,UNIST,KR,컴퓨터공학부,컴퓨터공학,SoC 설계·검증,SoC 설계 연구실 (가상),오성호 교수 (가상),SYNTHETIC_V2_REALISM
+NX0115,Bachelor,2012-03-15,2016-03-15,충남대학교,KR,컴퓨터공학부,컴퓨터공학,,,,SYNTHETIC_V2_REALISM
+NX0116,Bachelor,2017-04-09,2021-04-09,성균관대학교,KR,컴퓨터공학과,컴퓨터과학,,,,SYNTHETIC_V2_REALISM
+NX0116,Master,2021-04-09,2023-04-09,한양대학교,KR,컴퓨터공학부,컴퓨터공학,운영체제·시스템 소프트웨어,시스템 소프트웨어 연구실 (가상),신성호 교수 (가상),SYNTHETIC_V2_REALISM
+NX0117,Bachelor,2011-01-25,2015-01-25,경북대학교,KR,컴퓨터공학부,컴퓨터공학,,,,SYNTHETIC_V2_REALISM
+NX0118,Bachelor,2015-10-10,2019-10-10,한양대학교,KR,전자전기공학부,전기전자공학,,,,SYNTHETIC_V2_REALISM
+NX0119,Bachelor,2016-07-11,2020-07-11,경희대학교,KR,경영대학 경영학과,경영학,,,,SYNTHETIC_V2_REALISM
+NX0120,Bachelor,2005-11-30,2009-11-30,충남대학교,KR,컴퓨터공학부,컴퓨터공학,,,,SYNTHETIC_V2_REALISM
+NX0120,Master,2009-11-30,2011-11-30,충남대학교,KR,컴퓨터공학과,컴퓨터과학,분산 시스템,분산 컴퓨팅 연구실 (가상),조동건 교수 (가상),SYNTHETIC_V2_REALISM
+NX0120,PhD,2011-11-30,2015-11-30,충남대학교,KR,컴퓨터공학과,컴퓨터과학,분산 시스템,분산 컴퓨팅 연구실 (가상),조동건 교수 (가상),SYNTHETIC_V2_REALISM
+NX0121,Bachelor,2008-08-01,2012-08-01,홍익대학교,KR,컴퓨터공학부,컴퓨터공학,,,,SYNTHETIC_V2_REALISM
+NX0122,Bachelor,2009-08-26,2013-08-26,연세대학교,KR,컴퓨터공학과,컴퓨터과학,,,,SYNTHETIC_V2_REALISM
+NX0122,Master,2013-08-26,2015-08-26,연세대학교,KR,컴퓨터공학부,컴퓨터공학,컴퓨터 구조,컴퓨터 구조 연구실 (가상),김수빈 교수 (가상),SYNTHETIC_V2_REALISM
+NX0123,Bachelor,2012-06-04,2016-06-04,University of British Columbia,CA,School of Business,Business,,,,SYNTHETIC_V2_REALISM
+NX0124,Bachelor,2018-05-16,2022-05-16,UNIST,KR,컴퓨터공학과,컴퓨터과학,,,,SYNTHETIC_V2_REALISM
+NX0125,Bachelor,2016-11-05,2020-11-05,Technische Universität München,DE,Electrical and Computer Engineering,Electrical Engineering,,,,SYNTHETIC_V2_REALISM
+NX0125,Master,2020-11-05,2022-11-05,Massachusetts Institute of Technology,US,Electrical and Computer Engineering,Electrical Engineering,SoC Design & Verification,SoC Design & Verification Lab (fictional),Prof. David Lindqvist (fictional),SYNTHETIC_V2_REALISM
+NX0126,Bachelor,2002-09-07,2006-09-07,아주대학교,KR,컴퓨터공학과,컴퓨터과학,,,,SYNTHETIC_V2_REALISM
+NX0126,Master,2006-09-07,2008-09-07,DGIST,KR,컴퓨터공학과,컴퓨터과학,디지털 VLSI 설계,VLSI 시스템 연구실 (가상),윤민준 교수 (가상),SYNTHETIC_V2_REALISM
+NX0126,PhD,2008-09-07,2012-09-07,DGIST,KR,컴퓨터공학과,컴퓨터과학,고속 인터커넥트·SerDes,VLSI 시스템 연구실 (가상),윤민준 교수 (가상),SYNTHETIC_V2_REALISM
+NX0127,Bachelor,2007-05-30,2011-05-30,고려대학교,KR,컴퓨터공학부,컴퓨터공학,,,,SYNTHETIC_V2_REALISM
+NX0127,Master,2011-05-30,2013-05-30,한양대학교,KR,전자전기공학부,전기전자공학,컴퓨터 네트워크,네트워크 시스템 연구실 (가상),김영훈 교수 (가상),SYNTHETIC_V2_REALISM
+NX0128,Bachelor,2007-11-03,2011-11-03,부산대학교,KR,컴퓨터공학부,컴퓨터공학,,,,SYNTHETIC_V2_REALISM
+NX0128,Master,2011-11-03,2013-11-03,KAIST,KR,전기및전자공학부,컴퓨터공학,임베디드 시스템,임베디드 시스템 연구실 (가상),서재원 교수 (가상),SYNTHETIC_V2_REALISM
+NX0129,Bachelor,2009-09-23,2013-09-23,KAIST,KR,전산학부,컴퓨터과학,,,,SYNTHETIC_V2_REALISM
+NX0129,Master,2013-09-23,2015-09-23,KAIST,KR,전기및전자공학부,전기전자공학,분산 시스템,분산 컴퓨팅 연구실 (가상),한서연 교수 (가상),SYNTHETIC_V2_REALISM
+NX0130,Bachelor,2014-12-16,2018-12-16,경북대학교,KR,컴퓨터공학과,컴퓨터과학,,,,SYNTHETIC_V2_REALISM
+NX0131,Bachelor,2008-01-21,2012-01-21,POSTECH,KR,전자전기공학과,전기전자공학,,,,SYNTHETIC_V2_REALISM
+NX0131,Master,2012-01-21,2014-01-21,POSTECH,KR,전자전기공학과,전기전자공학,고성능 컴퓨팅,고성능 컴퓨팅 연구실 (가상),정지현 교수 (가상),SYNTHETIC_V2_REALISM
+NX0132,Bachelor,2010-04-30,2014-04-30,GIST,KR,컴퓨터공학과,컴퓨터과학,,,,SYNTHETIC_V2_REALISM
+NX0133,Bachelor,2012-05-18,2016-05-18,KAIST,KR,전기및전자공학부,전기전자공학,,,,SYNTHETIC_V2_REALISM
+NX0134,Bachelor,2015-02-08,2019-02-08,연세대학교,KR,컴퓨터공학부,컴퓨터공학,,,,SYNTHETIC_V2_REALISM
+NX0134,Master,2019-02-08,2021-02-08,연세대학교,KR,전자전기공학부,전기전자공학,소프트웨어 공학·테스트,소프트웨어 품질 연구실 (가상),홍서연 교수 (가상),SYNTHETIC_V2_REALISM
+NX0135,Bachelor,2017-05-07,2021-05-07,부산대학교,KR,경영학과,경영학,,,,SYNTHETIC_V2_REALISM
+NX0135,Master,2021-05-07,2023-05-07,부산대학교,KR,경제학부,경제학,전략,,윤영훈 교수 (가상),SYNTHETIC_V2_REALISM
+NX0136,Bachelor,2007-10-03,2011-10-03,North Carolina State University,US,Electrical and Computer Engineering,Electrical Engineering,,,,SYNTHETIC_V2_REALISM
+NX0136,Master,2011-10-03,2013-10-03,North Carolina State University,US,Computer Science,Computer Science,Software Engineering & Testing,Software Engineering & Testing Lab (fictional),Prof. Rahul Fischer (fictional),SYNTHETIC_V2_REALISM
+NX0137,Bachelor,2015-12-04,2019-12-04,성균관대학교,KR,컴퓨터공학과,컴퓨터과학,,,,SYNTHETIC_V2_REALISM
+NX0137,Master,2019-12-04,2021-12-04,성균관대학교,KR,컴퓨터공학부,컴퓨터공학,소프트웨어 공학·테스트,소프트웨어 품질 연구실 (가상),황혜진 교수 (가상),SYNTHETIC_V2_REALISM
+NX0138,Bachelor,2008-09-27,2012-09-27,고려대학교,KR,컴퓨터공학부,컴퓨터공학,,,,SYNTHETIC_V2_REALISM
+NX0138,Master,2012-09-27,2014-09-27,GIST,KR,전자전기공학부,전기전자공학,저전력 회로 설계,저전력 집적회로 연구실 (가상),황은지 교수 (가상),SYNTHETIC_V2_REALISM
+NX0139,Bachelor,2013-01-17,2017-01-17,North Carolina State University,US,Computer Science,Computer Science,,,,SYNTHETIC_V2_REALISM
+NX0139,Master,2017-01-17,2019-01-17,"University of California, Los Angeles",US,Electrical and Computer Engineering,Computer Engineering,Software Engineering & Testing,Software Engineering & Testing Lab (fictional),Prof. Thomas Brandt (fictional),SYNTHETIC_V2_REALISM
+NX0140,Bachelor,2015-10-29,2019-10-29,New York University,US,School of Business,Business,,,,SYNTHETIC_V2_REALISM
+NX0141,Bachelor,2007-09-04,2011-09-04,Indian Institute of Technology Madras,IN,Electrical and Computer Engineering,Computer Engineering,,,,SYNTHETIC_V2_REALISM
+NX0141,Master,2011-09-04,2013-09-04,Arizona State University,US,Electrical and Computer Engineering,Computer Engineering,Compilers & Runtime,Compilers & Runtime Lab (fictional),Prof. Anna Novak (fictional),SYNTHETIC_V2_REALISM
+NX0141,PhD,2013-09-04,2017-09-04,Indian Institute of Technology Delhi,IN,Electrical and Computer Engineering,Computer Engineering,Compilers & Runtime,Compilers & Runtime Lab (fictional),Prof. Markus Whitfield (fictional),SYNTHETIC_V2_REALISM
+NX0142,Bachelor,2015-04-02,2019-04-02,중앙대학교,KR,경영학과,경영학,,,,SYNTHETIC_V2_REALISM
+NX0143,Bachelor,2011-06-21,2015-06-21,성균관대학교,KR,컴퓨터공학부,컴퓨터공학,,,,SYNTHETIC_V2_REALISM
+NX0143,Master,2015-06-21,2017-06-21,성균관대학교,KR,컴퓨터공학과,컴퓨터과학,저전력 회로 설계,저전력 집적회로 연구실 (가상),조도윤 교수 (가상),SYNTHETIC_V2_REALISM
+NX0144,Bachelor,2015-01-26,2019-01-26,서울대학교,KR,컴퓨터공학부,컴퓨터공학,,,,SYNTHETIC_V2_REALISM
+NX0144,Master,2019-01-26,2021-01-26,서울대학교,KR,컴퓨터공학부,컴퓨터공학,소프트웨어 공학·테스트,소프트웨어 품질 연구실 (가상),김상우 교수 (가상),SYNTHETIC_V2_REALISM
+NX0145,Bachelor,2006-10-28,2010-10-28,RWTH Aachen University,DE,Computer Science,Computer Science,,,,SYNTHETIC_V2_REALISM
+NX0145,Master,2010-10-28,2012-10-28,RWTH Aachen University,DE,Electrical and Computer Engineering,Electrical Engineering,Software Engineering & Testing,Software Engineering & Testing Lab (fictional),Prof. Priya Novak (fictional),SYNTHETIC_V2_REALISM
+NX0146,Bachelor,2006-10-26,2010-10-26,University of Washington,US,Electrical and Computer Engineering,Electrical Engineering,,,,SYNTHETIC_V2_REALISM
+NX0146,Master,2010-10-26,2012-10-26,Purdue University,US,Computer Science,Computer Science,ML Systems,ML Systems Lab (fictional),Prof. Laura Okafor (fictional),SYNTHETIC_V2_REALISM
+NX0146,PhD,2012-10-26,2016-10-26,University of Southern California,US,Computer Science,Computer Science,High-performance Computing,High-performance Computing Lab (fictional),Prof. David Okafor (fictional),SYNTHETIC_V2_REALISM
+NX0147,Bachelor,2006-03-26,2010-03-26,인하대학교,KR,컴퓨터공학과,컴퓨터과학,,,,SYNTHETIC_V2_REALISM
+NX0147,Master,2010-03-26,2012-03-26,인하대학교,KR,전자전기공학부,전기전자공학,컴퓨터 구조,컴퓨터 구조 연구실 (가상),한동건 교수 (가상),SYNTHETIC_V2_REALISM
+NX0147,PhD,2012-03-26,2016-03-26,POSTECH,KR,컴퓨터공학부,컴퓨터공학,컴퓨터 구조,컴퓨터 구조 연구실 (가상),강서연 교수 (가상),SYNTHETIC_V2_REALISM
+NX0148,Bachelor,2019-03-27,2023-03-27,POSTECH,KR,컴퓨터공학과,컴퓨터과학,,,,SYNTHETIC_V2_REALISM
+NX0149,Bachelor,2010-11-19,2014-11-19,아주대학교,KR,전자전기공학부,전기전자공학,,,,SYNTHETIC_V2_REALISM
+NX0149,Master,2014-11-19,2016-11-19,KAIST,KR,전산학부,컴퓨터과학,딥러닝 가속기,AI 가속기 연구실 (가상),임성호 교수 (가상),SYNTHETIC_V2_REALISM
+NX0149,PhD,2016-11-19,2020-11-19,KAIST,KR,전기및전자공학부,컴퓨터공학,컴파일러·런타임,컴파일러 연구실 (가상),안상우 교수 (가상),SYNTHETIC_V2_REALISM
+NX0150,Bachelor,2012-11-05,2016-11-05,서울대학교,KR,전기·정보공학부,전기전자공학,,,,SYNTHETIC_V2_REALISM
+NX0150,Master,2016-11-05,2018-11-05,서울대학교,KR,전기·정보공학부,전기전자공학,운영체제·시스템 소프트웨어,시스템 소프트웨어 연구실 (가상),황도윤 교수 (가상),SYNTHETIC_V2_REALISM
+NX0151,Bachelor,2018-04-13,2022-04-13,건국대학교,KR,전자전기공학부,전기전자공학,,,,SYNTHETIC_V2_REALISM
+NX0151,Master,2022-04-13,2024-04-13,서울대학교,KR,전기·정보공학부,전기전자공학,SoC 설계·검증,SoC 설계 연구실 (가상),이지훈 교수 (가상),SYNTHETIC_V2_REALISM
+NX0152,Bachelor,2009-12-02,2013-12-02,Indian Institute of Technology Bombay,IN,Electrical and Computer Engineering,Electrical Engineering,,,,SYNTHETIC_V2_REALISM
+NX0152,Master,2013-12-02,2015-12-02,University of Minnesota,US,Electrical and Computer Engineering,Electrical Engineering,Computer Architecture,Computer Architecture Lab (fictional),Prof. Michael Brandt (fictional),SYNTHETIC_V2_REALISM
+NX0153,Bachelor,2019-09-26,2023-09-26,National Institute of Technology Trichy,IN,Computer Science,Computer Science,,,,SYNTHETIC_V2_REALISM
+NX0153,Master,2023-09-26,2025-09-26,Indian Institute of Technology Madras,IN,Electrical and Computer Engineering,Electrical Engineering,VLSI Design,VLSI Design Lab (fictional),Prof. David Fischer (fictional),SYNTHETIC_V2_REALISM
+NX0154,Bachelor,2013-05-19,2017-05-19,서울대학교,KR,컴퓨터공학부,컴퓨터공학,,,,SYNTHETIC_V2_REALISM
+NX0155,Bachelor,2009-11-23,2013-11-23,서울대학교,KR,컴퓨터공학부,컴퓨터과학,,,,SYNTHETIC_V2_REALISM
+NX0155,Master,2013-11-23,2015-11-23,POSTECH,KR,컴퓨터공학부,컴퓨터공학,저전력 회로 설계,저전력 집적회로 연구실 (가상),서동건 교수 (가상),SYNTHETIC_V2_REALISM
+NX0156,Bachelor,2022-06-19,2026-06-19,부산대학교,KR,컴퓨터공학과,컴퓨터과학,,,,SYNTHETIC_V2_REALISM
+NX0157,Bachelor,2014-09-11,2018-09-11,서울대학교,KR,컴퓨터공학부,컴퓨터과학,,,,SYNTHETIC_V2_REALISM
+NX0157,Master,2018-09-11,2020-09-11,서울대학교,KR,컴퓨터공학부,컴퓨터공학,임베디드 시스템,임베디드 시스템 연구실 (가상),홍상우 교수 (가상),SYNTHETIC_V2_REALISM
+NX0158,Bachelor,2007-06-12,2011-06-12,고려대학교,KR,컴퓨터공학과,컴퓨터과학,,,,SYNTHETIC_V2_REALISM
+NX0158,Master,2011-06-12,2013-06-12,고려대학교,KR,컴퓨터공학과,컴퓨터과학,고속 인터커넥트·SerDes,고속 인터페이스 연구실 (가상),윤혜진 교수 (가상),SYNTHETIC_V2_REALISM
+NX0159,Bachelor,2012-06-27,2016-06-27,전남대학교,KR,전자전기공학부,전기전자공학,,,,SYNTHETIC_V2_REALISM
+NX0159,Master,2016-06-27,2018-06-27,서울대학교,KR,컴퓨터공학부,컴퓨터과학,딥러닝 가속기,AI 가속기 연구실 (가상),임은지 교수 (가상),SYNTHETIC_V2_REALISM
+NX0160,Bachelor,2020-03-01,2024-03-01,연세대학교,KR,경영대학 경영학과,경영학,,,,SYNTHETIC_V2_REALISM
+NX0161,Bachelor,2009-06-04,2013-06-04,경북대학교,KR,컴퓨터공학과,컴퓨터과학,,,,SYNTHETIC_V2_REALISM
+NX0161,Master,2013-06-04,2015-06-04,경북대학교,KR,컴퓨터공학부,컴퓨터공학,임베디드 시스템,임베디드 시스템 연구실 (가상),오동건 교수 (가상),SYNTHETIC_V2_REALISM
+NX0162,Bachelor,2014-11-26,2018-11-26,San Jose State University,US,Electrical and Computer Engineering,Computer Engineering,,,,SYNTHETIC_V2_REALISM
+NX0163,Bachelor,2008-03-05,2012-03-05,고려대학교,KR,컴퓨터공학부,컴퓨터공학,,,,SYNTHETIC_V2_REALISM
+NX0163,Master,2012-03-05,2014-03-05,KAIST,KR,전기및전자공학부,컴퓨터공학,임베디드 시스템,임베디드 시스템 연구실 (가상),강상우 교수 (가상),SYNTHETIC_V2_REALISM
+NX0164,Bachelor,2016-05-12,2020-05-12,Indian Institute of Technology Bombay,IN,Computer Science,Computer Science,,,,SYNTHETIC_V2_REALISM
+NX0165,Bachelor,2007-08-12,2011-08-12,Indian Institute of Technology Delhi,IN,Electrical and Computer Engineering,Electrical Engineering,,,,SYNTHETIC_V2_REALISM
+NX0165,Master,2011-08-12,2013-08-12,Indian Institute of Technology Bombay,IN,Electrical and Computer Engineering,Electrical Engineering,Storage Systems,Storage Systems Lab (fictional),Prof. Priya Whitfield (fictional),SYNTHETIC_V2_REALISM
+NX0166,Bachelor,2011-08-27,2015-08-27,한국외국어대학교,KR,경영학과,경영학,,,,SYNTHETIC_V2_REALISM
+NX0167,Bachelor,2019-03-18,2023-03-18,DGIST,KR,컴퓨터공학과,컴퓨터과학,,,,SYNTHETIC_V2_REALISM
+NX0167,Master,2023-03-18,2025-03-18,DGIST,KR,컴퓨터공학과,컴퓨터과학,고속 인터커넥트·SerDes,고속 인터페이스 연구실 (가상),장지훈 교수 (가상),SYNTHETIC_V2_REALISM
+NX0168,Bachelor,2010-10-13,2014-10-13,DGIST,KR,컴퓨터공학부,컴퓨터공학,,,,SYNTHETIC_V2_REALISM
+NX0168,Master,2014-10-13,2016-10-13,DGIST,KR,컴퓨터공학부,컴퓨터공학,임베디드 시스템,임베디드 시스템 연구실 (가상),신정민 교수 (가상),SYNTHETIC_V2_REALISM
+NX0168,PhD,2016-10-13,2020-10-13,DGIST,KR,컴퓨터공학부,컴퓨터공학,분산 시스템,임베디드 시스템 연구실 (가상),신정민 교수 (가상),SYNTHETIC_V2_REALISM
+NX0169,Bachelor,2014-01-21,2018-01-21,광운대학교,KR,컴퓨터공학부,컴퓨터공학,,,,SYNTHETIC_V2_REALISM
+NX0169,Master,2018-01-21,2020-01-21,광운대학교,KR,전자전기공학부,전기전자공학,디지털 VLSI 설계,VLSI 시스템 연구실 (가상),한영훈 교수 (가상),SYNTHETIC_V2_REALISM
+NX0170,Bachelor,2012-02-07,2016-02-07,중앙대학교,KR,경제학부,경제학,,,,SYNTHETIC_V2_REALISM
+NX0170,Master,2016-02-07,2018-02-07,University of Southern California,US,School of Business,Business,Organizational Behavior & HR,,Prof. Priya Okafor (fictional),SYNTHETIC_V2_REALISM
+NX0171,Bachelor,2020-05-25,2024-05-25,UNIST,KR,컴퓨터공학부,컴퓨터공학,,,,SYNTHETIC_V2_REALISM
+NX0172,Bachelor,2019-04-22,2023-04-22,중앙대학교,KR,경영대학 경영학과,경영학,,,,SYNTHETIC_V2_REALISM
+NX0173,Bachelor,2018-10-19,2022-10-19,University of Southern California,US,Industrial and Systems Engineering,Industrial Engineering,,,,SYNTHETIC_V2_REALISM
+NX0174,Bachelor,2007-06-16,2011-06-16,POSTECH,KR,전자전기공학과,전기전자공학,,,,SYNTHETIC_V2_REALISM
+NX0174,Master,2011-06-16,2013-06-16,POSTECH,KR,컴퓨터공학과,컴퓨터과학,분산 시스템,분산 컴퓨팅 연구실 (가상),조태현 교수 (가상),SYNTHETIC_V2_REALISM
+NX0175,Bachelor,2016-06-09,2020-06-09,충남대학교,KR,컴퓨터공학과,컴퓨터과학,,,,SYNTHETIC_V2_REALISM
+NX0175,Master,2020-06-09,2022-06-09,충남대학교,KR,컴퓨터공학부,컴퓨터공학,소프트웨어 공학·테스트,소프트웨어 품질 연구실 (가상),정지현 교수 (가상),SYNTHETIC_V2_REALISM
+NX0176,Bachelor,2010-11-10,2014-11-10,San Jose State University,US,Computer Science,Computer Science,,,,SYNTHETIC_V2_REALISM
+NX0176,Master,2014-11-10,2016-11-10,University of Wisconsin-Madison,US,Computer Science,Computer Science,Computer Architecture,Computer Architecture Lab (fictional),Prof. Robert Patel (fictional),SYNTHETIC_V2_REALISM
+NX0176,PhD,2016-11-10,2020-11-10,Massachusetts Institute of Technology,US,Electrical and Computer Engineering,Electrical Engineering,Computer Architecture,Computer Architecture Lab (fictional),Prof. Elena Chen (fictional),SYNTHETIC_V2_REALISM
+NX0177,Bachelor,2012-06-21,2016-06-21,서울대학교,KR,컴퓨터공학부,컴퓨터공학,,,,SYNTHETIC_V2_REALISM
+NX0177,Master,2016-06-21,2018-06-21,POSTECH,KR,컴퓨터공학부,컴퓨터공학,임베디드 시스템,임베디드 시스템 연구실 (가상),황은지 교수 (가상),SYNTHETIC_V2_REALISM
+NX0177,PhD,2018-06-21,2022-06-21,서울대학교,KR,컴퓨터공학부,컴퓨터공학,운영체제·시스템 소프트웨어,시스템 소프트웨어 연구실 (가상),최성호 교수 (가상),SYNTHETIC_V2_REALISM
+NX0178,Bachelor,2007-07-28,2011-07-28,경희대학교,KR,경영대학 경영학과,경영학,,,,SYNTHETIC_V2_REALISM
+NX0178,Master,2011-07-28,2013-07-28,연세대학교,KR,경영대학 경영학과,경영학,전략,,류정민 교수 (가상),SYNTHETIC_V2_REALISM
+NX0178,PhD,2013-07-28,2017-07-28,연세대학교,KR,경영대학 경영학과,경영학,전략,,류정민 교수 (가상),SYNTHETIC_V2_REALISM
+NX0179,Bachelor,2022-04-19,2026-04-19,인하대학교,KR,컴퓨터공학부,컴퓨터공학,,,,SYNTHETIC_V2_REALISM
+NX0180,Bachelor,2018-11-02,2022-11-02,New York University,US,School of Business,Business,,,,SYNTHETIC_V2_REALISM
+NX0180,Master,2022-11-02,2024-11-02,Boston University,US,Business School (MBA),Management,Technology Management,,Prof. Rahul Mercer (fictional),SYNTHETIC_V2_REALISM
+NX0181,Bachelor,2020-07-03,2024-07-03,고려대학교,KR,경영대학 경영학과,경영학,,,,SYNTHETIC_V2_REALISM
+NX0182,Bachelor,2013-07-11,2017-07-11,University of Minnesota,US,Electrical and Computer Engineering,Computer Engineering,,,,SYNTHETIC_V2_REALISM
+NX0182,Master,2017-07-11,2019-07-11,Carnegie Mellon University,US,Computer Science,Computer Science,ML Systems,ML Systems Lab (fictional),Prof. Julia Brandt (fictional),SYNTHETIC_V2_REALISM
+NX0183,Bachelor,2009-09-14,2013-09-14,충남대학교,KR,컴퓨터공학부,컴퓨터공학,,,,SYNTHETIC_V2_REALISM
+NX0183,Master,2013-09-14,2015-09-14,충남대학교,KR,컴퓨터공학부,컴퓨터공학,운영체제·시스템 소프트웨어,시스템 소프트웨어 연구실 (가상),장동건 교수 (가상),SYNTHETIC_V2_REALISM
+NX0184,Bachelor,2003-08-17,2007-08-17,"University of California, Berkeley",US,Computer Science,Computer Science,,,,SYNTHETIC_V2_REALISM
+NX0184,Master,2007-08-17,2009-08-17,Georgia Institute of Technology,US,Computer Science,Computer Science,Low-power Circuit Design,Low-power Circuit Design Lab (fictional),Prof. Priya Patel (fictional),SYNTHETIC_V2_REALISM
+NX0184,PhD,2009-08-17,2013-08-17,Arizona State University,US,Electrical and Computer Engineering,Electrical Engineering,Computer Architecture,Computer Architecture Lab (fictional),Prof. Thomas Ramirez (fictional),SYNTHETIC_V2_REALISM
+NX0185,Bachelor,2015-05-10,2019-05-10,고려대학교,KR,경영대학 경영학과,경영학,,,,SYNTHETIC_V2_REALISM
+NX0185,Master,2019-05-10,2021-05-10,Arizona State University,US,Industrial and Systems Engineering,Industrial Engineering,Technology Management,,Prof. David Ramirez (fictional),SYNTHETIC_V2_REALISM
+NX0186,Bachelor,2018-04-18,2022-04-18,POSTECH,KR,전자전기공학과,전기전자공학,,,,SYNTHETIC_V2_REALISM
+NX0186,Master,2022-04-18,2024-04-18,연세대학교,KR,전자전기공학부,전기전자공학,운영체제·시스템 소프트웨어,시스템 소프트웨어 연구실 (가상),최태현 교수 (가상),SYNTHETIC_V2_REALISM
+NX0187,Bachelor,2012-12-28,2016-12-28,경희대학교,KR,전자전기공학부,전기전자공학,,,,SYNTHETIC_V2_REALISM
+NX0187,Master,2016-12-28,2018-12-28,연세대학교,KR,컴퓨터공학부,컴퓨터공학,소프트웨어 공학·테스트,소프트웨어 품질 연구실 (가상),최혜진 교수 (가상),SYNTHETIC_V2_REALISM
+NX0187,PhD,2018-12-28,2022-12-28,한양대학교,KR,컴퓨터공학과,컴퓨터과학,스토리지 시스템,스토리지 시스템 연구실 (가상),서지훈 교수 (가상),SYNTHETIC_V2_REALISM
+NX0188,Bachelor,2014-06-07,2018-06-07,UNIST,KR,전자전기공학부,전기전자공학,,,,SYNTHETIC_V2_REALISM
+NX0188,Master,2018-06-07,2020-06-07,POSTECH,KR,컴퓨터공학과,컴퓨터과학,스토리지 시스템,스토리지 시스템 연구실 (가상),황민준 교수 (가상),SYNTHETIC_V2_REALISM
+NX0188,PhD,2020-06-07,2024-06-07,POSTECH,KR,컴퓨터공학부,컴퓨터공학,컴퓨터 네트워크,스토리지 시스템 연구실 (가상),황민준 교수 (가상),SYNTHETIC_V2_REALISM
+NX0189,Bachelor,2015-05-24,2019-05-24,성균관대학교,KR,전자전기공학부,전기전자공학,,,,SYNTHETIC_V2_REALISM
+NX0190,Bachelor,2016-11-02,2020-11-02,서울대학교,KR,산업공학과,산업공학,,,,SYNTHETIC_V2_REALISM
+NX0190,Master,2020-11-02,2022-11-02,"University of California, Los Angeles",US,School of Business,Business,Finance,,Prof. Laura Lindqvist (fictional),SYNTHETIC_V2_REALISM
+NX0191,Bachelor,2004-04-08,2008-04-08,인하대학교,KR,컴퓨터공학부,컴퓨터공학,,,,SYNTHETIC_V2_REALISM
+NX0191,Master,2008-04-08,2010-04-08,POSTECH,KR,컴퓨터공학과,컴퓨터과학,저전력 회로 설계,저전력 집적회로 연구실 (가상),송민준 교수 (가상),SYNTHETIC_V2_REALISM
+NX0191,PhD,2010-04-08,2014-04-08,University of Texas at Austin,US,Electrical and Computer Engineering,Computer Engineering,SoC Design & Verification,SoC Design & Verification Lab (fictional),Prof. Michael Fischer (fictional),SYNTHETIC_V2_REALISM
+NX0192,Bachelor,2015-10-22,2019-10-22,서울대학교,KR,컴퓨터공학부,컴퓨터공학,,,,SYNTHETIC_V2_REALISM
+NX0193,Bachelor,2013-12-27,2017-12-27,한국항공대학교,KR,컴퓨터공학과,컴퓨터과학,,,,SYNTHETIC_V2_REALISM
+NX0193,Master,2017-12-27,2019-12-27,서울대학교,KR,컴퓨터공학부,컴퓨터과학,운영체제·시스템 소프트웨어,시스템 소프트웨어 연구실 (가상),박영훈 교수 (가상),SYNTHETIC_V2_REALISM
+NX0194,Bachelor,2012-06-15,2016-06-15,DGIST,KR,컴퓨터공학과,컴퓨터과학,,,,SYNTHETIC_V2_REALISM
+NX0194,Master,2016-06-15,2018-06-15,DGIST,KR,전자전기공학부,전기전자공학,컴퓨터 네트워크,네트워크 시스템 연구실 (가상),신도윤 교수 (가상),SYNTHETIC_V2_REALISM
+NX0195,Bachelor,2004-09-29,2008-09-29,GIST,KR,전자전기공학부,전기전자공학,,,,SYNTHETIC_V2_REALISM
+NX0195,Master,2008-09-29,2010-09-29,GIST,KR,컴퓨터공학부,컴퓨터공학,컴퓨터 구조,컴퓨터 구조 연구실 (가상),이서연 교수 (가상),SYNTHETIC_V2_REALISM
+NX0195,PhD,2010-09-29,2014-09-29,GIST,KR,컴퓨터공학과,컴퓨터과학,SoC 설계·검증,컴퓨터 구조 연구실 (가상),이서연 교수 (가상),SYNTHETIC_V2_REALISM
+NX0196,Bachelor,2012-02-28,2016-02-28,연세대학교,KR,경영학과,경영학,,,,SYNTHETIC_V2_REALISM
+NX0197,Bachelor,2015-11-22,2019-11-22,Indian Institute of Technology Bombay,IN,Computer Science,Computer Science,,,,SYNTHETIC_V2_REALISM
+NX0197,Master,2019-11-22,2021-11-22,National Institute of Technology Trichy,IN,Electrical and Computer Engineering,Electrical Engineering,Software Engineering & Testing,Software Engineering & Testing Lab (fictional),Prof. Thomas Novak (fictional),SYNTHETIC_V2_REALISM
+NX0198,Bachelor,2011-02-28,2015-02-28,서울대학교,KR,컴퓨터공학부,컴퓨터과학,,,,SYNTHETIC_V2_REALISM
+NX0198,Master,2015-02-28,2017-02-28,KAIST,KR,전산학부,컴퓨터과학,고속 인터커넥트·SerDes,고속 인터페이스 연구실 (가상),최하은 교수 (가상),SYNTHETIC_V2_REALISM
+NX0199,Bachelor,2006-05-02,2010-05-02,UNIST,KR,전자전기공학부,전기전자공학,,,,SYNTHETIC_V2_REALISM
+NX0199,Master,2010-05-02,2012-05-02,서울대학교,KR,전기·정보공학부,전기전자공학,디지털 VLSI 설계,VLSI 시스템 연구실 (가상),장지훈 교수 (가상),SYNTHETIC_V2_REALISM
+NX0199,PhD,2012-05-02,2016-05-02,Purdue University,US,Computer Science,Computer Science,Computer Architecture,Computer Architecture Lab (fictional),Prof. Sarah Brandt (fictional),SYNTHETIC_V2_REALISM
+NX0200,Bachelor,2010-09-22,2014-09-22,DGIST,KR,전자전기공학부,전기전자공학,,,,SYNTHETIC_V2_REALISM
+NX0200,Master,2014-09-22,2016-09-22,KAIST,KR,전기및전자공학부,전기전자공학,운영체제·시스템 소프트웨어,시스템 소프트웨어 연구실 (가상),김하은 교수 (가상),SYNTHETIC_V2_REALISM
+NX0201,Bachelor,2019-07-26,2023-07-26,"University of California, Berkeley",US,Computer Science,Computer Science,,,,SYNTHETIC_V2_REALISM
+NX0201,Master,2023-07-26,2025-07-26,Massachusetts Institute of Technology,US,Electrical and Computer Engineering,Computer Engineering,Software Engineering & Testing,Software Engineering & Testing Lab (fictional),Prof. Thomas Brandt (fictional),SYNTHETIC_V2_REALISM
+NX0202,Bachelor,2018-01-04,2022-01-04,University of Southern California,US,Economics,Economics,,,,SYNTHETIC_V2_REALISM
+NX0203,Bachelor,2015-11-04,2019-11-04,POSTECH,KR,컴퓨터공학부,컴퓨터공학,,,,SYNTHETIC_V2_REALISM
+NX0203,Master,2019-11-04,2021-11-04,KAIST,KR,전산학부,컴퓨터과학,임베디드 시스템,임베디드 시스템 연구실 (가상),김서연 교수 (가상),SYNTHETIC_V2_REALISM
+NX0204,Bachelor,2010-01-23,2014-01-23,성균관대학교,KR,컴퓨터공학부,컴퓨터공학,,,,SYNTHETIC_V2_REALISM
+NX0204,Master,2014-01-23,2016-01-23,서울대학교,KR,컴퓨터공학부,컴퓨터공학,컴퓨터 네트워크,네트워크 시스템 연구실 (가상),황상우 교수 (가상),SYNTHETIC_V2_REALISM
+NX0204,PhD,2016-01-23,2020-01-23,KAIST,KR,전기및전자공학부,전기전자공학,분산 시스템,분산 컴퓨팅 연구실 (가상),임재원 교수 (가상),SYNTHETIC_V2_REALISM
+NX0205,Bachelor,2011-09-20,2015-09-20,경희대학교,KR,컴퓨터공학과,컴퓨터과학,,,,SYNTHETIC_V2_REALISM
+NX0205,Master,2015-09-20,2017-09-20,경희대학교,KR,컴퓨터공학부,컴퓨터공학,저전력 회로 설계,저전력 집적회로 연구실 (가상),윤민준 교수 (가상),SYNTHETIC_V2_REALISM
+NX0206,Bachelor,2020-03-07,2024-03-07,전남대학교,KR,컴퓨터공학부,컴퓨터공학,,,,SYNTHETIC_V2_REALISM
+NX0206,Master,2024-03-07,2026-03-07,KAIST,KR,전산학부,컴퓨터과학,임베디드 시스템,임베디드 시스템 연구실 (가상),강서연 교수 (가상),SYNTHETIC_V2_REALISM
+NX0207,Bachelor,2013-09-06,2017-09-06,GIST,KR,컴퓨터공학부,컴퓨터공학,,,,SYNTHETIC_V2_REALISM
+NX0207,Master,2017-09-06,2019-09-06,GIST,KR,컴퓨터공학부,컴퓨터공학,컴퓨터 네트워크,네트워크 시스템 연구실 (가상),류서연 교수 (가상),SYNTHETIC_V2_REALISM
+NX0208,Bachelor,2021-03-18,2025-03-18,경희대학교,KR,경제학부,경제학,,,,SYNTHETIC_V2_REALISM
+NX0209,Bachelor,2012-11-05,2016-11-05,UNIST,KR,전자전기공학부,전기전자공학,,,,SYNTHETIC_V2_REALISM
+NX0209,Master,2016-11-05,2018-11-05,UNIST,KR,컴퓨터공학과,컴퓨터과학,분산 시스템,분산 컴퓨팅 연구실 (가상),박하은 교수 (가상),SYNTHETIC_V2_REALISM
+NX0209,PhD,2018-11-05,2022-11-05,서울대학교,KR,컴퓨터공학부,컴퓨터과학,분산 시스템,분산 컴퓨팅 연구실 (가상),박영훈 교수 (가상),SYNTHETIC_V2_REALISM
+NX0210,Bachelor,2011-02-28,2015-02-28,KAIST,KR,전기및전자공학부,전기전자공학,,,,SYNTHETIC_V2_REALISM
+NX0210,Master,2015-02-28,2017-02-28,연세대학교,KR,전자전기공학부,전기전자공학,고속 인터커넥트·SerDes,고속 인터페이스 연구실 (가상),장동건 교수 (가상),SYNTHETIC_V2_REALISM
+NX0210,PhD,2017-02-28,2021-02-28,연세대학교,KR,전자전기공학부,전기전자공학,디지털 VLSI 설계,고속 인터페이스 연구실 (가상),장동건 교수 (가상),SYNTHETIC_V2_REALISM
+NX0211,Bachelor,2007-02-12,2011-02-12,POSTECH,KR,전자전기공학과,전기전자공학,,,,SYNTHETIC_V2_REALISM
+NX0211,Master,2011-02-12,2013-02-12,POSTECH,KR,전자전기공학과,전기전자공학,저전력 회로 설계,저전력 집적회로 연구실 (가상),한정민 교수 (가상),SYNTHETIC_V2_REALISM
+NX0211,PhD,2013-02-12,2017-02-12,POSTECH,KR,컴퓨터공학과,컴퓨터과학,SoC 설계·검증,저전력 집적회로 연구실 (가상),한정민 교수 (가상),SYNTHETIC_V2_REALISM
+NX0212,Bachelor,2010-01-06,2014-01-06,국민대학교,KR,컴퓨터공학부,컴퓨터공학,,,,SYNTHETIC_V2_REALISM
+NX0213,Bachelor,2014-10-01,2018-10-01,성균관대학교,KR,컴퓨터공학과,컴퓨터과학,,,,SYNTHETIC_V2_REALISM
+NX0214,Bachelor,2015-08-29,2019-08-29,"University of California, Berkeley",US,Electrical and Computer Engineering,Computer Engineering,,,,SYNTHETIC_V2_REALISM
+NX0214,Master,2019-08-29,2021-08-29,San Jose State University,US,Electrical and Computer Engineering,Computer Engineering,Computer Networks,Computer Networks Lab (fictional),Prof. Elena Sorensen (fictional),SYNTHETIC_V2_REALISM
+NX0215,Bachelor,2007-08-05,2011-08-05,University of Toronto,CA,Computer Science,Computer Science,,,,SYNTHETIC_V2_REALISM
+NX0215,Master,2011-08-05,2013-08-05,McGill University,CA,Electrical and Computer Engineering,Computer Engineering,Operating Systems,Operating Systems Lab (fictional),Prof. Sarah Whitfield (fictional),SYNTHETIC_V2_REALISM
+NX0216,Bachelor,2018-07-04,2022-07-04,University of Southern California,US,Computer Science,Computer Science,,,,SYNTHETIC_V2_REALISM
+NX0216,Master,2022-07-04,2024-07-04,"University of California, Berkeley",US,Electrical and Computer Engineering,Computer Engineering,Embedded Systems,Embedded Systems Lab (fictional),Prof. Sarah Lindqvist (fictional),SYNTHETIC_V2_REALISM
+NX0217,Bachelor,2020-02-02,2024-02-02,POSTECH,KR,컴퓨터공학부,컴퓨터공학,,,,SYNTHETIC_V2_REALISM
+NX0217,Master,2024-02-02,2026-02-02,POSTECH,KR,컴퓨터공학과,컴퓨터과학,컴퓨터 구조,컴퓨터 구조 연구실 (가상),조도윤 교수 (가상),SYNTHETIC_V2_REALISM
+NX0218,Bachelor,2016-03-01,2020-03-01,GIST,KR,컴퓨터공학과,컴퓨터과학,,,,SYNTHETIC_V2_REALISM
+NX0218,Master,2020-03-01,2022-03-01,KAIST,KR,전산학부,컴퓨터과학,컴퓨터 네트워크,네트워크 시스템 연구실 (가상),류성호 교수 (가상),SYNTHETIC_V2_REALISM
+NX0219,Bachelor,2011-10-01,2015-10-01,"University of California, Berkeley",US,Business School (MBA),Management,,,,SYNTHETIC_V2_REALISM
+NX0220,Bachelor,2016-02-08,2020-02-08,숭실대학교,KR,컴퓨터공학부,컴퓨터공학,,,,SYNTHETIC_V2_REALISM
+NX0220,Master,2020-02-08,2022-02-08,서울대학교,KR,전기·정보공학부,전기전자공학,컴파일러·런타임,컴파일러 연구실 (가상),조동건 교수 (가상),SYNTHETIC_V2_REALISM
+NX0221,Bachelor,2018-02-15,2022-02-15,성균관대학교,KR,산업공학과,산업공학,,,,SYNTHETIC_V2_REALISM
+NX0222,Bachelor,2015-03-15,2019-03-15,"University of California, Los Angeles",US,Computer Science,Computer Science,,,,SYNTHETIC_V2_REALISM
+NX0222,Master,2019-03-15,2021-03-15,"University of California, San Diego",US,Computer Science,Computer Science,VLSI Design,VLSI Design Lab (fictional),Prof. Thomas Hollis (fictional),SYNTHETIC_V2_REALISM
+NX0223,Bachelor,2013-02-07,2017-02-07,성균관대학교,KR,컴퓨터공학과,컴퓨터과학,,,,SYNTHETIC_V2_REALISM
+NX0223,Master,2017-02-07,2019-02-07,성균관대학교,KR,컴퓨터공학부,컴퓨터공학,컴파일러·런타임,컴파일러 연구실 (가상),장하은 교수 (가상),SYNTHETIC_V2_REALISM
+NX0224,Bachelor,2003-03-06,2007-03-06,KAIST,KR,전산학부,컴퓨터과학,,,,SYNTHETIC_V2_REALISM
+NX0224,Master,2007-03-06,2009-03-06,KAIST,KR,전기및전자공학부,컴퓨터공학,컴파일러·런타임,컴파일러 연구실 (가상),권서연 교수 (가상),SYNTHETIC_V2_REALISM
+NX0224,PhD,2009-03-06,2013-03-06,Carnegie Mellon University,US,Electrical and Computer Engineering,Computer Engineering,DNN Accelerators,DNN Accelerators Lab (fictional),Prof. Markus Patel (fictional),SYNTHETIC_V2_REALISM
+NX0225,Bachelor,2016-05-13,2020-05-13,이화여자대학교,KR,경제학부,경제학,,,,SYNTHETIC_V2_REALISM

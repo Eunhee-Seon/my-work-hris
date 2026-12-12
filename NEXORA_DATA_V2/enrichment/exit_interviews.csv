@@ -1,0 +1,46 @@
+﻿employee_id,exit_effective_date,notice_date,last_working_day,exit_type,official_reason,interview_status,interview_date,interviewer_role,primary_reason,employee_statement,hr_note,retention_attempt,retention_result,access_class
+NX0005,2023-08-15,2023-07-16,2023-08-14,Voluntary,Business needs,COMPLETED,2023-08-12,HR,BUSINESS,사업 방향 및 역할의 지속 가능성을 검토했음.,가상 면담 기록; 사실과 해석 구분,YES,DECLINED,RESTRICTED_HR
+NX0006,2023-03-26,2023-02-24,2023-03-25,Voluntary,Business needs,COMPLETED,2023-03-23,HR,BUSINESS,사업 방향 및 역할의 지속 가능성을 검토했음.,가상 면담 기록; 사실과 해석 구분,NO,,RESTRICTED_HR
+NX0007,2023-10-29,2023-09-29,2023-10-28,Voluntary,Personal reasons,COMPLETED,2023-10-26,HR,PERSONAL,개인 사유라고 답변함. 세부 내용은 수집하지 않음.,가상 면담 기록; 사실과 해석 구분,NO,,RESTRICTED_HR
+NX0008,2022-12-29,2022-11-29,2022-12-28,Voluntary,Career opportunity,COMPLETED,2022-12-26,HR,CAREER,다른 직무 경험과 성장 기회를 검토한다고 설명함.,가상 면담 기록; 사실과 해석 구분,YES,DECLINED,RESTRICTED_HR
+NX0013,2023-09-02,2023-08-03,2023-09-01,Voluntary,Relocation,COMPLETED,2023-08-30,HR,WORK_ENVIRONMENT,근무 위치 및 개인의 일정 조율이 어려웠다고 설명함.,가상 면담 기록; 사실과 해석 구분,NO,,RESTRICTED_HR
+NX0014,2022-12-14,2022-11-14,2022-12-13,Voluntary,Relocation,COMPLETED,2022-12-11,HR,WORK_ENVIRONMENT,근무 위치 및 개인의 일정 조율이 어려웠다고 설명함.,가상 면담 기록; 사실과 해석 구분,NO,,RESTRICTED_HR
+NX0016,2023-08-28,2023-07-29,2023-08-27,Voluntary,Business needs,COMPLETED,2023-08-25,HR,BUSINESS,사업 방향 및 역할의 지속 가능성을 검토했음.,가상 면담 기록; 사실과 해석 구분,YES,DECLINED,RESTRICTED_HR
+NX0017,2025-03-11,2025-02-09,2025-03-10,Voluntary,Career opportunity,COMPLETED,2025-03-08,HR,CAREER,다른 직무 경험과 성장 기회를 검토한다고 설명함.,가상 면담 기록; 사실과 해석 구분,NO,,RESTRICTED_HR
+NX0018,2024-12-20,2024-11-20,2024-12-19,Voluntary,Career opportunity,COMPLETED,2024-12-17,HR,CAREER,다른 직무 경험과 성장 기회를 검토한다고 설명함.,가상 면담 기록; 사실과 해석 구분,NO,,RESTRICTED_HR
+NX0019,2026-03-09,2026-02-07,2026-03-08,Voluntary,Role mismatch,COMPLETED,2026-03-06,HR,ROLE,입사 당시 기대한 역할과 실제 업무의 차이를 언급함.,가상 면담 기록; 사실과 해석 구분,YES,DECLINED,RESTRICTED_HR
+NX0020,2023-05-19,2023-04-19,2023-05-18,Contractual,Role mismatch,COMPLETED,2023-05-16,HR,ROLE,입사 당시 기대한 역할과 실제 업무의 차이를 언급함.,가상 면담 기록; 사실과 해석 구분,NO,,RESTRICTED_HR
+NX0021,2023-04-09,2023-03-10,2023-04-08,Voluntary,Business needs,COMPLETED,2023-04-06,HR,BUSINESS,사업 방향 및 역할의 지속 가능성을 검토했음.,가상 면담 기록; 사실과 해석 구분,NO,,RESTRICTED_HR
+NX0022,2025-03-16,2025-02-14,2025-03-15,Voluntary,Career opportunity,COMPLETED,2025-03-13,HR,CAREER,다른 직무 경험과 성장 기회를 검토한다고 설명함.,가상 면담 기록; 사실과 해석 구분,YES,DECLINED,RESTRICTED_HR
+NX0026,2024-01-26,2023-12-27,2024-01-25,Voluntary,Relocation,COMPLETED,2024-01-23,HR,WORK_ENVIRONMENT,근무 위치 및 개인의 일정 조율이 어려웠다고 설명함.,가상 면담 기록; 사실과 해석 구분,NO,,RESTRICTED_HR
+NX0027,2024-12-31,2024-12-01,2024-12-30,Voluntary,Relocation,COMPLETED,2024-12-28,HR,WORK_ENVIRONMENT,근무 위치 및 개인의 일정 조율이 어려웠다고 설명함.,가상 면담 기록; 사실과 해석 구분,NO,,RESTRICTED_HR
+NX0029,2025-12-15,2025-11-15,2025-12-14,Voluntary,Role mismatch,COMPLETED,2025-12-12,HR,ROLE,입사 당시 기대한 역할과 실제 업무의 차이를 언급함.,가상 면담 기록; 사실과 해석 구분,YES,DECLINED,RESTRICTED_HR
+NX0037,2024-11-16,2024-10-17,2024-11-15,Voluntary,Career opportunity,COMPLETED,2024-11-13,HR,CAREER,다른 직무 경험과 성장 기회를 검토한다고 설명함.,가상 면담 기록; 사실과 해석 구분,NO,,RESTRICTED_HR
+NX0040,2024-05-05,2024-04-05,2024-05-04,Voluntary,Business needs,COMPLETED,2024-05-02,HR,BUSINESS,사업 방향 및 역할의 지속 가능성을 검토했음.,가상 면담 기록; 사실과 해석 구분,NO,,RESTRICTED_HR
+NX0044,2024-06-03,2024-05-04,2024-06-02,Voluntary,Relocation,COMPLETED,2024-05-31,HR,WORK_ENVIRONMENT,근무 위치 및 개인의 일정 조율이 어려웠다고 설명함.,가상 면담 기록; 사실과 해석 구분,YES,DECLINED,RESTRICTED_HR
+NX0046,2024-01-12,2023-12-13,2024-01-11,Voluntary,Role mismatch,COMPLETED,2024-01-09,HR,ROLE,입사 당시 기대한 역할과 실제 업무의 차이를 언급함.,가상 면담 기록; 사실과 해석 구분,NO,,RESTRICTED_HR
+NX0047,2025-12-02,2025-11-02,2025-12-01,Voluntary,Relocation,COMPLETED,2025-11-29,HR,WORK_ENVIRONMENT,근무 위치 및 개인의 일정 조율이 어려웠다고 설명함.,가상 면담 기록; 사실과 해석 구분,NO,,RESTRICTED_HR
+NX0048,2024-09-11,2024-08-12,2024-09-10,Voluntary,Personal reasons,COMPLETED,2024-09-08,HR,PERSONAL,개인 사유라고 답변함. 세부 내용은 수집하지 않음.,가상 면담 기록; 사실과 해석 구분,YES,DECLINED,RESTRICTED_HR
+NX0049,2024-09-14,2024-08-15,2024-09-13,Voluntary,Business needs,COMPLETED,2024-09-11,HR,BUSINESS,사업 방향 및 역할의 지속 가능성을 검토했음.,가상 면담 기록; 사실과 해석 구분,NO,,RESTRICTED_HR
+NX0050,2026-02-25,2026-01-26,2026-02-24,Voluntary,Relocation,COMPLETED,2026-02-22,HR,WORK_ENVIRONMENT,근무 위치 및 개인의 일정 조율이 어려웠다고 설명함.,가상 면담 기록; 사실과 해석 구분,NO,,RESTRICTED_HR
+NX0051,2026-11-20,2026-10-21,2026-11-19,Contractual,Relocation,COMPLETED,2026-11-17,HR,WORK_ENVIRONMENT,근무 위치 및 개인의 일정 조율이 어려웠다고 설명함.,가상 면담 기록; 사실과 해석 구분,NO,,RESTRICTED_HR
+NX0060,2025-03-22,2025-02-20,2025-03-21,Voluntary,Personal reasons,COMPLETED,2025-03-19,HR,PERSONAL,개인 사유라고 답변함. 세부 내용은 수집하지 않음.,가상 면담 기록; 사실과 해석 구분,NO,,RESTRICTED_HR
+NX0066,2025-08-05,2025-07-06,2025-08-04,Voluntary,Business needs,COMPLETED,2025-08-02,HR,BUSINESS,사업 방향 및 역할의 지속 가능성을 검토했음.,가상 면담 기록; 사실과 해석 구분,NO,,RESTRICTED_HR
+NX0068,2025-09-16,2025-08-17,2025-09-15,Voluntary,Role mismatch,COMPLETED,2025-09-13,HR,ROLE,입사 당시 기대한 역할과 실제 업무의 차이를 언급함.,가상 면담 기록; 사실과 해석 구분,YES,DECLINED,RESTRICTED_HR
+NX0070,2026-07-04,2026-06-04,2026-07-03,Voluntary,Business needs,COMPLETED,2026-07-01,HR,BUSINESS,사업 방향 및 역할의 지속 가능성을 검토했음.,가상 면담 기록; 사실과 해석 구분,NO,,RESTRICTED_HR
+NX0072,2026-03-30,2026-02-28,2026-03-29,Voluntary,Relocation,COMPLETED,2026-03-27,HR,WORK_ENVIRONMENT,근무 위치 및 개인의 일정 조율이 어려웠다고 설명함.,가상 면담 기록; 사실과 해석 구분,NO,,RESTRICTED_HR
+NX0077,2026-05-20,2026-04-20,2026-05-19,Voluntary,Business needs,COMPLETED,2026-05-17,HR,BUSINESS,사업 방향 및 역할의 지속 가능성을 검토했음.,가상 면담 기록; 사실과 해석 구분,YES,DECLINED,RESTRICTED_HR
+NX0080,2026-12-06,2026-11-06,2026-12-05,Voluntary,Business needs,COMPLETED,2026-12-03,HR,BUSINESS,사업 방향 및 역할의 지속 가능성을 검토했음.,가상 면담 기록; 사실과 해석 구분,NO,,RESTRICTED_HR
+NX0082,2025-01-22,2024-12-23,2025-01-21,Voluntary,Business needs,COMPLETED,2025-01-19,HR,BUSINESS,사업 방향 및 역할의 지속 가능성을 검토했음.,가상 면담 기록; 사실과 해석 구분,NO,,RESTRICTED_HR
+NX0085,2025-06-06,2025-05-07,2025-06-05,Involuntary,Career opportunity,COMPLETED,2025-06-03,HR,CAREER,다른 직무 경험과 성장 기회를 검토한다고 설명함.,가상 면담 기록; 사실과 해석 구분,NO,,RESTRICTED_HR
+NX0089,2025-10-19,2025-09-19,2025-10-18,Voluntary,Business needs,COMPLETED,2025-10-16,HR,BUSINESS,사업 방향 및 역할의 지속 가능성을 검토했음.,가상 면담 기록; 사실과 해석 구분,NO,,RESTRICTED_HR
+NX0090,2025-11-02,2025-10-03,2025-11-01,Voluntary,Personal reasons,COMPLETED,2025-10-30,HR,PERSONAL,개인 사유라고 답변함. 세부 내용은 수집하지 않음.,가상 면담 기록; 사실과 해석 구분,NO,,RESTRICTED_HR
+NX0093,2025-06-23,2025-05-24,2025-06-22,Voluntary,Career opportunity,COMPLETED,2025-06-20,HR,CAREER,다른 직무 경험과 성장 기회를 검토한다고 설명함.,가상 면담 기록; 사실과 해석 구분,YES,DECLINED,RESTRICTED_HR
+NX0094,2025-11-10,2025-10-11,2025-11-09,Voluntary,Role mismatch,COMPLETED,2025-11-07,HR,ROLE,입사 당시 기대한 역할과 실제 업무의 차이를 언급함.,가상 면담 기록; 사실과 해석 구분,NO,,RESTRICTED_HR
+NX0100,2026-09-14,2026-08-15,2026-09-13,Voluntary,Personal reasons,DECLINED,,,UNKNOWN,,,UNKNOWN,,RESTRICTED_HR
+NX0109,2026-06-13,2026-05-14,2026-06-12,Voluntary,Role mismatch,DECLINED,,,UNKNOWN,,,UNKNOWN,,RESTRICTED_HR
+NX0112,2026-06-14,2026-05-15,2026-06-13,Voluntary,Career opportunity,DECLINED,,,UNKNOWN,,,UNKNOWN,,RESTRICTED_HR
+NX0128,2026-10-05,2026-09-05,2026-10-04,Involuntary,Personal reasons,DECLINED,,,UNKNOWN,,,UNKNOWN,,RESTRICTED_HR
+NX0131,2026-09-01,2026-08-02,2026-08-31,Voluntary,Relocation,NOT_CONDUCTED,,,UNKNOWN,,,UNKNOWN,,RESTRICTED_HR
+NX0132,2026-09-16,2026-08-17,2026-09-15,Voluntary,Personal reasons,NOT_CONDUCTED,,,UNKNOWN,,,UNKNOWN,,RESTRICTED_HR
+NX0142,2026-05-09,2026-04-09,2026-05-08,Voluntary,Career opportunity,NOT_CONDUCTED,,,UNKNOWN,,,UNKNOWN,,RESTRICTED_HR

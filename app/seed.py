@@ -59,7 +59,9 @@ def manifest() -> dict[str, tuple[str, int, Path]]:
 
 def seed(conn: sqlite3.Connection) -> str:
     files = manifest()
-    existing = {r["file_name"]: r["sha256"] for r in conn.execute("SELECT file_name, sha256 FROM seed_files")}
+    # baseline files only (a synthetic_v2 demo DB also records its V2 source files here)
+    existing = {r["file_name"]: r["sha256"] for r in conn.execute("SELECT file_name, sha256 FROM seed_files")
+                if r["file_name"].startswith(("data/", "data_extension/"))}
     if existing:
         if existing == {k: v[0] for k, v in files.items()}:
             return "already-seeded"
@@ -166,7 +168,7 @@ def seed(conn: sqlite3.Connection) -> str:
             [(r["requisition_id"], r["plan_id"], r["org_id"], r["job_title"], r["work_country"], r["approved_date"],
               r["target_start_date"], r["status"], r["priority"], n(r["filled_employee_id"]), n(r["accepted_candidate_id"]),
               n(r["expected_start_date"]), int(r["annual_base_budget_krw"])) for r in D("requisitions")])
-        ins("INSERT INTO candidates VALUES (?,?,?,?,?)",
+        ins("INSERT INTO candidates(candidate_id,requisition_id,channel,application_date,current_stage) VALUES (?,?,?,?,?)",
             [(r["candidate_id"], r["requisition_id"], r["channel"], r["application_date"], r["current_stage"])
              for r in D("candidates")])
         ins("INSERT INTO candidate_stage_events VALUES (?,?,?,?,?)",

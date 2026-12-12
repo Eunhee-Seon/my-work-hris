@@ -1,0 +1,387 @@
+[
+  {
+    "path": "baseline/data/assignments.csv",
+    "rows": 269,
+    "sha256": "7f82f5cf09c18495470225ba6980f17c1a3608edd29b4b246206579e9203b196"
+  },
+  {
+    "path": "baseline/data/assumptions.csv",
+    "rows": 12,
+    "sha256": "2b900b597e38eeb4aa14af03b7c05cfc94690eca6451ebbe0dcb3b0dc365c423"
+  },
+  {
+    "path": "baseline/data/candidate_stage_events.csv",
+    "rows": 2681,
+    "sha256": "c0dcb0bb68344046bc18c9078c79b29757fe0747bd23dca6b9abf9e9f599b27d"
+  },
+  {
+    "path": "baseline/data/candidates.csv",
+    "rows": 879,
+    "sha256": "4155e4aa46651c49facd58de36a81e97a0ab7eef6c0c4e025357e4fdf5b821b8"
+  },
+  {
+    "path": "baseline/data/career_history.csv",
+    "rows": 372,
+    "sha256": "861daec37bca6d10c7f0d4190dfefbb245c218361fc943e017679e28b589ced8"
+  },
+  {
+    "path": "baseline/data/compensation_history.csv",
+    "rows": 439,
+    "sha256": "ad4fbefacff652d50b31480087d5bcf99929168d63b9f44c8f9ccba6da32209c"
+  },
+  {
+    "path": "baseline/data/education.csv",
+    "rows": 429,
+    "sha256": "04ad147d2473ab98c648a0d6b544b1e6a209e39c13a5a59f4bf2401e22418c0c"
+  },
+  {
+    "path": "baseline/data/employees.csv",
+    "rows": 225,
+    "sha256": "73d60d90f15bfd26732a3a17ff861d15fa27c8c21ba95af6c7a7019fb2d25e29"
+  },
+  {
+    "path": "baseline/data/leave_history.csv",
+    "rows": 12,
+    "sha256": "13be0c55f1b812b13662f57f5410f6bc9f05b4b836fb9f9ce015f1bbf3854348"
+  },
+  {
+    "path": "baseline/data/metric_definitions.csv",
+    "rows": 13,
+    "sha256": "77796295301245244e2179ad1b5b215a8c0c21c02bde8dd63dc48f6d779fbac5"
+  },
+  {
+    "path": "baseline/data/org_leadership.csv",
+    "rows": 33,
+    "sha256": "90cb8b8cb962c2b3aecfec4c977f70c54ad2b9169dc35aaf35d7c841f5e07548"
+  },
+  {
+    "path": "baseline/data/organizations.csv",
+    "rows": 33,
+    "sha256": "e6c8e5aa6c29092d59a5e42d6a154d50a257e5e5cf2972e1df3413b605555828"
+  },
+  {
+    "path": "baseline/data/planned_events.csv",
+    "rows": 11,
+    "sha256": "e294177f203fa6be6111e42a863524edd0fb3d6e3d931689976cc5d399f29c93"
+  },
+  {
+    "path": "baseline/data/quality_test_cases.csv",
+    "rows": 8,
+    "sha256": "6c43a92aa87bd5ba94aefcc8ff58628f029b0cfa9e4f8d2f0d4db6ae22e1069d"
+  },
+  {
+    "path": "baseline/data/requisitions.csv",
+    "rows": 263,
+    "sha256": "e404e739c2958a0d034a9dcbd881e3aff8725e16af775c4eaa2a68322aff8ec0"
+  },
+  {
+    "path": "baseline/data/restricted_personal.csv",
+    "rows": 225,
+    "sha256": "1aed700940630c59646c7119a1c9a405c32704fb37cda950391658689be2d01d"
+  },
+  {
+    "path": "baseline/data/stock_grants.csv",
+    "rows": 144,
+    "sha256": "3637d94faff74e7b6dccc76a5e5216b06af96631676075d1ed5f53eb9c92168f"
+  },
+  {
+    "path": "baseline/data/terminations.csv",
+    "rows": 45,
+    "sha256": "ee331335e0a59c2aadbe3848c92761b1218081594a7aefc485b4002884151349"
+  },
+  {
+    "path": "baseline/data/transfer_events.csv",
+    "rows": 36,
+    "sha256": "834bc98f7551d1ff9d1111347abf68092095e15a012d3b15cc44597c2cdde4d2"
+  },
+  {
+    "path": "baseline/data_extension/attendance_monthly.csv",
+    "rows": 3083,
+    "sha256": "58cf14efb5084dbedc578ac0000e98f5fee4d48731ed549c7b9d8cb203321efa"
+  },
+  {
+    "path": "baseline/data_extension/audit_logs.csv",
+    "rows": 0,
+    "sha256": "835562786f001edadff5243908cfed2adedfaad92ed77d4eab5e4c6c9ce7a467"
+  },
+  {
+    "path": "baseline/data_extension/bonus_payments.csv",
+    "rows": 232,
+    "sha256": "1edbcd258007923547f27f7b789a9439e352c860be549488e4b0d8074b5f21ca"
+  },
+  {
+    "path": "baseline/data_extension/certificate_issues.csv",
+    "rows": 0,
+    "sha256": "2cc25276e19cd168a5596dd83502f14e51edc1fce3f8a7daea765007b5c59dfc"
+  },
+  {
+    "path": "baseline/data_extension/certificate_requests.csv",
+    "rows": 0,
+    "sha256": "a7759a9586362989ae2d875eb899398834cf9276f2c3cc291e8f85fad95c3601"
+  },
+  {
+    "path": "baseline/data_extension/certifications.csv",
+    "rows": 32,
+    "sha256": "06576b00484feeb45f23b7a583b160504daad7a58adeb3b16d6860ed17f8bf48"
+  },
+  {
+    "path": "baseline/data_extension/employee_skills.csv",
+    "rows": 675,
+    "sha256": "e6a0d91d716bd0a3a6eab17a3bb2fbc528fdc6ed79366c82ff1384a0344145bf"
+  },
+  {
+    "path": "baseline/data_extension/hr_actions.csv",
+    "rows": 0,
+    "sha256": "c8a804a1dfe8967bf0c9c980be7bce438f0f0be20b21030209eaa1def88e5b98"
+  },
+  {
+    "path": "baseline/data_extension/import_batches.csv",
+    "rows": 0,
+    "sha256": "5a0af42e0357c26ad00e7437f49b577bc31de31452b254b76e8bd79579232db9"
+  },
+  {
+    "path": "baseline/data_extension/import_rows.csv",
+    "rows": 0,
+    "sha256": "6a6c3ba0e370e8df30baef4aaacc7f84cb01766df60a2c3e4afef11dfdf959e8"
+  },
+  {
+    "path": "baseline/data_extension/military_service.csv",
+    "rows": 12,
+    "sha256": "23b7e9914bc922fb732779c605587baf33b939146cb4d358d29b248ab9d36b4c"
+  },
+  {
+    "path": "baseline/data_extension/organization_history.csv",
+    "rows": 33,
+    "sha256": "2836436a90c950d52c59e74757a2f9fa1758d4b390200984fc6b39e5b3a4787f"
+  },
+  {
+    "path": "baseline/data_extension/patent_inventors.csv",
+    "rows": 206,
+    "sha256": "b6097c1eafbb11b211493a7537530da563b5d15c8caf523bad83e83fa9171bb7"
+  },
+  {
+    "path": "baseline/data_extension/patents.csv",
+    "rows": 80,
+    "sha256": "eace1a18dfc3464d6ea35b63f607ec1d217b5733ba7614477a813c85e1976559"
+  },
+  {
+    "path": "baseline/data_extension/performance_goals.csv",
+    "rows": 788,
+    "sha256": "869c5df28dcc028ed220ecd3cf6734189818028a2bbc594d8b7c8779401d3f16"
+  },
+  {
+    "path": "baseline/data_extension/performance_reviews.csv",
+    "rows": 394,
+    "sha256": "322a436a1fd197bafcbe302b0bbe13829393f8afc90721edd2a1f1764b2a2a04"
+  },
+  {
+    "path": "baseline/data_extension/project_members.csv",
+    "rows": 96,
+    "sha256": "8977203d40ce65246643bca05a8e4c59360eb875c97f76e8587fb602ab938db9"
+  },
+  {
+    "path": "baseline/data_extension/publication_authors.csv",
+    "rows": 111,
+    "sha256": "68799d0e8d953cb4e02df761584d8e0c7640c9889cbf8a85ed75816ba3fef207"
+  },
+  {
+    "path": "baseline/data_extension/publications.csv",
+    "rows": 45,
+    "sha256": "23ecd254af156b2bc87cd6df6f13202d1f0f547f8b369f4685537a3a27e05a8f"
+  },
+  {
+    "path": "baseline/data_extension/research_projects.csv",
+    "rows": 8,
+    "sha256": "cf71872baabbe781d5aa8e99f6bdfcf579b18fad917ef3bc7e28bb0e28b0fe7e"
+  },
+  {
+    "path": "baseline/data_extension/role_assignments.csv",
+    "rows": 0,
+    "sha256": "8143ce84601c5e2e1ca7b4b3edfdce7852be0a4a8c3275f6fb4395a626a1d256"
+  },
+  {
+    "path": "baseline/data_extension/stock_transactions.csv",
+    "rows": 0,
+    "sha256": "b3de54d30c40c5855dc8bca44b2d31a94b048c4c6b8c80158cc9bfcd390826c1"
+  },
+  {
+    "path": "baseline/data_extension/training_history.csv",
+    "rows": 225,
+    "sha256": "21a4feb8a6be627d9b0ec675278ae0cb7168cb1fcf14af7e70b3fbc65d04d0c2"
+  },
+  {
+    "path": "enrichment/attendance_reconciled.csv",
+    "rows": 3083,
+    "sha256": "172facb400f00832f907fafa61e03b30c84916b60c0c3009e31f7db78d421622"
+  },
+  {
+    "path": "enrichment/awards.csv",
+    "rows": 50,
+    "sha256": "81e63f0ce1f46ebb6535ad7b724087f05e0e7d112f8a2a9a10e66a120340791f"
+  },
+  {
+    "path": "enrichment/candidate_additions.csv",
+    "rows": 18,
+    "sha256": "987b19507fbef241c278ff7128294d3de92e4f67bc71d2b3b22f39124fe958db"
+  },
+  {
+    "path": "enrichment/candidate_event_additions.csv",
+    "rows": 93,
+    "sha256": "93fc362bbfb05fe6f3803e4ef3fa0ccf3f259ee6f17346b00d453be27949315c"
+  },
+  {
+    "path": "enrichment/career_details.csv",
+    "rows": 372,
+    "sha256": "ff2117c829c07e68ef5800a852fa696660b3f400f10455155ea7fc029db6953b"
+  },
+  {
+    "path": "enrichment/channel_override_proposals.csv",
+    "rows": 2,
+    "sha256": "8a01b7108aac87df3b840af37b100e9a1039990e0bc703357ba2dcb2d1df3ea4"
+  },
+  {
+    "path": "enrichment/comp_change_details.csv",
+    "rows": 214,
+    "sha256": "62a54266ded2799c5424e58a3aad8c2e3c78eb8a731acfa1fefe012f9ad21567"
+  },
+  {
+    "path": "enrichment/contract_refund_bands.csv",
+    "rows": 25,
+    "sha256": "bd150675818bc7c5abda6dde9682d4fa666beaaede6a73c53d6e117031673b33"
+  },
+  {
+    "path": "enrichment/discipline_records.csv",
+    "rows": 8,
+    "sha256": "4d08df4d768fc984b9403b525ffd7f894d9c26ef2b1dd062429e970c3c8b6b71"
+  },
+  {
+    "path": "enrichment/education_details.csv",
+    "rows": 429,
+    "sha256": "c5835486c41aa51578c7f9502408884e4aa18e25a824ca42b0497900fc284e12"
+  },
+  {
+    "path": "enrichment/employee_profiles.csv",
+    "rows": 225,
+    "sha256": "bef1d2c03b5e991299e1f51ffd88ad207a02a3fdd068c332d39fb10465345076"
+  },
+  {
+    "path": "enrichment/exit_interviews.csv",
+    "rows": 45,
+    "sha256": "6af50020aecbe2a773eba3abf3dba8eef9cb6d04252a7967e0f13beee193da1a"
+  },
+  {
+    "path": "enrichment/leave_additions.csv",
+    "rows": 13,
+    "sha256": "d35b038590af94518709f6948164eb3d7cf532d3e6069ef97172847572e0969b"
+  },
+  {
+    "path": "enrichment/offer_additions.csv",
+    "rows": 18,
+    "sha256": "29fd6b143a0154ea7216f7aa3a9df7ed341e33f43b37a87c11b6505513573217"
+  },
+  {
+    "path": "enrichment/offers.csv",
+    "rows": 235,
+    "sha256": "5dc0c0a3f7328558a87f131a54dc8c9481301632dfc32407433fd5347a0f4eee"
+  },
+  {
+    "path": "enrichment/org_version_proposals.csv",
+    "rows": 10,
+    "sha256": "24d111d1d38d0223ba5924a270b2cba17d3b459007f0b061d119cbadbed23ff7"
+  },
+  {
+    "path": "enrichment/performance_evidence.csv",
+    "rows": 511,
+    "sha256": "5e37ad7bcbe86389b801e5f7940c7fd1883c97ae2d89dfcf5d35dd509e5458e0"
+  },
+  {
+    "path": "enrichment/recruiting_bottlenecks.csv",
+    "rows": 76,
+    "sha256": "bafda4721b87c0f0bb05595b16897c7f85764806a99622aebc887d4b8bda7496"
+  },
+  {
+    "path": "enrichment/recruiting_funnel.csv",
+    "rows": 263,
+    "sha256": "e9cb34d6fe1b5d72d225b80ec21da882aa3f06f720b8cc982bb1e80faf6a4270"
+  },
+  {
+    "path": "enrichment/recruiting_participants.csv",
+    "rows": 695,
+    "sha256": "28d52f7f81d5dc3f1491139096d07ade695eb9cb08c05faf7862241e41af9141"
+  },
+  {
+    "path": "enrichment/recruitment_channels.csv",
+    "rows": 7,
+    "sha256": "de112c17c5b2f5548eac315114b226610222746baaa1e7e72f6deffd6870a3fa"
+  },
+  {
+    "path": "enrichment/recruitment_costs.csv",
+    "rows": 227,
+    "sha256": "3e7331070b9b39b6304a9ab05617c7334b11adf092ae4559e2591e3fcca2683a"
+  },
+  {
+    "path": "enrichment/recruitment_refunds.csv",
+    "rows": 21,
+    "sha256": "dc6d55da9b7e24a3e5081c13b9fd8acac2f6f2a9e0f1c4be3bb396f86402f767"
+  },
+  {
+    "path": "enrichment/refund_test_fixtures.csv",
+    "rows": 6,
+    "sha256": "e0a373e2e80cdddbe68b7ae42b761fe35391088248a369d9aa68e5baa6405992"
+  },
+  {
+    "path": "enrichment/requisition_details.csv",
+    "rows": 263,
+    "sha256": "31adbf1b75b21b769a7cd2447de78334bac9d396110b41eab107db295e648bcd"
+  },
+  {
+    "path": "enrichment/review_details.csv",
+    "rows": 394,
+    "sha256": "2a9648351aa565bf72cab3df2bb4c502e5c6a0a529942e51f7c6597dfd9b015b"
+  },
+  {
+    "path": "enrichment/reviewers.csv",
+    "rows": 389,
+    "sha256": "1b4d940dbbae9ede41f3aa9c768ddb668848634c1a3310e6458f3f6ff0b0d1dd"
+  },
+  {
+    "path": "enrichment/role_specific_goals.csv",
+    "rows": 1182,
+    "sha256": "83bfca55515fa90d0505bc8793c1bdf54ae8cb5d27a339c8afd6401d0c565a17"
+  },
+  {
+    "path": "enrichment/training_additions.csv",
+    "rows": 410,
+    "sha256": "66c511aee1c7f6c5d6a9f291cf6ce9cb432638d5fa3094fc975760154332fb6c"
+  },
+  {
+    "path": "enrichment/validation_results.csv",
+    "rows": 19,
+    "sha256": "442e0b3ad88c86588fb7ec101e3f443a38a705b679e145dc7f835f317acd6aa2"
+  },
+  {
+    "path": "enrichment/vendor_contracts.csv",
+    "rows": 25,
+    "sha256": "ba07b79f985ed3d6892daf37a6119551a32914a81035c5254012097245fa811f"
+  },
+  {
+    "path": "review_views/employee_master_view.csv",
+    "rows": 225,
+    "sha256": "d3971ab0232e64247a9630a4b083600e69c1e81e8e2cc9212fb0e64fb42822a4"
+  },
+  {
+    "path": "review_views/funnel_combined_view.csv",
+    "rows": 263,
+    "sha256": "9a1d8760236ad49bb857397f6f9515a3f84dfa4bfa490abe5d16a61792161b5b"
+  },
+  {
+    "path": "review_views/hiring_timeline_view.csv",
+    "rows": 263,
+    "sha256": "2c4101b79a4e5fc8fa0c636f03cbecc27b315617d5d9c35da6d7711bc0bc05cc"
+  },
+  {
+    "path": "review_views/leave_combined_view.csv",
+    "rows": 25,
+    "sha256": "a1887809e4ce8e5cd226fc7d485a5fd80eedeea0258af376730ad2b13231c993"
+  }
+]

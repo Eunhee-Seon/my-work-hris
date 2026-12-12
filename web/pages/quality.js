@@ -1,4 +1,4 @@
-App.page({title: '데이터 검증 (Quality)', unit: '건', source: 'quality_runs · quality_results', render: async (el, {me}) => {
+App.page({title: '데이터 검증', crumb: ['데이터 및 시스템 관리', '데이터 검증'], desc: '품질 규칙 결과와 SQL 대조. 규칙 코드·원천 정보는 이 화면에서만 표시합니다', render: async (el, {me}) => {
   const d = await App.api('/api/quality/latest');
   const r = d.run || {};
   el.innerHTML = `<div class="panel"><h2>최근 실행 ${App.esc(r.run_id)}</h2><div class="sub">기준일 ${App.esc(r.as_of_date)} · 규칙셋 ${App.esc(r.ruleset_version)} · 실행 ${App.esc(r.ran_at)}

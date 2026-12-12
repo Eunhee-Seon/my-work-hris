@@ -1,0 +1,9 @@
+﻿project_id,name,start_date,end_date,status
+PJ001,DPU packet processing,2022-07-01,,ACTIVE
+PJ002,RDMA transport,2022-07-01,,ACTIVE
+PJ003,Memory scheduling,2023-07-01,,ACTIVE
+PJ004,Inference batching,2023-07-01,,ACTIVE
+PJ005,Server rack telemetry,2024-07-01,,ACTIVE
+PJ006,ASIC verification,2024-07-01,,ACTIVE
+PJ007,Network offload,2025-07-01,,ACTIVE
+PJ008,Thermal optimization,2025-07-01,,ACTIVE

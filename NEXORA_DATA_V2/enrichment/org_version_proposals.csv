@@ -1,0 +1,11 @@
+﻿org_id,org_name,parent_org_id,valid_from,valid_to,change_type
+HWA,ASIC Architecture,HW,2022-01-01,2024-04-01,BASELINE_VERSION
+HWA,ASIC Architecture & IP,HW,2024-04-01,,RENAME
+SWD,Driver & Network,SW,2022-01-01,2025-01-01,BASELINE_VERSION
+SWD,Network Driver Engineering,SW,2025-01-01,,RENAME
+FPA,FP&A,FIN,2023-01-01,2025-07-01,BASELINE_VERSION
+FPA,FP&A & Business Planning,FIN,2025-07-01,,RENAME
+PMM,Product Marketing,MKT,2024-01-01,2026-01-01,BASELINE_VERSION
+PMM,Product & Technical Marketing,MKT,2026-01-01,,RENAME
+DSR,Site Reliability,DEP,2024-01-01,2026-07-01,BASELINE_VERSION
+DSR,Infrastructure Reliability,DEP,2026-07-01,,RENAME

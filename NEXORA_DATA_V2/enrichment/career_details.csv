@@ -1,0 +1,373 @@
+﻿employee_id,company_code,start_date,end_date,company_name,responsibility,data_source
+NX0001,SYN-EMP-A,2000-04-03,2011-02-03,"Vertex Systems (SYN-EMP-A, 가상)",CEO 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0001,SYN-EMP-B,2011-02-03,2022-01-03,"Orion Devices (SYN-EMP-B, 가상)",CEO 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0002,SYN-EMP-A,2004-09-03,2013-05-03,"Vertex Systems (SYN-EMP-A, 가상)",CTO 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0002,SYN-EMP-B,2013-05-03,2022-01-03,"Orion Devices (SYN-EMP-B, 가상)",CTO 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0003,SYN-EMP-A,2002-01-03,2012-01-03,"Vertex Systems (SYN-EMP-A, 가상)",CFO 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0003,SYN-EMP-B,2012-01-03,2022-01-03,"Orion Devices (SYN-EMP-B, 가상)",CFO 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0004,SYN-EMP-A,2009-05-29,2015-10-29,"Vertex Systems (SYN-EMP-A, 가상)",Runtime Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0004,SYN-EMP-B,2015-10-29,2022-03-29,"Orion Devices (SYN-EMP-B, 가상)",Runtime Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0005,SYN-EMP-A,2019-01-20,2022-11-20,"Vertex Systems (SYN-EMP-A, 가상)",Firmware Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0006,SYN-EMP-A,2017-06-26,2019-12-26,"Vertex Systems (SYN-EMP-A, 가상)",Hardware Systems Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0006,SYN-EMP-B,2019-12-26,2022-07-26,"Orion Devices (SYN-EMP-B, 가상)",Hardware Systems Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0007,SYN-EMP-A,2020-07-19,2022-05-19,"Vertex Systems (SYN-EMP-A, 가상)",Network Software Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0008,SYN-EMP-A,2015-11-12,2019-05-12,"Vertex Systems (SYN-EMP-A, 가상)",Firmware Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0008,SYN-EMP-B,2019-05-12,2022-11-12,"Orion Devices (SYN-EMP-B, 가상)",Firmware Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0009,SYN-EMP-A,2016-02-20,2019-02-20,"Vertex Systems (SYN-EMP-A, 가상)",Runtime Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0009,SYN-EMP-B,2019-02-20,2022-02-20,"Orion Devices (SYN-EMP-B, 가상)",Runtime Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0010,SYN-EMP-A,2016-03-20,2019-03-20,"Vertex Systems (SYN-EMP-A, 가상)",Verification Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0010,SYN-EMP-B,2019-03-20,2022-03-20,"Orion Devices (SYN-EMP-B, 가상)",Verification Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0011,SYN-EMP-A,2013-04-06,2017-09-06,"Vertex Systems (SYN-EMP-A, 가상)",QA Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0011,SYN-EMP-B,2017-09-06,2022-02-06,"Orion Devices (SYN-EMP-B, 가상)",QA Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0012,SYN-EMP-A,2009-10-18,2016-04-18,"Vertex Systems (SYN-EMP-A, 가상)",Hardware Systems Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0012,SYN-EMP-B,2016-04-18,2022-10-18,"Orion Devices (SYN-EMP-B, 가상)",Hardware Systems Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0013,SYN-EMP-A,2011-06-01,2016-11-01,"Vertex Systems (SYN-EMP-A, 가상)",Runtime Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0013,SYN-EMP-B,2016-11-01,2022-04-01,"Orion Devices (SYN-EMP-B, 가상)",Runtime Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0014,SYN-EMP-A,2020-11-05,2022-01-05,"Vertex Systems (SYN-EMP-A, 가상)",Runtime Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0015,SYN-EMP-A,2013-06-08,2018-02-08,"Vertex Systems (SYN-EMP-A, 가상)",FP&A Analyst 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0015,SYN-EMP-B,2018-02-08,2022-10-08,"Orion Devices (SYN-EMP-B, 가상)",FP&A Analyst 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0016,SYN-EMP-A,2017-10-03,2022-06-03,"Vertex Systems (SYN-EMP-A, 가상)",Firmware Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0017,SYN-EMP-A,2016-02-29,2019-01-29,"Vertex Systems (SYN-EMP-A, 가상)",Network Software Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0017,SYN-EMP-B,2019-01-29,2022-01-30,"Orion Devices (SYN-EMP-B, 가상)",Network Software Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0018,SYN-EMP-A,2009-07-28,2015-11-28,"Vertex Systems (SYN-EMP-A, 가상)",Firmware Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0018,SYN-EMP-B,2015-11-28,2022-03-28,"Orion Devices (SYN-EMP-B, 가상)",Firmware Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0019,SYN-EMP-A,2016-02-25,2019-06-25,"Vertex Systems (SYN-EMP-A, 가상)",Verification Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0019,SYN-EMP-B,2019-06-25,2022-10-25,"Orion Devices (SYN-EMP-B, 가상)",Verification Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0020,SYN-EMP-A,2009-09-19,2016-02-19,"Vertex Systems (SYN-EMP-A, 가상)",QA Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0020,SYN-EMP-B,2016-02-19,2022-07-19,"Orion Devices (SYN-EMP-B, 가상)",QA Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0021,SYN-EMP-A,2015-08-30,2019-01-30,"Vertex Systems (SYN-EMP-A, 가상)",RTL Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0021,SYN-EMP-B,2019-01-30,2022-06-30,"Orion Devices (SYN-EMP-B, 가상)",RTL Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0022,SYN-EMP-A,2012-12-06,2017-08-06,"Vertex Systems (SYN-EMP-A, 가상)",Verification Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0022,SYN-EMP-B,2017-08-06,2022-05-06,"Orion Devices (SYN-EMP-B, 가상)",Verification Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0023,SYN-EMP-A,2015-06-19,2018-09-19,"Vertex Systems (SYN-EMP-A, 가상)",Accountant 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0023,SYN-EMP-B,2018-09-19,2022-01-19,"Orion Devices (SYN-EMP-B, 가상)",Accountant 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0024,SYN-EMP-A,2016-06-23,2019-06-23,"Vertex Systems (SYN-EMP-A, 가상)",Hardware Systems Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0024,SYN-EMP-B,2019-06-23,2022-06-23,"Orion Devices (SYN-EMP-B, 가상)",Hardware Systems Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0025,SYN-EMP-A,2022-11-03,2023-05-03,"Vertex Systems (SYN-EMP-A, 가상)",Network Software Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0026,SYN-EMP-A,2014-08-16,2019-01-16,"Vertex Systems (SYN-EMP-A, 가상)",Firmware Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0026,SYN-EMP-B,2019-01-16,2023-06-16,"Orion Devices (SYN-EMP-B, 가상)",Firmware Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0027,SYN-EMP-A,2012-07-02,2017-10-02,"Vertex Systems (SYN-EMP-A, 가상)",Network Software Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0027,SYN-EMP-B,2017-10-02,2023-02-02,"Orion Devices (SYN-EMP-B, 가상)",Network Software Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0028,SYN-EMP-A,2013-05-31,2018-06-30,"Vertex Systems (SYN-EMP-A, 가상)",Network Software Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0028,SYN-EMP-B,2018-06-30,2023-07-31,"Orion Devices (SYN-EMP-B, 가상)",Network Software Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0029,SYN-EMP-A,2022-09-09,2023-03-09,"Vertex Systems (SYN-EMP-A, 가상)",RTL Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0030,SYN-EMP-A,2016-07-26,2019-12-26,"Vertex Systems (SYN-EMP-A, 가상)",FP&A Analyst 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0030,SYN-EMP-B,2019-12-26,2023-06-26,"Orion Devices (SYN-EMP-B, 가상)",FP&A Analyst 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0031,SYN-EMP-A,2017-11-17,2020-11-17,"Vertex Systems (SYN-EMP-A, 가상)",SRE 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0031,SYN-EMP-B,2020-11-17,2023-11-17,"Orion Devices (SYN-EMP-B, 가상)",SRE 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0032,SYN-EMP-A,2022-12-26,2023-08-26,"Vertex Systems (SYN-EMP-A, 가상)",Firmware Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0033,SYN-EMP-A,2017-03-09,2020-03-09,"Vertex Systems (SYN-EMP-A, 가상)",SRE 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0033,SYN-EMP-B,2020-03-09,2023-03-09,"Orion Devices (SYN-EMP-B, 가상)",SRE 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0034,SYN-EMP-A,2022-10-31,2023-10-31,"Vertex Systems (SYN-EMP-A, 가상)",Network Software Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0035,SYN-EMP-A,2016-11-05,2019-12-05,"Vertex Systems (SYN-EMP-A, 가상)",Hardware Systems Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0035,SYN-EMP-B,2019-12-05,2023-02-05,"Orion Devices (SYN-EMP-B, 가상)",Hardware Systems Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0036,SYN-EMP-A,2017-05-12,2020-08-12,"Vertex Systems (SYN-EMP-A, 가상)",Account Executive 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0036,SYN-EMP-B,2020-08-12,2023-11-12,"Orion Devices (SYN-EMP-B, 가상)",Account Executive 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0037,SYN-EMP-A,2018-01-11,2020-09-11,"Vertex Systems (SYN-EMP-A, 가상)",ASIC Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0037,SYN-EMP-B,2020-09-11,2023-06-11,"Orion Devices (SYN-EMP-B, 가상)",ASIC Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0038,SYN-EMP-A,2015-02-23,2019-02-23,"Vertex Systems (SYN-EMP-A, 가상)",Verification Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0038,SYN-EMP-B,2019-02-23,2023-02-23,"Orion Devices (SYN-EMP-B, 가상)",Verification Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0039,SYN-EMP-A,2015-02-17,2019-01-17,"Vertex Systems (SYN-EMP-A, 가상)",Firmware Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0039,SYN-EMP-B,2019-01-17,2023-01-17,"Orion Devices (SYN-EMP-B, 가상)",Firmware Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0040,SYN-EMP-A,2015-10-20,2019-10-20,"Vertex Systems (SYN-EMP-A, 가상)",Network Software Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0040,SYN-EMP-B,2019-10-20,2023-10-20,"Orion Devices (SYN-EMP-B, 가상)",Network Software Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0041,SYN-EMP-A,2015-01-27,2019-02-27,"Vertex Systems (SYN-EMP-A, 가상)",Firmware Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0041,SYN-EMP-B,2019-02-27,2023-04-27,"Orion Devices (SYN-EMP-B, 가상)",Firmware Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0043,SYN-EMP-A,2012-03-08,2017-08-08,"Vertex Systems (SYN-EMP-A, 가상)",Firmware Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0043,SYN-EMP-B,2017-08-08,2023-01-08,"Orion Devices (SYN-EMP-B, 가상)",Firmware Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0044,SYN-EMP-A,2015-03-26,2019-02-26,"Vertex Systems (SYN-EMP-A, 가상)",Hardware Systems Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0044,SYN-EMP-B,2019-02-26,2023-02-26,"Orion Devices (SYN-EMP-B, 가상)",Hardware Systems Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0045,SYN-EMP-A,2019-12-12,2023-08-12,"Vertex Systems (SYN-EMP-A, 가상)",ASIC Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0046,SYN-EMP-A,2012-04-15,2018-01-15,"Vertex Systems (SYN-EMP-A, 가상)",ASIC Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0046,SYN-EMP-B,2018-01-15,2023-10-15,"Orion Devices (SYN-EMP-B, 가상)",ASIC Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0047,SYN-EMP-A,2016-08-07,2020-03-07,"Vertex Systems (SYN-EMP-A, 가상)",Verification Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0047,SYN-EMP-B,2020-03-07,2023-11-07,"Orion Devices (SYN-EMP-B, 가상)",Verification Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0048,SYN-EMP-A,2018-06-24,2020-12-24,"Vertex Systems (SYN-EMP-A, 가상)",Strategy Manager 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0048,SYN-EMP-B,2020-12-24,2023-07-24,"Orion Devices (SYN-EMP-B, 가상)",Strategy Manager 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0049,SYN-EMP-A,2018-11-18,2023-02-18,"Vertex Systems (SYN-EMP-A, 가상)",Runtime Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0050,SYN-EMP-A,2013-09-11,2018-06-11,"Vertex Systems (SYN-EMP-A, 가상)",Runtime Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0050,SYN-EMP-B,2018-06-11,2023-03-11,"Orion Devices (SYN-EMP-B, 가상)",Runtime Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0051,SYN-EMP-A,2014-01-17,2018-11-17,"Vertex Systems (SYN-EMP-A, 가상)",Network Software Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0051,SYN-EMP-B,2018-11-17,2023-09-17,"Orion Devices (SYN-EMP-B, 가상)",Network Software Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0052,SYN-EMP-A,2017-11-03,2020-11-03,"Vertex Systems (SYN-EMP-A, 가상)",QA Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0052,SYN-EMP-B,2020-11-03,2023-11-03,"Orion Devices (SYN-EMP-B, 가상)",QA Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0053,SYN-EMP-A,2012-03-11,2017-09-11,"Vertex Systems (SYN-EMP-A, 가상)",Hardware Systems Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0053,SYN-EMP-B,2017-09-11,2023-03-11,"Orion Devices (SYN-EMP-B, 가상)",Hardware Systems Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0054,SYN-EMP-A,2022-02-04,2023-11-04,"Vertex Systems (SYN-EMP-A, 가상)",ASIC Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0055,SYN-EMP-A,2015-10-24,2019-05-24,"Vertex Systems (SYN-EMP-A, 가상)",RTL Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0055,SYN-EMP-B,2019-05-24,2023-01-24,"Orion Devices (SYN-EMP-B, 가상)",RTL Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0056,SYN-EMP-A,2017-06-18,2020-06-18,"Vertex Systems (SYN-EMP-A, 가상)",Sales Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0056,SYN-EMP-B,2020-06-18,2023-06-18,"Orion Devices (SYN-EMP-B, 가상)",Sales Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0057,SYN-EMP-A,2021-07-26,2023-02-26,"Vertex Systems (SYN-EMP-A, 가상)",Network Software Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0058,SYN-EMP-A,2013-05-06,2018-03-06,"Vertex Systems (SYN-EMP-A, 가상)",ASIC Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0058,SYN-EMP-B,2018-03-06,2023-02-06,"Orion Devices (SYN-EMP-B, 가상)",ASIC Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0059,SYN-EMP-A,2012-01-04,2017-12-04,"Vertex Systems (SYN-EMP-A, 가상)",ASIC Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0059,SYN-EMP-B,2017-12-04,2023-11-04,"Orion Devices (SYN-EMP-B, 가상)",ASIC Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0060,SYN-EMP-A,2015-07-23,2019-11-23,"Vertex Systems (SYN-EMP-A, 가상)",QA Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0060,SYN-EMP-B,2019-11-23,2024-03-23,"Orion Devices (SYN-EMP-B, 가상)",QA Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0061,SYN-EMP-A,2022-01-10,2024-10-10,"Vertex Systems (SYN-EMP-A, 가상)",SRE 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0062,SYN-EMP-A,2016-05-23,2020-07-23,"Vertex Systems (SYN-EMP-A, 가상)",Sales Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0062,SYN-EMP-B,2020-07-23,2024-09-23,"Orion Devices (SYN-EMP-B, 가상)",Sales Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0063,SYN-EMP-A,2021-04-15,2024-02-15,"Vertex Systems (SYN-EMP-A, 가상)",QA Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0064,SYN-EMP-A,2021-11-10,2024-09-10,"Vertex Systems (SYN-EMP-A, 가상)",SRE 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0065,SYN-EMP-A,2011-07-23,2018-01-23,"Vertex Systems (SYN-EMP-A, 가상)",Verification Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0065,SYN-EMP-B,2018-01-23,2024-07-23,"Orion Devices (SYN-EMP-B, 가상)",Verification Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0066,SYN-EMP-A,2018-05-17,2021-03-17,"Vertex Systems (SYN-EMP-A, 가상)",Hardware Systems Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0066,SYN-EMP-B,2021-03-17,2024-01-17,"Orion Devices (SYN-EMP-B, 가상)",Hardware Systems Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0067,SYN-EMP-A,2013-10-26,2019-03-26,"Vertex Systems (SYN-EMP-A, 가상)",Hardware Systems Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0067,SYN-EMP-B,2019-03-26,2024-09-26,"Orion Devices (SYN-EMP-B, 가상)",Hardware Systems Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0068,SYN-EMP-A,2022-09-23,2024-11-23,"Vertex Systems (SYN-EMP-A, 가상)",RTL Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0069,SYN-EMP-A,2018-04-03,2021-04-03,"Vertex Systems (SYN-EMP-A, 가상)",Product Marketing Manager 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0069,SYN-EMP-B,2021-04-03,2024-04-03,"Orion Devices (SYN-EMP-B, 가상)",Product Marketing Manager 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0070,SYN-EMP-A,2021-11-11,2024-11-11,"Vertex Systems (SYN-EMP-A, 가상)",ASIC Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0071,SYN-EMP-A,2011-10-20,2018-02-20,"Vertex Systems (SYN-EMP-A, 가상)",Verification Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0071,SYN-EMP-B,2018-02-20,2024-07-20,"Orion Devices (SYN-EMP-B, 가상)",Verification Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0072,SYN-EMP-A,2017-05-14,2020-10-14,"Vertex Systems (SYN-EMP-A, 가상)",Network Software Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0072,SYN-EMP-B,2020-10-14,2024-03-14,"Orion Devices (SYN-EMP-B, 가상)",Network Software Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0073,SYN-EMP-A,2023-05-28,2024-04-28,"Vertex Systems (SYN-EMP-A, 가상)",ASIC Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0074,SYN-EMP-A,2018-05-04,2021-04-04,"Vertex Systems (SYN-EMP-A, 가상)",Verification Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0074,SYN-EMP-B,2021-04-04,2024-04-04,"Orion Devices (SYN-EMP-B, 가상)",Verification Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0075,SYN-EMP-A,2023-05-17,2024-11-17,"Vertex Systems (SYN-EMP-A, 가상)",Runtime Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0076,SYN-EMP-A,2022-01-14,2024-11-14,"Vertex Systems (SYN-EMP-A, 가상)",Network Software Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0077,SYN-EMP-A,2013-12-12,2019-01-12,"Vertex Systems (SYN-EMP-A, 가상)",Runtime Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0077,SYN-EMP-B,2019-01-12,2024-02-12,"Orion Devices (SYN-EMP-B, 가상)",Runtime Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0078,SYN-EMP-A,2018-04-02,2021-03-02,"Vertex Systems (SYN-EMP-A, 가상)",Partner Manager 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0078,SYN-EMP-B,2021-03-02,2024-02-02,"Orion Devices (SYN-EMP-B, 가상)",Partner Manager 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0079,SYN-EMP-A,2021-06-14,2024-11-14,"Vertex Systems (SYN-EMP-A, 가상)",FP&A Analyst 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0080,SYN-EMP-A,2020-12-09,2024-04-09,"Vertex Systems (SYN-EMP-A, 가상)",Verification Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0081,SYN-EMP-A,2018-10-18,2021-07-18,"Vertex Systems (SYN-EMP-A, 가상)",QA Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0081,SYN-EMP-B,2021-07-18,2024-05-18,"Orion Devices (SYN-EMP-B, 가상)",QA Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0082,SYN-EMP-A,2020-09-13,2024-06-13,"Vertex Systems (SYN-EMP-A, 가상)",Network Software Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0083,SYN-EMP-A,2015-04-08,2020-02-08,"Vertex Systems (SYN-EMP-A, 가상)",Firmware Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0083,SYN-EMP-B,2020-02-08,2024-12-08,"Orion Devices (SYN-EMP-B, 가상)",Firmware Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0084,SYN-EMP-A,2021-10-21,2024-08-21,"Vertex Systems (SYN-EMP-A, 가상)",QA Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0085,SYN-EMP-A,2018-03-31,2021-06-30,"Vertex Systems (SYN-EMP-A, 가상)",RTL Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0085,SYN-EMP-B,2021-06-30,2024-10-31,"Orion Devices (SYN-EMP-B, 가상)",RTL Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0086,SYN-EMP-A,2020-07-14,2024-06-14,"Vertex Systems (SYN-EMP-A, 가상)",RTL Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0087,SYN-EMP-A,2023-09-23,2024-02-23,"Vertex Systems (SYN-EMP-A, 가상)",Network Software Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0088,SYN-EMP-A,2023-04-11,2024-06-11,"Vertex Systems (SYN-EMP-A, 가상)",QA Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0089,SYN-EMP-A,2015-02-16,2019-09-16,"Vertex Systems (SYN-EMP-A, 가상)",Firmware Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0089,SYN-EMP-B,2019-09-16,2024-04-16,"Orion Devices (SYN-EMP-B, 가상)",Firmware Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0090,SYN-EMP-A,2021-01-20,2024-11-20,"Vertex Systems (SYN-EMP-A, 가상)",ASIC Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0091,SYN-EMP-A,2018-02-17,2021-02-17,"Vertex Systems (SYN-EMP-A, 가상)",Business Development Manager 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0091,SYN-EMP-B,2021-02-17,2024-02-17,"Orion Devices (SYN-EMP-B, 가상)",Business Development Manager 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0092,SYN-EMP-A,2023-04-19,2024-03-19,"Vertex Systems (SYN-EMP-A, 가상)",Firmware Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0093,SYN-EMP-A,2017-06-11,2020-12-11,"Vertex Systems (SYN-EMP-A, 가상)",QA Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0093,SYN-EMP-B,2020-12-11,2024-06-11,"Orion Devices (SYN-EMP-B, 가상)",QA Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0094,SYN-EMP-A,2016-06-30,2020-03-30,"Vertex Systems (SYN-EMP-A, 가상)",Verification Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0094,SYN-EMP-B,2020-03-30,2024-01-30,"Orion Devices (SYN-EMP-B, 가상)",Verification Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0095,SYN-EMP-A,2018-09-02,2021-09-02,"Vertex Systems (SYN-EMP-A, 가상)",Talent Acquisition 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0095,SYN-EMP-B,2021-09-02,2024-09-02,"Orion Devices (SYN-EMP-B, 가상)",Talent Acquisition 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0096,SYN-EMP-A,2014-02-04,2019-05-04,"Vertex Systems (SYN-EMP-A, 가상)",RTL Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0096,SYN-EMP-B,2019-05-04,2024-08-04,"Orion Devices (SYN-EMP-B, 가상)",RTL Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0097,SYN-EMP-A,2018-01-23,2021-02-23,"Vertex Systems (SYN-EMP-A, 가상)",RTL Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0097,SYN-EMP-B,2021-02-23,2024-03-23,"Orion Devices (SYN-EMP-B, 가상)",RTL Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0098,SYN-EMP-A,2016-01-08,2020-03-08,"Vertex Systems (SYN-EMP-A, 가상)",Verification Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0098,SYN-EMP-B,2020-03-08,2024-06-08,"Orion Devices (SYN-EMP-B, 가상)",Verification Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0099,SYN-EMP-A,2016-12-17,2021-05-17,"Vertex Systems (SYN-EMP-A, 가상)",Network Software Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0099,SYN-EMP-B,2021-05-17,2025-10-17,"Orion Devices (SYN-EMP-B, 가상)",Network Software Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0100,SYN-EMP-A,2023-07-04,2025-10-04,"Vertex Systems (SYN-EMP-A, 가상)",Hardware Systems Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0101,SYN-EMP-A,2014-03-02,2019-08-02,"Vertex Systems (SYN-EMP-A, 가상)",HR Generalist 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0101,SYN-EMP-B,2019-08-02,2025-02-02,"Orion Devices (SYN-EMP-B, 가상)",HR Generalist 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0102,SYN-EMP-A,2023-03-19,2025-10-19,"Vertex Systems (SYN-EMP-A, 가상)",Data Center Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0103,SYN-EMP-A,2019-07-12,2022-07-12,"Vertex Systems (SYN-EMP-A, 가상)",Accountant 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0103,SYN-EMP-B,2022-07-12,2025-07-12,"Orion Devices (SYN-EMP-B, 가상)",Accountant 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0104,SYN-EMP-A,2013-05-01,2019-08-01,"Vertex Systems (SYN-EMP-A, 가상)",QA Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0104,SYN-EMP-B,2019-08-01,2025-12-01,"Orion Devices (SYN-EMP-B, 가상)",QA Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0105,SYN-EMP-A,2021-04-25,2025-07-25,"Vertex Systems (SYN-EMP-A, 가상)",Runtime Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0106,SYN-EMP-A,2023-12-27,2025-10-27,"Vertex Systems (SYN-EMP-A, 가상)",RTL Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0107,SYN-EMP-A,2018-05-20,2021-09-20,"Vertex Systems (SYN-EMP-A, 가상)",Business Development Manager 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0107,SYN-CONSULT,2021-09-20,2025-01-20,"Orion Devices (SYN-CONSULT, 가상)",Strategy Consultant 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0108,SYN-EMP-A,2023-08-08,2025-06-08,"Vertex Systems (SYN-EMP-A, 가상)",ASIC Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0109,SYN-EMP-A,2013-07-20,2019-08-20,"Vertex Systems (SYN-EMP-A, 가상)",SRE 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0109,SYN-EMP-B,2019-08-20,2025-09-20,"Orion Devices (SYN-EMP-B, 가상)",SRE 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0110,SYN-EMP-A,2023-10-09,2025-01-09,"Vertex Systems (SYN-EMP-A, 가상)",Procurement Specialist 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0111,SYN-EMP-A,2020-09-10,2023-03-10,"Vertex Systems (SYN-EMP-A, 가상)",ASIC Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0111,SYN-EMP-B,2023-03-10,2025-10-10,"Orion Devices (SYN-EMP-B, 가상)",ASIC Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0112,SYN-EMP-A,2022-04-24,2025-09-24,"Vertex Systems (SYN-EMP-A, 가상)",Firmware Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0113,SYN-EMP-A,2024-02-27,2025-09-27,"Vertex Systems (SYN-EMP-A, 가상)",Talent Acquisition 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0114,SYN-EMP-A,2017-06-13,2021-04-13,"Vertex Systems (SYN-EMP-A, 가상)",Verification Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0114,SYN-EMP-B,2021-04-13,2025-03-13,"Orion Devices (SYN-EMP-B, 가상)",Verification Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0115,SYN-EMP-A,2016-06-15,2020-12-15,"Vertex Systems (SYN-EMP-A, 가상)",Network Software Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0115,SYN-EMP-B,2020-12-15,2025-07-15,"Orion Devices (SYN-EMP-B, 가상)",Network Software Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0116,SYN-EMP-A,2023-09-09,2025-06-09,"Vertex Systems (SYN-EMP-A, 가상)",Data Center Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0117,SYN-EMP-A,2015-03-25,2020-06-25,"Vertex Systems (SYN-EMP-A, 가상)",ASIC Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0117,SYN-EMP-B,2020-06-25,2025-10-25,"Orion Devices (SYN-EMP-B, 가상)",ASIC Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0118,SYN-EMP-A,2020-02-10,2022-08-10,"Vertex Systems (SYN-EMP-A, 가상)",ASIC Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0118,SYN-EMP-B,2022-08-10,2025-02-10,"Orion Devices (SYN-EMP-B, 가상)",ASIC Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0119,SYN-EMP-A,2020-07-11,2023-02-11,"Vertex Systems (SYN-EMP-A, 가상)",Talent Acquisition 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0119,SYN-EMP-B,2023-02-11,2025-10-11,"Orion Devices (SYN-EMP-B, 가상)",Talent Acquisition 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0120,SYN-EMP-A,2015-12-30,2020-08-30,"Vertex Systems (SYN-EMP-A, 가상)",Data Center Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0120,SYN-EMP-B,2020-08-30,2025-05-30,"Orion Devices (SYN-EMP-B, 가상)",Data Center Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0121,SYN-EMP-A,2012-08-01,2019-01-01,"Vertex Systems (SYN-EMP-A, 가상)",Firmware Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0121,SYN-EMP-B,2019-01-01,2025-06-01,"Orion Devices (SYN-EMP-B, 가상)",Firmware Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0122,SYN-EMP-A,2015-11-26,2020-06-26,"Vertex Systems (SYN-EMP-A, 가상)",ASIC Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0122,SYN-EMP-B,2020-06-26,2025-02-26,"Orion Devices (SYN-EMP-B, 가상)",ASIC Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0123,SYN-EMP-A,2016-10-04,2021-02-04,"Vertex Systems (SYN-EMP-A, 가상)",Procurement Specialist 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0123,SYN-EMP-B,2021-02-04,2025-07-04,"Orion Devices (SYN-EMP-B, 가상)",Procurement Specialist 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0124,SYN-EMP-A,2022-09-16,2025-05-16,"Vertex Systems (SYN-EMP-A, 가상)",Runtime Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0125,SYN-EMP-A,2023-03-05,2025-10-05,"Vertex Systems (SYN-EMP-A, 가상)",ASIC Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0126,SYN-EMP-A,2013-01-07,2019-06-07,"Vertex Systems (SYN-EMP-A, 가상)",Hardware Systems Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0126,SYN-EMP-B,2019-06-07,2025-11-07,"Orion Devices (SYN-EMP-B, 가상)",Hardware Systems Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0127,SYN-EMP-A,2013-09-30,2019-09-30,"Vertex Systems (SYN-EMP-A, 가상)",QA Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0127,SYN-EMP-B,2019-09-30,2025-10-30,"Orion Devices (SYN-EMP-B, 가상)",QA Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0128,SYN-EMP-A,2014-04-03,2020-02-03,"Vertex Systems (SYN-EMP-A, 가상)",SRE 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0128,SYN-EMP-B,2020-02-03,2025-12-03,"Orion Devices (SYN-EMP-B, 가상)",SRE 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0129,SYN-EMP-A,2016-01-23,2020-11-23,"Vertex Systems (SYN-EMP-A, 가상)",Network Software Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0129,SYN-EMP-B,2020-11-23,2025-10-23,"Orion Devices (SYN-EMP-B, 가상)",Network Software Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0130,SYN-EMP-A,2019-01-16,2022-01-16,"Vertex Systems (SYN-EMP-A, 가상)",Inference Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0130,SYN-EMP-B,2022-01-16,2025-01-16,"Orion Devices (SYN-EMP-B, 가상)",Inference Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0131,SYN-EMP-A,2014-04-21,2019-09-21,"Vertex Systems (SYN-EMP-A, 가상)",Inference Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0131,SYN-EMP-B,2019-09-21,2025-03-21,"Orion Devices (SYN-EMP-B, 가상)",Inference Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0132,SYN-EMP-A,2014-04-30,2019-09-30,"Vertex Systems (SYN-EMP-A, 가상)",Deployment Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0132,SYN-EMP-B,2019-09-30,2025-03-30,"Orion Devices (SYN-EMP-B, 가상)",Deployment Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0133,SYN-EMP-A,2016-09-18,2021-03-18,"Vertex Systems (SYN-EMP-A, 가상)",QA Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0133,SYN-EMP-B,2021-03-18,2025-10-18,"Orion Devices (SYN-EMP-B, 가상)",QA Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0134,SYN-EMP-A,2021-06-08,2025-07-08,"Vertex Systems (SYN-EMP-A, 가상)",Firmware Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0135,SYN-EMP-A,2023-09-07,2025-09-07,"Vertex Systems (SYN-EMP-A, 가상)",Procurement Specialist 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0136,SYN-EMP-A,2014-03-03,2019-11-03,"Vertex Systems (SYN-EMP-A, 가상)",SRE 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0136,SYN-EMP-B,2019-11-03,2025-08-03,"Orion Devices (SYN-EMP-B, 가상)",SRE 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0137,SYN-EMP-A,2022-05-04,2025-03-04,"Vertex Systems (SYN-EMP-A, 가상)",Deployment Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0138,SYN-EMP-A,2014-10-27,2020-04-27,"Vertex Systems (SYN-EMP-A, 가상)",Hardware Systems Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0138,SYN-EMP-B,2020-04-27,2025-10-27,"Orion Devices (SYN-EMP-B, 가상)",Hardware Systems Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0139,SYN-EMP-A,2019-01-17,2022-04-17,"Vertex Systems (SYN-EMP-A, 가상)",QA Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0139,SYN-EMP-B,2022-04-17,2025-08-17,"Orion Devices (SYN-EMP-B, 가상)",QA Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0140,SYN-EMP-A,2019-11-29,2022-11-29,"Vertex Systems (SYN-EMP-A, 가상)",Demand Generation Specialist 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0140,SYN-EMP-B,2022-11-29,2025-11-29,"Orion Devices (SYN-EMP-B, 가상)",Demand Generation Specialist 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0141,SYN-EMP-A,2017-10-04,2021-07-04,"Vertex Systems (SYN-EMP-A, 가상)",ML Systems Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0141,SYN-EMP-B,2021-07-04,2025-04-04,"Orion Devices (SYN-EMP-B, 가상)",ML Systems Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0142,SYN-EMP-A,2019-05-02,2022-04-02,"Vertex Systems (SYN-EMP-A, 가상)",Sales Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0142,SYN-EMP-B,2022-04-02,2025-04-02,"Orion Devices (SYN-EMP-B, 가상)",Sales Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0143,SYN-EMP-A,2017-11-21,2021-10-21,"Vertex Systems (SYN-EMP-A, 가상)",RTL Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0143,SYN-EMP-B,2021-10-21,2025-10-21,"Orion Devices (SYN-EMP-B, 가상)",RTL Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0144,SYN-EMP-A,2021-05-26,2025-08-26,"Vertex Systems (SYN-EMP-A, 가상)",Firmware Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0145,SYN-EMP-A,2012-11-28,2019-01-28,"Vertex Systems (SYN-EMP-A, 가상)",SRE 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0145,SYN-EMP-B,2019-01-28,2025-04-28,"Orion Devices (SYN-EMP-B, 가상)",SRE 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0146,SYN-EMP-A,2017-01-26,2021-02-26,"Vertex Systems (SYN-EMP-A, 가상)",ML Ops Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0146,SYN-EMP-B,2021-02-26,2025-03-26,"Orion Devices (SYN-EMP-B, 가상)",ML Ops Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0147,SYN-EMP-A,2016-07-26,2020-10-26,"Vertex Systems (SYN-EMP-A, 가상)",Hardware Systems Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0147,SYN-EMP-B,2020-10-26,2025-01-26,"Orion Devices (SYN-EMP-B, 가상)",Hardware Systems Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0148,SYN-EMP-A,2023-03-27,2025-07-27,"Vertex Systems (SYN-EMP-A, 가상)",Firmware Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0149,SYN-EMP-A,2020-12-19,2025-06-19,"Vertex Systems (SYN-EMP-A, 가상)",Inference Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0150,SYN-EMP-A,2018-11-05,2021-12-05,"Vertex Systems (SYN-EMP-A, 가상)",QA Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0150,SYN-EMP-B,2021-12-05,2025-02-05,"Orion Devices (SYN-EMP-B, 가상)",QA Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0151,SYN-EMP-A,2024-08-13,2025-02-13,"Vertex Systems (SYN-EMP-A, 가상)",RTL Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0152,SYN-EMP-A,2016-02-02,2021-05-02,"Vertex Systems (SYN-EMP-A, 가상)",RTL Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0152,SYN-EMP-B,2021-05-02,2026-08-02,"Orion Devices (SYN-EMP-B, 가상)",RTL Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0153,SYN-EMP-A,2025-11-26,2026-02-26,"Vertex Systems (SYN-EMP-A, 가상)",Hardware Systems Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0154,SYN-EMP-A,2017-08-19,2022-01-19,"Vertex Systems (SYN-EMP-A, 가상)",Runtime Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0154,SYN-EMP-B,2022-01-19,2026-06-19,"Orion Devices (SYN-EMP-B, 가상)",Runtime Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0155,SYN-EMP-A,2016-01-23,2021-02-23,"Vertex Systems (SYN-EMP-A, 가상)",ASIC Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0155,SYN-EMP-B,2021-02-23,2026-03-23,"Orion Devices (SYN-EMP-B, 가상)",ASIC Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0156,SYN-EMP-A,2026-10-19,2026-11-19,"Vertex Systems (SYN-EMP-A, 가상)",ASIC Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0157,SYN-EMP-A,2020-11-11,2023-09-11,"Vertex Systems (SYN-EMP-A, 가상)",Firmware Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0157,SYN-EMP-B,2023-09-11,2026-08-11,"Orion Devices (SYN-EMP-B, 가상)",Firmware Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0158,SYN-EMP-A,2013-07-12,2019-12-12,"Vertex Systems (SYN-EMP-A, 가상)",Hardware Systems Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0158,SYN-EMP-B,2019-12-12,2026-05-12,"Orion Devices (SYN-EMP-B, 가상)",Hardware Systems Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0159,SYN-EMP-A,2018-09-27,2022-06-27,"Vertex Systems (SYN-EMP-A, 가상)",Inference Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0159,SYN-EMP-B,2022-06-27,2026-04-27,"Orion Devices (SYN-EMP-B, 가상)",Inference Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0160,SYN-EMP-A,2024-05-01,2026-03-01,"Vertex Systems (SYN-EMP-A, 가상)",Partner Manager 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0161,SYN-EMP-A,2015-08-04,2020-11-04,"Vertex Systems (SYN-EMP-A, 가상)",Runtime Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0161,SYN-EMP-B,2020-11-04,2026-03-04,"Orion Devices (SYN-EMP-B, 가상)",Runtime Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0162,SYN-EMP-A,2018-11-26,2022-09-26,"Vertex Systems (SYN-EMP-A, 가상)",ML Systems Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0162,SYN-EMP-B,2022-09-26,2026-07-26,"Orion Devices (SYN-EMP-B, 가상)",ML Systems Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0163,SYN-EMP-A,2014-08-05,2020-06-05,"Vertex Systems (SYN-EMP-A, 가상)",Network Software Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0163,SYN-EMP-B,2020-06-05,2026-05-05,"Orion Devices (SYN-EMP-B, 가상)",Network Software Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0164,SYN-EMP-A,2020-10-12,2023-08-12,"Vertex Systems (SYN-EMP-A, 가상)",Network Software Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0164,SYN-EMP-B,2023-08-12,2026-07-12,"Orion Devices (SYN-EMP-B, 가상)",Network Software Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0165,SYN-EMP-A,2013-12-12,2020-02-12,"Vertex Systems (SYN-EMP-A, 가상)",Deployment Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0165,SYN-EMP-B,2020-02-12,2026-04-12,"Orion Devices (SYN-EMP-B, 가상)",Deployment Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0166,SYN-EMP-A,2015-09-27,2021-01-27,"Vertex Systems (SYN-EMP-A, 가상)",Talent Acquisition 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0166,SYN-EMP-B,2021-01-27,2026-06-27,"Orion Devices (SYN-EMP-B, 가상)",Talent Acquisition 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0167,SYN-EMP-A,2025-08-18,2026-10-18,"Vertex Systems (SYN-EMP-A, 가상)",Hardware Systems Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0168,SYN-EMP-A,2021-02-13,2023-11-13,"Vertex Systems (SYN-EMP-A, 가상)",Runtime Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0168,SYN-EMP-B,2023-11-13,2026-08-13,"Orion Devices (SYN-EMP-B, 가상)",Runtime Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0169,SYN-EMP-A,2020-01-21,2023-05-21,"Vertex Systems (SYN-EMP-A, 가상)",RTL Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0169,SYN-EMP-B,2023-05-21,2026-09-21,"Orion Devices (SYN-EMP-B, 가상)",RTL Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0170,SYN-EMP-A,2018-05-07,2022-05-07,"Vertex Systems (SYN-EMP-A, 가상)",HR Generalist 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0170,SYN-EMP-B,2022-05-07,2026-05-07,"Orion Devices (SYN-EMP-B, 가상)",HR Generalist 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0171,SYN-EMP-A,2024-08-25,2026-07-25,"Vertex Systems (SYN-EMP-A, 가상)",ML Systems Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0172,SYN-EMP-A,2023-04-22,2026-10-22,"Vertex Systems (SYN-EMP-A, 가상)",Partner Manager 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0173,SYN-EMP-A,2023-02-19,2026-01-19,"Vertex Systems (SYN-EMP-A, 가상)",Sales Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0174,SYN-EMP-A,2013-08-16,2020-03-16,"Vertex Systems (SYN-EMP-A, 가상)",QA Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0174,SYN-EMP-B,2020-03-16,2026-10-16,"Orion Devices (SYN-EMP-B, 가상)",QA Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0175,SYN-EMP-A,2022-11-09,2026-07-09,"Vertex Systems (SYN-EMP-A, 가상)",SRE 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0176,SYN-EMP-A,2021-04-10,2023-12-10,"Vertex Systems (SYN-EMP-A, 가상)",ASIC Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0176,SYN-EMP-B,2023-12-10,2026-09-10,"Orion Devices (SYN-EMP-B, 가상)",ASIC Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0177,SYN-EMP-A,2022-08-21,2026-02-21,"Vertex Systems (SYN-EMP-A, 가상)",Deployment Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0178,SYN-EMP-A,2017-12-28,2021-12-28,"Vertex Systems (SYN-EMP-A, 가상)",Procurement Specialist 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0178,SYN-EMP-B,2021-12-28,2026-01-28,"Orion Devices (SYN-EMP-B, 가상)",Procurement Specialist 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0179,SYN-EMP-A,2026-09-19,2026-10-19,"Vertex Systems (SYN-EMP-A, 가상)",QA Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0180,SYN-EMP-A,2025-03-02,2026-11-02,"Vertex Systems (SYN-EMP-A, 가상)",Account Executive 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0181,SYN-EMP-A,2024-07-03,2026-08-03,"Vertex Systems (SYN-EMP-A, 가상)",Procurement Specialist 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0182,SYN-EMP-A,2019-08-11,2023-01-11,"Vertex Systems (SYN-EMP-A, 가상)",Inference Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0182,SYN-EMP-B,2023-01-11,2026-06-11,"Orion Devices (SYN-EMP-B, 가상)",Inference Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0183,SYN-EMP-A,2016-01-14,2021-05-14,"Vertex Systems (SYN-EMP-A, 가상)",QA Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0183,SYN-EMP-B,2021-05-14,2026-10-14,"Orion Devices (SYN-EMP-B, 가상)",QA Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0184,SYN-EMP-A,2013-11-17,2020-04-17,"Vertex Systems (SYN-EMP-A, 가상)",RTL Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0184,SYN-EMP-B,2020-04-17,2026-09-17,"Orion Devices (SYN-EMP-B, 가상)",RTL Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0185,SYN-EMP-A,2021-07-10,2024-01-10,"Vertex Systems (SYN-EMP-A, 가상)",Account Executive 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0185,SYN-EMP-B,2024-01-10,2026-07-10,"Orion Devices (SYN-EMP-B, 가상)",Account Executive 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0186,SYN-EMP-A,2024-08-18,2026-01-18,"Vertex Systems (SYN-EMP-A, 가상)",QA Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0187,SYN-EMP-A,2023-05-28,2026-08-28,"Vertex Systems (SYN-EMP-A, 가상)",QA Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0188,SYN-EMP-A,2024-09-07,2026-02-07,"Vertex Systems (SYN-EMP-A, 가상)",Runtime Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0189,SYN-EMP-A,2019-10-24,2023-02-24,"Vertex Systems (SYN-EMP-A, 가상)",ASIC Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0189,SYN-EMP-B,2023-02-24,2026-07-24,"Orion Devices (SYN-EMP-B, 가상)",ASIC Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0190,SYN-EMP-A,2023-04-02,2026-08-02,"Vertex Systems (SYN-EMP-A, 가상)",Strategy Manager 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0191,SYN-EMP-A,2014-08-08,2020-07-08,"Vertex Systems (SYN-EMP-A, 가상)",Hardware Systems Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0191,SYN-EMP-B,2020-07-08,2026-06-08,"Orion Devices (SYN-EMP-B, 가상)",Hardware Systems Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0192,SYN-EMP-A,2020-02-22,2023-06-22,"Vertex Systems (SYN-EMP-A, 가상)",Network Software Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0192,SYN-EMP-B,2023-06-22,2026-11-22,"Orion Devices (SYN-EMP-B, 가상)",Network Software Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0193,SYN-EMP-A,2020-02-27,2023-02-27,"Vertex Systems (SYN-EMP-A, 가상)",Runtime Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0193,SYN-EMP-B,2023-02-27,2026-02-27,"Orion Devices (SYN-EMP-B, 가상)",Runtime Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0194,SYN-EMP-A,2018-11-15,2022-06-15,"Vertex Systems (SYN-EMP-A, 가상)",Data Center Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0194,SYN-EMP-B,2022-06-15,2026-01-15,"Orion Devices (SYN-EMP-B, 가상)",Data Center Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0195,SYN-EMP-A,2014-12-29,2020-09-29,"Vertex Systems (SYN-EMP-A, 가상)",Verification Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0195,SYN-EMP-B,2020-09-29,2026-07-29,"Orion Devices (SYN-EMP-B, 가상)",Verification Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0196,SYN-EMP-A,2016-02-28,2021-06-28,"Vertex Systems (SYN-EMP-A, 가상)",Product Marketing Manager 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0196,SYN-EMP-B,2021-06-28,2026-10-28,"Orion Devices (SYN-EMP-B, 가상)",Product Marketing Manager 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0197,SYN-EMP-A,2021-12-22,2026-03-22,"Vertex Systems (SYN-EMP-A, 가상)",Network Software Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0198,SYN-EMP-A,2017-06-30,2021-09-30,"Vertex Systems (SYN-EMP-A, 가상)",ASIC Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0198,SYN-EMP-B,2021-09-30,2026-01-30,"Orion Devices (SYN-EMP-B, 가상)",ASIC Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0199,SYN-EMP-A,2016-06-02,2021-04-02,"Vertex Systems (SYN-EMP-A, 가상)",RTL Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0199,SYN-EMP-B,2021-04-02,2026-02-02,"Orion Devices (SYN-EMP-B, 가상)",RTL Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0200,SYN-EMP-A,2016-11-22,2021-11-22,"Vertex Systems (SYN-EMP-A, 가상)",Firmware Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0200,SYN-EMP-B,2021-11-22,2026-11-22,"Orion Devices (SYN-EMP-B, 가상)",Firmware Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0201,SYN-EMP-A,2025-12-26,2026-08-26,"Vertex Systems (SYN-EMP-A, 가상)",Runtime Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0202,SYN-EMP-A,2022-02-04,2026-10-04,"Vertex Systems (SYN-EMP-A, 가상)",Sales Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0203,SYN-EMP-A,2022-04-04,2026-06-04,"Vertex Systems (SYN-EMP-A, 가상)",SRE 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0204,SYN-EMP-A,2020-03-23,2023-02-23,"Vertex Systems (SYN-EMP-A, 가상)",Data Center Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0204,SYN-EMP-B,2023-02-23,2026-01-23,"Orion Devices (SYN-EMP-B, 가상)",Data Center Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0205,SYN-EMP-A,2017-12-20,2022-02-20,"Vertex Systems (SYN-EMP-A, 가상)",ASIC Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0205,SYN-EMP-B,2022-02-20,2026-04-20,"Orion Devices (SYN-EMP-B, 가상)",ASIC Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0206,SYN-EMP-A,2026-03-07,2026-07-07,"Vertex Systems (SYN-EMP-A, 가상)",Data Center Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0207,SYN-EMP-A,2020-01-06,2023-05-06,"Vertex Systems (SYN-EMP-A, 가상)",Runtime Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0207,SYN-EMP-B,2023-05-06,2026-09-06,"Orion Devices (SYN-EMP-B, 가상)",Runtime Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0208,SYN-EMP-A,2025-03-18,2026-07-18,"Vertex Systems (SYN-EMP-A, 가상)",Strategy Manager 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0209,SYN-EMP-A,2023-02-05,2026-11-05,"Vertex Systems (SYN-EMP-A, 가상)",SRE 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0210,SYN-EMP-A,2021-06-30,2026-05-31,"Vertex Systems (SYN-EMP-A, 가상)",RTL Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0211,SYN-EMP-A,2017-07-12,2022-02-12,"Vertex Systems (SYN-EMP-A, 가상)",Hardware Systems Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0211,SYN-EMP-B,2022-02-12,2026-09-12,"Orion Devices (SYN-EMP-B, 가상)",Hardware Systems Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0212,SYN-EMP-A,2014-05-06,2020-06-06,"Vertex Systems (SYN-EMP-A, 가상)",QA Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0212,SYN-EMP-B,2020-06-06,2026-08-06,"Orion Devices (SYN-EMP-B, 가상)",QA Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0213,SYN-EMP-A,2019-02-01,2022-12-01,"Vertex Systems (SYN-EMP-A, 가상)",ML Ops Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0213,SYN-EMP-B,2022-12-01,2026-10-01,"Orion Devices (SYN-EMP-B, 가상)",ML Ops Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0214,SYN-EMP-A,2021-09-29,2024-03-29,"Vertex Systems (SYN-EMP-A, 가상)",Network Software Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0214,SYN-EMP-B,2024-03-29,2026-09-29,"Orion Devices (SYN-EMP-B, 가상)",Network Software Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0215,SYN-EMP-A,2013-11-05,2020-03-05,"Vertex Systems (SYN-EMP-A, 가상)",SRE 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0215,SYN-EMP-B,2020-03-05,2026-08-05,"Orion Devices (SYN-EMP-B, 가상)",SRE 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0216,SYN-EMP-A,2024-11-04,2026-06-04,"Vertex Systems (SYN-EMP-A, 가상)",Deployment Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0217,SYN-EMP-A,2026-04-02,2026-06-02,"Vertex Systems (SYN-EMP-A, 가상)",Hardware Systems Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0218,SYN-EMP-A,2022-04-01,2026-09-01,"Vertex Systems (SYN-EMP-A, 가상)",Data Center Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0219,SYN-EMP-A,2016-02-01,2021-06-01,"Vertex Systems (SYN-EMP-A, 가상)",Strategy Manager 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0219,SYN-EMP-B,2021-06-01,2026-11-01,"Orion Devices (SYN-EMP-B, 가상)",Strategy Manager 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0220,SYN-EMP-A,2022-07-08,2026-05-08,"Vertex Systems (SYN-EMP-A, 가상)",ML Ops Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0221,SYN-EMP-A,2022-07-15,2026-11-15,"Vertex Systems (SYN-EMP-A, 가상)",Product Marketing Manager 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0222,SYN-EMP-A,2021-07-15,2024-01-15,"Vertex Systems (SYN-EMP-A, 가상)",RTL Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0222,SYN-EMP-B,2024-01-15,2026-07-15,"Orion Devices (SYN-EMP-B, 가상)",RTL Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0223,SYN-EMP-A,2019-06-07,2022-10-07,"Vertex Systems (SYN-EMP-A, 가상)",Inference Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0223,SYN-EMP-B,2022-10-07,2026-03-07,"Orion Devices (SYN-EMP-B, 가상)",Inference Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0224,SYN-EMP-A,2013-04-06,2019-12-06,"Vertex Systems (SYN-EMP-A, 가상)",ML Systems Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0224,SYN-EMP-B,2019-12-06,2026-08-06,"Orion Devices (SYN-EMP-B, 가상)",ML Systems Engineer 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0225,SYN-EMP-A,2020-07-13,2023-04-13,"Vertex Systems (SYN-EMP-A, 가상)",Demand Generation Specialist 관련 실무 및 협업 과제 수행,SYNTHETIC_V2
+NX0225,SYN-EMP-B,2023-04-13,2026-02-13,"Orion Devices (SYN-EMP-B, 가상)",Demand Generation Specialist 관련 실무 및 협업 과제 수행,SYNTHETIC_V2

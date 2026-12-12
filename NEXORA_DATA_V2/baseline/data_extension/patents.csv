@@ -1,0 +1,81 @@
+﻿patent_id,title,jurisdiction,synthetic_reference,filed_date,registered_date,status
+PT001,Synthetic RDMA transport method 001,US,DEMO-PT001,2025-01-29,,PENDING
+PT002,Synthetic Memory scheduling method 002,KR,DEMO-PT002,2025-01-26,,PENDING
+PT003,Synthetic Inference batching method 003,US,DEMO-PT003,2025-09-23,,PENDING
+PT004,Synthetic Server rack telemetry method 004,KR,DEMO-PT004,2025-01-26,2026-09-06,REGISTERED
+PT005,Synthetic ASIC verification method 005,KR,DEMO-PT005,2025-01-24,,PENDING
+PT006,Synthetic Network offload method 006,KR,DEMO-PT006,2025-05-18,2026-03-14,REGISTERED
+PT007,Synthetic Thermal optimization method 007,KR,DEMO-PT007,2025-07-07,,PENDING
+PT008,Synthetic DPU packet processing method 008,US,DEMO-PT008,2024-11-11,,PENDING
+PT009,Synthetic RDMA transport method 009,KR,DEMO-PT009,2025-10-22,,PENDING
+PT010,Synthetic Memory scheduling method 010,KR,DEMO-PT010,2025-09-29,,PENDING
+PT011,Synthetic Inference batching method 011,US,DEMO-PT011,2026-09-09,,PENDING
+PT012,Synthetic Server rack telemetry method 012,KR,DEMO-PT012,2023-10-21,2025-05-19,REGISTERED
+PT013,Synthetic ASIC verification method 013,US,DEMO-PT013,2023-05-07,,PENDING
+PT014,Synthetic Network offload method 014,KR,DEMO-PT014,2023-06-18,2024-05-18,REGISTERED
+PT015,Synthetic Thermal optimization method 015,KR,DEMO-PT015,2024-01-10,2025-02-25,REGISTERED
+PT016,Synthetic DPU packet processing method 016,US,DEMO-PT016,2026-11-22,,PENDING
+PT017,Synthetic RDMA transport method 017,US,DEMO-PT017,2022-07-21,,PENDING
+PT018,Synthetic Memory scheduling method 018,US,DEMO-PT018,2023-07-23,,PENDING
+PT019,Synthetic Inference batching method 019,US,DEMO-PT019,2022-07-24,2023-11-05,REGISTERED
+PT020,Synthetic Server rack telemetry method 020,US,DEMO-PT020,2024-11-15,2025-10-19,REGISTERED
+PT021,Synthetic ASIC verification method 021,US,DEMO-PT021,2023-06-24,2024-09-02,REGISTERED
+PT022,Synthetic Network offload method 022,KR,DEMO-PT022,2023-07-25,2024-06-05,REGISTERED
+PT023,Synthetic Thermal optimization method 023,US,DEMO-PT023,2025-06-27,2026-11-27,REGISTERED
+PT024,Synthetic DPU packet processing method 024,KR,DEMO-PT024,2023-07-29,2025-02-21,REGISTERED
+PT025,Synthetic RDMA transport method 025,US,DEMO-PT025,2022-07-21,,PENDING
+PT026,Synthetic Memory scheduling method 026,US,DEMO-PT026,2026-03-02,,PENDING
+PT027,Synthetic Inference batching method 027,KR,DEMO-PT027,2026-05-03,,PENDING
+PT028,Synthetic Server rack telemetry method 028,KR,DEMO-PT028,2022-08-19,,PENDING
+PT029,Synthetic ASIC verification method 029,US,DEMO-PT029,2025-09-17,2026-12-12,REGISTERED
+PT030,Synthetic Network offload method 030,KR,DEMO-PT030,2024-11-04,2026-09-16,REGISTERED
+PT031,Synthetic Thermal optimization method 031,KR,DEMO-PT031,2025-06-29,,PENDING
+PT032,Synthetic DPU packet processing method 032,US,DEMO-PT032,2022-08-19,2024-10-17,REGISTERED
+PT033,Synthetic RDMA transport method 033,US,DEMO-PT033,2026-08-01,,PENDING
+PT034,Synthetic Memory scheduling method 034,KR,DEMO-PT034,2024-01-14,,PENDING
+PT035,Synthetic Inference batching method 035,US,DEMO-PT035,2026-07-23,,PENDING
+PT036,Synthetic Server rack telemetry method 036,KR,DEMO-PT036,2026-11-21,,PENDING
+PT037,Synthetic ASIC verification method 037,US,DEMO-PT037,2022-12-16,2024-03-20,REGISTERED
+PT038,Synthetic Network offload method 038,KR,DEMO-PT038,2023-08-16,,PENDING
+PT039,Synthetic Thermal optimization method 039,KR,DEMO-PT039,2024-10-20,2026-09-24,REGISTERED
+PT040,Synthetic DPU packet processing method 040,KR,DEMO-PT040,2026-09-13,,PENDING
+PT041,Synthetic RDMA transport method 041,KR,DEMO-PT041,2026-07-11,,PENDING
+PT042,Synthetic Memory scheduling method 042,KR,DEMO-PT042,2025-12-14,,PENDING
+PT043,Synthetic Inference batching method 043,US,DEMO-PT043,2024-08-15,,PENDING
+PT044,Synthetic Server rack telemetry method 044,US,DEMO-PT044,2026-04-25,,PENDING
+PT045,Synthetic ASIC verification method 045,US,DEMO-PT045,2024-01-22,2026-01-28,REGISTERED
+PT046,Synthetic Network offload method 046,KR,DEMO-PT046,2025-08-25,,PENDING
+PT047,Synthetic Thermal optimization method 047,US,DEMO-PT047,2026-10-20,,PENDING
+PT048,Synthetic DPU packet processing method 048,US,DEMO-PT048,2023-05-15,2025-01-16,REGISTERED
+PT049,Synthetic RDMA transport method 049,KR,DEMO-PT049,2022-09-26,2024-06-09,REGISTERED
+PT050,Synthetic Memory scheduling method 050,US,DEMO-PT050,2023-04-07,,PENDING
+PT051,Synthetic Inference batching method 051,US,DEMO-PT051,2026-05-07,,PENDING
+PT052,Synthetic Server rack telemetry method 052,US,DEMO-PT052,2025-07-21,2026-10-06,REGISTERED
+PT053,Synthetic ASIC verification method 053,KR,DEMO-PT053,2024-11-11,2026-02-25,REGISTERED
+PT054,Synthetic Network offload method 054,KR,DEMO-PT054,2024-02-14,,PENDING
+PT055,Synthetic Thermal optimization method 055,US,DEMO-PT055,2025-01-28,2026-02-24,REGISTERED
+PT056,Synthetic DPU packet processing method 056,US,DEMO-PT056,2023-04-28,,PENDING
+PT057,Synthetic RDMA transport method 057,KR,DEMO-PT057,2024-03-19,2025-03-31,REGISTERED
+PT058,Synthetic Memory scheduling method 058,KR,DEMO-PT058,2025-06-28,2026-10-19,REGISTERED
+PT059,Synthetic Inference batching method 059,KR,DEMO-PT059,2026-01-09,,PENDING
+PT060,Synthetic Server rack telemetry method 060,KR,DEMO-PT060,2024-03-01,2025-03-10,REGISTERED
+PT061,Synthetic ASIC verification method 061,KR,DEMO-PT061,2025-07-04,,PENDING
+PT062,Synthetic Network offload method 062,KR,DEMO-PT062,2024-10-25,2026-09-15,REGISTERED
+PT063,Synthetic Thermal optimization method 063,KR,DEMO-PT063,2025-12-26,,PENDING
+PT064,Synthetic DPU packet processing method 064,KR,DEMO-PT064,2024-11-21,,PENDING
+PT065,Synthetic RDMA transport method 065,US,DEMO-PT065,2026-02-21,,PENDING
+PT066,Synthetic Memory scheduling method 066,KR,DEMO-PT066,2023-06-13,,PENDING
+PT067,Synthetic Inference batching method 067,KR,DEMO-PT067,2022-12-02,2024-12-22,REGISTERED
+PT068,Synthetic Server rack telemetry method 068,KR,DEMO-PT068,2024-07-18,2025-12-08,REGISTERED
+PT069,Synthetic ASIC verification method 069,US,DEMO-PT069,2023-07-04,2024-11-22,REGISTERED
+PT070,Synthetic Network offload method 070,US,DEMO-PT070,2024-10-29,,PENDING
+PT071,Synthetic Thermal optimization method 071,KR,DEMO-PT071,2026-11-16,,PENDING
+PT072,Synthetic DPU packet processing method 072,KR,DEMO-PT072,2026-07-14,,PENDING
+PT073,Synthetic RDMA transport method 073,KR,DEMO-PT073,2026-05-03,,PENDING
+PT074,Synthetic Memory scheduling method 074,KR,DEMO-PT074,2025-08-21,,PENDING
+PT075,Synthetic Inference batching method 075,KR,DEMO-PT075,2024-12-24,,PENDING
+PT076,Synthetic Server rack telemetry method 076,US,DEMO-PT076,2024-12-08,,PENDING
+PT077,Synthetic ASIC verification method 077,KR,DEMO-PT077,2025-09-11,,PENDING
+PT078,Synthetic Network offload method 078,KR,DEMO-PT078,2024-12-07,2026-06-01,REGISTERED
+PT079,Synthetic Thermal optimization method 079,KR,DEMO-PT079,2025-03-15,2026-04-24,REGISTERED
+PT080,Synthetic DPU packet processing method 080,KR,DEMO-PT080,2026-02-03,,PENDING

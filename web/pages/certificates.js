@@ -1,4 +1,4 @@
-App.page({title: '재직·경력증명서', unit: '건', source: 'certificate_requests · certificate_issues', render: async (el, {me}) => {
+App.page({title: '증명서 발급', crumb: ['증명서 발급'], desc: '재직·경력증명서 신청, 검토·발급, 발급대장 (DEMO 견본 · 법적 효력 없음)', render: async (el, {me}) => {
   const reviewer = me.actions.includes('cert.review'), issuer = me.actions.includes('cert.issue');
   el.innerHTML = `<div class="panel"><h2>신청</h2><div class="sub">재직증명서: 발급일 기준 재직자만 (휴직자 포함), 과거 기준일 불가 · 경력증명서: 퇴직자 포함, 마지막 재직일 = 퇴사 효력일 − 1일 · DEMO 견본 (법적 효력 없음)</div>
     <form class="inline" id="f">${issuer ? '<label>사번 (대리 신청)<input name="employee_id" placeholder="본인이면 비움"></label>' : ''}

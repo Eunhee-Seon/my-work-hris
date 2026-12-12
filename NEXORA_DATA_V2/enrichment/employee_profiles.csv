@@ -1,0 +1,226 @@
+﻿employee_id,display_name,english_name,birth_date,work_email,personal_email,mobile,emergency_contact_name,emergency_contact_number,data_source
+NX0001,장소연,Soyeon Jang,1977-05-04,nx0001@nexora.example.invalid,nx0001@personal.example.invalid,TEST-MOBILE-NX0001,가상 비상연락인 NX0001,TEST-EMERGENCY-NX0001,SYNTHETIC_V2
+NX0002,강도윤,Doyoon Kang,1979-11-18,nx0002@nexora.example.invalid,nx0002@personal.example.invalid,TEST-MOBILE-NX0002,가상 비상연락인 NX0002,TEST-EMERGENCY-NX0002,SYNTHETIC_V2
+NX0003,문지훈,Jihoon Moon,1978-02-05,nx0003@nexora.example.invalid,nx0003@personal.example.invalid,TEST-MOBILE-NX0003,가상 비상연락인 NX0003,TEST-EMERGENCY-NX0003,SYNTHETIC_V2
+NX0004,오민지,Minji Oh,1980-04-24,nx0004@nexora.example.invalid,nx0004@personal.example.invalid,TEST-MOBILE-NX0004,가상 비상연락인 NX0004,TEST-EMERGENCY-NX0004,SYNTHETIC_V2
+NX0005,황유나,Yuna Hwang,1993-05-19,nx0005@nexora.example.invalid,nx0005@personal.example.invalid,TEST-MOBILE-NX0005,가상 비상연락인 NX0005,TEST-EMERGENCY-NX0005,SYNTHETIC_V2
+NX0006,Emily Nguyen,Emily Nguyen,1992-07-18,nx0006@nexora.example.invalid,nx0006@personal.example.invalid,TEST-MOBILE-NX0006,가상 비상연락인 NX0006,TEST-EMERGENCY-NX0006,SYNTHETIC_V2
+NX0007,황하린,Harin Hwang,1991-11-09,nx0007@nexora.example.invalid,nx0007@personal.example.invalid,TEST-MOBILE-NX0007,가상 비상연락인 NX0007,TEST-EMERGENCY-NX0007,SYNTHETIC_V2
+NX0008,한소연,Soyeon Han,1990-10-04,nx0008@nexora.example.invalid,nx0008@personal.example.invalid,TEST-MOBILE-NX0008,가상 비상연락인 NX0008,TEST-EMERGENCY-NX0008,SYNTHETIC_V2
+NX0009,박채원,Chaewon Park,1991-12-24,nx0009@nexora.example.invalid,nx0009@personal.example.invalid,TEST-MOBILE-NX0009,가상 비상연락인 NX0009,TEST-EMERGENCY-NX0009,SYNTHETIC_V2
+NX0010,강유진,Yujin Kang,1986-06-13,nx0010@nexora.example.invalid,nx0010@personal.example.invalid,TEST-MOBILE-NX0010,가상 비상연락인 NX0010,TEST-EMERGENCY-NX0010,SYNTHETIC_V2
+NX0011,정준혁,Junhyuk Jung,1984-10-19,nx0011@nexora.example.invalid,nx0011@personal.example.invalid,TEST-MOBILE-NX0011,가상 비상연락인 NX0011,TEST-EMERGENCY-NX0011,SYNTHETIC_V2
+NX0012,윤지훈,Jihoon Yoon,1984-02-01,nx0012@nexora.example.invalid,nx0012@personal.example.invalid,TEST-MOBILE-NX0012,가상 비상연락인 NX0012,TEST-EMERGENCY-NX0012,SYNTHETIC_V2
+NX0013,최현서,Hyunseo Choi,1986-02-06,nx0013@nexora.example.invalid,nx0013@personal.example.invalid,TEST-MOBILE-NX0013,가상 비상연락인 NX0013,TEST-EMERGENCY-NX0013,SYNTHETIC_V2
+NX0014,신하린,Harin Shin,1991-10-25,nx0014@nexora.example.invalid,nx0014@personal.example.invalid,TEST-MOBILE-NX0014,가상 비상연락인 NX0014,TEST-EMERGENCY-NX0014,SYNTHETIC_V2
+NX0015,David Lee,David Lee,1990-09-17,nx0015@nexora.example.invalid,nx0015@personal.example.invalid,TEST-MOBILE-NX0015,가상 비상연락인 NX0015,TEST-EMERGENCY-NX0015,SYNTHETIC_V2
+NX0016,Avery Miller,Avery Miller,1994-06-05,nx0016@nexora.example.invalid,nx0016@personal.example.invalid,TEST-MOBILE-NX0016,가상 비상연락인 NX0016,TEST-EMERGENCY-NX0016,SYNTHETIC_V2
+NX0017,오성민,Seongmin Oh,1990-05-23,nx0017@nexora.example.invalid,nx0017@personal.example.invalid,TEST-MOBILE-NX0017,가상 비상연락인 NX0017,TEST-EMERGENCY-NX0017,SYNTHETIC_V2
+NX0018,신시우,Siwoo Shin,1984-08-22,nx0018@nexora.example.invalid,nx0018@personal.example.invalid,TEST-MOBILE-NX0018,가상 비상연락인 NX0018,TEST-EMERGENCY-NX0018,SYNTHETIC_V2
+NX0019,조하준,Hajun Cho,1990-06-27,nx0019@nexora.example.invalid,nx0019@personal.example.invalid,TEST-MOBILE-NX0019,가상 비상연락인 NX0019,TEST-EMERGENCY-NX0019,SYNTHETIC_V2
+NX0020,박도현,Dohyun Park,1984-06-09,nx0020@nexora.example.invalid,nx0020@personal.example.invalid,TEST-MOBILE-NX0020,가상 비상연락인 NX0020,TEST-EMERGENCY-NX0020,SYNTHETIC_V2
+NX0021,장태윤,Taeyoon Jang,1992-08-27,nx0021@nexora.example.invalid,nx0021@personal.example.invalid,TEST-MOBILE-NX0021,가상 비상연락인 NX0021,TEST-EMERGENCY-NX0021,SYNTHETIC_V2
+NX0022,장민지,Minji Jang,1989-06-08,nx0022@nexora.example.invalid,nx0022@personal.example.invalid,TEST-MOBILE-NX0022,가상 비상연락인 NX0022,TEST-EMERGENCY-NX0022,SYNTHETIC_V2
+NX0023,권지우,Jiwoo Kwon,1992-03-18,nx0023@nexora.example.invalid,nx0023@personal.example.invalid,TEST-MOBILE-NX0023,가상 비상연락인 NX0023,TEST-EMERGENCY-NX0023,SYNTHETIC_V2
+NX0024,한도현,Dohyun Han,1987-09-17,nx0024@nexora.example.invalid,nx0024@personal.example.invalid,TEST-MOBILE-NX0024,가상 비상연락인 NX0024,TEST-EMERGENCY-NX0024,SYNTHETIC_V2
+NX0025,안수빈,Subin Ahn,1997-04-11,nx0025@nexora.example.invalid,nx0025@personal.example.invalid,TEST-MOBILE-NX0025,가상 비상연락인 NX0025,TEST-EMERGENCY-NX0025,SYNTHETIC_V2
+NX0026,Maya Brooks,Maya Brooks,1989-06-13,nx0026@nexora.example.invalid,nx0026@personal.example.invalid,TEST-MOBILE-NX0026,가상 비상연락인 NX0026,TEST-EMERGENCY-NX0026,SYNTHETIC_V2
+NX0027,서성민,Seongmin Seo,1987-10-02,nx0027@nexora.example.invalid,nx0027@personal.example.invalid,TEST-MOBILE-NX0027,가상 비상연락인 NX0027,TEST-EMERGENCY-NX0027,SYNTHETIC_V2
+NX0028,안소연,Soyeon Ahn,1990-04-22,nx0028@nexora.example.invalid,nx0028@personal.example.invalid,TEST-MOBILE-NX0028,가상 비상연락인 NX0028,TEST-EMERGENCY-NX0028,SYNTHETIC_V2
+NX0029,Alex Lee,Alex Lee,1993-12-24,nx0029@nexora.example.invalid,nx0029@personal.example.invalid,TEST-MOBILE-NX0029,가상 비상연락인 NX0029,TEST-EMERGENCY-NX0029,SYNTHETIC_V2
+NX0030,Ananya Nair,Ananya Nair,1993-04-20,nx0030@nexora.example.invalid,nx0030@personal.example.invalid,TEST-MOBILE-NX0030,가상 비상연락인 NX0030,TEST-EMERGENCY-NX0030,SYNTHETIC_V2
+NX0031,황태윤,Taeyoon Hwang,1988-10-08,nx0031@nexora.example.invalid,nx0031@personal.example.invalid,TEST-MOBILE-NX0031,가상 비상연락인 NX0031,TEST-EMERGENCY-NX0031,SYNTHETIC_V2
+NX0032,한서연,Seoyeon Han,1999-05-24,nx0032@nexora.example.invalid,nx0032@personal.example.invalid,TEST-MOBILE-NX0032,가상 비상연락인 NX0032,TEST-EMERGENCY-NX0032,SYNTHETIC_V2
+NX0033,신다은,Daeun Shin,1987-04-22,nx0033@nexora.example.invalid,nx0033@personal.example.invalid,TEST-MOBILE-NX0033,가상 비상연락인 NX0033,TEST-EMERGENCY-NX0033,SYNTHETIC_V2
+NX0034,오다현,Dahyun Oh,1997-11-16,nx0034@nexora.example.invalid,nx0034@personal.example.invalid,TEST-MOBILE-NX0034,가상 비상연락인 NX0034,TEST-EMERGENCY-NX0034,SYNTHETIC_V2
+NX0035,장지훈,Jihoon Jang,1987-05-27,nx0035@nexora.example.invalid,nx0035@personal.example.invalid,TEST-MOBILE-NX0035,가상 비상연락인 NX0035,TEST-EMERGENCY-NX0035,SYNTHETIC_V2
+NX0036,윤성민,Seongmin Yoon,1992-10-02,nx0036@nexora.example.invalid,nx0036@personal.example.invalid,TEST-MOBILE-NX0036,가상 비상연락인 NX0036,TEST-EMERGENCY-NX0036,SYNTHETIC_V2
+NX0037,류예린,Yerin Ryu,1994-03-01,nx0037@nexora.example.invalid,nx0037@personal.example.invalid,TEST-MOBILE-NX0037,가상 비상연락인 NX0037,TEST-EMERGENCY-NX0037,SYNTHETIC_V2
+NX0038,문준서,Junseo Moon,1985-05-17,nx0038@nexora.example.invalid,nx0038@personal.example.invalid,TEST-MOBILE-NX0038,가상 비상연락인 NX0038,TEST-EMERGENCY-NX0038,SYNTHETIC_V2
+NX0039,송하준,Hajun Song,1992-06-08,nx0039@nexora.example.invalid,nx0039@personal.example.invalid,TEST-MOBILE-NX0039,가상 비상연락인 NX0039,TEST-EMERGENCY-NX0039,SYNTHETIC_V2
+NX0040,신도현,Dohyun Shin,1992-09-09,nx0040@nexora.example.invalid,nx0040@personal.example.invalid,TEST-MOBILE-NX0040,가상 비상연락인 NX0040,TEST-EMERGENCY-NX0040,SYNTHETIC_V2
+NX0041,문유나,Yuna Moon,1985-06-06,nx0041@nexora.example.invalid,nx0041@personal.example.invalid,TEST-MOBILE-NX0041,가상 비상연락인 NX0041,TEST-EMERGENCY-NX0041,SYNTHETIC_V2
+NX0042,조재현,Jaehyun Cho,2000-05-07,nx0042@nexora.example.invalid,nx0042@personal.example.invalid,TEST-MOBILE-NX0042,가상 비상연락인 NX0042,TEST-EMERGENCY-NX0042,SYNTHETIC_V2
+NX0043,송지원,Jiwon Song,1989-04-23,nx0043@nexora.example.invalid,nx0043@personal.example.invalid,TEST-MOBILE-NX0043,가상 비상연락인 NX0043,TEST-EMERGENCY-NX0043,SYNTHETIC_V2
+NX0044,Maya Davis,Maya Davis,1989-09-07,nx0044@nexora.example.invalid,nx0044@personal.example.invalid,TEST-MOBILE-NX0044,가상 비상연락인 NX0044,TEST-EMERGENCY-NX0044,SYNTHETIC_V2
+NX0045,권지원,Jiwon Kwon,1994-08-20,nx0045@nexora.example.invalid,nx0045@personal.example.invalid,TEST-MOBILE-NX0045,가상 비상연락인 NX0045,TEST-EMERGENCY-NX0045,SYNTHETIC_V2
+NX0046,한도윤,Doyoon Han,1986-09-28,nx0046@nexora.example.invalid,nx0046@personal.example.invalid,TEST-MOBILE-NX0046,가상 비상연락인 NX0046,TEST-EMERGENCY-NX0046,SYNTHETIC_V2
+NX0047,서민재,Minjae Seo,1991-07-25,nx0047@nexora.example.invalid,nx0047@personal.example.invalid,TEST-MOBILE-NX0047,가상 비상연락인 NX0047,TEST-EMERGENCY-NX0047,SYNTHETIC_V2
+NX0048,Eric Chen,Eric Chen,1995-10-27,nx0048@nexora.example.invalid,nx0048@personal.example.invalid,TEST-MOBILE-NX0048,가상 비상연락인 NX0048,TEST-EMERGENCY-NX0048,SYNTHETIC_V2
+NX0049,강성민,Seongmin Kang,1989-07-20,nx0049@nexora.example.invalid,nx0049@personal.example.invalid,TEST-MOBILE-NX0049,가상 비상연락인 NX0049,TEST-EMERGENCY-NX0049,SYNTHETIC_V2
+NX0050,윤서진,Seojin Yoon,1988-02-25,nx0050@nexora.example.invalid,nx0050@personal.example.invalid,TEST-MOBILE-NX0050,가상 비상연락인 NX0050,TEST-EMERGENCY-NX0050,SYNTHETIC_V2
+NX0051,신재현,Jaehyun Shin,1984-02-11,nx0051@nexora.example.invalid,nx0051@personal.example.invalid,TEST-MOBILE-NX0051,가상 비상연락인 NX0051,TEST-EMERGENCY-NX0051,SYNTHETIC_V2
+NX0052,강현우,Hyunwoo Kang,1994-11-27,nx0052@nexora.example.invalid,nx0052@personal.example.invalid,TEST-MOBILE-NX0052,가상 비상연락인 NX0052,TEST-EMERGENCY-NX0052,SYNTHETIC_V2
+NX0053,송나윤,Nayoon Song,1986-11-25,nx0053@nexora.example.invalid,nx0053@personal.example.invalid,TEST-MOBILE-NX0053,가상 비상연락인 NX0053,TEST-EMERGENCY-NX0053,SYNTHETIC_V2
+NX0054,박수현,Suhyun Park,1998-08-28,nx0054@nexora.example.invalid,nx0054@personal.example.invalid,TEST-MOBILE-NX0054,가상 비상연락인 NX0054,TEST-EMERGENCY-NX0054,SYNTHETIC_V2
+NX0055,오현우,Hyunwoo Oh,1990-01-19,nx0055@nexora.example.invalid,nx0055@personal.example.invalid,TEST-MOBILE-NX0055,가상 비상연락인 NX0055,TEST-EMERGENCY-NX0055,SYNTHETIC_V2
+NX0056,임민재,Minjae Lim,1992-06-05,nx0056@nexora.example.invalid,nx0056@personal.example.invalid,TEST-MOBILE-NX0056,가상 비상연락인 NX0056,TEST-EMERGENCY-NX0056,SYNTHETIC_V2
+NX0057,김현서,Hyunseo Kim,1996-05-08,nx0057@nexora.example.invalid,nx0057@personal.example.invalid,TEST-MOBILE-NX0057,가상 비상연락인 NX0057,TEST-EMERGENCY-NX0057,SYNTHETIC_V2
+NX0058,Lucas Garcia,Lucas Garcia,1988-10-16,nx0058@nexora.example.invalid,nx0058@personal.example.invalid,TEST-MOBILE-NX0058,가상 비상연락인 NX0058,TEST-EMERGENCY-NX0058,SYNTHETIC_V2
+NX0059,Ethan Lee,Ethan Lee,1986-07-08,nx0059@nexora.example.invalid,nx0059@personal.example.invalid,TEST-MOBILE-NX0059,가상 비상연락인 NX0059,TEST-EMERGENCY-NX0059,SYNTHETIC_V2
+NX0060,Ethan Miller,Ethan Miller,1990-05-05,nx0060@nexora.example.invalid,nx0060@personal.example.invalid,TEST-MOBILE-NX0060,가상 비상연락인 NX0060,TEST-EMERGENCY-NX0060,SYNTHETIC_V2
+NX0061,윤현우,Hyunwoo Yoon,1996-01-25,nx0061@nexora.example.invalid,nx0061@personal.example.invalid,TEST-MOBILE-NX0061,가상 비상연락인 NX0061,TEST-EMERGENCY-NX0061,SYNTHETIC_V2
+NX0062,서채원,Chaewon Seo,1992-11-26,nx0062@nexora.example.invalid,nx0062@personal.example.invalid,TEST-MOBILE-NX0062,가상 비상연락인 NX0062,TEST-EMERGENCY-NX0062,SYNTHETIC_V2
+NX0063,Olivia Miller,Olivia Miller,1996-09-09,nx0063@nexora.example.invalid,nx0063@personal.example.invalid,TEST-MOBILE-NX0063,가상 비상연락인 NX0063,TEST-EMERGENCY-NX0063,SYNTHETIC_V2
+NX0064,Jordan Lee,Jordan Lee,1996-03-26,nx0064@nexora.example.invalid,nx0064@personal.example.invalid,TEST-MOBILE-NX0064,가상 비상연락인 NX0064,TEST-EMERGENCY-NX0064,SYNTHETIC_V2
+NX0065,Lena Klein,Lena Klein,1986-07-17,nx0065@nexora.example.invalid,nx0065@personal.example.invalid,TEST-MOBILE-NX0065,가상 비상연락인 NX0065,TEST-EMERGENCY-NX0065,SYNTHETIC_V2
+NX0066,송소연,Soyeon Song,1989-04-26,nx0066@nexora.example.invalid,nx0066@personal.example.invalid,TEST-MOBILE-NX0066,가상 비상연락인 NX0066,TEST-EMERGENCY-NX0066,SYNTHETIC_V2
+NX0067,장은서,Eunseo Jang,1988-01-05,nx0067@nexora.example.invalid,nx0067@personal.example.invalid,TEST-MOBILE-NX0067,가상 비상연락인 NX0067,TEST-EMERGENCY-NX0067,SYNTHETIC_V2
+NX0068,권서진,Seojin Kwon,1997-01-05,nx0068@nexora.example.invalid,nx0068@personal.example.invalid,TEST-MOBILE-NX0068,가상 비상연락인 NX0068,TEST-EMERGENCY-NX0068,SYNTHETIC_V2
+NX0069,송재현,Jaehyun Song,1995-04-05,nx0069@nexora.example.invalid,nx0069@personal.example.invalid,TEST-MOBILE-NX0069,가상 비상연락인 NX0069,TEST-EMERGENCY-NX0069,SYNTHETIC_V2
+NX0070,Nathan Lee,Nathan Lee,1996-12-22,nx0070@nexora.example.invalid,nx0070@personal.example.invalid,TEST-MOBILE-NX0070,가상 비상연락인 NX0070,TEST-EMERGENCY-NX0070,SYNTHETIC_V2
+NX0071,이재현,Jaehyun Lee,1988-02-13,nx0071@nexora.example.invalid,nx0071@personal.example.invalid,TEST-MOBILE-NX0071,가상 비상연락인 NX0071,TEST-EMERGENCY-NX0071,SYNTHETIC_V2
+NX0072,장우진,Woojin Jang,1991-02-27,nx0072@nexora.example.invalid,nx0072@personal.example.invalid,TEST-MOBILE-NX0072,가상 비상연락인 NX0072,TEST-EMERGENCY-NX0072,SYNTHETIC_V2
+NX0073,Lukas Schulz,Lukas Schulz,1998-07-20,nx0073@nexora.example.invalid,nx0073@personal.example.invalid,TEST-MOBILE-NX0073,가상 비상연락인 NX0073,TEST-EMERGENCY-NX0073,SYNTHETIC_V2
+NX0074,임나윤,Nayoon Lim,1993-08-13,nx0074@nexora.example.invalid,nx0074@personal.example.invalid,TEST-MOBILE-NX0074,가상 비상연락인 NX0074,TEST-EMERGENCY-NX0074,SYNTHETIC_V2
+NX0075,한유진,Yujin Han,2000-08-13,nx0075@nexora.example.invalid,nx0075@personal.example.invalid,TEST-MOBILE-NX0075,가상 비상연락인 NX0075,TEST-EMERGENCY-NX0075,SYNTHETIC_V2
+NX0076,한지우,Jiwoo Han,1996-01-16,nx0076@nexora.example.invalid,nx0076@personal.example.invalid,TEST-MOBILE-NX0076,가상 비상연락인 NX0076,TEST-EMERGENCY-NX0076,SYNTHETIC_V2
+NX0077,이우진,Woojin Lee,1988-08-04,nx0077@nexora.example.invalid,nx0077@personal.example.invalid,TEST-MOBILE-NX0077,가상 비상연락인 NX0077,TEST-EMERGENCY-NX0077,SYNTHETIC_V2
+NX0078,Michael Brooks,Michael Brooks,1995-08-11,nx0078@nexora.example.invalid,nx0078@personal.example.invalid,TEST-MOBILE-NX0078,가상 비상연락인 NX0078,TEST-EMERGENCY-NX0078,SYNTHETIC_V2
+NX0079,임우진,Woojin Lim,1996-11-11,nx0079@nexora.example.invalid,nx0079@personal.example.invalid,TEST-MOBILE-NX0079,가상 비상연락인 NX0079,TEST-EMERGENCY-NX0079,SYNTHETIC_V2
+NX0080,Lukas Wagner,Lukas Wagner,1995-10-09,nx0080@nexora.example.invalid,nx0080@personal.example.invalid,TEST-MOBILE-NX0080,가상 비상연락인 NX0080,TEST-EMERGENCY-NX0080,SYNTHETIC_V2
+NX0081,황서진,Seojin Hwang,1993-01-01,nx0081@nexora.example.invalid,nx0081@personal.example.invalid,TEST-MOBILE-NX0081,가상 비상연락인 NX0081,TEST-EMERGENCY-NX0081,SYNTHETIC_V2
+NX0082,장현서,Hyunseo Jang,1995-05-23,nx0082@nexora.example.invalid,nx0082@personal.example.invalid,TEST-MOBILE-NX0082,가상 비상연락인 NX0082,TEST-EMERGENCY-NX0082,SYNTHETIC_V2
+NX0083,문도윤,Doyoon Moon,1990-08-24,nx0083@nexora.example.invalid,nx0083@personal.example.invalid,TEST-MOBILE-NX0083,가상 비상연락인 NX0083,TEST-EMERGENCY-NX0083,SYNTHETIC_V2
+NX0084,송다현,Dahyun Song,1998-12-25,nx0084@nexora.example.invalid,nx0084@personal.example.invalid,TEST-MOBILE-NX0084,가상 비상연락인 NX0084,TEST-EMERGENCY-NX0084,SYNTHETIC_V2
+NX0085,송은서,Eunseo Song,1992-10-13,nx0085@nexora.example.invalid,nx0085@personal.example.invalid,TEST-MOBILE-NX0085,가상 비상연락인 NX0085,TEST-EMERGENCY-NX0085,SYNTHETIC_V2
+NX0086,최예린,Yerin Choi,1995-09-26,nx0086@nexora.example.invalid,nx0086@personal.example.invalid,TEST-MOBILE-NX0086,가상 비상연락인 NX0086,TEST-EMERGENCY-NX0086,SYNTHETIC_V2
+NX0087,한민재,Minjae Han,1998-10-08,nx0087@nexora.example.invalid,nx0087@personal.example.invalid,TEST-MOBILE-NX0087,가상 비상연락인 NX0087,TEST-EMERGENCY-NX0087,SYNTHETIC_V2
+NX0088,조예준,Yejun Cho,1998-07-26,nx0088@nexora.example.invalid,nx0088@personal.example.invalid,TEST-MOBILE-NX0088,가상 비상연락인 NX0088,TEST-EMERGENCY-NX0088,SYNTHETIC_V2
+NX0089,김유나,Yuna Kim,1989-12-15,nx0089@nexora.example.invalid,nx0089@personal.example.invalid,TEST-MOBILE-NX0089,가상 비상연락인 NX0089,TEST-EMERGENCY-NX0089,SYNTHETIC_V2
+NX0090,최준서,Junseo Choi,1995-10-17,nx0090@nexora.example.invalid,nx0090@personal.example.invalid,TEST-MOBILE-NX0090,가상 비상연락인 NX0090,TEST-EMERGENCY-NX0090,SYNTHETIC_V2
+NX0091,Olivia Nguyen,Olivia Nguyen,1993-10-26,nx0091@nexora.example.invalid,nx0091@personal.example.invalid,TEST-MOBILE-NX0091,가상 비상연락인 NX0091,TEST-EMERGENCY-NX0091,SYNTHETIC_V2
+NX0092,Amelia Campbell,Amelia Campbell,2000-03-02,nx0092@nexora.example.invalid,nx0092@personal.example.invalid,TEST-MOBILE-NX0092,가상 비상연락인 NX0092,TEST-EMERGENCY-NX0092,SYNTHETIC_V2
+NX0093,서다현,Dahyun Seo,1988-02-19,nx0093@nexora.example.invalid,nx0093@personal.example.invalid,TEST-MOBILE-NX0093,가상 비상연락인 NX0093,TEST-EMERGENCY-NX0093,SYNTHETIC_V2
+NX0094,류현우,Hyunwoo Ryu,1987-11-28,nx0094@nexora.example.invalid,nx0094@personal.example.invalid,TEST-MOBILE-NX0094,가상 비상연락인 NX0094,TEST-EMERGENCY-NX0094,SYNTHETIC_V2
+NX0095,서정우,Jungwoo Seo,1995-06-27,nx0095@nexora.example.invalid,nx0095@personal.example.invalid,TEST-MOBILE-NX0095,가상 비상연락인 NX0095,TEST-EMERGENCY-NX0095,SYNTHETIC_V2
+NX0096,정하린,Harin Jung,1988-10-09,nx0096@nexora.example.invalid,nx0096@personal.example.invalid,TEST-MOBILE-NX0096,가상 비상연락인 NX0096,TEST-EMERGENCY-NX0096,SYNTHETIC_V2
+NX0097,문지우,Jiwoo Moon,1988-08-10,nx0097@nexora.example.invalid,nx0097@personal.example.invalid,TEST-MOBILE-NX0097,가상 비상연락인 NX0097,TEST-EMERGENCY-NX0097,SYNTHETIC_V2
+NX0098,정민재,Minjae Jung,1986-03-11,nx0098@nexora.example.invalid,nx0098@personal.example.invalid,TEST-MOBILE-NX0098,가상 비상연락인 NX0098,TEST-EMERGENCY-NX0098,SYNTHETIC_V2
+NX0099,김유진,Yujin Kim,1987-01-19,nx0099@nexora.example.invalid,nx0099@personal.example.invalid,TEST-MOBILE-NX0099,가상 비상연락인 NX0099,TEST-EMERGENCY-NX0099,SYNTHETIC_V2
+NX0100,강민재,Minjae Kang,1998-10-06,nx0100@nexora.example.invalid,nx0100@personal.example.invalid,TEST-MOBILE-NX0100,가상 비상연락인 NX0100,TEST-EMERGENCY-NX0100,SYNTHETIC_V2
+NX0101,Vikram Rao,Vikram Rao,1991-07-28,nx0101@nexora.example.invalid,nx0101@personal.example.invalid,TEST-MOBILE-NX0101,가상 비상연락인 NX0101,TEST-EMERGENCY-NX0101,SYNTHETIC_V2
+NX0102,윤세진,Sejin Yoon,1997-12-23,nx0102@nexora.example.invalid,nx0102@personal.example.invalid,TEST-MOBILE-NX0102,가상 비상연락인 NX0102,TEST-EMERGENCY-NX0102,SYNTHETIC_V2
+NX0103,김지우,Jiwoo Kim,1996-09-02,nx0103@nexora.example.invalid,nx0103@personal.example.invalid,TEST-MOBILE-NX0103,가상 비상연락인 NX0103,TEST-EMERGENCY-NX0103,SYNTHETIC_V2
+NX0104,장수현,Suhyun Jang,1988-06-06,nx0104@nexora.example.invalid,nx0104@personal.example.invalid,TEST-MOBILE-NX0104,가상 비상연락인 NX0104,TEST-EMERGENCY-NX0104,SYNTHETIC_V2
+NX0105,조현우,Hyunwoo Cho,1996-11-27,nx0105@nexora.example.invalid,nx0105@personal.example.invalid,TEST-MOBILE-NX0105,가상 비상연락인 NX0105,TEST-EMERGENCY-NX0105,SYNTHETIC_V2
+NX0106,권현우,Hyunwoo Kwon,1994-04-24,nx0106@nexora.example.invalid,nx0106@personal.example.invalid,TEST-MOBILE-NX0106,가상 비상연락인 NX0106,TEST-EMERGENCY-NX0106,SYNTHETIC_V2
+NX0107,정나윤,Nayoon Jung,1993-03-01,nx0107@nexora.example.invalid,nx0107@personal.example.invalid,TEST-MOBILE-NX0107,가상 비상연락인 NX0107,TEST-EMERGENCY-NX0107,SYNTHETIC_V2
+NX0108,문채원,Chaewon Moon,1994-10-10,nx0108@nexora.example.invalid,nx0108@personal.example.invalid,TEST-MOBILE-NX0108,가상 비상연락인 NX0108,TEST-EMERGENCY-NX0108,SYNTHETIC_V2
+NX0109,김정우,Jungwoo Kim,1988-07-24,nx0109@nexora.example.invalid,nx0109@personal.example.invalid,TEST-MOBILE-NX0109,가상 비상연락인 NX0109,TEST-EMERGENCY-NX0109,SYNTHETIC_V2
+NX0110,이민재,Minjae Lee,2000-09-09,nx0110@nexora.example.invalid,nx0110@personal.example.invalid,TEST-MOBILE-NX0110,가상 비상연락인 NX0110,TEST-EMERGENCY-NX0110,SYNTHETIC_V2
+NX0111,류준서,Junseo Ryu,1997-05-18,nx0111@nexora.example.invalid,nx0111@personal.example.invalid,TEST-MOBILE-NX0111,가상 비상연락인 NX0111,TEST-EMERGENCY-NX0111,SYNTHETIC_V2
+NX0112,서시우,Siwoo Seo,1996-07-06,nx0112@nexora.example.invalid,nx0112@personal.example.invalid,TEST-MOBILE-NX0112,가상 비상연락인 NX0112,TEST-EMERGENCY-NX0112,SYNTHETIC_V2
+NX0113,윤지민,Jimin Yoon,1999-03-26,nx0113@nexora.example.invalid,nx0113@personal.example.invalid,TEST-MOBILE-NX0113,가상 비상연락인 NX0113,TEST-EMERGENCY-NX0113,SYNTHETIC_V2
+NX0114,장서연,Seoyeon Jang,1992-08-24,nx0114@nexora.example.invalid,nx0114@personal.example.invalid,TEST-MOBILE-NX0114,가상 비상연락인 NX0114,TEST-EMERGENCY-NX0114,SYNTHETIC_V2
+NX0115,강준혁,Junhyuk Kang,1993-11-04,nx0115@nexora.example.invalid,nx0115@personal.example.invalid,TEST-MOBILE-NX0115,가상 비상연락인 NX0115,TEST-EMERGENCY-NX0115,SYNTHETIC_V2
+NX0116,이지민,Jimin Lee,1998-08-26,nx0116@nexora.example.invalid,nx0116@personal.example.invalid,TEST-MOBILE-NX0116,가상 비상연락인 NX0116,TEST-EMERGENCY-NX0116,SYNTHETIC_V2
+NX0117,윤현서,Hyunseo Yoon,1992-02-04,nx0117@nexora.example.invalid,nx0117@personal.example.invalid,TEST-MOBILE-NX0117,가상 비상연락인 NX0117,TEST-EMERGENCY-NX0117,SYNTHETIC_V2
+NX0118,김채원,Chaewon Kim,1996-01-10,nx0118@nexora.example.invalid,nx0118@personal.example.invalid,TEST-MOBILE-NX0118,가상 비상연락인 NX0118,TEST-EMERGENCY-NX0118,SYNTHETIC_V2
+NX0119,장준혁,Junhyuk Jang,1997-01-05,nx0119@nexora.example.invalid,nx0119@personal.example.invalid,TEST-MOBILE-NX0119,가상 비상연락인 NX0119,TEST-EMERGENCY-NX0119,SYNTHETIC_V2
+NX0120,서현서,Hyunseo Seo,1986-04-02,nx0120@nexora.example.invalid,nx0120@personal.example.invalid,TEST-MOBILE-NX0120,가상 비상연락인 NX0120,TEST-EMERGENCY-NX0120,SYNTHETIC_V2
+NX0121,서지민,Jimin Seo,1989-11-20,nx0121@nexora.example.invalid,nx0121@personal.example.invalid,TEST-MOBILE-NX0121,가상 비상연락인 NX0121,TEST-EMERGENCY-NX0121,SYNTHETIC_V2
+NX0122,윤우진,Woojin Yoon,1990-03-17,nx0122@nexora.example.invalid,nx0122@personal.example.invalid,TEST-MOBILE-NX0122,가상 비상연락인 NX0122,TEST-EMERGENCY-NX0122,SYNTHETIC_V2
+NX0123,Noah Martin,Noah Martin,1993-01-15,nx0123@nexora.example.invalid,nx0123@personal.example.invalid,TEST-MOBILE-NX0123,가상 비상연락인 NX0123,TEST-EMERGENCY-NX0123,SYNTHETIC_V2
+NX0124,서나윤,Nayoon Seo,1999-04-17,nx0124@nexora.example.invalid,nx0124@personal.example.invalid,TEST-MOBILE-NX0124,가상 비상연락인 NX0124,TEST-EMERGENCY-NX0124,SYNTHETIC_V2
+NX0125,Felix Klein,Felix Klein,1997-02-11,nx0125@nexora.example.invalid,nx0125@personal.example.invalid,TEST-MOBILE-NX0125,가상 비상연락인 NX0125,TEST-EMERGENCY-NX0125,SYNTHETIC_V2
+NX0126,오정우,Jungwoo Oh,1983-06-01,nx0126@nexora.example.invalid,nx0126@personal.example.invalid,TEST-MOBILE-NX0126,가상 비상연락인 NX0126,TEST-EMERGENCY-NX0126,SYNTHETIC_V2
+NX0127,송준서,Junseo Song,1988-03-03,nx0127@nexora.example.invalid,nx0127@personal.example.invalid,TEST-MOBILE-NX0127,가상 비상연락인 NX0127,TEST-EMERGENCY-NX0127,SYNTHETIC_V2
+NX0128,최은서,Eunseo Choi,1988-02-10,nx0128@nexora.example.invalid,nx0128@personal.example.invalid,TEST-MOBILE-NX0128,가상 비상연락인 NX0128,TEST-EMERGENCY-NX0128,SYNTHETIC_V2
+NX0129,정채원,Chaewon Jung,1990-01-24,nx0129@nexora.example.invalid,nx0129@personal.example.invalid,TEST-MOBILE-NX0129,가상 비상연락인 NX0129,TEST-EMERGENCY-NX0129,SYNTHETIC_V2
+NX0130,임성민,Seongmin Lim,1995-07-20,nx0130@nexora.example.invalid,nx0130@personal.example.invalid,TEST-MOBILE-NX0130,가상 비상연락인 NX0130,TEST-EMERGENCY-NX0130,SYNTHETIC_V2
+NX0131,안재현,Jaehyun Ahn,1989-12-15,nx0131@nexora.example.invalid,nx0131@personal.example.invalid,TEST-MOBILE-NX0131,가상 비상연락인 NX0131,TEST-EMERGENCY-NX0131,SYNTHETIC_V2
+NX0132,송예준,Yejun Song,1991-04-01,nx0132@nexora.example.invalid,nx0132@personal.example.invalid,TEST-MOBILE-NX0132,가상 비상연락인 NX0132,TEST-EMERGENCY-NX0132,SYNTHETIC_V2
+NX0133,류도윤,Doyoon Ryu,1993-01-24,nx0133@nexora.example.invalid,nx0133@personal.example.invalid,TEST-MOBILE-NX0133,가상 비상연락인 NX0133,TEST-EMERGENCY-NX0133,SYNTHETIC_V2
+NX0134,오하린,Harin Oh,1996-07-05,nx0134@nexora.example.invalid,nx0134@personal.example.invalid,TEST-MOBILE-NX0134,가상 비상연락인 NX0134,TEST-EMERGENCY-NX0134,SYNTHETIC_V2
+NX0135,송우진,Woojin Song,1998-08-10,nx0135@nexora.example.invalid,nx0135@personal.example.invalid,TEST-MOBILE-NX0135,가상 비상연락인 NX0135,TEST-EMERGENCY-NX0135,SYNTHETIC_V2
+NX0136,Emily Chen,Emily Chen,1988-12-10,nx0136@nexora.example.invalid,nx0136@personal.example.invalid,TEST-MOBILE-NX0136,가상 비상연락인 NX0136,TEST-EMERGENCY-NX0136,SYNTHETIC_V2
+NX0137,황민지,Minji Hwang,1996-08-07,nx0137@nexora.example.invalid,nx0137@personal.example.invalid,TEST-MOBILE-NX0137,가상 비상연락인 NX0137,TEST-EMERGENCY-NX0137,SYNTHETIC_V2
+NX0138,최민재,Minjae Choi,1989-09-26,nx0138@nexora.example.invalid,nx0138@personal.example.invalid,TEST-MOBILE-NX0138,가상 비상연락인 NX0138,TEST-EMERGENCY-NX0138,SYNTHETIC_V2
+NX0139,David Patel,David Patel,1994-08-03,nx0139@nexora.example.invalid,nx0139@personal.example.invalid,TEST-MOBILE-NX0139,가상 비상연락인 NX0139,TEST-EMERGENCY-NX0139,SYNTHETIC_V2
+NX0140,Daniel Chen,Daniel Chen,1996-01-15,nx0140@nexora.example.invalid,nx0140@personal.example.invalid,TEST-MOBILE-NX0140,가상 비상연락인 NX0140,TEST-EMERGENCY-NX0140,SYNTHETIC_V2
+NX0141,Ananya Mehta,Ananya Mehta,1988-09-07,nx0141@nexora.example.invalid,nx0141@personal.example.invalid,TEST-MOBILE-NX0141,가상 비상연락인 NX0141,TEST-EMERGENCY-NX0141,SYNTHETIC_V2
+NX0142,박하린,Harin Park,1996-08-17,nx0142@nexora.example.invalid,nx0142@personal.example.invalid,TEST-MOBILE-NX0142,가상 비상연락인 NX0142,TEST-EMERGENCY-NX0142,SYNTHETIC_V2
+NX0143,김성민,Seongmin Kim,1992-02-04,nx0143@nexora.example.invalid,nx0143@personal.example.invalid,TEST-MOBILE-NX0143,가상 비상연락인 NX0143,TEST-EMERGENCY-NX0143,SYNTHETIC_V2
+NX0144,황현서,Hyunseo Hwang,1996-01-05,nx0144@nexora.example.invalid,nx0144@personal.example.invalid,TEST-MOBILE-NX0144,가상 비상연락인 NX0144,TEST-EMERGENCY-NX0144,SYNTHETIC_V2
+NX0145,Mia Fischer,Mia Fischer,1987-04-09,nx0145@nexora.example.invalid,nx0145@personal.example.invalid,TEST-MOBILE-NX0145,가상 비상연락인 NX0145,TEST-EMERGENCY-NX0145,SYNTHETIC_V2
+NX0146,Rachel Davis,Rachel Davis,1987-10-01,nx0146@nexora.example.invalid,nx0146@personal.example.invalid,TEST-MOBILE-NX0146,가상 비상연락인 NX0146,TEST-EMERGENCY-NX0146,SYNTHETIC_V2
+NX0147,서지우,Jiwoo Seo,1987-04-13,nx0147@nexora.example.invalid,nx0147@personal.example.invalid,TEST-MOBILE-NX0147,가상 비상연락인 NX0147,TEST-EMERGENCY-NX0147,SYNTHETIC_V2
+NX0148,송민재,Minjae Song,2000-05-15,nx0148@nexora.example.invalid,nx0148@personal.example.invalid,TEST-MOBILE-NX0148,가상 비상연락인 NX0148,TEST-EMERGENCY-NX0148,SYNTHETIC_V2
+NX0149,권예린,Yerin Kwon,1991-03-21,nx0149@nexora.example.invalid,nx0149@personal.example.invalid,TEST-MOBILE-NX0149,가상 비상연락인 NX0149,TEST-EMERGENCY-NX0149,SYNTHETIC_V2
+NX0150,오서연,Seoyeon Oh,1993-06-21,nx0150@nexora.example.invalid,nx0150@personal.example.invalid,TEST-MOBILE-NX0150,가상 비상연락인 NX0150,TEST-EMERGENCY-NX0150,SYNTHETIC_V2
+NX0151,신서연,Seoyeon Shin,1999-08-10,nx0151@nexora.example.invalid,nx0151@personal.example.invalid,TEST-MOBILE-NX0151,가상 비상연락인 NX0151,TEST-EMERGENCY-NX0151,SYNTHETIC_V2
+NX0152,Kiran Iyer,Kiran Iyer,1990-12-23,nx0152@nexora.example.invalid,nx0152@personal.example.invalid,TEST-MOBILE-NX0152,가상 비상연락인 NX0152,TEST-EMERGENCY-NX0152,SYNTHETIC_V2
+NX0153,Vikram Nair,Vikram Nair,2000-01-26,nx0153@nexora.example.invalid,nx0153@personal.example.invalid,TEST-MOBILE-NX0153,가상 비상연락인 NX0153,TEST-EMERGENCY-NX0153,SYNTHETIC_V2
+NX0154,박우진,Woojin Park,1994-08-03,nx0154@nexora.example.invalid,nx0154@personal.example.invalid,TEST-MOBILE-NX0154,가상 비상연락인 NX0154,TEST-EMERGENCY-NX0154,SYNTHETIC_V2
+NX0155,오수현,Suhyun Oh,1990-12-07,nx0155@nexora.example.invalid,nx0155@personal.example.invalid,TEST-MOBILE-NX0155,가상 비상연락인 NX0155,TEST-EMERGENCY-NX0155,SYNTHETIC_V2
+NX0156,문현서,Hyunseo Moon,2003-09-17,nx0156@nexora.example.invalid,nx0156@personal.example.invalid,TEST-MOBILE-NX0156,가상 비상연락인 NX0156,TEST-EMERGENCY-NX0156,SYNTHETIC_V2
+NX0157,송민지,Minji Song,1995-12-09,nx0157@nexora.example.invalid,nx0157@personal.example.invalid,TEST-MOBILE-NX0157,가상 비상연락인 NX0157,TEST-EMERGENCY-NX0157,SYNTHETIC_V2
+NX0158,장유나,Yuna Jang,1988-12-13,nx0158@nexora.example.invalid,nx0158@personal.example.invalid,TEST-MOBILE-NX0158,가상 비상연락인 NX0158,TEST-EMERGENCY-NX0158,SYNTHETIC_V2
+NX0159,강다은,Daeun Kang,1993-12-06,nx0159@nexora.example.invalid,nx0159@personal.example.invalid,TEST-MOBILE-NX0159,가상 비상연락인 NX0159,TEST-EMERGENCY-NX0159,SYNTHETIC_V2
+NX0160,최다은,Daeun Choi,2001-01-26,nx0160@nexora.example.invalid,nx0160@personal.example.invalid,TEST-MOBILE-NX0160,가상 비상연락인 NX0160,TEST-EMERGENCY-NX0160,SYNTHETIC_V2
+NX0161,신다현,Dahyun Shin,1990-05-05,nx0161@nexora.example.invalid,nx0161@personal.example.invalid,TEST-MOBILE-NX0161,가상 비상연락인 NX0161,TEST-EMERGENCY-NX0161,SYNTHETIC_V2
+NX0162,Morgan Brown,Morgan Brown,1995-07-10,nx0162@nexora.example.invalid,nx0162@personal.example.invalid,TEST-MOBILE-NX0162,가상 비상연락인 NX0162,TEST-EMERGENCY-NX0162,SYNTHETIC_V2
+NX0163,권도윤,Doyoon Kwon,1989-05-20,nx0163@nexora.example.invalid,nx0163@personal.example.invalid,TEST-MOBILE-NX0163,가상 비상연락인 NX0163,TEST-EMERGENCY-NX0163,SYNTHETIC_V2
+NX0164,Arjun Rao,Arjun Rao,1997-09-12,nx0164@nexora.example.invalid,nx0164@personal.example.invalid,TEST-MOBILE-NX0164,가상 비상연락인 NX0164,TEST-EMERGENCY-NX0164,SYNTHETIC_V2
+NX0165,Dev Sharma,Dev Sharma,1988-12-27,nx0165@nexora.example.invalid,nx0165@personal.example.invalid,TEST-MOBILE-NX0165,가상 비상연락인 NX0165,TEST-EMERGENCY-NX0165,SYNTHETIC_V2
+NX0166,한현우,Hyunwoo Han,1992-11-17,nx0166@nexora.example.invalid,nx0166@personal.example.invalid,TEST-MOBILE-NX0166,가상 비상연락인 NX0166,TEST-EMERGENCY-NX0166,SYNTHETIC_V2
+NX0167,조소연,Soyeon Cho,2000-09-21,nx0167@nexora.example.invalid,nx0167@personal.example.invalid,TEST-MOBILE-NX0167,가상 비상연락인 NX0167,TEST-EMERGENCY-NX0167,SYNTHETIC_V2
+NX0168,문지원,Jiwon Moon,1991-04-18,nx0168@nexora.example.invalid,nx0168@personal.example.invalid,TEST-MOBILE-NX0168,가상 비상연락인 NX0168,TEST-EMERGENCY-NX0168,SYNTHETIC_V2
+NX0169,강민지,Minji Kang,1995-10-20,nx0169@nexora.example.invalid,nx0169@personal.example.invalid,TEST-MOBILE-NX0169,가상 비상연락인 NX0169,TEST-EMERGENCY-NX0169,SYNTHETIC_V2
+NX0170,안서진,Seojin Ahn,1993-08-23,nx0170@nexora.example.invalid,nx0170@personal.example.invalid,TEST-MOBILE-NX0170,가상 비상연락인 NX0170,TEST-EMERGENCY-NX0170,SYNTHETIC_V2
+NX0171,김민서,Minseo Kim,2001-07-06,nx0171@nexora.example.invalid,nx0171@personal.example.invalid,TEST-MOBILE-NX0171,가상 비상연락인 NX0171,TEST-EMERGENCY-NX0171,SYNTHETIC_V2
+NX0172,권지훈,Jihoon Kwon,2000-12-04,nx0172@nexora.example.invalid,nx0172@personal.example.invalid,TEST-MOBILE-NX0172,가상 비상연락인 NX0172,TEST-EMERGENCY-NX0172,SYNTHETIC_V2
+NX0173,Lucas Wilson,Lucas Wilson,1999-03-10,nx0173@nexora.example.invalid,nx0173@personal.example.invalid,TEST-MOBILE-NX0173,가상 비상연락인 NX0173,TEST-EMERGENCY-NX0173,SYNTHETIC_V2
+NX0174,박세진,Sejin Park,1988-01-01,nx0174@nexora.example.invalid,nx0174@personal.example.invalid,TEST-MOBILE-NX0174,가상 비상연락인 NX0174,TEST-EMERGENCY-NX0174,SYNTHETIC_V2
+NX0175,강지민,Jimin Kang,1997-02-16,nx0175@nexora.example.invalid,nx0175@personal.example.invalid,TEST-MOBILE-NX0175,가상 비상연락인 NX0175,TEST-EMERGENCY-NX0175,SYNTHETIC_V2
+NX0176,Avery Patel,Avery Patel,1991-12-27,nx0176@nexora.example.invalid,nx0176@personal.example.invalid,TEST-MOBILE-NX0176,가상 비상연락인 NX0176,TEST-EMERGENCY-NX0176,SYNTHETIC_V2
+NX0177,김서진,Seojin Kim,1993-05-14,nx0177@nexora.example.invalid,nx0177@personal.example.invalid,TEST-MOBILE-NX0177,가상 비상연락인 NX0177,TEST-EMERGENCY-NX0177,SYNTHETIC_V2
+NX0178,박소연,Soyeon Park,1988-10-27,nx0178@nexora.example.invalid,nx0178@personal.example.invalid,TEST-MOBILE-NX0178,가상 비상연락인 NX0178,TEST-EMERGENCY-NX0178,SYNTHETIC_V2
+NX0179,조유나,Yuna Cho,2003-04-20,nx0179@nexora.example.invalid,nx0179@personal.example.invalid,TEST-MOBILE-NX0179,가상 비상연락인 NX0179,TEST-EMERGENCY-NX0179,SYNTHETIC_V2
+NX0180,Ethan Davis,Ethan Davis,1999-01-15,nx0180@nexora.example.invalid,nx0180@personal.example.invalid,TEST-MOBILE-NX0180,가상 비상연락인 NX0180,TEST-EMERGENCY-NX0180,SYNTHETIC_V2
+NX0181,이지원,Jiwon Lee,2001-10-23,nx0181@nexora.example.invalid,nx0181@personal.example.invalid,TEST-MOBILE-NX0181,가상 비상연락인 NX0181,TEST-EMERGENCY-NX0181,SYNTHETIC_V2
+NX0182,Sarah Lee,Sarah Lee,1994-07-12,nx0182@nexora.example.invalid,nx0182@personal.example.invalid,TEST-MOBILE-NX0182,가상 비상연락인 NX0182,TEST-EMERGENCY-NX0182,SYNTHETIC_V2
+NX0183,황민재,Minjae Hwang,1990-06-16,nx0183@nexora.example.invalid,nx0183@personal.example.invalid,TEST-MOBILE-NX0183,가상 비상연락인 NX0183,TEST-EMERGENCY-NX0183,SYNTHETIC_V2
+NX0184,Avery Brown,Avery Brown,1984-11-03,nx0184@nexora.example.invalid,nx0184@personal.example.invalid,TEST-MOBILE-NX0184,가상 비상연락인 NX0184,TEST-EMERGENCY-NX0184,SYNTHETIC_V2
+NX0185,장도윤,Doyoon Jang,1996-08-07,nx0185@nexora.example.invalid,nx0185@personal.example.invalid,TEST-MOBILE-NX0185,가상 비상연락인 NX0185,TEST-EMERGENCY-NX0185,SYNTHETIC_V2
+NX0186,정현서,Hyunseo Jung,1999-04-01,nx0186@nexora.example.invalid,nx0186@personal.example.invalid,TEST-MOBILE-NX0186,가상 비상연락인 NX0186,TEST-EMERGENCY-NX0186,SYNTHETIC_V2
+NX0187,이현우,Hyunwoo Lee,1993-11-20,nx0187@nexora.example.invalid,nx0187@personal.example.invalid,TEST-MOBILE-NX0187,가상 비상연락인 NX0187,TEST-EMERGENCY-NX0187,SYNTHETIC_V2
+NX0188,윤시우,Siwoo Yoon,1995-02-09,nx0188@nexora.example.invalid,nx0188@personal.example.invalid,TEST-MOBILE-NX0188,가상 비상연락인 NX0188,TEST-EMERGENCY-NX0188,SYNTHETIC_V2
+NX0189,임예린,Yerin Lim,1996-05-08,nx0189@nexora.example.invalid,nx0189@personal.example.invalid,TEST-MOBILE-NX0189,가상 비상연락인 NX0189,TEST-EMERGENCY-NX0189,SYNTHETIC_V2
+NX0190,안나윤,Nayoon Ahn,1997-02-18,nx0190@nexora.example.invalid,nx0190@personal.example.invalid,TEST-MOBILE-NX0190,가상 비상연락인 NX0190,TEST-EMERGENCY-NX0190,SYNTHETIC_V2
+NX0191,권재현,Jaehyun Kwon,1985-02-16,nx0191@nexora.example.invalid,nx0191@personal.example.invalid,TEST-MOBILE-NX0191,가상 비상연락인 NX0191,TEST-EMERGENCY-NX0191,SYNTHETIC_V2
+NX0192,임수빈,Subin Lim,1996-01-12,nx0192@nexora.example.invalid,nx0192@personal.example.invalid,TEST-MOBILE-NX0192,가상 비상연락인 NX0192,TEST-EMERGENCY-NX0192,SYNTHETIC_V2
+NX0193,김수현,Suhyun Kim,1994-12-14,nx0193@nexora.example.invalid,nx0193@personal.example.invalid,TEST-MOBILE-NX0193,가상 비상연락인 NX0193,TEST-EMERGENCY-NX0193,SYNTHETIC_V2
+NX0194,오서진,Seojin Oh,1993-03-07,nx0194@nexora.example.invalid,nx0194@personal.example.invalid,TEST-MOBILE-NX0194,가상 비상연락인 NX0194,TEST-EMERGENCY-NX0194,SYNTHETIC_V2
+NX0195,문정우,Jungwoo Moon,1985-03-11,nx0195@nexora.example.invalid,nx0195@personal.example.invalid,TEST-MOBILE-NX0195,가상 비상연락인 NX0195,TEST-EMERGENCY-NX0195,SYNTHETIC_V2
+NX0196,한지훈,Jihoon Han,1993-06-09,nx0196@nexora.example.invalid,nx0196@personal.example.invalid,TEST-MOBILE-NX0196,가상 비상연락인 NX0196,TEST-EMERGENCY-NX0196,SYNTHETIC_V2
+NX0197,Neha Nair,Neha Nair,1996-09-25,nx0197@nexora.example.invalid,nx0197@personal.example.invalid,TEST-MOBILE-NX0197,가상 비상연락인 NX0197,TEST-EMERGENCY-NX0197,SYNTHETIC_V2
+NX0198,서재현,Jaehyun Seo,1992-09-08,nx0198@nexora.example.invalid,nx0198@personal.example.invalid,TEST-MOBILE-NX0198,가상 비상연락인 NX0198,TEST-EMERGENCY-NX0198,SYNTHETIC_V2
+NX0199,조하린,Harin Cho,1987-02-06,nx0199@nexora.example.invalid,nx0199@personal.example.invalid,TEST-MOBILE-NX0199,가상 비상연락인 NX0199,TEST-EMERGENCY-NX0199,SYNTHETIC_V2
+NX0200,문재현,Jaehyun Moon,1991-06-05,nx0200@nexora.example.invalid,nx0200@personal.example.invalid,TEST-MOBILE-NX0200,가상 비상연락인 NX0200,TEST-EMERGENCY-NX0200,SYNTHETIC_V2
+NX0201,Maya Wilson,Maya Wilson,2000-03-09,nx0201@nexora.example.invalid,nx0201@personal.example.invalid,TEST-MOBILE-NX0201,가상 비상연락인 NX0201,TEST-EMERGENCY-NX0201,SYNTHETIC_V2
+NX0202,Sarah Davis,Sarah Davis,1999-08-04,nx0202@nexora.example.invalid,nx0202@personal.example.invalid,TEST-MOBILE-NX0202,가상 비상연락인 NX0202,TEST-EMERGENCY-NX0202,SYNTHETIC_V2
+NX0203,황은서,Eunseo Hwang,1996-01-14,nx0203@nexora.example.invalid,nx0203@personal.example.invalid,TEST-MOBILE-NX0203,가상 비상연락인 NX0203,TEST-EMERGENCY-NX0203,SYNTHETIC_V2
+NX0204,윤서연,Seoyeon Yoon,1991-03-12,nx0204@nexora.example.invalid,nx0204@personal.example.invalid,TEST-MOBILE-NX0204,가상 비상연락인 NX0204,TEST-EMERGENCY-NX0204,SYNTHETIC_V2
+NX0205,윤다현,Dahyun Yoon,1992-07-21,nx0205@nexora.example.invalid,nx0205@personal.example.invalid,TEST-MOBILE-NX0205,가상 비상연락인 NX0205,TEST-EMERGENCY-NX0205,SYNTHETIC_V2
+NX0206,임정우,Jungwoo Lim,2001-09-11,nx0206@nexora.example.invalid,nx0206@personal.example.invalid,TEST-MOBILE-NX0206,가상 비상연락인 NX0206,TEST-EMERGENCY-NX0206,SYNTHETIC_V2
+NX0207,조다현,Dahyun Cho,1994-07-12,nx0207@nexora.example.invalid,nx0207@personal.example.invalid,TEST-MOBILE-NX0207,가상 비상연락인 NX0207,TEST-EMERGENCY-NX0207,SYNTHETIC_V2
+NX0208,김하린,Harin Kim,2002-01-23,nx0208@nexora.example.invalid,nx0208@personal.example.invalid,TEST-MOBILE-NX0208,가상 비상연락인 NX0208,TEST-EMERGENCY-NX0208,SYNTHETIC_V2
+NX0209,김나윤,Nayoon Kim,1993-12-05,nx0209@nexora.example.invalid,nx0209@personal.example.invalid,TEST-MOBILE-NX0209,가상 비상연락인 NX0209,TEST-EMERGENCY-NX0209,SYNTHETIC_V2
+NX0210,최나윤,Nayoon Choi,1992-11-24,nx0210@nexora.example.invalid,nx0210@personal.example.invalid,TEST-MOBILE-NX0210,가상 비상연락인 NX0210,TEST-EMERGENCY-NX0210,SYNTHETIC_V2
+NX0211,안다현,Dahyun Ahn,1988-09-24,nx0211@nexora.example.invalid,nx0211@personal.example.invalid,TEST-MOBILE-NX0211,가상 비상연락인 NX0211,TEST-EMERGENCY-NX0211,SYNTHETIC_V2
+NX0212,문소연,Soyeon Moon,1991-01-13,nx0212@nexora.example.invalid,nx0212@personal.example.invalid,TEST-MOBILE-NX0212,가상 비상연락인 NX0212,TEST-EMERGENCY-NX0212,SYNTHETIC_V2
+NX0213,신수빈,Subin Shin,1995-12-04,nx0213@nexora.example.invalid,nx0213@personal.example.invalid,TEST-MOBILE-NX0213,가상 비상연락인 NX0213,TEST-EMERGENCY-NX0213,SYNTHETIC_V2
+NX0214,Sophia Nguyen,Sophia Nguyen,1996-03-18,nx0214@nexora.example.invalid,nx0214@personal.example.invalid,TEST-MOBILE-NX0214,가상 비상연락인 NX0214,TEST-EMERGENCY-NX0214,SYNTHETIC_V2
+NX0215,Chloe Wong,Chloe Wong,1988-09-03,nx0215@nexora.example.invalid,nx0215@personal.example.invalid,TEST-MOBILE-NX0215,가상 비상연락인 NX0215,TEST-EMERGENCY-NX0215,SYNTHETIC_V2
+NX0216,Morgan Reed,Morgan Reed,1999-01-13,nx0216@nexora.example.invalid,nx0216@personal.example.invalid,TEST-MOBILE-NX0216,가상 비상연락인 NX0216,TEST-EMERGENCY-NX0216,SYNTHETIC_V2
+NX0217,권채원,Chaewon Kwon,2001-12-08,nx0217@nexora.example.invalid,nx0217@personal.example.invalid,TEST-MOBILE-NX0217,가상 비상연락인 NX0217,TEST-EMERGENCY-NX0217,SYNTHETIC_V2
+NX0218,임태윤,Taeyoon Lim,1997-05-22,nx0218@nexora.example.invalid,nx0218@personal.example.invalid,TEST-MOBILE-NX0218,가상 비상연락인 NX0218,TEST-EMERGENCY-NX0218,SYNTHETIC_V2
+NX0219,Jordan Chen,Jordan Chen,1992-05-24,nx0219@nexora.example.invalid,nx0219@personal.example.invalid,TEST-MOBILE-NX0219,가상 비상연락인 NX0219,TEST-EMERGENCY-NX0219,SYNTHETIC_V2
+NX0220,임서진,Seojin Lim,1997-12-28,nx0220@nexora.example.invalid,nx0220@personal.example.invalid,TEST-MOBILE-NX0220,가상 비상연락인 NX0220,TEST-EMERGENCY-NX0220,SYNTHETIC_V2
+NX0221,신서진,Seojin Shin,1999-12-02,nx0221@nexora.example.invalid,nx0221@personal.example.invalid,TEST-MOBILE-NX0221,가상 비상연락인 NX0221,TEST-EMERGENCY-NX0221,SYNTHETIC_V2
+NX0222,Taylor Miller,Taylor Miller,1996-12-13,nx0222@nexora.example.invalid,nx0222@personal.example.invalid,TEST-MOBILE-NX0222,가상 비상연락인 NX0222,TEST-EMERGENCY-NX0222,SYNTHETIC_V2
+NX0223,서예준,Yejun Seo,1994-07-19,nx0223@nexora.example.invalid,nx0223@personal.example.invalid,TEST-MOBILE-NX0223,가상 비상연락인 NX0223,TEST-EMERGENCY-NX0223,SYNTHETIC_V2
+NX0224,박유나,Yuna Park,1984-09-24,nx0224@nexora.example.invalid,nx0224@personal.example.invalid,TEST-MOBILE-NX0224,가상 비상연락인 NX0224,TEST-EMERGENCY-NX0224,SYNTHETIC_V2
+NX0225,신은서,Eunseo Shin,1997-03-03,nx0225@nexora.example.invalid,nx0225@personal.example.invalid,TEST-MOBILE-NX0225,가상 비상연락인 NX0225,TEST-EMERGENCY-NX0225,SYNTHETIC_V2

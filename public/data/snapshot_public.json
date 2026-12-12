@@ -3,7 +3,7 @@
  "synthetic": true,
  "as_of": "2026-12-12",
  "definition_version": "hr-metrics-v1",
- "generated_at": "2026-12-12T02:47:05+00:00",
+ "generated_at": "2026-12-12T07:09:00+00:00",
  "units": {
   "headcount": "명(사번 distinct)",
   "money": "KRW (USD×1400 가상)",
@@ -1888,11 +1888,11 @@
  "quality": {
   "as_of": "2026-12-12",
   "ruleset": "quality-v1",
-  "rules": 40,
+  "rules": 56,
   "fail": 0,
   "warn": 3,
   "info": 3,
-  "run_id": "QR-3ddb14d626d3"
+  "run_id": "QR-64cf595b7d0a"
  },
  "verification": {
   "checked": 192,
