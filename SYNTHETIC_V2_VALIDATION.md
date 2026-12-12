@@ -33,3 +33,15 @@ Total 225 · active 180 (KR 144 / US 36) · exits 45 · on leave 4 (counted in t
 - Full, replacement and excluded refund outcomes appear only in fixtures. Loaded cases are 1 partial, 1 under review, and the rest outside the guarantee.
 - Education and career details are shown in the UI but cannot be edited there (they are base records).
 - Not loaded: `review_views`, `refund_test_fixtures`, `recruiting_funnel`, `validation_results` (verification references only).
+
+## 데이터 현실성 메모 (미수정 · 2026-12-12 기록)
+
+요약 화면 디자인 개선 중 확인된 항목. 수치는 2026-12-12 기준 재직 180명. 수정 여부는 별도 결정.
+
+| 항목 | 현재 데이터 | 의견 |
+|---|---|---|
+| 성별 | 여성 91 · 남성 89 (50.6%) | 가상 성별 오버레이(이름 기준 생성) 결과. 반도체 R&D 기준 남성 약 80%가 현실적 (사용자 의견) |
+| 기본연봉 | KRW 144명 중 1억 이상 77명 (53%), 평균 1.03억, 범위 0.52억~2.13억 · USD 36명 평균 $103k | 억대 연봉자 비중은 이미 높음. 체감과 다른 부분(직급·직무별 분포 등) 확인 필요 |
+| 연봉 인상률 | 변경 이력 214건, 평균 6.4% (PERF_MERIT 136건) | 데이터는 있음. HR_ADMIN(공개 데모 기본 계정)은 보상 권한이 없어 화면에 표시되지 않음 → comphr 계정으로 확인 |
+| 신입 입사 | 1명 (0.6%) | 경력 위주로 생성됨 |
+| 평균 근속 | 1.6년 | 2022년 설립 회사라 구조적으로 짧음 |

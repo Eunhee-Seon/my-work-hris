@@ -303,3 +303,50 @@ body.embed .tabs{position:sticky;top:var(--head-h,0px);background:var(--surface)
 
 .nw{white-space:nowrap}
 .orgviewport{cursor:grab;user-select:none}.orgviewport.panning{cursor:grabbing}.orgviewport .onode{cursor:pointer}
+
+/* ---------- People Analytics 요약 (summary.html) ---------- */
+.pa-filter{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 16px;margin-bottom:16px}
+.pa-filter label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted)}
+.pa-filter select{min-width:200px}
+.pa-meta{margin-left:auto;font-size:12px;color:var(--faint);align-self:center}
+.pa-kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:8px}
+.pa-kpis .kpi{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 18px;border-right:1px solid var(--border);position:relative}
+.pa-kpis .kpi:first-child{background:var(--ink);border-color:var(--ink)}
+.pa-kpis .kpi:first-child b,.pa-kpis .kpi:first-child span{color:#fff}
+.pa-kpis .kpi:first-child em{color:#C3C7CE}
+.pa-kpis .kpi:first-child::after{content:"";position:absolute;left:18px;top:0;width:28px;height:3px;border-radius:0 0 3px 3px;background:var(--accent)}
+.pa-kpis .kpi span{display:block;font-size:12.5px;font-weight:600;color:var(--ink);margin-top:2px}
+.pa-kpis .kpi b{font-size:28px;line-height:1.15}
+.pa-kpis .kpi b small{font-size:15px;font-weight:600;margin-left:2px;color:inherit}
+.pa-kpis .kpi em{display:block;font-style:normal;font-size:11.5px;color:var(--muted);margin-top:4px}
+.pa-sec{display:flex;align-items:baseline;gap:10px;margin:28px 0 12px}
+.pa-sec h3{font-size:17px;font-weight:700;margin:0;padding-left:10px;border-left:4px solid var(--accent);line-height:1.1}
+.pa-sec span{font-size:12px;color:var(--faint)}
+.pa-g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pa-g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pa-g21{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px}
+.pa-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px 20px}
+.pa-card h4{font-size:14px;font-weight:650;margin:0 0 2px}
+.pa-card h4.mt{margin-top:18px}
+.pa-card .sub{font-size:12px;color:var(--muted);margin-bottom:12px}
+.pa-ch{height:190px} .pa-ch.tall{height:270px}
+.pa-donut{display:flex;align-items:center;gap:16px} .pa-donut>div:first-child{width:150px;height:150px;flex:none}
+.pa-stack{display:flex;gap:2px;height:14px;border-radius:7px;overflow:hidden;background:var(--line);margin:8px 0 10px}
+.pa-stack span{min-width:3px}
+.pa-leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted)}
+.pa-leg.col{flex-direction:column;gap:8px}
+.pa-leg b{color:var(--ink);font-variant-numeric:tabular-nums}
+.pa-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.pa-hbars{display:flex;flex-direction:column;gap:8px}
+.pa-hb{display:grid;grid-template-columns:auto 150px minmax(0,1fr) 92px;align-items:center;gap:10px;font-size:12.5px}
+.pa-hb i{font-style:normal;width:18px;text-align:right;color:var(--faint);font-size:11.5px;font-variant-numeric:tabular-nums}
+.pa-hb .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pa-hb .tr{height:10px;background:var(--surface-2);border-radius:5px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.pa-hb .tr span{display:block;height:100%;border-radius:5px}
+.pa-hb b{text-align:right;font-variant-numeric:tabular-nums;font-weight:650} .pa-hb b small{font-weight:400;color:var(--muted);font-size:11.5px}
+.pa-foot{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)} .pa-foot b{color:var(--ink)}
+.pa-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.pa-stats div{background:var(--surface-2);border-radius:10px;padding:10px 12px}
+.pa-stats b{display:block;font-size:19px;font-weight:700;font-variant-numeric:tabular-nums}
+.pa-stats span{font-size:11.5px;color:var(--muted)}
+.pa .hint{margin-top:16px}
