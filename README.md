@@ -8,6 +8,10 @@
 3. 터미널에서 `py build_snapshot.py`, `py verify_extension.py` 실행. Python 3.10+ 표준 라이브러리만 필요합니다. `py`가 없으면 `python` 사용.
 4. `IMPLEMENTATION_PROMPT.md`를 코딩 에이전트에 전달합니다. 먼저 계획과 데이터 계약을 확인하고 DB/테스트부터 구현합니다.
 
+## 회사 도입
+
+실제 회사 환경 구현·운영 명세: [COMPANY_IMPLEMENTATION_SPEC.md](COMPANY_IMPLEMENTATION_SPEC.md)
+
 ## 파일 안내
 - 01_DESIGN.md: 최종 설계, 메뉴, 보안, Excel, 증명서, 분석
 - 02_DATA_MODEL.md: Mermaid ERD, 키 및 테이블 계약
