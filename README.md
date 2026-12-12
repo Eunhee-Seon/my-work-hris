@@ -27,5 +27,7 @@
 ## Read-only showcase on Vercel
 For showing the screens to others. Nothing can be changed there; all writes stay local.
 1. `python scripts/export_demo_db.py` — copies `var/hris_synthetic_v2.db` (or a given DB) to `deploy/hris_demo.db` (sessions removed). Commit it.
-2. Vercel: import the repo (FastAPI preset, entry `index.py`), set env `HRIS_READONLY=1` and `HRIS_DEMO_PASSWORD=<shared password>` (optional `HRIS_SESSION_SECRET`).
-3. Viewers log in with the demo account names and that password. Save actions return "조회 전용 데모" (403). Responses carry `X-Robots-Tag: noindex`.
+2. Vercel: import the repo (FastAPI preset, entry `index.py`), set env `HRIS_READONLY=1` and either
+   - `HRIS_OPEN_VIEW=1` — no login wall: visitors see the app as `HRIS_VIEW_AS` (default hradmin); "계정 전환" switches the demo account without a password, or
+   - `HRIS_DEMO_PASSWORD=<shared password>` — viewers log in with the demo account names and that password (optional `HRIS_SESSION_SECRET`).
+3. In both cases Save actions return "조회 전용 데모" (403). Responses carry `X-Robots-Tag: noindex`.

@@ -188,9 +188,12 @@ def logout(conn, token: str) -> None:
 
 
 def principal_from_token(conn, token: str | None) -> Principal | None:
-    if not token:
-        return None
     from . import readonly
+    if not token:
+        if readonly.OPEN:                        # open read-only view: default demo account, no login wall
+            v = conn.execute("SELECT user_id FROM users WHERE login = ? AND is_active = 1", (readonly.VIEW_AS,)).fetchone()
+            return v and principal_from_token(conn, readonly.make_token(v["user_id"], 1))
+        return None
     if readonly.READONLY:
         uid = readonly.read_token(token)
         s = uid and conn.execute("SELECT * FROM users WHERE user_id = ? AND is_active = 1", (uid,)).fetchone()

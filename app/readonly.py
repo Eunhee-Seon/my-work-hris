@@ -17,6 +17,10 @@ import time
 from pathlib import Path
 
 READONLY = os.environ.get("HRIS_READONLY") == "1"
+# Open view (HRIS_OPEN_VIEW=1, read-only only): no login wall. Visitors see the app as HRIS_VIEW_AS (default hradmin);
+# the login page can still switch to another demo account (any password) to show role differences. Writes stay blocked.
+OPEN = READONLY and os.environ.get("HRIS_OPEN_VIEW") == "1"
+VIEW_AS = os.environ.get("HRIS_VIEW_AS", "hradmin")
 BUNDLE = Path(__file__).resolve().parents[1] / "deploy" / "hris_demo.db"
 RUNTIME = Path(os.environ.get("TMPDIR", "/tmp")) / "hris_demo.db"
 ALLOWED_WRITES = ("/api/auth/login", "/api/auth/logout")
@@ -40,6 +44,8 @@ def _secret() -> bytes:
 
 
 def check_password(password: str) -> bool:
+    if OPEN:
+        return True
     pw = _password()
     return bool(pw) and hmac.compare_digest(password.encode(), pw.encode())
 

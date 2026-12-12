@@ -92,7 +92,7 @@ const App = (() => {
       <span class="spacer"></span>${meta.seed_profile === 'synthetic_v2' ? `<span class="profile-badge" title="${esc(meta.source)}">Synthetic V2 데모 DB</span>` : ''}${meta.read_only ? '<span class="profile-badge" title="저장·변경은 로컬 환경에서만 동작합니다">조회 전용</span>' : ''}<span class="demo" title="100% 합성 데이터">DEMO</span>
       <button class="ghost sm" id="lang" title="Language">${LANG === 'en' ? '한국어' : 'EN'}</button>
       <div class="who"><b>${esc(me.display_name)}</b><br>${me.roles.map(r => esc(roleKo[r.role] || r.role)).join(' · ')}</div>
-      <button class="sm" id="logout">${esc(T('로그아웃'))}</button></div>
+      <button class="sm" id="logout">${esc(T(meta.open_view ? '계정 전환' : '로그아웃'))}</button></div>
       <div class="content"><div class="crumb">${[['index.html', '홈'], ...crumb].map(c => Array.isArray(c) ? `<a href="${c[0]}">${esc(c[1])}</a>` : esc(c)).join(' / ')}</div>
       ${subnav(me, location.pathname.split('/').pop())}
       <div class="phead"><div><h1>${esc(title)}</h1>${desc ? `<div class="desc">${desc}</div>` : ''}</div><div class="acts" id="pacts"></div></div>

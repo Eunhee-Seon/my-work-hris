@@ -82,7 +82,7 @@ def meta(user: Principal = Depends(current_user), conn=Depends(get_conn)):
     return {"business_date": PE.business_date(conn), "cutoff": setting(conn, "cutoff"), "data_status": setting(conn, "data_status"),
             "source": ("var/hris_synthetic_v2.db (seed: baseline + NEXORA_DATA_V2 + 현실화 오버레이)" if setting(conn, "seed_profile") == "synthetic_v2"
                        else "var/hris.db (seed: data/ + data_extension/)"), "seed_profile": setting(conn, "seed_profile"),
-            "read_only": RO.READONLY, "latest_quality": dict(q) if q else None,
+            "read_only": RO.READONLY, "open_view": RO.OPEN, "latest_quality": dict(q) if q else None,
             "latest_snapshot": dict(s) if s else None,
             "decisions": [dict(r) for r in conn.execute("SELECT key, value, description FROM app_settings WHERE source LIKE 'USER_DECISION%'")]}
 
