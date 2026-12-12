@@ -3,7 +3,7 @@
 
 ## 1. 제품 방향과 브랜드
 - HR 담당자가 하루 종일 사용하는 desktop-first B2B 업무 시스템. 산업적이고 정밀한 Industrial Minimalism. 정보의 탐색/편집/검증과 다음 행동을 장식보다 우선한다.
-- 참고: https://www.mangoboost.io/ 및 https://www.mangoboost.io/resources/press-assets (Yellow/Gray/White 브랜드 조합 확인). 공개 포트폴리오에는 독립 가상 브랜드 NEXORA만 사용한다. 실제 로고, 사진, 브랜드 자산, 상표, 내부 UI 또는 실인사정보 복제 금지. 아래 색은 공식 색상 추출값이 아닌 독립 디자인 제안이다.
+- 톤: Yellow/Gray/White 조합. 공개 포트폴리오에는 독립 가상 브랜드 NEXORA만 사용한다. 실제 로고, 사진, 브랜드 자산, 상표, 내부 UI 또는 실인사정보 복제 금지. 아래 색은 공식 색상 추출값이 아닌 독립 디자인 제안이다.
 - 일관된 CSS token: `--accent:#FFC928; --ink:#22252A; --muted:#626871; --canvas:#F5F6F8; --surface:#FFFFFF; --border:#DFE3E8; --success:#176B4D; --warning:#875500; --danger:#B42318; --info:#245D99;` 주 액션만 노란색(검은 글자). 밝은 노랑을 흰색 위 본문/얇은 선/차트 단독 인코딩에 사용하지 않는다. 상태는 텍스트+색/아이콘, 대비 확인.
 - Inter / Pretendard 또는 로컬 시스템 fallback (영문/한글 지원, 라이선스 확인). 일반 본문 14px, 표 13–14px, 보조 12px, 페이지 제목 22–26px, KPI 28–32px. 숫자 tabular-nums; KRW/USD/주/명/% 명시. spacing 4/8/12/16/24/32, radius 4–8px, 1px border, 그림자 최소. UI는 실제 업무량에 맞는 밀도. light mode 우선, dark mode는 후순위.
 - 금지: 대형 히어로, 그라데이션, 유리 효과, 의미 없는 장식용 세로선, 과도한 라운드/배지/아이콘/그림자, 모든 숫자를 별도 카드로 구성, 반복 AI식 홍보문, 의미 없는 도넛/3D 그래프, 더미 차트, 과장된 모션, 읽기 어려운 저대비 회색. 실 데이터가 없으면 없음/미구현/미확인 구분.
