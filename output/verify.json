@@ -1,0 +1,384 @@
+{
+  "checked": 63,
+  "mismatches": 0,
+  "items": [
+    {
+      "metric": "headcount",
+      "python": 180,
+      "sql": 180,
+      "pass": true
+    },
+    {
+      "metric": "annual_base_run_rate_krw",
+      "python": 20003600000,
+      "sql": 20003600000,
+      "pass": true
+    },
+    {
+      "metric": "approved_to",
+      "python": 41,
+      "sql": 41,
+      "pass": true
+    },
+    {
+      "metric": "headcount:2022-01-31",
+      "python": 6,
+      "sql": 6,
+      "pass": true
+    },
+    {
+      "metric": "headcount:2022-02-28",
+      "python": 8,
+      "sql": 8,
+      "pass": true
+    },
+    {
+      "metric": "headcount:2022-03-31",
+      "python": 11,
+      "sql": 11,
+      "pass": true
+    },
+    {
+      "metric": "headcount:2022-04-30",
+      "python": 12,
+      "sql": 12,
+      "pass": true
+    },
+    {
+      "metric": "headcount:2022-05-31",
+      "python": 14,
+      "sql": 14,
+      "pass": true
+    },
+    {
+      "metric": "headcount:2022-06-30",
+      "python": 17,
+      "sql": 17,
+      "pass": true
+    },
+    {
+      "metric": "headcount:2022-07-31",
+      "python": 19,
+      "sql": 19,
+      "pass": true
+    },
+    {
+      "metric": "headcount:2022-08-31",
+      "python": 19,
+      "sql": 19,
+      "pass": true
+    },
+    {
+      "metric": "headcount:2022-09-30",
+      "python": 19,
+      "sql": 19,
+      "pass": true
+    },
+    {
+      "metric": "headcount:2022-10-31",
+      "python": 22,
+      "sql": 22,
+      "pass": true
+    },
+    {
+      "metric": "headcount:2022-11-30",
+      "python": 24,
+      "sql": 24,
+      "pass": true
+    },
+    {
+      "metric": "headcount:2022-12-31",
+      "python": 22,
+      "sql": 22,
+      "pass": true
+    },
+    {
+      "metric": "headcount:2023-01-31",
+      "python": 25,
+      "sql": 25,
+      "pass": true
+    },
+    {
+      "metric": "headcount:2023-02-28",
+      "python": 32,
+      "sql": 32,
+      "pass": true
+    },
+    {
+      "metric": "headcount:2023-03-31",
+      "python": 35,
+      "sql": 35,
+      "pass": true
+    },
+    {
+      "metric": "headcount:2023-04-30",
+      "python": 35,
+      "sql": 35,
+      "pass": true
+    },
+    {
+      "metric": "headcount:2023-05-31",
+      "python": 35,
+      "sql": 35,
+      "pass": true
+    },
+    {
+      "metric": "headcount:2023-06-30",
+      "python": 39,
+      "sql": 39,
+      "pass": true
+    },
+    {
+      "metric": "headcount:2023-07-31",
+      "python": 41,
+      "sql": 41,
+      "pass": true
+    },
+    {
+      "metric": "headcount:2023-08-31",
+      "python": 41,
+      "sql": 41,
+      "pass": true
+    },
+    {
+      "metric": "headcount:2023-09-30",
+      "python": 41,
+      "sql": 41,
+      "pass": true
+    },
+    {
+      "metric": "headcount:2023-10-31",
+      "python": 43,
+      "sql": 43,
+      "pass": true
+    },
+    {
+      "metric": "headcount:2023-11-30",
+      "python": 50,
+      "sql": 50,
+      "pass": true
+    },
+    {
+      "metric": "headcount:2023-12-31",
+      "python": 50,
+      "sql": 50,
+      "pass": true
+    },
+    {
+      "metric": "headcount:2024-01-31",
+      "python": 50,
+      "sql": 50,
+      "pass": true
+    },
+    {
+      "metric": "headcount:2024-02-29",
+      "python": 55,
+      "sql": 55,
+      "pass": true
+    },
+    {
+      "metric": "headcount:2024-03-31",
+      "python": 59,
+      "sql": 59,
+      "pass": true
+    },
+    {
+      "metric": "headcount:2024-04-30",
+      "python": 64,
+      "sql": 64,
+      "pass": true
+    },
+    {
+      "metric": "headcount:2024-05-31",
+      "python": 64,
+      "sql": 64,
+      "pass": true
+    },
+    {
+      "metric": "headcount:2024-06-30",
+      "python": 68,
+      "sql": 68,
+      "pass": true
+    },
+    {
+      "metric": "headcount:2024-07-31",
+      "python": 70,
+      "sql": 70,
+      "pass": true
+    },
+    {
+      "metric": "headcount:2024-08-31",
+      "python": 72,
+      "sql": 72,
+      "pass": true
+    },
+    {
+      "metric": "headcount:2024-09-30",
+      "python": 74,
+      "sql": 74,
+      "pass": true
+    },
+    {
+      "metric": "headcount:2024-10-31",
+      "python": 76,
+      "sql": 76,
+      "pass": true
+    },
+    {
+      "metric": "headcount:2024-11-30",
+      "python": 81,
+      "sql": 81,
+      "pass": true
+    },
+    {
+      "metric": "headcount:2024-12-31",
+      "python": 80,
+      "sql": 80,
+      "pass": true
+    },
+    {
+      "metric": "headcount:2025-01-31",
+      "python": 83,
+      "sql": 83,
+      "pass": true
+    },
+    {
+      "metric": "headcount:2025-02-28",
+      "python": 88,
+      "sql": 88,
+      "pass": true
+    },
+    {
+      "metric": "headcount:2025-03-31",
+      "python": 90,
+      "sql": 90,
+      "pass": true
+    },
+    {
+      "metric": "headcount:2025-04-30",
+      "python": 93,
+      "sql": 93,
+      "pass": true
+    },
+    {
+      "metric": "headcount:2025-05-31",
+      "python": 95,
+      "sql": 95,
+      "pass": true
+    },
+    {
+      "metric": "headcount:2025-06-30",
+      "python": 97,
+      "sql": 97,
+      "pass": true
+    },
+    {
+      "metric": "headcount:2025-07-31",
+      "python": 103,
+      "sql": 103,
+      "pass": true
+    },
+    {
+      "metric": "headcount:2025-08-31",
+      "python": 105,
+      "sql": 105,
+      "pass": true
+    },
+    {
+      "metric": "headcount:2025-09-30",
+      "python": 108,
+      "sql": 108,
+      "pass": true
+    },
+    {
+      "metric": "headcount:2025-10-31",
+      "python": 120,
+      "sql": 120,
+      "pass": true
+    },
+    {
+      "metric": "headcount:2025-11-30",
+      "python": 120,
+      "sql": 120,
+      "pass": true
+    },
+    {
+      "metric": "headcount:2025-12-31",
+      "python": 120,
+      "sql": 120,
+      "pass": true
+    },
+    {
+      "metric": "headcount:2026-01-31",
+      "python": 126,
+      "sql": 126,
+      "pass": true
+    },
+    {
+      "metric": "headcount:2026-02-28",
+      "python": 131,
+      "sql": 131,
+      "pass": true
+    },
+    {
+      "metric": "headcount:2026-03-31",
+      "python": 134,
+      "sql": 134,
+      "pass": true
+    },
+    {
+      "metric": "headcount:2026-04-30",
+      "python": 137,
+      "sql": 137,
+      "pass": true
+    },
+    {
+      "metric": "headcount:2026-05-31",
+      "python": 140,
+      "sql": 140,
+      "pass": true
+    },
+    {
+      "metric": "headcount:2026-06-30",
+      "python": 145,
+      "sql": 145,
+      "pass": true
+    },
+    {
+      "metric": "headcount:2026-07-31",
+      "python": 154,
+      "sql": 154,
+      "pass": true
+    },
+    {
+      "metric": "headcount:2026-08-31",
+      "python": 164,
+      "sql": 164,
+      "pass": true
+    },
+    {
+      "metric": "headcount:2026-09-30",
+      "python": 168,
+      "sql": 168,
+      "pass": true
+    },
+    {
+      "metric": "headcount:2026-10-31",
+      "python": 175,
+      "sql": 175,
+      "pass": true
+    },
+    {
+      "metric": "headcount:2026-11-30",
+      "python": 181,
+      "sql": 181,
+      "pass": true
+    },
+    {
+      "metric": "headcount:2026-12-12",
+      "python": 180,
+      "sql": 180,
+      "pass": true
+    }
+  ]
+}

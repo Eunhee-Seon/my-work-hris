@@ -1,0 +1,163 @@
+{
+  "scope": "extension seed basic integrity only; not full operational or SQL tests",
+  "passed": 39,
+  "total": 39,
+  "checks": [
+    {
+      "rule": "organization_history unique key",
+      "pass": true
+    },
+    {
+      "rule": "organization_history employee FK",
+      "pass": true
+    },
+    {
+      "rule": "performance_reviews unique key",
+      "pass": true
+    },
+    {
+      "rule": "performance_reviews employee FK",
+      "pass": true
+    },
+    {
+      "rule": "performance_goals unique key",
+      "pass": true
+    },
+    {
+      "rule": "performance_goals employee FK",
+      "pass": true
+    },
+    {
+      "rule": "bonus_payments unique key",
+      "pass": true
+    },
+    {
+      "rule": "bonus_payments employee FK",
+      "pass": true
+    },
+    {
+      "rule": "patents unique key",
+      "pass": true
+    },
+    {
+      "rule": "patents employee FK",
+      "pass": true
+    },
+    {
+      "rule": "patent_inventors unique key",
+      "pass": true
+    },
+    {
+      "rule": "patent_inventors employee FK",
+      "pass": true
+    },
+    {
+      "rule": "publications unique key",
+      "pass": true
+    },
+    {
+      "rule": "publications employee FK",
+      "pass": true
+    },
+    {
+      "rule": "publication_authors unique key",
+      "pass": true
+    },
+    {
+      "rule": "publication_authors employee FK",
+      "pass": true
+    },
+    {
+      "rule": "research_projects unique key",
+      "pass": true
+    },
+    {
+      "rule": "research_projects employee FK",
+      "pass": true
+    },
+    {
+      "rule": "project_members unique key",
+      "pass": true
+    },
+    {
+      "rule": "project_members employee FK",
+      "pass": true
+    },
+    {
+      "rule": "employee_skills unique key",
+      "pass": true
+    },
+    {
+      "rule": "employee_skills employee FK",
+      "pass": true
+    },
+    {
+      "rule": "training_history unique key",
+      "pass": true
+    },
+    {
+      "rule": "training_history employee FK",
+      "pass": true
+    },
+    {
+      "rule": "certifications unique key",
+      "pass": true
+    },
+    {
+      "rule": "certifications employee FK",
+      "pass": true
+    },
+    {
+      "rule": "military_service unique key",
+      "pass": true
+    },
+    {
+      "rule": "military_service employee FK",
+      "pass": true
+    },
+    {
+      "rule": "attendance_monthly unique key",
+      "pass": true
+    },
+    {
+      "rule": "attendance_monthly employee FK",
+      "pass": true
+    },
+    {
+      "rule": "organization history FK",
+      "pass": true
+    },
+    {
+      "rule": "goals review FK",
+      "pass": true
+    },
+    {
+      "rule": "bonus employee matches finalized review",
+      "pass": true
+    },
+    {
+      "rule": "inventor FK and employment dates",
+      "pass": true
+    },
+    {
+      "rule": "author FK and employment dates",
+      "pass": true
+    },
+    {
+      "rule": "project FK and employment dates",
+      "pass": true
+    },
+    {
+      "rule": "registered patent dates",
+      "pass": true
+    },
+    {
+      "rule": "final grade only after finalized",
+      "pass": true
+    },
+    {
+      "rule": "attendance day reconciliation",
+      "pass": true
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+﻿leave_id,employee_id,leave_type,start_date,return_date,status
+LV001,NX0147,Parental,2025-06-27,2025-09-25,Returned
+LV002,NX0065,Parental,2026-02-22,2026-08-21,Returned
+LV003,NX0197,Medical - synthetic,2026-05-11,2026-08-09,Returned
+LV004,NX0011,Medical - synthetic,2025-09-14,2025-12-13,Returned
+LV005,NX0123,Personal,2026-08-04,2026-11-02,Returned
+LV006,NX0193,Personal,2026-05-31,2026-11-27,Returned
+LV007,NX0056,Medical - synthetic,2025-06-01,2025-07-31,Returned
+LV008,NX0010,Parental,2025-06-04,2025-07-04,Returned
+LV009,NX0092,Parental,2026-01-27,2026-03-28,Returned
+LV010,NX0078,Parental,2026-05-07,2026-06-06,Returned
+LV011,NX0148,Personal,2025-08-08,2025-09-07,Returned
+LV012,NX0083,Medical - synthetic,2026-08-01,2026-09-30,Returned

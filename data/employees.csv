@@ -1,0 +1,226 @@
+﻿employee_id,display_name,hire_date,exit_date,employment_status,work_country,office,nationality,employment_type,current_org_id,job_title,position,highest_degree,education_months,prior_experience_months,total_experience_months,as_of_date
+NX0001,Synthetic Employee NX0001,2022-01-03,,Active,US,US-San Jose,KR,Regular,CEO,CEO,CEO,Bachelor,48,261,320,2026-12-12
+NX0002,가상직원 NX0002,2022-01-03,,Active,KR,KR-Seoul,KR,Regular,CTO,CTO,CTO,Master,72,208,267,2026-12-12
+NX0003,가상직원 NX0003,2022-01-03,,Active,KR,KR-Seoul,KR,Regular,CFO,CFO,CFO,Bachelor,48,240,299,2026-12-12
+NX0004,가상직원 NX0004,2022-03-29,,Active,KR,KR-Seoul,KR,Regular,SWR,Runtime Engineer,Individual Contributor,PhD,120,154,210,2026-12-12
+NX0005,가상직원 NX0005,2022-11-20,2023-08-15,Terminated,KR,KR-Seoul,KR,Regular,SWD,Firmware Engineer,Individual Contributor,Master,72,46,54,2023-08-15
+NX0006,Synthetic Employee NX0006,2022-07-26,2023-03-26,Terminated,US,US-San Jose,US,Regular,HWA,Hardware Systems Engineer,Individual Contributor,Master,72,61,69,2023-03-26
+NX0007,가상직원 NX0007,2022-05-19,2023-10-29,Terminated,KR,KR-Seoul,KR,Regular,SWD,Network Software Engineer,Individual Contributor,PhD,120,22,39,2023-10-29
+NX0008,가상직원 NX0008,2022-11-12,2022-12-29,Terminated,KR,KR-Seoul,KR,Regular,SWF,Firmware Engineer,Individual Contributor,Master,72,84,85,2022-12-29
+NX0009,가상직원 NX0009,2022-02-20,,Active,KR,KR-Seoul,KR,Regular,SWF,Runtime Engineer,Team Lead,Master,72,72,129,2026-12-12
+NX0010,가상직원 NX0010,2022-03-20,,Active,KR,KR-Seoul,KR,Regular,HWD,Verification Engineer,Group Lead,PhD,120,72,128,2026-12-12
+NX0011,Synthetic Employee NX0011,2022-02-06,,Active,US,US-San Jose,KR,Regular,SWR,QA Engineer,Group Lead,PhD,120,106,164,2026-12-12
+NX0012,가상직원 NX0012,2022-10-18,,Active,KR,KR-Seoul,KR,Regular,HWD,Hardware Systems Engineer,Individual Contributor,Master,72,156,205,2026-12-12
+NX0013,가상직원 NX0013,2022-04-01,2023-09-02,Terminated,KR,KR-Seoul,KR,Regular,SWF,Runtime Engineer,Individual Contributor,Master,72,130,147,2023-09-02
+NX0014,가상직원 NX0014,2022-01-05,2022-12-14,Terminated,KR,KR-Seoul,KR,Regular,SWD,Runtime Engineer,Individual Contributor,PhD,120,14,25,2022-12-14
+NX0015,Synthetic Employee NX0015,2022-10-08,,Active,US,US-San Jose,US,Regular,ACC,FP&A Analyst,Team Lead,Bachelor,48,112,162,2026-12-12
+NX0016,Synthetic Employee NX0016,2022-06-03,2023-08-28,Terminated,US,US-San Jose,US,Regular,SWF,Firmware Engineer,Individual Contributor,Bachelor,48,56,70,2023-08-28
+NX0017,Synthetic Employee NX0017,2022-01-30,2025-03-11,Terminated,US,US-San Jose,KR,Regular,SWF,Network Software Engineer,Individual Contributor,Master,72,71,108,2025-03-11
+NX0018,가상직원 NX0018,2022-03-28,2024-12-20,Terminated,KR,KR-Seoul,KR,Regular,SWF,Firmware Engineer,Individual Contributor,Master,72,152,184,2024-12-20
+NX0019,가상직원 NX0019,2022-10-25,2026-03-09,Terminated,KR,KR-Seoul,KR,Regular,HWD,Verification Engineer,Individual Contributor,Master,72,80,120,2026-03-09
+NX0020,가상직원 NX0020,2022-07-19,2023-05-19,Terminated,KR,KR-Seoul,KR,Regular,SWF,QA Engineer,Individual Contributor,Master,72,154,164,2023-05-19
+NX0021,가상직원 NX0021,2022-06-30,2023-04-09,Terminated,KR,KR-Seoul,KR,Regular,HWD,RTL Engineer,Individual Contributor,Bachelor,48,82,91,2023-04-09
+NX0022,가상직원 NX0022,2022-05-06,2025-03-16,Terminated,KR,KR-Seoul,KR,Regular,HWD,Verification Engineer,Individual Contributor,Bachelor,48,113,147,2025-03-16
+NX0023,가상직원 NX0023,2022-01-19,,Active,KR,KR-Seoul,KR,Regular,FPA,Accountant,Group Lead,Bachelor,48,79,137,2026-12-12
+NX0024,가상직원 NX0024,2022-06-23,,Active,KR,KR-Seoul,KR,Regular,HWB,Hardware Systems Engineer,Team Lead,PhD,120,72,125,2026-12-12
+NX0025,가상직원 NX0025,2023-05-03,,Active,KR,KR-Seoul,KR,Regular,SWR,Network Software Engineer,Individual Contributor,Master,72,6,49,2026-12-12
+NX0026,Synthetic Employee NX0026,2023-06-16,2024-01-26,Terminated,US,US-San Jose,US,Regular,SWD,Firmware Engineer,Individual Contributor,Master,72,106,113,2024-01-26
+NX0027,가상직원 NX0027,2023-02-02,2024-12-31,Terminated,KR,KR-Seoul,KR,Regular,SWD,Network Software Engineer,Individual Contributor,Master,72,127,149,2024-12-31
+NX0028,가상직원 NX0028,2023-07-31,,Active,KR,KR-Seoul,KR,Regular,SWF,Network Software Engineer,Individual Contributor,Bachelor,48,122,162,2026-12-12
+NX0029,Synthetic Employee NX0029,2023-03-09,2025-12-15,Terminated,US,US-San Jose,US,Regular,HWD,RTL Engineer,Individual Contributor,PhD,120,6,39,2025-12-15
+NX0030,Synthetic Employee NX0030,2023-06-26,,Active,US,US-San Jose,IN,Regular,FPA,FP&A Analyst,Individual Contributor,Bachelor,48,83,124,2026-12-12
+NX0031,Synthetic Employee NX0031,2023-11-17,,Active,US,US-San Jose,KR,Regular,DCL,SRE,Team Lead,PhD,120,72,108,2026-12-12
+NX0032,가상직원 NX0032,2023-08-26,,Active,KR,KR-Seoul,KR,Regular,SWF,Firmware Engineer,Individual Contributor,Bachelor,48,8,47,2026-12-12
+NX0033,가상직원 NX0033,2023-03-09,,Active,KR,KR-Seoul,KR,Regular,DSR,SRE,Group Lead,PhD,120,72,117,2026-12-12
+NX0034,가상직원 NX0034,2023-10-31,,Active,KR,KR-Seoul,KR,Regular,SWF,Network Software Engineer,Individual Contributor,Master,72,12,49,2026-12-12
+NX0035,가상직원 NX0035,2023-02-05,,Active,KR,KR-Seoul,KR,Regular,HWA,Hardware Systems Engineer,Team Lead,PhD,120,75,121,2026-12-12
+NX0036,가상직원 NX0036,2023-11-12,,Active,KR,KR-Seoul,KR,Regular,ENT,Account Executive,Team Lead,Master,72,78,115,2026-12-12
+NX0037,가상직원 NX0037,2023-06-11,2024-11-16,Terminated,KR,KR-Seoul,KR,Regular,HWA,ASIC Engineer,Individual Contributor,Bachelor,48,65,82,2024-11-16
+NX0038,가상직원 NX0038,2023-02-23,,Active,KR,KR-Seoul,KR,Regular,HWV,Verification Engineer,Individual Contributor,PhD,120,96,141,2026-12-12
+NX0039,가상직원 NX0039,2023-01-17,,Active,KR,KR-Seoul,KR,Regular,SWD,Firmware Engineer,Team Lead,Bachelor,48,95,141,2026-12-12
+NX0040,가상직원 NX0040,2023-10-20,2024-05-05,Terminated,KR,KR-Seoul,KR,Regular,SWR,Network Software Engineer,Individual Contributor,Bachelor,48,96,102,2024-05-05
+NX0041,가상직원 NX0041,2023-04-27,,Active,KR,KR-Seoul,KR,Regular,SWR,Firmware Engineer,Individual Contributor,PhD,120,99,142,2026-12-12
+NX0042,가상직원 NX0042,2023-11-15,,Active,KR,KR-Seoul,KR,Regular,DSR,SRE,Individual Contributor,Bachelor,48,0,36,2026-12-12
+NX0043,가상직원 NX0043,2023-01-08,,Active,KR,KR-Seoul,KR,Regular,SWF,Firmware Engineer,Individual Contributor,Bachelor,48,130,177,2026-12-12
+NX0044,Synthetic Employee NX0044,2023-02-26,2024-06-03,Terminated,US,US-San Jose,US,Regular,HWV,Hardware Systems Engineer,Individual Contributor,Master,72,95,110,2024-06-03
+NX0045,가상직원 NX0045,2023-08-12,,Active,KR,KR-Seoul,KR,Regular,HWD,ASIC Engineer,Individual Contributor,Master,72,44,84,2026-12-12
+NX0046,가상직원 NX0046,2023-10-15,2024-01-12,Terminated,KR,KR-Seoul,KR,Regular,HWV,ASIC Engineer,Individual Contributor,Master,72,138,140,2024-01-12
+NX0047,가상직원 NX0047,2023-11-07,2025-12-02,Terminated,KR,KR-Seoul,KR,Regular,HWV,Verification Engineer,Individual Contributor,Master,72,87,111,2025-12-02
+NX0048,Synthetic Employee NX0048,2023-07-24,2024-09-11,Terminated,US,US-San Jose,US,Regular,BD,Strategy Manager,Individual Contributor,Bachelor,48,61,74,2024-09-11
+NX0049,가상직원 NX0049,2023-02-18,2024-09-14,Terminated,KR,KR-Seoul,KR,Regular,SWR,Runtime Engineer,Individual Contributor,PhD,120,51,69,2024-09-14
+NX0050,가상직원 NX0050,2023-03-11,2026-02-25,Terminated,KR,KR-Seoul,KR,Regular,SWF,Runtime Engineer,Individual Contributor,Master,72,114,149,2026-02-25
+NX0051,Synthetic Employee NX0051,2023-09-17,2026-11-20,Terminated,US,US-San Jose,KR,Regular,SWR,Network Software Engineer,Individual Contributor,PhD,120,116,154,2026-11-20
+NX0052,가상직원 NX0052,2023-11-03,,Active,KR,KR-Seoul,KR,Regular,SWQ,QA Engineer,Team Lead,Bachelor,48,72,109,2026-12-12
+NX0053,가상직원 NX0053,2023-03-11,,Active,KR,KR-Seoul,KR,Regular,HWD,Hardware Systems Engineer,Individual Contributor,Master,72,132,177,2026-12-12
+NX0054,가상직원 NX0054,2023-11-04,,Active,KR,KR-Seoul,KR,Regular,HWD,ASIC Engineer,Individual Contributor,Bachelor,48,21,58,2026-12-12
+NX0055,가상직원 NX0055,2023-01-24,,Active,KR,KR-Seoul,KR,Regular,HWV,RTL Engineer,Team Lead,Master,72,87,133,2026-12-12
+NX0056,Synthetic Employee NX0056,2023-06-18,,Active,US,US-San Jose,KR,Regular,PAR,Sales Engineer,Group Lead,Master,72,72,113,2026-12-12
+NX0057,가상직원 NX0057,2023-02-26,,Active,KR,KR-Seoul,KR,Regular,SWF,Network Software Engineer,Individual Contributor,Master,72,19,64,2026-12-12
+NX0058,가상직원 NX0058,2023-02-06,,Active,KR,KR-Seoul,US,Regular,HWD,ASIC Engineer,Individual Contributor,Master,72,117,163,2026-12-12
+NX0059,Synthetic Employee NX0059,2023-11-04,,Active,US,US-San Jose,US,Regular,HWA,ASIC Engineer,Individual Contributor,Master,72,142,179,2026-12-12
+NX0060,Synthetic Employee NX0060,2024-03-23,2025-03-22,Terminated,US,US-San Jose,US,Regular,SWR,QA Engineer,Individual Contributor,Master,72,104,115,2025-03-22
+NX0061,가상직원 NX0061,2024-10-10,,Active,KR,KR-Seoul,KR,Regular,DCL,SRE,Individual Contributor,Master,72,33,59,2026-12-12
+NX0062,가상직원 NX0062,2024-09-23,,Active,KR,KR-Seoul,KR,Regular,ENT,Sales Engineer,Individual Contributor,Bachelor,48,100,126,2026-12-12
+NX0063,Synthetic Employee NX0063,2024-02-15,,Active,US,US-San Jose,US,Regular,SWD,QA Engineer,Individual Contributor,Master,72,34,67,2026-12-12
+NX0064,Synthetic Employee NX0064,2024-09-10,,Active,US,US-San Jose,US,Regular,DCL,SRE,Individual Contributor,Master,72,34,61,2026-12-12
+NX0065,가상직원 NX0065,2024-07-23,,Active,KR,KR-Seoul,DE,Regular,HWV,Verification Engineer,Individual Contributor,Master,72,156,184,2026-12-12
+NX0066,가상직원 NX0066,2024-01-17,2025-08-05,Terminated,KR,KR-Seoul,KR,Regular,HWA,Hardware Systems Engineer,Individual Contributor,PhD,120,68,86,2025-08-05
+NX0067,가상직원 NX0067,2024-09-26,,Active,KR,KR-Seoul,KR,Regular,HWA,Hardware Systems Engineer,Individual Contributor,Master,72,131,157,2026-12-12
+NX0068,가상직원 NX0068,2024-11-23,2025-09-16,Terminated,KR,KR-Seoul,KR,Regular,HWA,RTL Engineer,Individual Contributor,Master,72,26,35,2025-09-16
+NX0069,가상직원 NX0069,2024-04-03,,Active,KR,KR-Seoul,KR,Regular,PMM,Product Marketing Manager,Group Lead,Bachelor,48,72,104,2026-12-12
+NX0070,Synthetic Employee NX0070,2024-11-11,2026-07-04,Terminated,US,US-San Jose,US,Regular,HWD,ASIC Engineer,Individual Contributor,Master,72,36,55,2026-07-04
+NX0071,가상직원 NX0071,2024-07-20,,Active,KR,KR-Seoul,KR,Regular,HWV,Verification Engineer,Individual Contributor,Bachelor,48,153,181,2026-12-12
+NX0072,가상직원 NX0072,2024-03-14,2026-03-30,Terminated,KR,KR-Seoul,KR,Regular,SWQ,Network Software Engineer,Individual Contributor,Master,72,82,106,2026-03-30
+NX0073,가상직원 NX0073,2024-04-28,,Active,KR,KR-Seoul,DE,Regular,HWB,ASIC Engineer,Individual Contributor,Master,72,11,42,2026-12-12
+NX0074,가상직원 NX0074,2024-04-04,,Active,KR,KR-Seoul,KR,Regular,HWB,Verification Engineer,Individual Contributor,Master,72,71,103,2026-12-12
+NX0075,가상직원 NX0075,2024-11-17,,Active,KR,KR-Seoul,KR,Regular,SWD,Runtime Engineer,Individual Contributor,Bachelor,48,18,42,2026-12-12
+NX0076,가상직원 NX0076,2024-11-14,,Active,KR,KR-Seoul,KR,Regular,SWF,Network Software Engineer,Individual Contributor,Master,72,34,58,2026-12-12
+NX0077,가상직원 NX0077,2024-02-12,2026-05-20,Terminated,KR,KR-Seoul,KR,Regular,SWF,Runtime Engineer,Individual Contributor,Master,72,122,149,2026-05-20
+NX0078,Synthetic Employee NX0078,2024-02-02,,Active,US,US-San Jose,US,Regular,ENT,Partner Manager,Individual Contributor,Bachelor,48,70,104,2026-12-12
+NX0079,가상직원 NX0079,2024-11-14,,Active,KR,KR-Seoul,KR,Regular,ACC,FP&A Analyst,Individual Contributor,Master,72,41,65,2026-12-12
+NX0080,가상직원 NX0080,2024-04-09,2026-12-06,Terminated,KR,KR-Seoul,DE,Regular,HWD,Verification Engineer,Individual Contributor,Master,72,40,71,2026-12-06
+NX0081,가상직원 NX0081,2024-05-18,,Active,KR,KR-Seoul,KR,Regular,SWD,QA Engineer,Individual Contributor,Master,72,67,97,2026-12-12
+NX0082,가상직원 NX0082,2024-06-13,2025-01-22,Terminated,KR,KR-Seoul,KR,Regular,SWR,Network Software Engineer,Individual Contributor,Master,72,45,52,2025-01-22
+NX0083,가상직원 NX0083,2024-12-08,,Active,KR,KR-Seoul,KR,Regular,SWR,Firmware Engineer,Individual Contributor,Master,72,116,140,2026-12-12
+NX0084,가상직원 NX0084,2024-08-21,,Active,KR,KR-Seoul,KR,Regular,SWQ,QA Engineer,Individual Contributor,Bachelor,48,34,61,2026-12-12
+NX0085,가상직원 NX0085,2024-10-31,2025-06-06,Terminated,KR,KR-Seoul,KR,Regular,HWB,RTL Engineer,Individual Contributor,Master,72,79,86,2025-06-06
+NX0086,가상직원 NX0086,2024-06-14,,Active,KR,KR-Seoul,KR,Regular,HWB,RTL Engineer,Individual Contributor,Master,72,47,76,2026-12-12
+NX0087,가상직원 NX0087,2024-02-23,,Active,KR,KR-Seoul,KR,Regular,SWD,Network Software Engineer,Individual Contributor,Master,72,5,38,2026-12-12
+NX0088,가상직원 NX0088,2024-06-11,,Active,KR,KR-Seoul,KR,Regular,SWF,QA Engineer,Individual Contributor,Master,72,14,44,2026-12-12
+NX0089,가상직원 NX0089,2024-04-16,2025-10-19,Terminated,KR,KR-Seoul,KR,Regular,SWQ,Firmware Engineer,Individual Contributor,Master,72,110,128,2025-10-19
+NX0090,가상직원 NX0090,2024-11-20,2025-11-02,Terminated,KR,KR-Seoul,KR,Regular,HWA,ASIC Engineer,Individual Contributor,Master,72,46,57,2025-11-02
+NX0091,Synthetic Employee NX0091,2024-02-17,,Active,US,US-San Jose,US,Regular,PS,Business Development Manager,Group Lead,Master,72,72,105,2026-12-12
+NX0092,가상직원 NX0092,2024-03-19,,Active,KR,KR-Seoul,CA,Regular,SWD,Firmware Engineer,Individual Contributor,Bachelor,48,11,43,2026-12-12
+NX0093,가상직원 NX0093,2024-06-11,2025-06-23,Terminated,KR,KR-Seoul,KR,Regular,SWR,QA Engineer,Individual Contributor,PhD,120,84,96,2025-06-23
+NX0094,가상직원 NX0094,2024-01-30,2025-11-10,Terminated,KR,KR-Seoul,KR,Regular,HWV,Verification Engineer,Individual Contributor,PhD,120,91,112,2025-11-10
+NX0095,가상직원 NX0095,2024-09-02,,Active,KR,KR-Seoul,KR,Regular,HR,Talent Acquisition,Group Lead,Bachelor,48,72,99,2026-12-12
+NX0096,가상직원 NX0096,2024-08-04,,Active,KR,KR-Seoul,KR,Regular,HWD,RTL Engineer,Individual Contributor,Master,72,126,154,2026-12-12
+NX0097,가상직원 NX0097,2024-03-23,,Active,KR,KR-Seoul,KR,Regular,HWV,RTL Engineer,Individual Contributor,PhD,120,74,106,2026-12-12
+NX0098,가상직원 NX0098,2024-06-08,,Active,KR,KR-Seoul,KR,Regular,HWB,Verification Engineer,Individual Contributor,PhD,120,101,131,2026-12-12
+NX0099,가상직원 NX0099,2025-10-17,,Active,KR,KR-Seoul,KR,Regular,SWQ,Network Software Engineer,Individual Contributor,PhD,120,106,119,2026-12-12
+NX0100,가상직원 NX0100,2025-10-04,2026-09-14,Terminated,KR,KR-Seoul,KR,Regular,HWA,Hardware Systems Engineer,Individual Contributor,Master,72,27,38,2026-09-14
+NX0101,가상직원 NX0101,2025-02-02,,Active,KR,KR-Seoul,IN,Regular,HR,HR Generalist,Individual Contributor,Bachelor,48,131,153,2026-12-12
+NX0102,가상직원 NX0102,2025-10-19,,Active,KR,KR-Seoul,KR,Regular,DCL,Data Center Engineer,Individual Contributor,Master,72,31,44,2026-12-12
+NX0103,가상직원 NX0103,2025-07-12,,Active,KR,KR-Seoul,KR,Regular,PRC,Accountant,Team Lead,Bachelor,48,72,89,2026-12-12
+NX0104,가상직원 NX0104,2025-12-01,,Active,KR,KR-Seoul,KR,Regular,SWR,QA Engineer,Individual Contributor,Master,72,151,163,2026-12-12
+NX0105,가상직원 NX0105,2025-07-25,,Active,KR,KR-Seoul,KR,Regular,SWQ,Runtime Engineer,Individual Contributor,Master,72,51,67,2026-12-12
+NX0106,가상직원 NX0106,2025-10-27,,Active,KR,KR-Seoul,KR,Regular,HWV,RTL Engineer,Individual Contributor,PhD,120,22,35,2026-12-12
+NX0107,가상직원 NX0107,2025-01-20,,Active,KR,KR-Seoul,KR,Regular,BD,Business Development Manager,Team Lead,Master,72,80,102,2026-12-12
+NX0108,가상직원 NX0108,2025-06-08,,Active,KR,KR-Seoul,KR,Regular,HWA,ASIC Engineer,Individual Contributor,PhD,120,22,40,2026-12-12
+NX0109,가상직원 NX0109,2025-09-20,2026-06-13,Terminated,KR,KR-Seoul,KR,Regular,DSR,SRE,Individual Contributor,Master,72,146,154,2026-06-13
+NX0110,가상직원 NX0110,2025-01-09,,Active,KR,KR-Seoul,KR,Regular,FPA,Procurement Specialist,Individual Contributor,Bachelor,48,15,38,2026-12-12
+NX0111,가상직원 NX0111,2025-10-10,,Active,KR,KR-Seoul,KR,Regular,HWB,ASIC Engineer,Individual Contributor,Bachelor,48,61,75,2026-12-12
+NX0112,가상직원 NX0112,2025-09-24,2026-06-14,Terminated,KR,KR-Seoul,KR,Regular,SWD,Firmware Engineer,Individual Contributor,Master,72,41,49,2026-06-14
+NX0113,가상직원 NX0113,2025-09-27,,Active,KR,KR-Seoul,KR,Regular,HR,Talent Acquisition,Individual Contributor,Master,72,19,33,2026-12-12
+NX0114,가상직원 NX0114,2025-03-13,,Active,KR,KR-Seoul,KR,Regular,HWA,Verification Engineer,Individual Contributor,Master,72,93,113,2026-12-12
+NX0115,가상직원 NX0115,2025-07-15,,Active,KR,KR-Seoul,KR,Regular,SWD,Network Software Engineer,Individual Contributor,Bachelor,48,109,125,2026-12-12
+NX0116,가상직원 NX0116,2025-06-09,,Active,KR,KR-Seoul,KR,Regular,DCL,Data Center Engineer,Individual Contributor,Master,72,21,39,2026-12-12
+NX0117,가상직원 NX0117,2025-10-25,,Active,KR,KR-Seoul,KR,Regular,HWB,ASIC Engineer,Individual Contributor,Bachelor,48,127,140,2026-12-12
+NX0118,가상직원 NX0118,2025-02-10,,Active,KR,KR-Seoul,KR,Regular,HWB,ASIC Engineer,Individual Contributor,Bachelor,48,60,82,2026-12-12
+NX0119,가상직원 NX0119,2025-10-11,,Active,KR,KR-Seoul,KR,Regular,HR,Talent Acquisition,Individual Contributor,Bachelor,48,63,77,2026-12-12
+NX0120,가상직원 NX0120,2025-05-30,,Active,KR,KR-Seoul,KR,Regular,DCL,Data Center Engineer,Individual Contributor,PhD,120,113,131,2026-12-12
+NX0121,가상직원 NX0121,2025-06-01,,Active,KR,KR-Seoul,KR,Regular,SWR,Firmware Engineer,Individual Contributor,Bachelor,48,154,172,2026-12-12
+NX0122,가상직원 NX0122,2025-02-26,,Active,KR,KR-Seoul,KR,Regular,HWV,ASIC Engineer,Individual Contributor,Master,72,111,132,2026-12-12
+NX0123,가상직원 NX0123,2025-07-04,,Active,KR,KR-Seoul,CA,Regular,FPA,Procurement Specialist,Individual Contributor,Bachelor,48,105,122,2026-12-12
+NX0124,가상직원 NX0124,2025-05-16,,Active,KR,KR-Seoul,KR,Regular,SWR,Runtime Engineer,Individual Contributor,Bachelor,48,32,50,2026-12-12
+NX0125,가상직원 NX0125,2025-10-05,,Active,KR,KR-Seoul,DE,Regular,HWD,ASIC Engineer,Individual Contributor,Master,72,31,45,2026-12-12
+NX0126,가상직원 NX0126,2025-11-07,,Active,KR,KR-Seoul,KR,Regular,HWV,Hardware Systems Engineer,Individual Contributor,PhD,120,154,167,2026-12-12
+NX0127,가상직원 NX0127,2025-10-30,,Active,KR,KR-Seoul,KR,Regular,SWR,QA Engineer,Individual Contributor,Master,72,145,158,2026-12-12
+NX0128,가상직원 NX0128,2025-12-03,2026-10-05,Terminated,KR,KR-Seoul,KR,Regular,DSR,SRE,Individual Contributor,Master,72,140,150,2026-10-05
+NX0129,가상직원 NX0129,2025-10-23,,Active,KR,KR-Seoul,KR,Regular,SWF,Network Software Engineer,Individual Contributor,Master,72,117,130,2026-12-12
+NX0130,가상직원 NX0130,2025-01-16,,Active,KR,KR-Seoul,KR,Regular,AIO,Inference Engineer,Group Lead,Bachelor,48,72,94,2026-12-12
+NX0131,가상직원 NX0131,2025-03-21,2026-09-01,Terminated,KR,KR-Seoul,KR,Regular,AIO,Inference Engineer,Individual Contributor,Master,72,131,148,2026-09-01
+NX0132,가상직원 NX0132,2025-03-30,2026-09-16,Terminated,KR,KR-Seoul,KR,Regular,DSR,Deployment Engineer,Individual Contributor,Bachelor,48,131,148,2026-09-16
+NX0133,가상직원 NX0133,2025-10-18,,Active,KR,KR-Seoul,KR,Regular,SWQ,QA Engineer,Individual Contributor,Bachelor,48,109,122,2026-12-12
+NX0134,가상직원 NX0134,2025-07-08,,Active,KR,KR-Seoul,KR,Regular,SWR,Firmware Engineer,Individual Contributor,Master,72,49,66,2026-12-12
+NX0135,가상직원 NX0135,2025-09-07,,Active,KR,KR-Seoul,KR,Regular,ACC,Procurement Specialist,Individual Contributor,Master,72,24,39,2026-12-12
+NX0136,Synthetic Employee NX0136,2025-08-03,,Active,US,US-San Jose,US,Regular,DCL,SRE,Individual Contributor,Master,72,137,153,2026-12-12
+NX0137,가상직원 NX0137,2025-03-04,,Active,KR,KR-Seoul,KR,Regular,DSR,Deployment Engineer,Individual Contributor,Master,72,34,55,2026-12-12
+NX0138,Synthetic Employee NX0138,2025-10-27,,Active,US,US-San Jose,KR,Regular,HWB,Hardware Systems Engineer,Individual Contributor,Master,72,132,145,2026-12-12
+NX0139,Synthetic Employee NX0139,2025-08-17,,Active,US,US-San Jose,US,Regular,SWD,QA Engineer,Individual Contributor,Master,72,79,94,2026-12-12
+NX0140,Synthetic Employee NX0140,2025-11-29,,Active,US,US-San Jose,US,Regular,DGM,Demand Generation Specialist,Team Lead,Bachelor,48,72,84,2026-12-12
+NX0141,Synthetic Employee NX0141,2025-04-04,,Active,US,US-San Jose,IN,Regular,AIO,ML Systems Engineer,Individual Contributor,PhD,120,90,110,2026-12-12
+NX0142,가상직원 NX0142,2025-04-02,2026-05-09,Terminated,KR,KR-Seoul,KR,Regular,ENT,Sales Engineer,Individual Contributor,Bachelor,48,71,84,2026-05-09
+NX0143,가상직원 NX0143,2025-10-21,,Active,KR,KR-Seoul,KR,Regular,HWD,RTL Engineer,Individual Contributor,Master,72,95,108,2026-12-12
+NX0144,가상직원 NX0144,2025-08-26,,Active,KR,KR-Seoul,KR,Regular,SWD,Firmware Engineer,Individual Contributor,Master,72,51,66,2026-12-12
+NX0145,가상직원 NX0145,2025-04-28,,Active,KR,KR-Seoul,DE,Regular,DSR,SRE,Individual Contributor,Master,72,149,168,2026-12-12
+NX0146,Synthetic Employee NX0146,2025-03-26,,Active,US,US-San Jose,US,Regular,AIM,ML Ops Engineer,Team Lead,PhD,120,98,118,2026-12-12
+NX0147,가상직원 NX0147,2025-01-26,,Active,KR,KR-Seoul,KR,Regular,HWV,Hardware Systems Engineer,Individual Contributor,PhD,120,102,124,2026-12-12
+NX0148,가상직원 NX0148,2025-07-27,,Active,KR,KR-Seoul,KR,Regular,SWR,Firmware Engineer,Individual Contributor,Bachelor,48,28,44,2026-12-12
+NX0149,가상직원 NX0149,2025-06-19,,Active,KR,KR-Seoul,KR,Regular,AIM,Inference Engineer,Individual Contributor,PhD,120,54,71,2026-12-12
+NX0150,가상직원 NX0150,2025-02-05,,Active,KR,KR-Seoul,KR,Regular,SWQ,QA Engineer,Individual Contributor,Master,72,75,97,2026-12-12
+NX0151,가상직원 NX0151,2025-02-13,,Active,KR,KR-Seoul,KR,Regular,HWD,RTL Engineer,Individual Contributor,Master,72,6,27,2026-12-12
+NX0152,가상직원 NX0152,2026-08-02,,Active,KR,KR-Seoul,IN,Regular,HWD,RTL Engineer,Individual Contributor,Master,72,126,130,2026-12-12
+NX0153,가상직원 NX0153,2026-02-26,,Active,KR,KR-Seoul,IN,Regular,HWA,Hardware Systems Engineer,Individual Contributor,Master,72,3,12,2026-12-12
+NX0154,가상직원 NX0154,2026-06-19,,Active,KR,KR-Seoul,KR,Regular,SWQ,Runtime Engineer,Individual Contributor,Bachelor,48,106,111,2026-12-12
+NX0155,가상직원 NX0155,2026-03-23,,Active,KR,KR-Seoul,KR,Regular,HWA,ASIC Engineer,Individual Contributor,Master,72,122,130,2026-12-12
+NX0156,가상직원 NX0156,2026-11-19,,Active,KR,KR-Seoul,KR,Regular,HWA,ASIC Engineer,Individual Contributor,Bachelor,48,1,1,2026-12-12
+NX0157,가상직원 NX0157,2026-08-11,,Active,KR,KR-Seoul,KR,Regular,SWD,Firmware Engineer,Individual Contributor,Master,72,69,73,2026-12-12
+NX0158,가상직원 NX0158,2026-05-12,,Active,KR,KR-Seoul,KR,Regular,HWD,Hardware Systems Engineer,Individual Contributor,Master,72,154,161,2026-12-12
+NX0159,가상직원 NX0159,2026-04-27,,Active,KR,KR-Seoul,KR,Regular,AIM,Inference Engineer,Individual Contributor,Master,72,91,98,2026-12-12
+NX0160,가상직원 NX0160,2026-03-01,,Active,KR,KR-Seoul,KR,Regular,ENT,Partner Manager,Individual Contributor,Bachelor,48,22,31,2026-12-12
+NX0161,가상직원 NX0161,2026-03-04,,Active,KR,KR-Seoul,KR,Regular,SWF,Runtime Engineer,Individual Contributor,Master,72,127,136,2026-12-12
+NX0162,Synthetic Employee NX0162,2026-07-26,,Active,US,US-San Jose,US,Regular,AIM,ML Systems Engineer,Individual Contributor,Bachelor,48,92,96,2026-12-12
+NX0163,가상직원 NX0163,2026-05-05,,Active,KR,KR-Seoul,KR,Regular,SWD,Network Software Engineer,Individual Contributor,Master,72,141,148,2026-12-12
+NX0164,Synthetic Employee NX0164,2026-07-12,,Active,US,US-San Jose,IN,Regular,SWD,Network Software Engineer,Individual Contributor,Bachelor,48,69,74,2026-12-12
+NX0165,Synthetic Employee NX0165,2026-04-12,,Active,US,US-San Jose,IN,Regular,DSR,Deployment Engineer,Individual Contributor,Master,72,148,156,2026-12-12
+NX0166,가상직원 NX0166,2026-06-27,,Active,KR,KR-Seoul,KR,Regular,HR,Talent Acquisition,Individual Contributor,Bachelor,48,129,134,2026-12-12
+NX0167,가상직원 NX0167,2026-10-18,,Active,KR,KR-Seoul,KR,Regular,HWA,Hardware Systems Engineer,Individual Contributor,Master,72,14,15,2026-12-12
+NX0168,가상직원 NX0168,2026-08-13,,Active,KR,KR-Seoul,KR,Regular,SWF,Runtime Engineer,Individual Contributor,PhD,120,66,69,2026-12-12
+NX0169,가상직원 NX0169,2026-09-21,,Active,KR,KR-Seoul,KR,Regular,HWV,RTL Engineer,Individual Contributor,Master,72,80,82,2026-12-12
+NX0170,가상직원 NX0170,2026-05-07,,Active,KR,KR-Seoul,KR,Regular,HR,HR Generalist,Individual Contributor,Master,72,96,103,2026-12-12
+NX0171,가상직원 NX0171,2026-07-25,,Active,KR,KR-Seoul,KR,Regular,AIM,ML Systems Engineer,Individual Contributor,Bachelor,48,23,27,2026-12-12
+NX0172,Synthetic Employee NX0172,2026-10-22,,Active,US,US-San Jose,KR,Regular,ENT,Partner Manager,Individual Contributor,Bachelor,48,42,43,2026-12-12
+NX0173,Synthetic Employee NX0173,2026-01-19,,Active,US,US-San Jose,US,Regular,PAR,Sales Engineer,Individual Contributor,Bachelor,48,35,45,2026-12-12
+NX0174,가상직원 NX0174,2026-10-16,,Active,KR,KR-Seoul,KR,Regular,SWF,QA Engineer,Individual Contributor,Master,72,158,159,2026-12-12
+NX0175,가상직원 NX0175,2026-07-09,,Active,KR,KR-Seoul,KR,Regular,DSR,SRE,Individual Contributor,Master,72,44,49,2026-12-12
+NX0176,Synthetic Employee NX0176,2026-09-10,,Active,US,US-San Jose,US,Regular,HWA,ASIC Engineer,Individual Contributor,PhD,120,65,68,2026-12-12
+NX0177,가상직원 NX0177,2026-02-21,,Active,KR,KR-Seoul,KR,Regular,DSR,Deployment Engineer,Individual Contributor,PhD,120,42,51,2026-12-12
+NX0178,가상직원 NX0178,2026-01-28,,Active,KR,KR-Seoul,KR,Regular,ACC,Procurement Specialist,Individual Contributor,PhD,120,97,107,2026-12-12
+NX0179,가상직원 NX0179,2026-10-19,,Active,KR,KR-Seoul,KR,Regular,SWR,QA Engineer,Individual Contributor,Bachelor,48,1,2,2026-12-12
+NX0180,Synthetic Employee NX0180,2026-11-02,,Active,US,US-San Jose,US,Regular,PAR,Account Executive,Individual Contributor,Master,72,20,21,2026-12-12
+NX0181,가상직원 NX0181,2026-08-03,,Active,KR,KR-Seoul,KR,Regular,PRC,Procurement Specialist,Individual Contributor,Bachelor,48,25,29,2026-12-12
+NX0182,Synthetic Employee NX0182,2026-06-11,,Active,US,US-San Jose,US,Regular,AIM,Inference Engineer,Individual Contributor,Master,72,82,88,2026-12-12
+NX0183,가상직원 NX0183,2026-10-14,,Active,KR,KR-Seoul,KR,Regular,SWF,QA Engineer,Individual Contributor,Master,72,129,130,2026-12-12
+NX0184,Synthetic Employee NX0184,2026-09-17,,Active,US,US-San Jose,US,Regular,HWA,RTL Engineer,Individual Contributor,PhD,120,154,156,2026-12-12
+NX0185,가상직원 NX0185,2026-07-10,,Active,KR,KR-Seoul,KR,Regular,PAR,Account Executive,Individual Contributor,Master,72,60,65,2026-12-12
+NX0186,가상직원 NX0186,2026-01-18,,Active,KR,KR-Seoul,KR,Regular,SWQ,QA Engineer,Individual Contributor,Master,72,17,27,2026-12-12
+NX0187,가상직원 NX0187,2026-08-28,,Active,KR,KR-Seoul,KR,Regular,SWD,QA Engineer,Individual Contributor,PhD,120,39,42,2026-12-12
+NX0188,가상직원 NX0188,2026-02-07,,Active,KR,KR-Seoul,KR,Regular,SWD,Runtime Engineer,Individual Contributor,PhD,120,17,27,2026-12-12
+NX0189,가상직원 NX0189,2026-07-24,,Active,KR,KR-Seoul,KR,Regular,HWV,ASIC Engineer,Individual Contributor,Bachelor,48,81,85,2026-12-12
+NX0190,가상직원 NX0190,2026-08-02,,Active,KR,KR-Seoul,KR,Regular,PS,Strategy Manager,Individual Contributor,Master,72,40,44,2026-12-12
+NX0191,가상직원 NX0191,2026-06-08,,Active,KR,KR-Seoul,KR,Regular,HWD,Hardware Systems Engineer,Individual Contributor,PhD,120,142,148,2026-12-12
+NX0192,Synthetic Employee NX0192,2026-11-22,,Active,US,US-San Jose,KR,Regular,SWR,Network Software Engineer,Individual Contributor,Bachelor,48,81,81,2026-12-12
+NX0193,가상직원 NX0193,2026-02-27,,Active,KR,KR-Seoul,KR,Regular,SWF,Runtime Engineer,Individual Contributor,Master,72,72,81,2026-12-12
+NX0194,가상직원 NX0194,2026-01-15,,Active,KR,KR-Seoul,KR,Regular,DSR,Data Center Engineer,Individual Contributor,Master,72,86,96,2026-12-12
+NX0195,가상직원 NX0195,2026-07-29,,Active,KR,KR-Seoul,KR,Regular,HWA,Verification Engineer,Individual Contributor,PhD,120,139,143,2026-12-12
+NX0196,가상직원 NX0196,2026-10-28,,Active,KR,KR-Seoul,KR,Regular,PMM,Product Marketing Manager,Individual Contributor,Bachelor,48,128,129,2026-12-12
+NX0197,Synthetic Employee NX0197,2026-03-22,,Active,US,US-San Jose,IN,Regular,SWQ,Network Software Engineer,Individual Contributor,Master,72,51,59,2026-12-12
+NX0198,가상직원 NX0198,2026-01-30,,Active,KR,KR-Seoul,KR,Regular,HWA,ASIC Engineer,Individual Contributor,Master,72,103,113,2026-12-12
+NX0199,가상직원 NX0199,2026-02-02,,Active,KR,KR-Seoul,KR,Regular,HWA,RTL Engineer,Individual Contributor,PhD,120,116,126,2026-12-12
+NX0200,가상직원 NX0200,2026-11-22,,Active,KR,KR-Seoul,KR,Regular,SWD,Firmware Engineer,Individual Contributor,Master,72,120,120,2026-12-12
+NX0201,Synthetic Employee NX0201,2026-08-26,,Active,US,US-San Jose,US,Regular,SWQ,Runtime Engineer,Individual Contributor,Master,72,8,11,2026-12-12
+NX0202,Synthetic Employee NX0202,2026-10-04,,Active,US,US-San Jose,US,Regular,ENT,Sales Engineer,Individual Contributor,Bachelor,48,56,58,2026-12-12
+NX0203,가상직원 NX0203,2026-06-04,,Active,KR,KR-Seoul,KR,Regular,DCL,SRE,Individual Contributor,Master,72,50,56,2026-12-12
+NX0204,가상직원 NX0204,2026-01-23,,Active,KR,KR-Seoul,KR,Regular,DCL,Data Center Engineer,Individual Contributor,PhD,120,70,80,2026-12-12
+NX0205,가상직원 NX0205,2026-04-20,,Active,KR,KR-Seoul,KR,Regular,HWV,ASIC Engineer,Individual Contributor,Master,72,100,107,2026-12-12
+NX0206,가상직원 NX0206,2026-07-07,,Active,KR,KR-Seoul,KR,Regular,DSR,Data Center Engineer,Individual Contributor,Master,72,4,9,2026-12-12
+NX0207,가상직원 NX0207,2026-09-06,,Active,KR,KR-Seoul,KR,Regular,SWD,Runtime Engineer,Individual Contributor,Master,72,80,83,2026-12-12
+NX0208,가상직원 NX0208,2026-07-18,,Active,KR,KR-Seoul,KR,Regular,BD,Strategy Manager,Individual Contributor,Bachelor,48,16,20,2026-12-12
+NX0209,Synthetic Employee NX0209,2026-11-05,,Active,US,US-San Jose,KR,Regular,DSR,SRE,Individual Contributor,PhD,120,45,46,2026-12-12
+NX0210,가상직원 NX0210,2026-05-31,,Active,KR,KR-Seoul,KR,Regular,HWD,RTL Engineer,Individual Contributor,PhD,120,59,65,2026-12-12
+NX0211,가상직원 NX0211,2026-09-12,,Active,KR,KR-Seoul,KR,Regular,HWV,Hardware Systems Engineer,Individual Contributor,PhD,120,110,113,2026-12-12
+NX0212,가상직원 NX0212,2026-08-06,,Active,KR,KR-Seoul,KR,Regular,SWR,QA Engineer,Individual Contributor,Bachelor,48,147,151,2026-12-12
+NX0213,가상직원 NX0213,2026-10-01,,Active,KR,KR-Seoul,KR,Regular,AIM,ML Ops Engineer,Individual Contributor,Bachelor,48,92,94,2026-12-12
+NX0214,Synthetic Employee NX0214,2026-09-29,,Active,US,US-San Jose,US,Regular,SWR,Network Software Engineer,Individual Contributor,Master,72,60,62,2026-12-12
+NX0215,가상직원 NX0215,2026-08-05,,Active,KR,KR-Seoul,CA,Regular,DCL,SRE,Individual Contributor,Master,72,153,157,2026-12-12
+NX0216,Synthetic Employee NX0216,2026-06-04,,Active,US,US-San Jose,US,Regular,DCL,Deployment Engineer,Individual Contributor,Master,72,19,25,2026-12-12
+NX0217,가상직원 NX0217,2026-06-02,,Active,KR,KR-Seoul,KR,Regular,HWD,Hardware Systems Engineer,Individual Contributor,Master,72,2,8,2026-12-12
+NX0218,가상직원 NX0218,2026-09-01,,Active,KR,KR-Seoul,KR,Regular,DCL,Data Center Engineer,Individual Contributor,Master,72,53,56,2026-12-12
+NX0219,Synthetic Employee NX0219,2026-11-01,,Active,US,US-San Jose,US,Regular,BD,Strategy Manager,Individual Contributor,Bachelor,48,129,130,2026-12-12
+NX0220,가상직원 NX0220,2026-05-08,,Active,KR,KR-Seoul,KR,Regular,AIM,ML Ops Engineer,Individual Contributor,Master,72,46,53,2026-12-12
+NX0221,가상직원 NX0221,2026-11-15,,Active,KR,KR-Seoul,KR,Regular,DGM,Product Marketing Manager,Individual Contributor,Bachelor,48,52,52,2026-12-12
+NX0222,Synthetic Employee NX0222,2026-07-15,,Active,US,US-San Jose,US,Regular,HWA,RTL Engineer,Individual Contributor,Master,72,60,64,2026-12-12
+NX0223,가상직원 NX0223,2026-03-07,,Active,KR,KR-Seoul,KR,Regular,AIO,Inference Engineer,Individual Contributor,Master,72,81,90,2026-12-12
+NX0224,Synthetic Employee NX0224,2026-08-06,,Active,US,US-San Jose,KR,Regular,AIO,ML Systems Engineer,Individual Contributor,PhD,120,160,164,2026-12-12
+NX0225,가상직원 NX0225,2026-02-13,,Active,KR,KR-Seoul,KR,Regular,PMM,Demand Generation Specialist,Individual Contributor,Bachelor,48,67,76,2026-12-12

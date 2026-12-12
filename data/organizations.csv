@@ -1,0 +1,34 @@
+﻿org_id,org_name,parent_org_id,group_code,function,valid_from,valid_to,org_type
+CEO,CEO,,CEO,Executive,2022-01-01,,EXEC
+CTO,CTO,CEO,CTO,Executive,2022-01-01,,EXEC
+CFO,CFO,CEO,CFO,Executive,2022-01-01,,EXEC
+HW,HW R&D Group,CTO,HW,Hardware,2022-01-01,,GROUP
+SW,SW R&D Group,CTO,SW,Software,2022-01-01,,GROUP
+DEP,Deployment Group,CTO,DEP,Deployment,2023-01-01,,GROUP
+AI,AI Service Group,CTO,AI,AI Service,2025-01-01,,GROUP
+FIN,Finance Group,CFO,FIN,Finance,2022-01-01,,GROUP
+HR,HR Team,CFO,HR,HR,2022-01-01,,TEAM
+SAL,Sales Group,CEO,SAL,Sales,2023-01-01,,GROUP
+STR,Strategy & BD,CEO,STR,Strategy,2022-01-01,,GROUP
+MKT,Marketing,CEO,MKT,Marketing,2024-01-01,,GROUP
+HWA,ASIC Architecture,HW,HW,Hardware,2022-01-01,,TEAM
+HWD,RTL Design,HW,HW,Hardware,2022-01-01,,TEAM
+HWV,Design Verification,HW,HW,Hardware,2023-01-01,,TEAM
+HWB,Board & System,HW,HW,Hardware,2024-01-01,,TEAM
+SWF,Firmware,SW,SW,Software,2022-01-01,,TEAM
+SWD,Driver & Network,SW,SW,Software,2022-01-01,,TEAM
+SWR,Runtime & SDK,SW,SW,Software,2023-01-01,,TEAM
+SWQ,Software QA,SW,SW,Software,2024-01-01,,TEAM
+DCL,Data Center Deployment,DEP,DEP,Deployment,2023-01-01,,TEAM
+DSR,Site Reliability,DEP,DEP,Deployment,2024-01-01,,TEAM
+AIM,Inference Platform,AI,AI,AI Service,2025-01-01,,TEAM
+AIO,ML Operations,AI,AI,AI Service,2025-01-01,,TEAM
+FPA,FP&A,FIN,FIN,Finance,2023-01-01,,TEAM
+ACC,Accounting & Treasury,FIN,FIN,Finance,2022-01-01,,TEAM
+PRC,Procurement,FIN,FIN,Finance,2024-01-01,,TEAM
+ENT,Enterprise Sales,SAL,SAL,Sales,2023-01-01,,TEAM
+PAR,Partner Sales,SAL,SAL,Sales,2025-01-01,,TEAM
+BD,Business Development,STR,STR,Strategy,2022-01-01,,TEAM
+PS,Product Strategy,STR,STR,Strategy,2024-01-01,,TEAM
+PMM,Product Marketing,MKT,MKT,Marketing,2024-01-01,,TEAM
+DGM,Demand Generation,MKT,MKT,Marketing,2025-01-01,,TEAM

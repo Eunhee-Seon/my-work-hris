@@ -1,0 +1,430 @@
+﻿employee_id,degree,school_code,major,lab_name,start_date,end_date,study_months
+NX0001,Bachelor,SYN-UNI-C,Business,,1996-04-03,2000-04-03,48
+NX0002,Bachelor,SYN-UNI-C,Economics,,1998-05-03,2002-05-03,48
+NX0002,Master,SYN-UNI-C,Management,,2002-05-03,2004-05-03,24
+NX0003,Bachelor,SYN-UNI-D,Economics,,1997-12-03,2001-12-03,48
+NX0004,Bachelor,SYN-UNI-B,Computer Science,,1999-04-29,2003-04-29,48
+NX0004,Master,SYN-UNI-A,Computer Science,Synthetic Systems Lab,2003-04-29,2005-04-29,24
+NX0004,PhD,SYN-UNI-B,Electrical Engineering,Synthetic VLSI Lab,2005-04-29,2009-04-29,48
+NX0005,Bachelor,SYN-UNI-C,Computer Engineering,,2012-11-20,2016-11-20,48
+NX0005,Master,SYN-UNI-B,Computer Engineering,Synthetic Systems Lab,2016-11-20,2018-11-20,24
+NX0006,Bachelor,SYN-UNI-B,Computer Engineering,,2011-06-26,2015-06-26,48
+NX0006,Master,SYN-UNI-B,Computer Science,Synthetic VLSI Lab,2015-06-26,2017-06-26,24
+NX0007,Bachelor,SYN-UNI-B,Computer Engineering,,2010-02-19,2014-02-19,48
+NX0007,Master,SYN-UNI-A,Computer Engineering,Synthetic VLSI Lab,2014-02-19,2016-02-19,24
+NX0007,PhD,SYN-UNI-B,Computer Engineering,Synthetic VLSI Lab,2016-02-19,2020-02-19,48
+NX0008,Bachelor,SYN-UNI-C,Electrical Engineering,,2009-10-12,2013-10-12,48
+NX0008,Master,SYN-UNI-C,Computer Science,Synthetic AI Lab,2013-10-12,2015-10-12,24
+NX0009,Bachelor,SYN-UNI-B,Computer Engineering,,2010-02-20,2014-02-20,48
+NX0009,Master,SYN-UNI-C,Computer Engineering,Synthetic AI Lab,2014-02-20,2016-02-20,24
+NX0010,Bachelor,SYN-UNI-D,Electrical Engineering,,2005-11-20,2009-11-20,48
+NX0010,Master,SYN-UNI-D,Computer Science,Synthetic VLSI Lab,2009-11-20,2011-11-20,24
+NX0010,PhD,SYN-UNI-B,Electrical Engineering,Synthetic VLSI Lab,2011-11-20,2015-11-20,48
+NX0011,Bachelor,SYN-UNI-A,Computer Engineering,,2003-01-06,2007-01-06,48
+NX0011,Master,SYN-UNI-B,Computer Science,Synthetic Systems Lab,2007-01-06,2009-01-06,24
+NX0011,PhD,SYN-UNI-B,Electrical Engineering,Synthetic VLSI Lab,2009-01-06,2013-01-06,48
+NX0012,Bachelor,SYN-UNI-A,Computer Engineering,,2003-08-18,2007-08-18,48
+NX0012,Master,SYN-UNI-B,Electrical Engineering,Synthetic VLSI Lab,2007-08-18,2009-08-18,24
+NX0013,Bachelor,SYN-UNI-D,Electrical Engineering,,2005-06-01,2009-06-01,48
+NX0013,Master,SYN-UNI-A,Computer Science,Synthetic AI Lab,2009-06-01,2011-06-01,24
+NX0014,Bachelor,SYN-UNI-B,Computer Engineering,,2010-08-05,2014-08-05,48
+NX0014,Master,SYN-UNI-B,Electrical Engineering,Synthetic VLSI Lab,2014-08-05,2016-08-05,24
+NX0014,PhD,SYN-UNI-C,Computer Science,Synthetic VLSI Lab,2016-08-05,2020-08-05,48
+NX0015,Bachelor,SYN-UNI-A,Industrial Engineering,,2009-05-08,2013-05-08,48
+NX0016,Bachelor,SYN-UNI-A,Electrical Engineering,,2013-08-03,2017-08-03,48
+NX0017,Bachelor,SYN-UNI-A,Computer Science,,2009-11-30,2013-11-30,48
+NX0017,Master,SYN-UNI-B,Computer Engineering,Synthetic VLSI Lab,2013-11-30,2015-11-30,24
+NX0018,Bachelor,SYN-UNI-A,Computer Science,,2003-05-28,2007-05-28,48
+NX0018,Master,SYN-UNI-A,Computer Science,Synthetic VLSI Lab,2007-05-28,2009-05-28,24
+NX0019,Bachelor,SYN-UNI-C,Computer Engineering,,2009-09-25,2013-09-25,48
+NX0019,Master,SYN-UNI-B,Computer Science,Synthetic VLSI Lab,2013-09-25,2015-09-25,24
+NX0020,Bachelor,SYN-UNI-B,Computer Science,,2003-04-19,2007-04-19,48
+NX0020,Master,SYN-UNI-B,Computer Science,Synthetic AI Lab,2007-04-19,2009-04-19,24
+NX0021,Bachelor,SYN-UNI-B,Computer Engineering,,2011-07-30,2015-07-30,48
+NX0022,Bachelor,SYN-UNI-D,Computer Science,,2008-11-06,2012-11-06,48
+NX0023,Bachelor,SYN-UNI-D,Economics,,2011-04-19,2015-04-19,48
+NX0024,Bachelor,SYN-UNI-C,Computer Engineering,,2006-05-23,2010-05-23,48
+NX0024,Master,SYN-UNI-C,Electrical Engineering,Synthetic AI Lab,2010-05-23,2012-05-23,24
+NX0024,PhD,SYN-UNI-A,Computer Engineering,Synthetic VLSI Lab,2012-05-23,2016-05-23,48
+NX0025,Bachelor,SYN-UNI-B,Computer Engineering,,2016-07-03,2020-07-03,48
+NX0025,Master,SYN-UNI-A,Computer Science,Synthetic Systems Lab,2020-07-03,2022-07-03,24
+NX0026,Bachelor,SYN-UNI-C,Computer Engineering,,2008-06-16,2012-06-16,48
+NX0026,Master,SYN-UNI-C,Computer Engineering,Synthetic VLSI Lab,2012-06-16,2014-06-16,24
+NX0027,Bachelor,SYN-UNI-A,Electrical Engineering,,2006-04-02,2010-04-02,48
+NX0027,Master,SYN-UNI-C,Computer Engineering,Synthetic Systems Lab,2010-04-02,2012-04-02,24
+NX0028,Bachelor,SYN-UNI-D,Computer Engineering,,2009-01-31,2013-01-31,48
+NX0029,Bachelor,SYN-UNI-B,Electrical Engineering,,2012-09-09,2016-09-09,48
+NX0029,Master,SYN-UNI-D,Computer Engineering,Synthetic Systems Lab,2016-09-09,2018-09-09,24
+NX0029,PhD,SYN-UNI-C,Electrical Engineering,Synthetic Systems Lab,2018-09-09,2022-09-09,48
+NX0030,Bachelor,SYN-UNI-C,Economics,,2012-05-26,2016-05-26,48
+NX0031,Bachelor,SYN-UNI-A,Computer Science,,2007-08-17,2011-08-17,48
+NX0031,Master,SYN-UNI-C,Electrical Engineering,Synthetic Systems Lab,2011-08-17,2013-08-17,24
+NX0031,PhD,SYN-UNI-D,Computer Engineering,Synthetic Systems Lab,2013-08-17,2017-08-17,48
+NX0032,Bachelor,SYN-UNI-C,Computer Engineering,,2018-09-26,2022-09-26,48
+NX0033,Bachelor,SYN-UNI-B,Computer Engineering,,2006-11-09,2010-11-09,48
+NX0033,Master,SYN-UNI-C,Computer Engineering,Synthetic VLSI Lab,2010-11-09,2012-11-09,24
+NX0033,PhD,SYN-UNI-A,Computer Engineering,Synthetic Systems Lab,2012-11-09,2016-11-09,48
+NX0034,Bachelor,SYN-UNI-D,Electrical Engineering,,2016-06-30,2020-06-30,48
+NX0034,Master,SYN-UNI-C,Computer Science,Synthetic VLSI Lab,2020-06-30,2022-06-30,24
+NX0035,Bachelor,SYN-UNI-D,Computer Science,,2006-09-05,2010-09-05,48
+NX0035,Master,SYN-UNI-D,Electrical Engineering,Synthetic VLSI Lab,2010-09-05,2012-09-05,24
+NX0035,PhD,SYN-UNI-A,Electrical Engineering,Synthetic VLSI Lab,2012-09-05,2016-09-05,48
+NX0036,Bachelor,SYN-UNI-B,Management,,2011-02-12,2015-02-12,48
+NX0036,Master,SYN-UNI-D,Management,,2015-02-12,2017-02-12,24
+NX0037,Bachelor,SYN-UNI-B,Electrical Engineering,,2013-09-11,2017-09-11,48
+NX0038,Bachelor,SYN-UNI-D,Electrical Engineering,,2004-12-23,2008-12-23,48
+NX0038,Master,SYN-UNI-A,Computer Science,Synthetic VLSI Lab,2008-12-23,2010-12-23,24
+NX0038,PhD,SYN-UNI-A,Electrical Engineering,Synthetic AI Lab,2010-12-23,2014-12-23,48
+NX0039,Bachelor,SYN-UNI-A,Computer Science,,2011-02-17,2015-02-17,48
+NX0040,Bachelor,SYN-UNI-C,Computer Engineering,,2011-06-20,2015-06-20,48
+NX0041,Bachelor,SYN-UNI-D,Computer Engineering,,2004-11-27,2008-11-27,48
+NX0041,Master,SYN-UNI-D,Computer Science,Synthetic Systems Lab,2008-11-27,2010-11-27,24
+NX0041,PhD,SYN-UNI-D,Computer Science,Synthetic AI Lab,2010-11-27,2014-11-27,48
+NX0042,Bachelor,SYN-UNI-C,Electrical Engineering,,2019-11-15,2023-11-15,48
+NX0043,Bachelor,SYN-UNI-B,Computer Science,,2008-03-08,2012-03-08,48
+NX0044,Bachelor,SYN-UNI-C,Computer Science,,2008-10-26,2012-10-26,48
+NX0044,Master,SYN-UNI-B,Electrical Engineering,Synthetic Systems Lab,2012-10-26,2014-10-26,24
+NX0045,Bachelor,SYN-UNI-D,Electrical Engineering,,2013-08-12,2017-08-12,48
+NX0045,Master,SYN-UNI-D,Computer Engineering,Synthetic AI Lab,2017-08-12,2019-08-12,24
+NX0046,Bachelor,SYN-UNI-C,Electrical Engineering,,2005-11-15,2009-11-15,48
+NX0046,Master,SYN-UNI-B,Computer Engineering,Synthetic Systems Lab,2009-11-15,2011-11-15,24
+NX0047,Bachelor,SYN-UNI-D,Computer Science,,2010-03-07,2014-03-07,48
+NX0047,Master,SYN-UNI-B,Computer Science,Synthetic VLSI Lab,2014-03-07,2016-03-07,24
+NX0048,Bachelor,SYN-UNI-C,Business,,2014-05-24,2018-05-24,48
+NX0049,Bachelor,SYN-UNI-A,Electrical Engineering,,2008-09-18,2012-09-18,48
+NX0049,Master,SYN-UNI-C,Computer Science,Synthetic Systems Lab,2012-09-18,2014-09-18,24
+NX0049,PhD,SYN-UNI-C,Computer Engineering,Synthetic VLSI Lab,2014-09-18,2018-09-18,48
+NX0050,Bachelor,SYN-UNI-A,Computer Science,,2007-07-11,2011-07-11,48
+NX0050,Master,SYN-UNI-C,Computer Science,Synthetic Systems Lab,2011-07-11,2013-07-11,24
+NX0051,Bachelor,SYN-UNI-D,Computer Science,,2003-08-17,2007-08-17,48
+NX0051,Master,SYN-UNI-C,Computer Engineering,Synthetic AI Lab,2007-08-17,2009-08-17,24
+NX0051,PhD,SYN-UNI-D,Computer Engineering,Synthetic AI Lab,2009-08-17,2013-08-17,48
+NX0052,Bachelor,SYN-UNI-C,Computer Engineering,,2013-11-03,2017-11-03,48
+NX0053,Bachelor,SYN-UNI-D,Electrical Engineering,,2005-10-11,2009-10-11,48
+NX0053,Master,SYN-UNI-B,Computer Engineering,Synthetic VLSI Lab,2009-10-11,2011-10-11,24
+NX0054,Bachelor,SYN-UNI-A,Computer Engineering,,2017-09-04,2021-09-04,48
+NX0055,Bachelor,SYN-UNI-D,Computer Science,,2009-07-24,2013-07-24,48
+NX0055,Master,SYN-UNI-C,Computer Science,Synthetic VLSI Lab,2013-07-24,2015-07-24,24
+NX0056,Bachelor,SYN-UNI-C,Management,,2011-04-18,2015-04-18,48
+NX0056,Master,SYN-UNI-A,Economics,,2015-04-18,2017-04-18,24
+NX0057,Bachelor,SYN-UNI-C,Computer Science,,2015-07-26,2019-07-26,48
+NX0057,Master,SYN-UNI-C,Computer Engineering,Synthetic VLSI Lab,2019-07-26,2021-07-26,24
+NX0058,Bachelor,SYN-UNI-D,Computer Engineering,,2007-05-06,2011-05-06,48
+NX0058,Master,SYN-UNI-A,Computer Engineering,Synthetic VLSI Lab,2011-05-06,2013-05-06,24
+NX0059,Bachelor,SYN-UNI-B,Electrical Engineering,,2005-12-04,2009-12-04,48
+NX0059,Master,SYN-UNI-A,Electrical Engineering,Synthetic Systems Lab,2009-12-04,2011-12-04,24
+NX0060,Bachelor,SYN-UNI-B,Computer Engineering,,2009-05-23,2013-05-23,48
+NX0060,Master,SYN-UNI-D,Electrical Engineering,Synthetic VLSI Lab,2013-05-23,2015-05-23,24
+NX0061,Bachelor,SYN-UNI-A,Electrical Engineering,,2015-11-10,2019-11-10,48
+NX0061,Master,SYN-UNI-A,Computer Science,Synthetic VLSI Lab,2019-11-10,2021-11-10,24
+NX0062,Bachelor,SYN-UNI-D,Management,,2011-12-23,2015-12-23,48
+NX0063,Bachelor,SYN-UNI-B,Computer Science,,2015-03-15,2019-03-15,48
+NX0063,Master,SYN-UNI-D,Computer Engineering,Synthetic AI Lab,2019-03-15,2021-03-15,24
+NX0064,Bachelor,SYN-UNI-D,Computer Science,,2015-11-10,2019-11-10,48
+NX0064,Master,SYN-UNI-A,Electrical Engineering,Synthetic AI Lab,2019-11-10,2021-11-10,24
+NX0065,Bachelor,SYN-UNI-C,Computer Engineering,,2005-05-23,2009-05-23,48
+NX0065,Master,SYN-UNI-A,Electrical Engineering,Synthetic Systems Lab,2009-05-23,2011-05-23,24
+NX0066,Bachelor,SYN-UNI-B,Electrical Engineering,,2008-02-17,2012-02-17,48
+NX0066,Master,SYN-UNI-A,Computer Engineering,Synthetic AI Lab,2012-02-17,2014-02-17,24
+NX0066,PhD,SYN-UNI-D,Electrical Engineering,Synthetic VLSI Lab,2014-02-17,2018-02-17,48
+NX0067,Bachelor,SYN-UNI-B,Electrical Engineering,,2007-08-26,2011-08-26,48
+NX0067,Master,SYN-UNI-D,Computer Science,Synthetic Systems Lab,2011-08-26,2013-08-26,24
+NX0068,Bachelor,SYN-UNI-A,Electrical Engineering,,2016-05-23,2020-05-23,48
+NX0068,Master,SYN-UNI-C,Computer Engineering,Synthetic VLSI Lab,2020-05-23,2022-05-23,24
+NX0069,Bachelor,SYN-UNI-C,Economics,,2014-01-03,2018-01-03,48
+NX0070,Bachelor,SYN-UNI-D,Computer Engineering,,2015-08-11,2019-08-11,48
+NX0070,Master,SYN-UNI-D,Computer Engineering,Synthetic VLSI Lab,2019-08-11,2021-08-11,24
+NX0071,Bachelor,SYN-UNI-B,Electrical Engineering,,2007-08-20,2011-08-20,48
+NX0072,Bachelor,SYN-UNI-A,Computer Engineering,,2010-12-14,2014-12-14,48
+NX0072,Master,SYN-UNI-C,Computer Science,Synthetic VLSI Lab,2014-12-14,2016-12-14,24
+NX0073,Bachelor,SYN-UNI-C,Electrical Engineering,,2017-01-28,2021-01-28,48
+NX0073,Master,SYN-UNI-C,Computer Science,Synthetic VLSI Lab,2021-01-28,2023-01-28,24
+NX0074,Bachelor,SYN-UNI-C,Computer Science,,2012-03-04,2016-03-04,48
+NX0074,Master,SYN-UNI-B,Computer Engineering,Synthetic AI Lab,2016-03-04,2018-03-04,24
+NX0075,Bachelor,SYN-UNI-B,Electrical Engineering,,2019-01-17,2023-01-17,48
+NX0076,Bachelor,SYN-UNI-B,Computer Engineering,,2015-08-14,2019-08-14,48
+NX0076,Master,SYN-UNI-D,Computer Science,Synthetic AI Lab,2019-08-14,2021-08-14,24
+NX0077,Bachelor,SYN-UNI-C,Electrical Engineering,,2007-09-12,2011-09-12,48
+NX0077,Master,SYN-UNI-D,Electrical Engineering,Synthetic AI Lab,2011-09-12,2013-09-12,24
+NX0078,Bachelor,SYN-UNI-C,Economics,,2014-04-02,2018-04-02,48
+NX0079,Bachelor,SYN-UNI-C,Management,,2015-01-14,2019-01-14,48
+NX0079,Master,SYN-UNI-C,Management,,2019-01-14,2021-01-14,24
+NX0080,Bachelor,SYN-UNI-D,Electrical Engineering,,2014-11-09,2018-11-09,48
+NX0080,Master,SYN-UNI-D,Computer Science,Synthetic VLSI Lab,2018-11-09,2020-11-09,24
+NX0081,Bachelor,SYN-UNI-D,Computer Engineering,,2012-07-18,2016-07-18,48
+NX0081,Master,SYN-UNI-C,Computer Science,Synthetic Systems Lab,2016-07-18,2018-07-18,24
+NX0082,Bachelor,SYN-UNI-A,Computer Science,,2014-09-13,2018-09-13,48
+NX0082,Master,SYN-UNI-B,Computer Science,Synthetic VLSI Lab,2018-09-13,2020-09-13,24
+NX0083,Bachelor,SYN-UNI-C,Computer Science,,2009-01-08,2013-01-08,48
+NX0083,Master,SYN-UNI-C,Computer Science,Synthetic AI Lab,2013-01-08,2015-01-08,24
+NX0084,Bachelor,SYN-UNI-A,Computer Science,,2017-08-21,2021-08-21,48
+NX0085,Bachelor,SYN-UNI-A,Computer Science,,2011-10-31,2015-10-31,48
+NX0085,Master,SYN-UNI-C,Computer Science,Synthetic Systems Lab,2015-10-31,2017-10-31,24
+NX0086,Bachelor,SYN-UNI-C,Computer Science,,2014-06-14,2018-06-14,48
+NX0086,Master,SYN-UNI-A,Electrical Engineering,Synthetic Systems Lab,2018-06-14,2020-06-14,24
+NX0087,Bachelor,SYN-UNI-B,Electrical Engineering,,2017-07-23,2021-07-23,48
+NX0087,Master,SYN-UNI-A,Electrical Engineering,Synthetic Systems Lab,2021-07-23,2023-07-23,24
+NX0088,Bachelor,SYN-UNI-C,Computer Engineering,,2017-04-11,2021-04-11,48
+NX0088,Master,SYN-UNI-C,Computer Science,Synthetic AI Lab,2021-04-11,2023-04-11,24
+NX0089,Bachelor,SYN-UNI-C,Computer Engineering,,2008-12-16,2012-12-16,48
+NX0089,Master,SYN-UNI-C,Electrical Engineering,Synthetic Systems Lab,2012-12-16,2014-12-16,24
+NX0090,Bachelor,SYN-UNI-A,Electrical Engineering,,2014-11-20,2018-11-20,48
+NX0090,Master,SYN-UNI-C,Electrical Engineering,Synthetic VLSI Lab,2018-11-20,2020-11-20,24
+NX0091,Bachelor,SYN-UNI-C,Management,,2012-02-17,2016-02-17,48
+NX0091,Master,SYN-UNI-D,Management,,2016-02-17,2018-02-17,24
+NX0092,Bachelor,SYN-UNI-D,Electrical Engineering,,2019-02-19,2023-02-19,48
+NX0093,Bachelor,SYN-UNI-C,Computer Engineering,,2007-05-11,2011-05-11,48
+NX0093,Master,SYN-UNI-C,Computer Engineering,Synthetic Systems Lab,2011-05-11,2013-05-11,24
+NX0093,PhD,SYN-UNI-D,Computer Science,Synthetic Systems Lab,2013-05-11,2017-05-11,48
+NX0094,Bachelor,SYN-UNI-B,Computer Science,,2006-03-30,2010-03-30,48
+NX0094,Master,SYN-UNI-B,Computer Science,Synthetic Systems Lab,2010-03-30,2012-03-30,24
+NX0094,PhD,SYN-UNI-D,Electrical Engineering,Synthetic Systems Lab,2012-03-30,2016-03-30,48
+NX0095,Bachelor,SYN-UNI-C,Business,,2014-07-02,2018-07-02,48
+NX0096,Bachelor,SYN-UNI-C,Computer Science,,2007-11-04,2011-11-04,48
+NX0096,Master,SYN-UNI-C,Computer Engineering,Synthetic Systems Lab,2011-11-04,2013-11-04,24
+NX0097,Bachelor,SYN-UNI-B,Computer Engineering,,2007-09-23,2011-09-23,48
+NX0097,Master,SYN-UNI-C,Computer Science,Synthetic AI Lab,2011-09-23,2013-09-23,24
+NX0097,PhD,SYN-UNI-D,Computer Engineering,Synthetic AI Lab,2013-09-23,2017-09-23,48
+NX0098,Bachelor,SYN-UNI-B,Computer Engineering,,2005-09-08,2009-09-08,48
+NX0098,Master,SYN-UNI-D,Computer Science,Synthetic AI Lab,2009-09-08,2011-09-08,24
+NX0098,PhD,SYN-UNI-A,Computer Science,Synthetic VLSI Lab,2011-09-08,2015-09-08,48
+NX0099,Bachelor,SYN-UNI-B,Computer Engineering,,2006-07-17,2010-07-17,48
+NX0099,Master,SYN-UNI-B,Computer Science,Synthetic AI Lab,2010-07-17,2012-07-17,24
+NX0099,PhD,SYN-UNI-B,Computer Engineering,Synthetic Systems Lab,2012-07-17,2016-07-17,48
+NX0100,Bachelor,SYN-UNI-D,Computer Science,,2017-03-04,2021-03-04,48
+NX0100,Master,SYN-UNI-D,Computer Engineering,Synthetic AI Lab,2021-03-04,2023-03-04,24
+NX0101,Bachelor,SYN-UNI-C,Industrial Engineering,,2010-02-02,2014-02-02,48
+NX0102,Bachelor,SYN-UNI-C,Computer Engineering,,2016-11-19,2020-11-19,48
+NX0102,Master,SYN-UNI-C,Electrical Engineering,Synthetic Systems Lab,2020-11-19,2022-11-19,24
+NX0103,Bachelor,SYN-UNI-B,Economics,,2015-05-12,2019-05-12,48
+NX0104,Bachelor,SYN-UNI-D,Computer Engineering,,2007-02-01,2011-02-01,48
+NX0104,Master,SYN-UNI-C,Computer Engineering,Synthetic VLSI Lab,2011-02-01,2013-02-01,24
+NX0105,Bachelor,SYN-UNI-C,Computer Engineering,,2015-02-25,2019-02-25,48
+NX0105,Master,SYN-UNI-C,Electrical Engineering,Synthetic Systems Lab,2019-02-25,2021-02-25,24
+NX0106,Bachelor,SYN-UNI-B,Computer Science,,2013-12-27,2017-12-27,48
+NX0106,Master,SYN-UNI-B,Electrical Engineering,Synthetic AI Lab,2017-12-27,2019-12-27,24
+NX0106,PhD,SYN-UNI-D,Computer Science,Synthetic VLSI Lab,2019-12-27,2023-12-27,48
+NX0107,Bachelor,SYN-UNI-A,Economics,,2012-03-20,2016-03-20,48
+NX0107,Master,SYN-UNI-B,Industrial Engineering,,2016-03-20,2018-03-20,24
+NX0108,Bachelor,SYN-UNI-C,Electrical Engineering,,2013-06-08,2017-06-08,48
+NX0108,Master,SYN-UNI-C,Electrical Engineering,Synthetic Systems Lab,2017-06-08,2019-06-08,24
+NX0108,PhD,SYN-UNI-D,Computer Science,Synthetic Systems Lab,2019-06-08,2023-06-08,48
+NX0109,Bachelor,SYN-UNI-A,Electrical Engineering,,2007-07-20,2011-07-20,48
+NX0109,Master,SYN-UNI-D,Electrical Engineering,Synthetic AI Lab,2011-07-20,2013-07-20,24
+NX0110,Bachelor,SYN-UNI-D,Economics,,2019-07-09,2023-07-09,48
+NX0111,Bachelor,SYN-UNI-C,Computer Science,,2016-05-10,2020-05-10,48
+NX0112,Bachelor,SYN-UNI-C,Computer Science,,2015-12-24,2019-12-24,48
+NX0112,Master,SYN-UNI-C,Electrical Engineering,Synthetic Systems Lab,2019-12-24,2021-12-24,24
+NX0113,Bachelor,SYN-UNI-B,Economics,,2018-01-27,2022-01-27,48
+NX0113,Master,SYN-UNI-D,Industrial Engineering,,2022-01-27,2024-01-27,24
+NX0114,Bachelor,SYN-UNI-D,Electrical Engineering,,2011-02-13,2015-02-13,48
+NX0114,Master,SYN-UNI-D,Computer Engineering,Synthetic AI Lab,2015-02-13,2017-02-13,24
+NX0115,Bachelor,SYN-UNI-C,Computer Engineering,,2012-03-15,2016-03-15,48
+NX0116,Bachelor,SYN-UNI-C,Computer Science,,2017-04-09,2021-04-09,48
+NX0116,Master,SYN-UNI-A,Computer Engineering,Synthetic Systems Lab,2021-04-09,2023-04-09,24
+NX0117,Bachelor,SYN-UNI-B,Computer Engineering,,2011-01-25,2015-01-25,48
+NX0118,Bachelor,SYN-UNI-B,Electrical Engineering,,2015-10-10,2019-10-10,48
+NX0119,Bachelor,SYN-UNI-B,Management,,2016-07-11,2020-07-11,48
+NX0120,Bachelor,SYN-UNI-D,Computer Engineering,,2005-11-30,2009-11-30,48
+NX0120,Master,SYN-UNI-B,Computer Science,Synthetic AI Lab,2009-11-30,2011-11-30,24
+NX0120,PhD,SYN-UNI-C,Computer Science,Synthetic VLSI Lab,2011-11-30,2015-11-30,48
+NX0121,Bachelor,SYN-UNI-A,Computer Engineering,,2008-08-01,2012-08-01,48
+NX0122,Bachelor,SYN-UNI-B,Computer Science,,2009-08-26,2013-08-26,48
+NX0122,Master,SYN-UNI-C,Computer Engineering,Synthetic VLSI Lab,2013-08-26,2015-08-26,24
+NX0123,Bachelor,SYN-UNI-C,Business,,2012-06-04,2016-06-04,48
+NX0124,Bachelor,SYN-UNI-C,Computer Science,,2018-05-16,2022-05-16,48
+NX0125,Bachelor,SYN-UNI-A,Electrical Engineering,,2016-11-05,2020-11-05,48
+NX0125,Master,SYN-UNI-C,Electrical Engineering,Synthetic Systems Lab,2020-11-05,2022-11-05,24
+NX0126,Bachelor,SYN-UNI-A,Computer Science,,2002-09-07,2006-09-07,48
+NX0126,Master,SYN-UNI-C,Computer Science,Synthetic Systems Lab,2006-09-07,2008-09-07,24
+NX0126,PhD,SYN-UNI-C,Computer Science,Synthetic Systems Lab,2008-09-07,2012-09-07,48
+NX0127,Bachelor,SYN-UNI-B,Computer Engineering,,2007-05-30,2011-05-30,48
+NX0127,Master,SYN-UNI-B,Electrical Engineering,Synthetic Systems Lab,2011-05-30,2013-05-30,24
+NX0128,Bachelor,SYN-UNI-C,Computer Engineering,,2007-11-03,2011-11-03,48
+NX0128,Master,SYN-UNI-A,Computer Engineering,Synthetic AI Lab,2011-11-03,2013-11-03,24
+NX0129,Bachelor,SYN-UNI-C,Computer Science,,2009-09-23,2013-09-23,48
+NX0129,Master,SYN-UNI-A,Electrical Engineering,Synthetic VLSI Lab,2013-09-23,2015-09-23,24
+NX0130,Bachelor,SYN-UNI-B,Computer Science,,2014-12-16,2018-12-16,48
+NX0131,Bachelor,SYN-UNI-B,Electrical Engineering,,2008-01-21,2012-01-21,48
+NX0131,Master,SYN-UNI-A,Electrical Engineering,Synthetic VLSI Lab,2012-01-21,2014-01-21,24
+NX0132,Bachelor,SYN-UNI-A,Computer Science,,2010-04-30,2014-04-30,48
+NX0133,Bachelor,SYN-UNI-B,Electrical Engineering,,2012-05-18,2016-05-18,48
+NX0134,Bachelor,SYN-UNI-B,Computer Engineering,,2015-02-08,2019-02-08,48
+NX0134,Master,SYN-UNI-D,Electrical Engineering,Synthetic AI Lab,2019-02-08,2021-02-08,24
+NX0135,Bachelor,SYN-UNI-C,Business,,2017-05-07,2021-05-07,48
+NX0135,Master,SYN-UNI-D,Economics,,2021-05-07,2023-05-07,24
+NX0136,Bachelor,SYN-UNI-A,Electrical Engineering,,2007-10-03,2011-10-03,48
+NX0136,Master,SYN-UNI-B,Computer Science,Synthetic AI Lab,2011-10-03,2013-10-03,24
+NX0137,Bachelor,SYN-UNI-B,Computer Science,,2015-12-04,2019-12-04,48
+NX0137,Master,SYN-UNI-C,Computer Engineering,Synthetic VLSI Lab,2019-12-04,2021-12-04,24
+NX0138,Bachelor,SYN-UNI-C,Computer Engineering,,2008-09-27,2012-09-27,48
+NX0138,Master,SYN-UNI-D,Electrical Engineering,Synthetic VLSI Lab,2012-09-27,2014-09-27,24
+NX0139,Bachelor,SYN-UNI-A,Computer Science,,2013-01-17,2017-01-17,48
+NX0139,Master,SYN-UNI-C,Computer Engineering,Synthetic AI Lab,2017-01-17,2019-01-17,24
+NX0140,Bachelor,SYN-UNI-D,Business,,2015-10-29,2019-10-29,48
+NX0141,Bachelor,SYN-UNI-A,Computer Engineering,,2007-09-04,2011-09-04,48
+NX0141,Master,SYN-UNI-C,Computer Engineering,Synthetic AI Lab,2011-09-04,2013-09-04,24
+NX0141,PhD,SYN-UNI-C,Computer Engineering,Synthetic Systems Lab,2013-09-04,2017-09-04,48
+NX0142,Bachelor,SYN-UNI-D,Business,,2015-04-02,2019-04-02,48
+NX0143,Bachelor,SYN-UNI-A,Computer Engineering,,2011-06-21,2015-06-21,48
+NX0143,Master,SYN-UNI-D,Computer Science,Synthetic AI Lab,2015-06-21,2017-06-21,24
+NX0144,Bachelor,SYN-UNI-A,Computer Engineering,,2015-01-26,2019-01-26,48
+NX0144,Master,SYN-UNI-A,Computer Engineering,Synthetic AI Lab,2019-01-26,2021-01-26,24
+NX0145,Bachelor,SYN-UNI-C,Computer Science,,2006-10-28,2010-10-28,48
+NX0145,Master,SYN-UNI-C,Electrical Engineering,Synthetic Systems Lab,2010-10-28,2012-10-28,24
+NX0146,Bachelor,SYN-UNI-C,Electrical Engineering,,2006-10-26,2010-10-26,48
+NX0146,Master,SYN-UNI-D,Computer Science,Synthetic AI Lab,2010-10-26,2012-10-26,24
+NX0146,PhD,SYN-UNI-D,Computer Science,Synthetic VLSI Lab,2012-10-26,2016-10-26,48
+NX0147,Bachelor,SYN-UNI-B,Computer Science,,2006-03-26,2010-03-26,48
+NX0147,Master,SYN-UNI-A,Electrical Engineering,Synthetic AI Lab,2010-03-26,2012-03-26,24
+NX0147,PhD,SYN-UNI-C,Computer Engineering,Synthetic Systems Lab,2012-03-26,2016-03-26,48
+NX0148,Bachelor,SYN-UNI-B,Computer Science,,2019-03-27,2023-03-27,48
+NX0149,Bachelor,SYN-UNI-B,Electrical Engineering,,2010-11-19,2014-11-19,48
+NX0149,Master,SYN-UNI-C,Computer Science,Synthetic VLSI Lab,2014-11-19,2016-11-19,24
+NX0149,PhD,SYN-UNI-C,Computer Engineering,Synthetic AI Lab,2016-11-19,2020-11-19,48
+NX0150,Bachelor,SYN-UNI-C,Electrical Engineering,,2012-11-05,2016-11-05,48
+NX0150,Master,SYN-UNI-C,Electrical Engineering,Synthetic VLSI Lab,2016-11-05,2018-11-05,24
+NX0151,Bachelor,SYN-UNI-C,Electrical Engineering,,2018-04-13,2022-04-13,48
+NX0151,Master,SYN-UNI-D,Electrical Engineering,Synthetic VLSI Lab,2022-04-13,2024-04-13,24
+NX0152,Bachelor,SYN-UNI-B,Electrical Engineering,,2009-12-02,2013-12-02,48
+NX0152,Master,SYN-UNI-C,Electrical Engineering,Synthetic VLSI Lab,2013-12-02,2015-12-02,24
+NX0153,Bachelor,SYN-UNI-D,Computer Science,,2019-09-26,2023-09-26,48
+NX0153,Master,SYN-UNI-A,Electrical Engineering,Synthetic VLSI Lab,2023-09-26,2025-09-26,24
+NX0154,Bachelor,SYN-UNI-D,Computer Engineering,,2013-05-19,2017-05-19,48
+NX0155,Bachelor,SYN-UNI-A,Computer Science,,2009-11-23,2013-11-23,48
+NX0155,Master,SYN-UNI-D,Computer Engineering,Synthetic Systems Lab,2013-11-23,2015-11-23,24
+NX0156,Bachelor,SYN-UNI-A,Computer Science,,2022-06-19,2026-06-19,48
+NX0157,Bachelor,SYN-UNI-C,Computer Science,,2014-09-11,2018-09-11,48
+NX0157,Master,SYN-UNI-C,Computer Engineering,Synthetic VLSI Lab,2018-09-11,2020-09-11,24
+NX0158,Bachelor,SYN-UNI-A,Computer Science,,2007-06-12,2011-06-12,48
+NX0158,Master,SYN-UNI-A,Computer Science,Synthetic VLSI Lab,2011-06-12,2013-06-12,24
+NX0159,Bachelor,SYN-UNI-A,Electrical Engineering,,2012-06-27,2016-06-27,48
+NX0159,Master,SYN-UNI-C,Computer Science,Synthetic Systems Lab,2016-06-27,2018-06-27,24
+NX0160,Bachelor,SYN-UNI-B,Management,,2020-03-01,2024-03-01,48
+NX0161,Bachelor,SYN-UNI-B,Computer Science,,2009-06-04,2013-06-04,48
+NX0161,Master,SYN-UNI-B,Computer Engineering,Synthetic Systems Lab,2013-06-04,2015-06-04,24
+NX0162,Bachelor,SYN-UNI-B,Computer Engineering,,2014-11-26,2018-11-26,48
+NX0163,Bachelor,SYN-UNI-D,Computer Engineering,,2008-03-05,2012-03-05,48
+NX0163,Master,SYN-UNI-C,Computer Engineering,Synthetic VLSI Lab,2012-03-05,2014-03-05,24
+NX0164,Bachelor,SYN-UNI-D,Computer Science,,2016-05-12,2020-05-12,48
+NX0165,Bachelor,SYN-UNI-C,Electrical Engineering,,2007-08-12,2011-08-12,48
+NX0165,Master,SYN-UNI-B,Electrical Engineering,Synthetic AI Lab,2011-08-12,2013-08-12,24
+NX0166,Bachelor,SYN-UNI-D,Business,,2011-08-27,2015-08-27,48
+NX0167,Bachelor,SYN-UNI-C,Computer Science,,2019-03-18,2023-03-18,48
+NX0167,Master,SYN-UNI-B,Computer Science,Synthetic AI Lab,2023-03-18,2025-03-18,24
+NX0168,Bachelor,SYN-UNI-A,Computer Engineering,,2010-10-13,2014-10-13,48
+NX0168,Master,SYN-UNI-A,Computer Engineering,Synthetic VLSI Lab,2014-10-13,2016-10-13,24
+NX0168,PhD,SYN-UNI-A,Computer Engineering,Synthetic AI Lab,2016-10-13,2020-10-13,48
+NX0169,Bachelor,SYN-UNI-D,Computer Engineering,,2014-01-21,2018-01-21,48
+NX0169,Master,SYN-UNI-C,Electrical Engineering,Synthetic AI Lab,2018-01-21,2020-01-21,24
+NX0170,Bachelor,SYN-UNI-D,Economics,,2012-02-07,2016-02-07,48
+NX0170,Master,SYN-UNI-D,Business,,2016-02-07,2018-02-07,24
+NX0171,Bachelor,SYN-UNI-B,Computer Engineering,,2020-05-25,2024-05-25,48
+NX0172,Bachelor,SYN-UNI-A,Management,,2019-04-22,2023-04-22,48
+NX0173,Bachelor,SYN-UNI-D,Industrial Engineering,,2018-10-19,2022-10-19,48
+NX0174,Bachelor,SYN-UNI-B,Electrical Engineering,,2007-06-16,2011-06-16,48
+NX0174,Master,SYN-UNI-A,Computer Science,Synthetic Systems Lab,2011-06-16,2013-06-16,24
+NX0175,Bachelor,SYN-UNI-D,Computer Science,,2016-06-09,2020-06-09,48
+NX0175,Master,SYN-UNI-D,Computer Engineering,Synthetic Systems Lab,2020-06-09,2022-06-09,24
+NX0176,Bachelor,SYN-UNI-C,Computer Science,,2010-11-10,2014-11-10,48
+NX0176,Master,SYN-UNI-A,Computer Science,Synthetic Systems Lab,2014-11-10,2016-11-10,24
+NX0176,PhD,SYN-UNI-B,Electrical Engineering,Synthetic VLSI Lab,2016-11-10,2020-11-10,48
+NX0177,Bachelor,SYN-UNI-A,Computer Engineering,,2012-06-21,2016-06-21,48
+NX0177,Master,SYN-UNI-B,Computer Engineering,Synthetic Systems Lab,2016-06-21,2018-06-21,24
+NX0177,PhD,SYN-UNI-C,Computer Engineering,Synthetic Systems Lab,2018-06-21,2022-06-21,48
+NX0178,Bachelor,SYN-UNI-C,Management,,2007-07-28,2011-07-28,48
+NX0178,Master,SYN-UNI-C,Management,,2011-07-28,2013-07-28,24
+NX0178,PhD,SYN-UNI-D,Management,,2013-07-28,2017-07-28,48
+NX0179,Bachelor,SYN-UNI-C,Computer Engineering,,2022-04-19,2026-04-19,48
+NX0180,Bachelor,SYN-UNI-A,Business,,2018-11-02,2022-11-02,48
+NX0180,Master,SYN-UNI-D,Management,,2022-11-02,2024-11-02,24
+NX0181,Bachelor,SYN-UNI-D,Management,,2020-07-03,2024-07-03,48
+NX0182,Bachelor,SYN-UNI-D,Computer Engineering,,2013-07-11,2017-07-11,48
+NX0182,Master,SYN-UNI-D,Computer Science,Synthetic Systems Lab,2017-07-11,2019-07-11,24
+NX0183,Bachelor,SYN-UNI-C,Computer Engineering,,2009-09-14,2013-09-14,48
+NX0183,Master,SYN-UNI-A,Computer Engineering,Synthetic Systems Lab,2013-09-14,2015-09-14,24
+NX0184,Bachelor,SYN-UNI-C,Computer Science,,2003-08-17,2007-08-17,48
+NX0184,Master,SYN-UNI-A,Computer Science,Synthetic Systems Lab,2007-08-17,2009-08-17,24
+NX0184,PhD,SYN-UNI-A,Electrical Engineering,Synthetic VLSI Lab,2009-08-17,2013-08-17,48
+NX0185,Bachelor,SYN-UNI-A,Management,,2015-05-10,2019-05-10,48
+NX0185,Master,SYN-UNI-D,Industrial Engineering,,2019-05-10,2021-05-10,24
+NX0186,Bachelor,SYN-UNI-D,Electrical Engineering,,2018-04-18,2022-04-18,48
+NX0186,Master,SYN-UNI-A,Electrical Engineering,Synthetic VLSI Lab,2022-04-18,2024-04-18,24
+NX0187,Bachelor,SYN-UNI-A,Electrical Engineering,,2012-12-28,2016-12-28,48
+NX0187,Master,SYN-UNI-D,Computer Engineering,Synthetic VLSI Lab,2016-12-28,2018-12-28,24
+NX0187,PhD,SYN-UNI-B,Computer Science,Synthetic VLSI Lab,2018-12-28,2022-12-28,48
+NX0188,Bachelor,SYN-UNI-B,Electrical Engineering,,2014-06-07,2018-06-07,48
+NX0188,Master,SYN-UNI-C,Computer Science,Synthetic Systems Lab,2018-06-07,2020-06-07,24
+NX0188,PhD,SYN-UNI-D,Computer Engineering,Synthetic AI Lab,2020-06-07,2024-06-07,48
+NX0189,Bachelor,SYN-UNI-C,Electrical Engineering,,2015-05-24,2019-05-24,48
+NX0190,Bachelor,SYN-UNI-D,Industrial Engineering,,2016-11-02,2020-11-02,48
+NX0190,Master,SYN-UNI-D,Business,,2020-11-02,2022-11-02,24
+NX0191,Bachelor,SYN-UNI-D,Computer Engineering,,2004-04-08,2008-04-08,48
+NX0191,Master,SYN-UNI-B,Computer Science,Synthetic Systems Lab,2008-04-08,2010-04-08,24
+NX0191,PhD,SYN-UNI-A,Computer Engineering,Synthetic VLSI Lab,2010-04-08,2014-04-08,48
+NX0192,Bachelor,SYN-UNI-A,Computer Engineering,,2015-10-22,2019-10-22,48
+NX0193,Bachelor,SYN-UNI-A,Computer Science,,2013-12-27,2017-12-27,48
+NX0193,Master,SYN-UNI-C,Computer Science,Synthetic AI Lab,2017-12-27,2019-12-27,24
+NX0194,Bachelor,SYN-UNI-D,Computer Science,,2012-06-15,2016-06-15,48
+NX0194,Master,SYN-UNI-A,Electrical Engineering,Synthetic AI Lab,2016-06-15,2018-06-15,24
+NX0195,Bachelor,SYN-UNI-A,Electrical Engineering,,2004-09-29,2008-09-29,48
+NX0195,Master,SYN-UNI-D,Computer Engineering,Synthetic Systems Lab,2008-09-29,2010-09-29,24
+NX0195,PhD,SYN-UNI-C,Computer Science,Synthetic AI Lab,2010-09-29,2014-09-29,48
+NX0196,Bachelor,SYN-UNI-A,Business,,2012-02-28,2016-02-28,48
+NX0197,Bachelor,SYN-UNI-C,Computer Science,,2015-11-22,2019-11-22,48
+NX0197,Master,SYN-UNI-D,Electrical Engineering,Synthetic VLSI Lab,2019-11-22,2021-11-22,24
+NX0198,Bachelor,SYN-UNI-C,Computer Science,,2011-02-28,2015-02-28,48
+NX0198,Master,SYN-UNI-D,Computer Science,Synthetic VLSI Lab,2015-02-28,2017-02-28,24
+NX0199,Bachelor,SYN-UNI-B,Electrical Engineering,,2006-05-02,2010-05-02,48
+NX0199,Master,SYN-UNI-D,Electrical Engineering,Synthetic VLSI Lab,2010-05-02,2012-05-02,24
+NX0199,PhD,SYN-UNI-A,Computer Science,Synthetic Systems Lab,2012-05-02,2016-05-02,48
+NX0200,Bachelor,SYN-UNI-C,Electrical Engineering,,2010-09-22,2014-09-22,48
+NX0200,Master,SYN-UNI-D,Electrical Engineering,Synthetic VLSI Lab,2014-09-22,2016-09-22,24
+NX0201,Bachelor,SYN-UNI-D,Computer Science,,2019-07-26,2023-07-26,48
+NX0201,Master,SYN-UNI-B,Computer Engineering,Synthetic VLSI Lab,2023-07-26,2025-07-26,24
+NX0202,Bachelor,SYN-UNI-C,Economics,,2018-01-04,2022-01-04,48
+NX0203,Bachelor,SYN-UNI-C,Computer Engineering,,2015-11-04,2019-11-04,48
+NX0203,Master,SYN-UNI-B,Computer Science,Synthetic AI Lab,2019-11-04,2021-11-04,24
+NX0204,Bachelor,SYN-UNI-C,Computer Engineering,,2010-01-23,2014-01-23,48
+NX0204,Master,SYN-UNI-A,Computer Engineering,Synthetic Systems Lab,2014-01-23,2016-01-23,24
+NX0204,PhD,SYN-UNI-D,Electrical Engineering,Synthetic Systems Lab,2016-01-23,2020-01-23,48
+NX0205,Bachelor,SYN-UNI-A,Computer Science,,2011-09-20,2015-09-20,48
+NX0205,Master,SYN-UNI-B,Computer Engineering,Synthetic VLSI Lab,2015-09-20,2017-09-20,24
+NX0206,Bachelor,SYN-UNI-A,Computer Engineering,,2020-03-07,2024-03-07,48
+NX0206,Master,SYN-UNI-D,Computer Science,Synthetic VLSI Lab,2024-03-07,2026-03-07,24
+NX0207,Bachelor,SYN-UNI-B,Computer Engineering,,2013-09-06,2017-09-06,48
+NX0207,Master,SYN-UNI-B,Computer Engineering,Synthetic VLSI Lab,2017-09-06,2019-09-06,24
+NX0208,Bachelor,SYN-UNI-D,Economics,,2021-03-18,2025-03-18,48
+NX0209,Bachelor,SYN-UNI-B,Electrical Engineering,,2012-11-05,2016-11-05,48
+NX0209,Master,SYN-UNI-A,Computer Science,Synthetic VLSI Lab,2016-11-05,2018-11-05,24
+NX0209,PhD,SYN-UNI-C,Computer Science,Synthetic VLSI Lab,2018-11-05,2022-11-05,48
+NX0210,Bachelor,SYN-UNI-D,Electrical Engineering,,2011-02-28,2015-02-28,48
+NX0210,Master,SYN-UNI-B,Electrical Engineering,Synthetic AI Lab,2015-02-28,2017-02-28,24
+NX0210,PhD,SYN-UNI-B,Electrical Engineering,Synthetic Systems Lab,2017-02-28,2021-02-28,48
+NX0211,Bachelor,SYN-UNI-A,Electrical Engineering,,2007-02-12,2011-02-12,48
+NX0211,Master,SYN-UNI-A,Electrical Engineering,Synthetic VLSI Lab,2011-02-12,2013-02-12,24
+NX0211,PhD,SYN-UNI-A,Computer Science,Synthetic VLSI Lab,2013-02-12,2017-02-12,48
+NX0212,Bachelor,SYN-UNI-B,Computer Engineering,,2010-01-06,2014-01-06,48
+NX0213,Bachelor,SYN-UNI-A,Computer Science,,2014-10-01,2018-10-01,48
+NX0214,Bachelor,SYN-UNI-A,Computer Engineering,,2015-08-29,2019-08-29,48
+NX0214,Master,SYN-UNI-C,Computer Engineering,Synthetic VLSI Lab,2019-08-29,2021-08-29,24
+NX0215,Bachelor,SYN-UNI-C,Computer Science,,2007-08-05,2011-08-05,48
+NX0215,Master,SYN-UNI-A,Computer Engineering,Synthetic AI Lab,2011-08-05,2013-08-05,24
+NX0216,Bachelor,SYN-UNI-B,Computer Science,,2018-07-04,2022-07-04,48
+NX0216,Master,SYN-UNI-A,Computer Engineering,Synthetic AI Lab,2022-07-04,2024-07-04,24
+NX0217,Bachelor,SYN-UNI-C,Computer Engineering,,2020-02-02,2024-02-02,48
+NX0217,Master,SYN-UNI-D,Computer Science,Synthetic AI Lab,2024-02-02,2026-02-02,24
+NX0218,Bachelor,SYN-UNI-B,Computer Science,,2016-03-01,2020-03-01,48
+NX0218,Master,SYN-UNI-A,Computer Science,Synthetic VLSI Lab,2020-03-01,2022-03-01,24
+NX0219,Bachelor,SYN-UNI-C,Management,,2011-10-01,2015-10-01,48
+NX0220,Bachelor,SYN-UNI-C,Computer Engineering,,2016-02-08,2020-02-08,48
+NX0220,Master,SYN-UNI-D,Electrical Engineering,Synthetic Systems Lab,2020-02-08,2022-02-08,24
+NX0221,Bachelor,SYN-UNI-B,Industrial Engineering,,2018-02-15,2022-02-15,48
+NX0222,Bachelor,SYN-UNI-D,Computer Science,,2015-03-15,2019-03-15,48
+NX0222,Master,SYN-UNI-D,Computer Science,Synthetic VLSI Lab,2019-03-15,2021-03-15,24
+NX0223,Bachelor,SYN-UNI-C,Computer Science,,2013-02-07,2017-02-07,48
+NX0223,Master,SYN-UNI-D,Computer Engineering,Synthetic Systems Lab,2017-02-07,2019-02-07,24
+NX0224,Bachelor,SYN-UNI-C,Computer Science,,2003-03-06,2007-03-06,48
+NX0224,Master,SYN-UNI-C,Computer Engineering,Synthetic AI Lab,2007-03-06,2009-03-06,24
+NX0224,PhD,SYN-UNI-D,Computer Engineering,Synthetic AI Lab,2009-03-06,2013-03-06,48
+NX0225,Bachelor,SYN-UNI-C,Economics,,2016-05-13,2020-05-13,48

@@ -1,0 +1,22 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXORA People Analytics — public synthetic demo</title><link rel="stylesheet" href="assets/app.css">
+<style>body{padding:24px;max-width:1200px;margin:auto}</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.6.0/echarts.min.js"></script></head><body>
+<div class="topbar"><h1>NEXORA People Analytics · 공개 데모</h1><div class="meta" id="meta"></div></div>
+<div class="note">100% 합성(synthetic) 집계만 포함합니다. 개인 단위 데이터·보상·평가·제한 정보는 이 공개 빌드에 없습니다. 쓰기 기능은 로컬 앱에서만 동작합니다.</div>
+<div id="content"></div>
+<script>
+const esc = v => v == null ? '' : String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+fetch('data/snapshot_public.json').then(r => r.json()).then(p => {
+  const o = p.overview, f = p.forecast, k = p.contribution_ytd;
+  document.getElementById('meta').innerHTML = `<span>기준일 ${esc(p.as_of)}</span><span>정의 ${esc(p.definition_version)}</span><span>품질 FAIL ${p.quality.fail}</span><span>독립 검증 ${p.verification.checked}건 불일치 ${p.verification.mismatches}</span>`;
+  const row = (cols, rows) => `<div class="tablewrap"><table><thead><tr>${cols.map(c => `<th>${esc(c[1])}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${cols.map(c => `<td>${esc(r[c[0]])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  document.getElementById('content').innerHTML = `<div class="kpis"><div class="kpi"><b>${o.headcount}</b><span>재직 HC</span></div><div class="kpi"><b>${Object.entries(o.countries).map(([a,b]) => esc(a+' '+b)).join(' / ')}</b><span>국가</span></div>
+    <div class="kpi"><b>${p.recruiting.approved}</b><span>승인 TO</span></div><div class="kpi"><b>${f.confirmed_headcount} / ${f.expected_headcount}</b><span>${esc(f.horizon)} 확정 / 기대(가정)</span></div>
+    <div class="kpi"><b>${p.rnd.patents_unique}</b><span>고유 특허</span></div></div>
+    <div class="panel"><h2>월말 재직 인원</h2><div id="c" class="chart"></div></div>
+    <div class="panel"><h2>그룹별 순변화 분해 ${esc(k.start)} ~ ${esc(k.end)}</h2>${row([['group','그룹'],['opening','기초'],['hire_in','입사'],['exit_out','퇴사'],['transfer_in','이동 유입'],['transfer_out','이동 유출'],['closing','기말']], k.rows)}</div>
+    <div class="panel"><h2>한계</h2><ul>${p.limits.map(l => `<li>${esc(l)}</li>`).join('')}</ul></div>`;
+  if (window.echarts) echarts.init(document.getElementById('c')).setOption({grid:{left:40,right:10,top:20,bottom:30}, tooltip:{trigger:'axis'}, xAxis:{type:'category', data:p.trends.map(t => t.start.slice(0,7) + (t.partial?'*':''))}, yAxis:{type:'value'}, series:[{type:'line', data:p.trends.map(t => t.headcount), showSymbol:false}]});
+});
+</script></body></html>

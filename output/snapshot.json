@@ -1,0 +1,2098 @@
+{
+  "schema_version": "1.0",
+  "synthetic": true,
+  "cutoff": "2026-12-12",
+  "summary": {
+    "as_of": "2026-12-12",
+    "headcount": 180,
+    "groups": {
+      "CEO": 1,
+      "CTO": 1,
+      "CFO": 1,
+      "SW": 55,
+      "HW": 52,
+      "FIN": 10,
+      "DEP": 22,
+      "SAL": 10,
+      "MKT": 5,
+      "STR": 5,
+      "HR": 6,
+      "AI": 12
+    },
+    "countries": {
+      "US": 36,
+      "KR": 144
+    },
+    "annual_base_run_rate_krw": 20003600000,
+    "annual_pbb_target_krw": 3243742000,
+    "on_leave": 0
+  },
+  "monthly": [
+    {
+      "as_of": "2022-01-31",
+      "headcount": 6,
+      "groups": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 2,
+        "FIN": 1
+      },
+      "countries": {
+        "US": 2,
+        "KR": 4
+      },
+      "annual_base_run_rate_krw": 960713000,
+      "annual_pbb_target_krw": 69664000,
+      "on_leave": 0,
+      "start": "2022-01-01",
+      "opening": 0,
+      "hires": 6,
+      "exits": 0,
+      "turnover_pct": 0.0
+    },
+    {
+      "as_of": "2022-02-28",
+      "headcount": 8,
+      "groups": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 4,
+        "FIN": 1
+      },
+      "countries": {
+        "US": 3,
+        "KR": 5
+      },
+      "annual_base_run_rate_krw": 1208000000,
+      "annual_pbb_target_krw": 83867000,
+      "on_leave": 0,
+      "start": "2022-02-01",
+      "opening": 6,
+      "hires": 2,
+      "exits": 0,
+      "turnover_pct": 0.0
+    },
+    {
+      "as_of": "2022-03-31",
+      "headcount": 11,
+      "groups": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 6,
+        "HW": 1,
+        "FIN": 1
+      },
+      "countries": {
+        "US": 3,
+        "KR": 8
+      },
+      "annual_base_run_rate_krw": 1555443000,
+      "annual_pbb_target_krw": 149698000,
+      "on_leave": 0,
+      "start": "2022-03-01",
+      "opening": 8,
+      "hires": 3,
+      "exits": 0,
+      "turnover_pct": 0.0
+    },
+    {
+      "as_of": "2022-04-30",
+      "headcount": 12,
+      "groups": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 7,
+        "HW": 1,
+        "FIN": 1
+      },
+      "countries": {
+        "US": 3,
+        "KR": 9
+      },
+      "annual_base_run_rate_krw": 1676043000,
+      "annual_pbb_target_krw": 173818000,
+      "on_leave": 0,
+      "start": "2022-04-01",
+      "opening": 11,
+      "hires": 1,
+      "exits": 0,
+      "turnover_pct": 0.0
+    },
+    {
+      "as_of": "2022-05-31",
+      "headcount": 14,
+      "groups": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 8,
+        "HW": 2,
+        "FIN": 1
+      },
+      "countries": {
+        "US": 3,
+        "KR": 11
+      },
+      "annual_base_run_rate_krw": 1877861000,
+      "annual_pbb_target_krw": 196616000,
+      "on_leave": 0,
+      "start": "2022-05-01",
+      "opening": 12,
+      "hires": 2,
+      "exits": 0,
+      "turnover_pct": 0.0
+    },
+    {
+      "as_of": "2022-06-30",
+      "headcount": 17,
+      "groups": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 9,
+        "HW": 4,
+        "FIN": 1
+      },
+      "countries": {
+        "US": 4,
+        "KR": 13
+      },
+      "annual_base_run_rate_krw": 2182821000,
+      "annual_pbb_target_krw": 273556000,
+      "on_leave": 0,
+      "start": "2022-06-01",
+      "opening": 14,
+      "hires": 3,
+      "exits": 0,
+      "turnover_pct": 0.0
+    },
+    {
+      "as_of": "2022-07-31",
+      "headcount": 19,
+      "groups": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 10,
+        "HW": 5,
+        "FIN": 1
+      },
+      "countries": {
+        "US": 5,
+        "KR": 14
+      },
+      "annual_base_run_rate_krw": 2436621000,
+      "annual_pbb_target_krw": 320906000,
+      "on_leave": 0,
+      "start": "2022-07-01",
+      "opening": 17,
+      "hires": 2,
+      "exits": 0,
+      "turnover_pct": 0.0
+    },
+    {
+      "as_of": "2022-08-31",
+      "headcount": 19,
+      "groups": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 10,
+        "HW": 5,
+        "FIN": 1
+      },
+      "countries": {
+        "US": 5,
+        "KR": 14
+      },
+      "annual_base_run_rate_krw": 2436621000,
+      "annual_pbb_target_krw": 320906000,
+      "on_leave": 0,
+      "start": "2022-08-01",
+      "opening": 19,
+      "hires": 0,
+      "exits": 0,
+      "turnover_pct": 0.0
+    },
+    {
+      "as_of": "2022-09-30",
+      "headcount": 19,
+      "groups": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 10,
+        "HW": 5,
+        "FIN": 1
+      },
+      "countries": {
+        "US": 5,
+        "KR": 14
+      },
+      "annual_base_run_rate_krw": 2436621000,
+      "annual_pbb_target_krw": 320906000,
+      "on_leave": 0,
+      "start": "2022-09-01",
+      "opening": 19,
+      "hires": 0,
+      "exits": 0,
+      "turnover_pct": 0.0
+    },
+    {
+      "as_of": "2022-10-31",
+      "headcount": 22,
+      "groups": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 10,
+        "HW": 7,
+        "FIN": 2
+      },
+      "countries": {
+        "US": 6,
+        "KR": 16
+      },
+      "annual_base_run_rate_krw": 2758905000,
+      "annual_pbb_target_krw": 346626000,
+      "on_leave": 0,
+      "start": "2022-10-01",
+      "opening": 19,
+      "hires": 3,
+      "exits": 0,
+      "turnover_pct": 0.0
+    },
+    {
+      "as_of": "2022-11-30",
+      "headcount": 24,
+      "groups": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 12,
+        "HW": 7,
+        "FIN": 2
+      },
+      "countries": {
+        "US": 6,
+        "KR": 18
+      },
+      "annual_base_run_rate_krw": 2951563000,
+      "annual_pbb_target_krw": 380828000,
+      "on_leave": 0,
+      "start": "2022-11-01",
+      "opening": 22,
+      "hires": 2,
+      "exits": 0,
+      "turnover_pct": 0.0
+    },
+    {
+      "as_of": "2022-12-31",
+      "headcount": 22,
+      "groups": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 10,
+        "HW": 7,
+        "FIN": 2
+      },
+      "countries": {
+        "US": 6,
+        "KR": 16
+      },
+      "annual_base_run_rate_krw": 2744363000,
+      "annual_pbb_target_krw": 347980000,
+      "on_leave": 0,
+      "start": "2022-12-01",
+      "opening": 24,
+      "hires": 0,
+      "exits": 2,
+      "turnover_pct": 8.7
+    },
+    {
+      "as_of": "2023-01-31",
+      "headcount": 25,
+      "groups": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 12,
+        "HW": 8,
+        "FIN": 2
+      },
+      "countries": {
+        "US": 6,
+        "KR": 19
+      },
+      "annual_base_run_rate_krw": 3029471000,
+      "annual_pbb_target_krw": 394368000,
+      "on_leave": 0,
+      "start": "2023-01-01",
+      "opening": 22,
+      "hires": 3,
+      "exits": 0,
+      "turnover_pct": 0.0
+    },
+    {
+      "as_of": "2023-02-28",
+      "headcount": 32,
+      "groups": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 15,
+        "HW": 12,
+        "FIN": 2
+      },
+      "countries": {
+        "US": 7,
+        "KR": 25
+      },
+      "annual_base_run_rate_krw": 3803526000,
+      "annual_pbb_target_krw": 542294000,
+      "on_leave": 0,
+      "start": "2023-02-01",
+      "opening": 25,
+      "hires": 7,
+      "exits": 0,
+      "turnover_pct": 0.0
+    },
+    {
+      "as_of": "2023-03-31",
+      "headcount": 35,
+      "groups": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 16,
+        "HW": 13,
+        "FIN": 2,
+        "DEP": 1
+      },
+      "countries": {
+        "US": 7,
+        "KR": 28
+      },
+      "annual_base_run_rate_krw": 4119568000,
+      "annual_pbb_target_krw": 615032000,
+      "on_leave": 0,
+      "start": "2023-03-01",
+      "opening": 32,
+      "hires": 4,
+      "exits": 1,
+      "turnover_pct": 2.99
+    },
+    {
+      "as_of": "2023-04-30",
+      "headcount": 35,
+      "groups": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 17,
+        "HW": 12,
+        "FIN": 2,
+        "DEP": 1
+      },
+      "countries": {
+        "US": 7,
+        "KR": 28
+      },
+      "annual_base_run_rate_krw": 4254200000,
+      "annual_pbb_target_krw": 621473000,
+      "on_leave": 0,
+      "start": "2023-04-01",
+      "opening": 35,
+      "hires": 1,
+      "exits": 1,
+      "turnover_pct": 2.86
+    },
+    {
+      "as_of": "2023-05-31",
+      "headcount": 35,
+      "groups": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 17,
+        "HW": 12,
+        "FIN": 2,
+        "DEP": 1
+      },
+      "countries": {
+        "US": 7,
+        "KR": 28
+      },
+      "annual_base_run_rate_krw": 4213068000,
+      "annual_pbb_target_krw": 589523000,
+      "on_leave": 0,
+      "start": "2023-05-01",
+      "opening": 35,
+      "hires": 1,
+      "exits": 1,
+      "turnover_pct": 2.86
+    },
+    {
+      "as_of": "2023-06-30",
+      "headcount": 39,
+      "groups": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 18,
+        "HW": 13,
+        "FIN": 3,
+        "DEP": 1,
+        "SAL": 1
+      },
+      "countries": {
+        "US": 10,
+        "KR": 29
+      },
+      "annual_base_run_rate_krw": 4668564000,
+      "annual_pbb_target_krw": 648142000,
+      "on_leave": 0,
+      "start": "2023-06-01",
+      "opening": 35,
+      "hires": 4,
+      "exits": 0,
+      "turnover_pct": 0.0
+    },
+    {
+      "as_of": "2023-07-31",
+      "headcount": 41,
+      "groups": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 19,
+        "HW": 13,
+        "FIN": 3,
+        "DEP": 1,
+        "STR": 1,
+        "SAL": 1
+      },
+      "countries": {
+        "US": 11,
+        "KR": 30
+      },
+      "annual_base_run_rate_krw": 4892217000,
+      "annual_pbb_target_krw": 726140000,
+      "on_leave": 0,
+      "start": "2023-07-01",
+      "opening": 39,
+      "hires": 2,
+      "exits": 0,
+      "turnover_pct": 0.0
+    },
+    {
+      "as_of": "2023-08-31",
+      "headcount": 41,
+      "groups": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 18,
+        "HW": 14,
+        "FIN": 3,
+        "DEP": 1,
+        "STR": 1,
+        "SAL": 1
+      },
+      "countries": {
+        "US": 10,
+        "KR": 31
+      },
+      "annual_base_run_rate_krw": 4839222000,
+      "annual_pbb_target_krw": 699643000,
+      "on_leave": 0,
+      "start": "2023-08-01",
+      "opening": 41,
+      "hires": 2,
+      "exits": 2,
+      "turnover_pct": 4.88
+    },
+    {
+      "as_of": "2023-09-30",
+      "headcount": 41,
+      "groups": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 18,
+        "HW": 14,
+        "FIN": 3,
+        "DEP": 1,
+        "STR": 1,
+        "SAL": 1
+      },
+      "countries": {
+        "US": 11,
+        "KR": 30
+      },
+      "annual_base_run_rate_krw": 4874022000,
+      "annual_pbb_target_krw": 699323000,
+      "on_leave": 0,
+      "start": "2023-09-01",
+      "opening": 41,
+      "hires": 1,
+      "exits": 1,
+      "turnover_pct": 2.44
+    },
+    {
+      "as_of": "2023-10-31",
+      "headcount": 43,
+      "groups": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 19,
+        "HW": 15,
+        "FIN": 3,
+        "DEP": 1,
+        "STR": 1,
+        "SAL": 1
+      },
+      "countries": {
+        "US": 11,
+        "KR": 32
+      },
+      "annual_base_run_rate_krw": 5057658000,
+      "annual_pbb_target_krw": 729679000,
+      "on_leave": 0,
+      "start": "2023-10-01",
+      "opening": 41,
+      "hires": 3,
+      "exits": 1,
+      "turnover_pct": 2.38
+    },
+    {
+      "as_of": "2023-11-30",
+      "headcount": 50,
+      "groups": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 20,
+        "HW": 18,
+        "FIN": 3,
+        "DEP": 3,
+        "SAL": 2,
+        "STR": 1
+      },
+      "countries": {
+        "US": 13,
+        "KR": 37
+      },
+      "annual_base_run_rate_krw": 5753828000,
+      "annual_pbb_target_krw": 838914000,
+      "on_leave": 0,
+      "start": "2023-11-01",
+      "opening": 43,
+      "hires": 7,
+      "exits": 0,
+      "turnover_pct": 0.0
+    },
+    {
+      "as_of": "2023-12-31",
+      "headcount": 50,
+      "groups": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 20,
+        "HW": 18,
+        "FIN": 3,
+        "DEP": 3,
+        "SAL": 2,
+        "STR": 1
+      },
+      "countries": {
+        "US": 13,
+        "KR": 37
+      },
+      "annual_base_run_rate_krw": 5753828000,
+      "annual_pbb_target_krw": 838914000,
+      "on_leave": 0,
+      "start": "2023-12-01",
+      "opening": 50,
+      "hires": 0,
+      "exits": 0,
+      "turnover_pct": 0.0
+    },
+    {
+      "as_of": "2024-01-31",
+      "headcount": 50,
+      "groups": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 19,
+        "HW": 19,
+        "FIN": 3,
+        "DEP": 3,
+        "SAL": 2,
+        "STR": 1
+      },
+      "countries": {
+        "US": 12,
+        "KR": 38
+      },
+      "annual_base_run_rate_krw": 5713704000,
+      "annual_pbb_target_krw": 847434000,
+      "on_leave": 0,
+      "start": "2024-01-01",
+      "opening": 50,
+      "hires": 2,
+      "exits": 2,
+      "turnover_pct": 4.0
+    },
+    {
+      "as_of": "2024-02-29",
+      "headcount": 55,
+      "groups": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 22,
+        "HW": 19,
+        "FIN": 3,
+        "DEP": 3,
+        "SAL": 3,
+        "STR": 2
+      },
+      "countries": {
+        "US": 15,
+        "KR": 40
+      },
+      "annual_base_run_rate_krw": 6277111000,
+      "annual_pbb_target_krw": 946491000,
+      "on_leave": 0,
+      "start": "2024-02-01",
+      "opening": 50,
+      "hires": 5,
+      "exits": 0,
+      "turnover_pct": 0.0
+    },
+    {
+      "as_of": "2024-03-31",
+      "headcount": 59,
+      "groups": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 25,
+        "HW": 20,
+        "FIN": 3,
+        "DEP": 3,
+        "SAL": 3,
+        "STR": 2
+      },
+      "countries": {
+        "US": 16,
+        "KR": 43
+      },
+      "annual_base_run_rate_krw": 6710721000,
+      "annual_pbb_target_krw": 993855000,
+      "on_leave": 0,
+      "start": "2024-03-01",
+      "opening": 55,
+      "hires": 4,
+      "exits": 0,
+      "turnover_pct": 0.0
+    },
+    {
+      "as_of": "2024-04-30",
+      "headcount": 64,
+      "groups": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 26,
+        "HW": 23,
+        "FIN": 3,
+        "DEP": 3,
+        "SAL": 3,
+        "STR": 2,
+        "MKT": 1
+      },
+      "countries": {
+        "US": 16,
+        "KR": 48
+      },
+      "annual_base_run_rate_krw": 7464461000,
+      "annual_pbb_target_krw": 1098448000,
+      "on_leave": 0,
+      "start": "2024-04-01",
+      "opening": 59,
+      "hires": 5,
+      "exits": 0,
+      "turnover_pct": 0.0
+    },
+    {
+      "as_of": "2024-05-31",
+      "headcount": 64,
+      "groups": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 26,
+        "HW": 23,
+        "FIN": 3,
+        "DEP": 3,
+        "SAL": 3,
+        "STR": 2,
+        "MKT": 1
+      },
+      "countries": {
+        "US": 16,
+        "KR": 48
+      },
+      "annual_base_run_rate_krw": 7466378000,
+      "annual_pbb_target_krw": 1090960000,
+      "on_leave": 0,
+      "start": "2024-05-01",
+      "opening": 64,
+      "hires": 1,
+      "exits": 1,
+      "turnover_pct": 1.56
+    },
+    {
+      "as_of": "2024-06-30",
+      "headcount": 68,
+      "groups": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 29,
+        "HW": 24,
+        "FIN": 3,
+        "DEP": 3,
+        "SAL": 3,
+        "STR": 2,
+        "MKT": 1
+      },
+      "countries": {
+        "US": 15,
+        "KR": 53
+      },
+      "annual_base_run_rate_krw": 7799887000,
+      "annual_pbb_target_krw": 1144028000,
+      "on_leave": 0,
+      "start": "2024-06-01",
+      "opening": 64,
+      "hires": 5,
+      "exits": 1,
+      "turnover_pct": 1.52
+    },
+    {
+      "as_of": "2024-07-31",
+      "headcount": 70,
+      "groups": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 29,
+        "HW": 26,
+        "FIN": 3,
+        "DEP": 3,
+        "SAL": 3,
+        "STR": 2,
+        "MKT": 1
+      },
+      "countries": {
+        "US": 15,
+        "KR": 55
+      },
+      "annual_base_run_rate_krw": 8039211000,
+      "annual_pbb_target_krw": 1187509000,
+      "on_leave": 0,
+      "start": "2024-07-01",
+      "opening": 68,
+      "hires": 2,
+      "exits": 0,
+      "turnover_pct": 0.0
+    },
+    {
+      "as_of": "2024-08-31",
+      "headcount": 72,
+      "groups": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 30,
+        "HW": 27,
+        "FIN": 3,
+        "DEP": 3,
+        "SAL": 3,
+        "STR": 2,
+        "MKT": 1
+      },
+      "countries": {
+        "US": 15,
+        "KR": 57
+      },
+      "annual_base_run_rate_krw": 8225297000,
+      "annual_pbb_target_krw": 1224726000,
+      "on_leave": 0,
+      "start": "2024-08-01",
+      "opening": 70,
+      "hires": 2,
+      "exits": 0,
+      "turnover_pct": 0.0
+    },
+    {
+      "as_of": "2024-09-30",
+      "headcount": 74,
+      "groups": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 29,
+        "HW": 28,
+        "FIN": 3,
+        "DEP": 4,
+        "SAL": 4,
+        "MKT": 1,
+        "STR": 1,
+        "HR": 1
+      },
+      "countries": {
+        "US": 15,
+        "KR": 59
+      },
+      "annual_base_run_rate_krw": 8409617000,
+      "annual_pbb_target_krw": 1262619000,
+      "on_leave": 0,
+      "start": "2024-09-01",
+      "opening": 72,
+      "hires": 4,
+      "exits": 2,
+      "turnover_pct": 2.74
+    },
+    {
+      "as_of": "2024-10-31",
+      "headcount": 76,
+      "groups": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 29,
+        "HW": 29,
+        "FIN": 3,
+        "DEP": 5,
+        "SAL": 4,
+        "MKT": 1,
+        "STR": 1,
+        "HR": 1
+      },
+      "countries": {
+        "US": 15,
+        "KR": 61
+      },
+      "annual_base_run_rate_krw": 8589535000,
+      "annual_pbb_target_krw": 1294481000,
+      "on_leave": 0,
+      "start": "2024-10-01",
+      "opening": 74,
+      "hires": 2,
+      "exits": 0,
+      "turnover_pct": 0.0
+    },
+    {
+      "as_of": "2024-11-30",
+      "headcount": 81,
+      "groups": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 31,
+        "HW": 31,
+        "FIN": 4,
+        "DEP": 5,
+        "SAL": 4,
+        "MKT": 1,
+        "STR": 1,
+        "HR": 1
+      },
+      "countries": {
+        "US": 16,
+        "KR": 65
+      },
+      "annual_base_run_rate_krw": 9020123000,
+      "annual_pbb_target_krw": 1347059000,
+      "on_leave": 0,
+      "start": "2024-11-01",
+      "opening": 76,
+      "hires": 6,
+      "exits": 1,
+      "turnover_pct": 1.27
+    },
+    {
+      "as_of": "2024-12-31",
+      "headcount": 80,
+      "groups": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 30,
+        "HW": 31,
+        "FIN": 4,
+        "DEP": 5,
+        "SAL": 4,
+        "MKT": 1,
+        "STR": 1,
+        "HR": 1
+      },
+      "countries": {
+        "US": 16,
+        "KR": 64
+      },
+      "annual_base_run_rate_krw": 8866741000,
+      "annual_pbb_target_krw": 1325978000,
+      "on_leave": 0,
+      "start": "2024-12-01",
+      "opening": 81,
+      "hires": 1,
+      "exits": 2,
+      "turnover_pct": 2.48
+    },
+    {
+      "as_of": "2025-01-31",
+      "headcount": 83,
+      "groups": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 29,
+        "HW": 32,
+        "FIN": 5,
+        "DEP": 5,
+        "SAL": 4,
+        "MKT": 1,
+        "STR": 2,
+        "HR": 1,
+        "AI": 1
+      },
+      "countries": {
+        "US": 16,
+        "KR": 67
+      },
+      "annual_base_run_rate_krw": 9167613000,
+      "annual_pbb_target_krw": 1395399000,
+      "on_leave": 0,
+      "start": "2025-01-01",
+      "opening": 80,
+      "hires": 4,
+      "exits": 1,
+      "turnover_pct": 1.23
+    },
+    {
+      "as_of": "2025-02-28",
+      "headcount": 88,
+      "groups": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 30,
+        "HW": 35,
+        "FIN": 5,
+        "DEP": 5,
+        "SAL": 4,
+        "MKT": 1,
+        "STR": 2,
+        "HR": 2,
+        "AI": 1
+      },
+      "countries": {
+        "US": 16,
+        "KR": 72
+      },
+      "annual_base_run_rate_krw": 9622715000,
+      "annual_pbb_target_krw": 1499913000,
+      "on_leave": 0,
+      "start": "2025-02-01",
+      "opening": 83,
+      "hires": 5,
+      "exits": 0,
+      "turnover_pct": 0.0
+    },
+    {
+      "as_of": "2025-03-31",
+      "headcount": 90,
+      "groups": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 28,
+        "HW": 35,
+        "FIN": 5,
+        "DEP": 7,
+        "SAL": 4,
+        "MKT": 1,
+        "STR": 2,
+        "HR": 2,
+        "AI": 3
+      },
+      "countries": {
+        "US": 15,
+        "KR": 75
+      },
+      "annual_base_run_rate_krw": 9778767000,
+      "annual_pbb_target_krw": 1599087000,
+      "on_leave": 0,
+      "start": "2025-03-01",
+      "opening": 88,
+      "hires": 5,
+      "exits": 3,
+      "turnover_pct": 3.37
+    },
+    {
+      "as_of": "2025-04-30",
+      "headcount": 93,
+      "groups": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 28,
+        "HW": 35,
+        "FIN": 5,
+        "DEP": 8,
+        "SAL": 5,
+        "MKT": 1,
+        "STR": 2,
+        "HR": 2,
+        "AI": 4
+      },
+      "countries": {
+        "US": 16,
+        "KR": 77
+      },
+      "annual_base_run_rate_krw": 10569410000,
+      "annual_pbb_target_krw": 1762634000,
+      "on_leave": 0,
+      "start": "2025-04-01",
+      "opening": 90,
+      "hires": 3,
+      "exits": 0,
+      "turnover_pct": 0.0
+    },
+    {
+      "as_of": "2025-05-31",
+      "headcount": 95,
+      "groups": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 29,
+        "HW": 35,
+        "FIN": 5,
+        "DEP": 9,
+        "SAL": 5,
+        "MKT": 1,
+        "STR": 2,
+        "HR": 2,
+        "AI": 4
+      },
+      "countries": {
+        "US": 16,
+        "KR": 79
+      },
+      "annual_base_run_rate_krw": 10770674000,
+      "annual_pbb_target_krw": 1787187000,
+      "on_leave": 0,
+      "start": "2025-05-01",
+      "opening": 93,
+      "hires": 2,
+      "exits": 0,
+      "turnover_pct": 0.0
+    },
+    {
+      "as_of": "2025-06-30",
+      "headcount": 97,
+      "groups": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 29,
+        "HW": 35,
+        "FIN": 5,
+        "DEP": 10,
+        "SAL": 5,
+        "MKT": 1,
+        "STR": 2,
+        "HR": 2,
+        "AI": 5
+      },
+      "countries": {
+        "US": 16,
+        "KR": 81
+      },
+      "annual_base_run_rate_krw": 10939792000,
+      "annual_pbb_target_krw": 1837238000,
+      "on_leave": 3,
+      "start": "2025-06-01",
+      "opening": 95,
+      "hires": 4,
+      "exits": 2,
+      "turnover_pct": 2.08
+    },
+    {
+      "as_of": "2025-07-31",
+      "headcount": 103,
+      "groups": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 33,
+        "HW": 35,
+        "FIN": 7,
+        "DEP": 10,
+        "SAL": 5,
+        "MKT": 1,
+        "STR": 2,
+        "HR": 2,
+        "AI": 5
+      },
+      "countries": {
+        "US": 16,
+        "KR": 87
+      },
+      "annual_base_run_rate_krw": 11437830000,
+      "annual_pbb_target_krw": 1923013000,
+      "on_leave": 1,
+      "start": "2025-07-01",
+      "opening": 97,
+      "hires": 6,
+      "exits": 0,
+      "turnover_pct": 0.0
+    },
+    {
+      "as_of": "2025-08-31",
+      "headcount": 105,
+      "groups": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 35,
+        "HW": 34,
+        "FIN": 7,
+        "DEP": 11,
+        "SAL": 5,
+        "MKT": 1,
+        "STR": 2,
+        "HR": 2,
+        "AI": 5
+      },
+      "countries": {
+        "US": 18,
+        "KR": 87
+      },
+      "annual_base_run_rate_krw": 11723640000,
+      "annual_pbb_target_krw": 2001436000,
+      "on_leave": 2,
+      "start": "2025-08-01",
+      "opening": 103,
+      "hires": 3,
+      "exits": 1,
+      "turnover_pct": 0.96
+    },
+    {
+      "as_of": "2025-09-30",
+      "headcount": 108,
+      "groups": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 36,
+        "HW": 33,
+        "FIN": 8,
+        "DEP": 12,
+        "SAL": 5,
+        "MKT": 1,
+        "STR": 2,
+        "HR": 3,
+        "AI": 5
+      },
+      "countries": {
+        "US": 18,
+        "KR": 90
+      },
+      "annual_base_run_rate_krw": 11937930000,
+      "annual_pbb_target_krw": 2029148000,
+      "on_leave": 1,
+      "start": "2025-09-01",
+      "opening": 105,
+      "hires": 4,
+      "exits": 1,
+      "turnover_pct": 0.94
+    },
+    {
+      "as_of": "2025-10-31",
+      "headcount": 120,
+      "groups": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 39,
+        "HW": 40,
+        "FIN": 8,
+        "DEP": 13,
+        "SAL": 5,
+        "MKT": 1,
+        "STR": 2,
+        "HR": 4,
+        "AI": 5
+      },
+      "countries": {
+        "US": 19,
+        "KR": 101
+      },
+      "annual_base_run_rate_krw": 13128362000,
+      "annual_pbb_target_krw": 2210975000,
+      "on_leave": 1,
+      "start": "2025-10-01",
+      "opening": 108,
+      "hires": 13,
+      "exits": 1,
+      "turnover_pct": 0.88
+    },
+    {
+      "as_of": "2025-11-30",
+      "headcount": 120,
+      "groups": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 39,
+        "HW": 39,
+        "FIN": 8,
+        "DEP": 13,
+        "SAL": 5,
+        "MKT": 2,
+        "STR": 2,
+        "HR": 4,
+        "AI": 5
+      },
+      "countries": {
+        "US": 20,
+        "KR": 100
+      },
+      "annual_base_run_rate_krw": 13145914000,
+      "annual_pbb_target_krw": 2178495000,
+      "on_leave": 1,
+      "start": "2025-11-01",
+      "opening": 120,
+      "hires": 2,
+      "exits": 2,
+      "turnover_pct": 1.67
+    },
+    {
+      "as_of": "2025-12-31",
+      "headcount": 120,
+      "groups": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 40,
+        "HW": 37,
+        "FIN": 8,
+        "DEP": 14,
+        "SAL": 5,
+        "MKT": 2,
+        "STR": 2,
+        "HR": 4,
+        "AI": 5
+      },
+      "countries": {
+        "US": 19,
+        "KR": 101
+      },
+      "annual_base_run_rate_krw": 13131404000,
+      "annual_pbb_target_krw": 2173071000,
+      "on_leave": 0,
+      "start": "2025-12-01",
+      "opening": 120,
+      "hires": 2,
+      "exits": 2,
+      "turnover_pct": 1.67
+    },
+    {
+      "as_of": "2026-01-31",
+      "headcount": 126,
+      "groups": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 41,
+        "HW": 38,
+        "FIN": 9,
+        "DEP": 16,
+        "SAL": 6,
+        "MKT": 2,
+        "STR": 2,
+        "HR": 4,
+        "AI": 5
+      },
+      "countries": {
+        "US": 20,
+        "KR": 106
+      },
+      "annual_base_run_rate_krw": 13725704000,
+      "annual_pbb_target_krw": 2256703000,
+      "on_leave": 1,
+      "start": "2026-01-01",
+      "opening": 120,
+      "hires": 6,
+      "exits": 0,
+      "turnover_pct": 0.0
+    },
+    {
+      "as_of": "2026-02-28",
+      "headcount": 131,
+      "groups": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 42,
+        "HW": 40,
+        "FIN": 9,
+        "DEP": 17,
+        "SAL": 6,
+        "MKT": 3,
+        "STR": 2,
+        "HR": 4,
+        "AI": 5
+      },
+      "countries": {
+        "US": 20,
+        "KR": 111
+      },
+      "annual_base_run_rate_krw": 14184404000,
+      "annual_pbb_target_krw": 2319998000,
+      "on_leave": 2,
+      "start": "2026-02-01",
+      "opening": 126,
+      "hires": 6,
+      "exits": 1,
+      "turnover_pct": 0.78
+    },
+    {
+      "as_of": "2026-03-31",
+      "headcount": 134,
+      "groups": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 43,
+        "HW": 40,
+        "FIN": 9,
+        "DEP": 17,
+        "SAL": 7,
+        "MKT": 3,
+        "STR": 2,
+        "HR": 4,
+        "AI": 6
+      },
+      "countries": {
+        "US": 21,
+        "KR": 113
+      },
+      "annual_base_run_rate_krw": 14499804000,
+      "annual_pbb_target_krw": 2375539000,
+      "on_leave": 1,
+      "start": "2026-03-01",
+      "opening": 131,
+      "hires": 5,
+      "exits": 2,
+      "turnover_pct": 1.51
+    },
+    {
+      "as_of": "2026-04-30",
+      "headcount": 137,
+      "groups": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 43,
+        "HW": 41,
+        "FIN": 9,
+        "DEP": 18,
+        "SAL": 7,
+        "MKT": 3,
+        "STR": 2,
+        "HR": 4,
+        "AI": 7
+      },
+      "countries": {
+        "US": 22,
+        "KR": 115
+      },
+      "annual_base_run_rate_krw": 15531300000,
+      "annual_pbb_target_krw": 2544308000,
+      "on_leave": 1,
+      "start": "2026-04-01",
+      "opening": 134,
+      "hires": 3,
+      "exits": 0,
+      "turnover_pct": 0.0
+    },
+    {
+      "as_of": "2026-05-31",
+      "headcount": 140,
+      "groups": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 43,
+        "HW": 43,
+        "FIN": 9,
+        "DEP": 18,
+        "SAL": 6,
+        "MKT": 3,
+        "STR": 2,
+        "HR": 5,
+        "AI": 8
+      },
+      "countries": {
+        "US": 22,
+        "KR": 118
+      },
+      "annual_base_run_rate_krw": 15832100000,
+      "annual_pbb_target_krw": 2606642000,
+      "on_leave": 4,
+      "start": "2026-05-01",
+      "opening": 137,
+      "hires": 5,
+      "exits": 2,
+      "turnover_pct": 1.44
+    },
+    {
+      "as_of": "2026-06-30",
+      "headcount": 145,
+      "groups": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 43,
+        "HW": 45,
+        "FIN": 9,
+        "DEP": 19,
+        "SAL": 6,
+        "MKT": 3,
+        "STR": 2,
+        "HR": 6,
+        "AI": 9
+      },
+      "countries": {
+        "US": 24,
+        "KR": 121
+      },
+      "annual_base_run_rate_krw": 16354800000,
+      "annual_pbb_target_krw": 2697041000,
+      "on_leave": 3,
+      "start": "2026-06-01",
+      "opening": 140,
+      "hires": 7,
+      "exits": 2,
+      "turnover_pct": 1.4
+    },
+    {
+      "as_of": "2026-07-31",
+      "headcount": 154,
+      "groups": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 44,
+        "HW": 47,
+        "FIN": 9,
+        "DEP": 21,
+        "SAL": 7,
+        "MKT": 3,
+        "STR": 3,
+        "HR": 6,
+        "AI": 11
+      },
+      "countries": {
+        "US": 26,
+        "KR": 128
+      },
+      "annual_base_run_rate_krw": 17208100000,
+      "annual_pbb_target_krw": 2832315000,
+      "on_leave": 3,
+      "start": "2026-07-01",
+      "opening": 145,
+      "hires": 10,
+      "exits": 1,
+      "turnover_pct": 0.67
+    },
+    {
+      "as_of": "2026-08-31",
+      "headcount": 164,
+      "groups": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 49,
+        "HW": 48,
+        "FIN": 10,
+        "DEP": 22,
+        "SAL": 7,
+        "MKT": 3,
+        "STR": 4,
+        "HR": 6,
+        "AI": 12
+      },
+      "countries": {
+        "US": 28,
+        "KR": 136
+      },
+      "annual_base_run_rate_krw": 18287500000,
+      "annual_pbb_target_krw": 2959636000,
+      "on_leave": 3,
+      "start": "2026-08-01",
+      "opening": 154,
+      "hires": 10,
+      "exits": 0,
+      "turnover_pct": 0.0
+    },
+    {
+      "as_of": "2026-09-30",
+      "headcount": 168,
+      "groups": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 51,
+        "HW": 51,
+        "FIN": 10,
+        "DEP": 22,
+        "SAL": 7,
+        "MKT": 3,
+        "STR": 4,
+        "HR": 6,
+        "AI": 11
+      },
+      "countries": {
+        "US": 31,
+        "KR": 137
+      },
+      "annual_base_run_rate_krw": 18854000000,
+      "annual_pbb_target_krw": 3083576000,
+      "on_leave": 2,
+      "start": "2026-09-01",
+      "opening": 164,
+      "hires": 7,
+      "exits": 3,
+      "turnover_pct": 1.81
+    },
+    {
+      "as_of": "2026-10-31",
+      "headcount": 175,
+      "groups": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 54,
+        "HW": 52,
+        "FIN": 10,
+        "DEP": 21,
+        "SAL": 9,
+        "MKT": 4,
+        "STR": 4,
+        "HR": 6,
+        "AI": 12
+      },
+      "countries": {
+        "US": 33,
+        "KR": 142
+      },
+      "annual_base_run_rate_krw": 19529100000,
+      "annual_pbb_target_krw": 3175208000,
+      "on_leave": 2,
+      "start": "2026-10-01",
+      "opening": 168,
+      "hires": 8,
+      "exits": 1,
+      "turnover_pct": 0.58
+    },
+    {
+      "as_of": "2026-11-30",
+      "headcount": 181,
+      "groups": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 55,
+        "HW": 53,
+        "FIN": 10,
+        "DEP": 22,
+        "SAL": 10,
+        "MKT": 5,
+        "STR": 5,
+        "HR": 6,
+        "AI": 12
+      },
+      "countries": {
+        "US": 36,
+        "KR": 145
+      },
+      "annual_base_run_rate_krw": 20096600000,
+      "annual_pbb_target_krw": 3266992000,
+      "on_leave": 0,
+      "start": "2026-11-01",
+      "opening": 175,
+      "hires": 7,
+      "exits": 1,
+      "turnover_pct": 0.56
+    },
+    {
+      "as_of": "2026-12-12",
+      "headcount": 180,
+      "groups": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 55,
+        "HW": 52,
+        "FIN": 10,
+        "DEP": 22,
+        "SAL": 10,
+        "MKT": 5,
+        "STR": 5,
+        "HR": 6,
+        "AI": 12
+      },
+      "countries": {
+        "US": 36,
+        "KR": 144
+      },
+      "annual_base_run_rate_krw": 20003600000,
+      "annual_pbb_target_krw": 3243742000,
+      "on_leave": 0,
+      "start": "2026-12-01",
+      "opening": 181,
+      "hires": 0,
+      "exits": 1,
+      "turnover_pct": 0.55
+    }
+  ],
+  "change": {
+    "period": {
+      "as_of": "2026-12-12",
+      "headcount": 180,
+      "groups": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 55,
+        "HW": 52,
+        "FIN": 10,
+        "DEP": 22,
+        "SAL": 10,
+        "MKT": 5,
+        "STR": 5,
+        "HR": 6,
+        "AI": 12
+      },
+      "countries": {
+        "US": 36,
+        "KR": 144
+      },
+      "annual_base_run_rate_krw": 20003600000,
+      "annual_pbb_target_krw": 3243742000,
+      "on_leave": 0,
+      "start": "2026-12-01",
+      "opening": 181,
+      "hires": 0,
+      "exits": 1,
+      "turnover_pct": 0.55
+    },
+    "previous": {
+      "as_of": "2026-11-30",
+      "headcount": 181,
+      "groups": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 55,
+        "HW": 53,
+        "FIN": 10,
+        "DEP": 22,
+        "SAL": 10,
+        "MKT": 5,
+        "STR": 5,
+        "HR": 6,
+        "AI": 12
+      },
+      "countries": {
+        "US": 36,
+        "KR": 145
+      },
+      "annual_base_run_rate_krw": 20096600000,
+      "annual_pbb_target_krw": 3266992000,
+      "on_leave": 0,
+      "start": "2026-11-01",
+      "opening": 175,
+      "hires": 7,
+      "exits": 1,
+      "turnover_pct": 0.56
+    },
+    "note": "Current December is partial. Avoid like-for-like rate comparison to full November."
+  },
+  "contribution": [
+    {
+      "group": "AI",
+      "previous": 12,
+      "current": 12,
+      "delta": 0
+    },
+    {
+      "group": "CEO",
+      "previous": 1,
+      "current": 1,
+      "delta": 0
+    },
+    {
+      "group": "CFO",
+      "previous": 1,
+      "current": 1,
+      "delta": 0
+    },
+    {
+      "group": "CTO",
+      "previous": 1,
+      "current": 1,
+      "delta": 0
+    },
+    {
+      "group": "DEP",
+      "previous": 22,
+      "current": 22,
+      "delta": 0
+    },
+    {
+      "group": "FIN",
+      "previous": 10,
+      "current": 10,
+      "delta": 0
+    },
+    {
+      "group": "HR",
+      "previous": 6,
+      "current": 6,
+      "delta": 0
+    },
+    {
+      "group": "HW",
+      "previous": 53,
+      "current": 52,
+      "delta": -1
+    },
+    {
+      "group": "MKT",
+      "previous": 5,
+      "current": 5,
+      "delta": 0
+    },
+    {
+      "group": "SAL",
+      "previous": 10,
+      "current": 10,
+      "delta": 0
+    },
+    {
+      "group": "STR",
+      "previous": 5,
+      "current": 5,
+      "delta": 0
+    },
+    {
+      "group": "SW",
+      "previous": 55,
+      "current": 55,
+      "delta": 0
+    }
+  ],
+  "recruitment": {
+    "plan_id": "2027-Q1-41",
+    "approved": 41,
+    "status_counts": {
+      "Accepted": 7,
+      "Offer": 6,
+      "Interview": 15,
+      "Sourcing": 13
+    },
+    "filled": 0,
+    "fill_rate_pct": 0.0,
+    "median_approval_to_acceptance_days": 59
+  },
+  "forecast": {
+    "horizon": "2027-03-31",
+    "target_hires": 41,
+    "target_headcount_if_all_hires_and_only_known_exits": 217,
+    "confirmed_hires": 7,
+    "confirmed_exits": 4,
+    "confirmed_headcount": 183,
+    "expected_additional_hires": 11.1,
+    "expected_headcount": 194.1,
+    "full_plan_headcount": 217,
+    "probability_assumptions": {
+      "Offer": 0.65,
+      "Interview": 0.35,
+      "Sourcing": 0.15
+    },
+    "limitation": "Scenario, not statistical prediction; no unexpected departures; probability not estimated from historical data."
+  },
+  "events": [
+    {
+      "event_type": "Planned hire",
+      "effective_date": "2027-03-16",
+      "org_id": "HWV",
+      "headcount_delta": "1",
+      "certainty": "Confirmed"
+    },
+    {
+      "event_type": "Planned hire",
+      "effective_date": "2027-01-20",
+      "org_id": "SWQ",
+      "headcount_delta": "1",
+      "certainty": "Confirmed"
+    },
+    {
+      "event_type": "Planned hire",
+      "effective_date": "2027-03-11",
+      "org_id": "SWD",
+      "headcount_delta": "1",
+      "certainty": "Confirmed"
+    },
+    {
+      "event_type": "Planned hire",
+      "effective_date": "2027-01-18",
+      "org_id": "DSR",
+      "headcount_delta": "1",
+      "certainty": "Confirmed"
+    },
+    {
+      "event_type": "Planned hire",
+      "effective_date": "2027-02-18",
+      "org_id": "SWQ",
+      "headcount_delta": "1",
+      "certainty": "Confirmed"
+    },
+    {
+      "event_type": "Planned hire",
+      "effective_date": "2027-02-01",
+      "org_id": "DSR",
+      "headcount_delta": "1",
+      "certainty": "Confirmed"
+    },
+    {
+      "event_type": "Planned hire",
+      "effective_date": "2027-03-08",
+      "org_id": "HWV",
+      "headcount_delta": "1",
+      "certainty": "Confirmed"
+    },
+    {
+      "event_type": "Planned exit",
+      "effective_date": "2027-01-10",
+      "org_id": "HR",
+      "headcount_delta": "-1",
+      "certainty": "Confirmed"
+    },
+    {
+      "event_type": "Planned exit",
+      "effective_date": "2027-01-02",
+      "org_id": "AIM",
+      "headcount_delta": "-1",
+      "certainty": "Confirmed"
+    },
+    {
+      "event_type": "Planned exit",
+      "effective_date": "2027-03-14",
+      "org_id": "HWA",
+      "headcount_delta": "-1",
+      "certainty": "Confirmed"
+    },
+    {
+      "event_type": "Planned exit",
+      "effective_date": "2027-02-09",
+      "org_id": "ENT",
+      "headcount_delta": "-1",
+      "certainty": "Confirmed"
+    }
+  ],
+  "quality": [
+    {
+      "rule": "unique_employee_id",
+      "errors": 0,
+      "status": "PASS"
+    },
+    {
+      "rule": "exit_not_before_hire",
+      "errors": 0,
+      "status": "PASS"
+    },
+    {
+      "rule": "primary_assignment_one_per_active",
+      "errors": 0,
+      "status": "PASS"
+    },
+    {
+      "rule": "assignment_foreign_key",
+      "errors": 0,
+      "status": "PASS"
+    },
+    {
+      "rule": "compensation_one_per_active",
+      "errors": 0,
+      "status": "PASS"
+    },
+    {
+      "rule": "accepted_requires_candidate",
+      "errors": 0,
+      "status": "PASS"
+    },
+    {
+      "rule": "visa_non_citizen",
+      "errors": 0,
+      "status": "PASS"
+    },
+    {
+      "rule": "stock_vesting_bounds",
+      "errors": 0,
+      "status": "PASS"
+    },
+    {
+      "rule": "monthly_headcount_reconciliation",
+      "errors": 0,
+      "status": "PASS"
+    },
+    {
+      "rule": "group_headcount_reconciliation",
+      "errors": 0,
+      "status": "PASS"
+    }
+  ],
+  "definitions": [
+    {
+      "metric_id": "HC",
+      "metric_name": "재직자 수",
+      "calculation": "기준일 입사일<=기준일, 퇴사일 공란 또는 퇴사일>기준일; 사번 distinct",
+      "source_tables": "employees",
+      "unit": "명",
+      "limitation": "휴직 포함; 겸직 중복 제외"
+    },
+    {
+      "metric_id": "HIRES",
+      "metric_name": "입사자",
+      "calculation": "기간 내 hire_date",
+      "source_tables": "employees",
+      "unit": "명",
+      "limitation": "재입사 모델 제외"
+    },
+    {
+      "metric_id": "EXITS",
+      "metric_name": "퇴사자",
+      "calculation": "기간 내 exit_date",
+      "source_tables": "employees",
+      "unit": "명",
+      "limitation": "퇴사일은 재직 종료 효력일"
+    },
+    {
+      "metric_id": "TURNOVER",
+      "metric_name": "퇴사율",
+      "calculation": "기간 퇴사자 / ((기초+기말 재직자)/2)",
+      "source_tables": "employees",
+      "unit": "%",
+      "limitation": "분모 0이면 null; 기간 명시"
+    },
+    {
+      "metric_id": "BASE",
+      "metric_name": "연간 기본급 Run-rate",
+      "calculation": "기준일 재직자의 유효 annual_base_krw 합계",
+      "source_tables": "compensation_history;employees",
+      "unit": "KRW/year",
+      "limitation": "실지급 인건비 아님; 고정 가상 환율"
+    },
+    {
+      "metric_id": "PBB",
+      "metric_name": "연간 목표 성과급",
+      "calculation": "기준일 유효 annual_pbb_target_krw 합계",
+      "source_tables": "compensation_history;employees",
+      "unit": "KRW/year",
+      "limitation": "실지급 아님"
+    },
+    {
+      "metric_id": "STOCK",
+      "metric_name": "스톡 보유 비율",
+      "calculation": "기준일 재직자 중 활성 grant 1개 이상 / 재직자",
+      "source_tables": "stock_grants;employees",
+      "unit": "%",
+      "limitation": "부여수량 기준; 평가액 아님"
+    },
+    {
+      "metric_id": "TO",
+      "metric_name": "승인 채용 목표",
+      "calculation": "plan_id=2027-Q1-41의 승인 requisition 수",
+      "source_tables": "requisitions",
+      "unit": "명",
+      "limitation": "1 requisition=1 head"
+    },
+    {
+      "metric_id": "FILL",
+      "metric_name": "충원율",
+      "calculation": "해당 plan의 Filled / 전체 승인 TO",
+      "source_tables": "requisitions",
+      "unit": "%",
+      "limitation": "Accepted는 별도; 현 계획은 입사 전"
+    },
+    {
+      "metric_id": "TTH",
+      "metric_name": "채용 소요기간",
+      "calculation": "승인일부터 Accepted까지 경과일 중앙값",
+      "source_tables": "requisitions;candidate_stage_events",
+      "unit": "일",
+      "limitation": "오퍼 수락 이벤트가 있는 건만"
+    },
+    {
+      "metric_id": "FORECAST",
+      "metric_name": "인력 전망",
+      "calculation": "기준 HC + 기간 내 확정입사 - 확정퇴사 + 미확정 TO 시나리오",
+      "source_tables": "planned_events;requisitions",
+      "unit": "명",
+      "limitation": "중복 방지; 확률은 가정; 확정 퇴사 외 미예정 이탈 미반영"
+    },
+    {
+      "metric_id": "CONTRIB",
+      "metric_name": "조직별 순증감",
+      "calculation": "기말 조직별 HC - 기초 조직별 HC",
+      "source_tables": "assignments;employees",
+      "unit": "명",
+      "limitation": "입사/퇴사/이동 분리; 겸직 제외"
+    },
+    {
+      "metric_id": "LEAVE",
+      "metric_name": "휴직 재직자",
+      "calculation": "휴직 시작<=기준일<복직 예정일, 재직자 distinct",
+      "source_tables": "leave_history;employees",
+      "unit": "명",
+      "limitation": "계약상 HC 포함; 가용 인원 별도"
+    }
+  ],
+  "limits": [
+    "Synthetic records only",
+    "Current work country is treated as constant throughout employment",
+    "Current stock status is not used as historical stock ownership",
+    "Historical group leaders may be unassigned before the first modeled appointment",
+    "No causal experiment data; do not claim effects from channel comparisons",
+    "Aggregate snapshot is illustrative; real small-group salary/HR metrics need access controls and suppression"
+  ]
+}

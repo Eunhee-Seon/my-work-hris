@@ -1,0 +1,12 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>로그인 · NEXORA HRIS (synthetic)</title><link rel="stylesheet" href="assets/app.css"></head><body>
+<form class="login" id="f"><h1>NEXORA HRIS</h1><div class="muted">100% 합성 데이터 · 로컬 데모. 실제 인사정보 입력 금지</div>
+<label>아이디</label><input name="login" autocomplete="username" required><label>비밀번호</label><input name="password" type="password" autocomplete="current-password" required>
+<div style="margin-top:16px"><button class="primary" style="width:100%">로그인</button></div><div id="err" class="err"></div>
+<div class="note">데모 계정: hradmin · hrops · comphr · recruiter · manager · exec · employee (비밀번호는 README 참고)</div></form>
+<script>
+document.getElementById('f').onsubmit = async e => { e.preventDefault();
+  const r = await fetch('/api/auth/login', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(Object.fromEntries(new FormData(e.target)))});
+  if (r.ok) { const n = new URLSearchParams(location.search).get('next'); location.href = n && n.startsWith('/') && !n.startsWith('//') ? n : '/index.html'; }
+  else document.getElementById('err').textContent = '로그인 실패'; };
+</script></body></html>

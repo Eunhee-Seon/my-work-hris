@@ -1,0 +1,5419 @@
+{
+  "reference": "output\\snapshot.json",
+  "reference_sha256": "54f47bd8d3c834e4294be705535e8553185434f2a431df4dc86583d8d44d815e",
+  "cutoff": "2026-12-12",
+  "checked": 622,
+  "mismatches": 0,
+  "items": [
+    {
+      "metric": "summary.headcount",
+      "reference_csv": 180,
+      "db_sql": 180,
+      "pass": true
+    },
+    {
+      "metric": "summary.groups",
+      "reference_csv": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 55,
+        "HW": 52,
+        "FIN": 10,
+        "DEP": 22,
+        "SAL": 10,
+        "MKT": 5,
+        "STR": 5,
+        "HR": 6,
+        "AI": 12
+      },
+      "db_sql": {
+        "AI": 12,
+        "CEO": 1,
+        "CFO": 1,
+        "CTO": 1,
+        "DEP": 22,
+        "FIN": 10,
+        "HR": 6,
+        "HW": 52,
+        "MKT": 5,
+        "SAL": 10,
+        "STR": 5,
+        "SW": 55
+      },
+      "pass": true
+    },
+    {
+      "metric": "summary.countries",
+      "reference_csv": {
+        "US": 36,
+        "KR": 144
+      },
+      "db_sql": {
+        "KR": 144,
+        "US": 36
+      },
+      "pass": true
+    },
+    {
+      "metric": "summary.annual_base_run_rate_krw",
+      "reference_csv": 20003600000,
+      "db_sql": 20003600000,
+      "pass": true
+    },
+    {
+      "metric": "summary.annual_pbb_target_krw",
+      "reference_csv": 3243742000,
+      "db_sql": 3243742000,
+      "pass": true
+    },
+    {
+      "metric": "summary.on_leave",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.count",
+      "reference_csv": 60,
+      "db_sql": 60,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-01-31.headcount",
+      "reference_csv": 6,
+      "db_sql": 6,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-01-31.opening",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-01-31.hires",
+      "reference_csv": 6,
+      "db_sql": 6,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-01-31.exits",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-01-31.turnover_pct",
+      "reference_csv": 0.0,
+      "db_sql": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-01-31.groups",
+      "reference_csv": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 2,
+        "FIN": 1
+      },
+      "db_sql": {
+        "CEO": 1,
+        "CFO": 1,
+        "CTO": 1,
+        "FIN": 1,
+        "SW": 2
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-01-31.countries",
+      "reference_csv": {
+        "US": 2,
+        "KR": 4
+      },
+      "db_sql": {
+        "KR": 4,
+        "US": 2
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-01-31.annual_base_run_rate_krw",
+      "reference_csv": 960713000,
+      "db_sql": 960713000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-01-31.annual_pbb_target_krw",
+      "reference_csv": 69664000,
+      "db_sql": 69664000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-01-31.on_leave",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-02-28.headcount",
+      "reference_csv": 8,
+      "db_sql": 8,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-02-28.opening",
+      "reference_csv": 6,
+      "db_sql": 6,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-02-28.hires",
+      "reference_csv": 2,
+      "db_sql": 2,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-02-28.exits",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-02-28.turnover_pct",
+      "reference_csv": 0.0,
+      "db_sql": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-02-28.groups",
+      "reference_csv": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 4,
+        "FIN": 1
+      },
+      "db_sql": {
+        "CEO": 1,
+        "CFO": 1,
+        "CTO": 1,
+        "FIN": 1,
+        "SW": 4
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-02-28.countries",
+      "reference_csv": {
+        "US": 3,
+        "KR": 5
+      },
+      "db_sql": {
+        "KR": 5,
+        "US": 3
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-02-28.annual_base_run_rate_krw",
+      "reference_csv": 1208000000,
+      "db_sql": 1208000000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-02-28.annual_pbb_target_krw",
+      "reference_csv": 83867000,
+      "db_sql": 83867000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-02-28.on_leave",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-03-31.headcount",
+      "reference_csv": 11,
+      "db_sql": 11,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-03-31.opening",
+      "reference_csv": 8,
+      "db_sql": 8,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-03-31.hires",
+      "reference_csv": 3,
+      "db_sql": 3,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-03-31.exits",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-03-31.turnover_pct",
+      "reference_csv": 0.0,
+      "db_sql": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-03-31.groups",
+      "reference_csv": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 6,
+        "HW": 1,
+        "FIN": 1
+      },
+      "db_sql": {
+        "CEO": 1,
+        "CFO": 1,
+        "CTO": 1,
+        "FIN": 1,
+        "HW": 1,
+        "SW": 6
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-03-31.countries",
+      "reference_csv": {
+        "US": 3,
+        "KR": 8
+      },
+      "db_sql": {
+        "KR": 8,
+        "US": 3
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-03-31.annual_base_run_rate_krw",
+      "reference_csv": 1555443000,
+      "db_sql": 1555443000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-03-31.annual_pbb_target_krw",
+      "reference_csv": 149698000,
+      "db_sql": 149698000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-03-31.on_leave",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-04-30.headcount",
+      "reference_csv": 12,
+      "db_sql": 12,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-04-30.opening",
+      "reference_csv": 11,
+      "db_sql": 11,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-04-30.hires",
+      "reference_csv": 1,
+      "db_sql": 1,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-04-30.exits",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-04-30.turnover_pct",
+      "reference_csv": 0.0,
+      "db_sql": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-04-30.groups",
+      "reference_csv": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 7,
+        "HW": 1,
+        "FIN": 1
+      },
+      "db_sql": {
+        "CEO": 1,
+        "CFO": 1,
+        "CTO": 1,
+        "FIN": 1,
+        "HW": 1,
+        "SW": 7
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-04-30.countries",
+      "reference_csv": {
+        "US": 3,
+        "KR": 9
+      },
+      "db_sql": {
+        "KR": 9,
+        "US": 3
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-04-30.annual_base_run_rate_krw",
+      "reference_csv": 1676043000,
+      "db_sql": 1676043000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-04-30.annual_pbb_target_krw",
+      "reference_csv": 173818000,
+      "db_sql": 173818000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-04-30.on_leave",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-05-31.headcount",
+      "reference_csv": 14,
+      "db_sql": 14,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-05-31.opening",
+      "reference_csv": 12,
+      "db_sql": 12,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-05-31.hires",
+      "reference_csv": 2,
+      "db_sql": 2,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-05-31.exits",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-05-31.turnover_pct",
+      "reference_csv": 0.0,
+      "db_sql": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-05-31.groups",
+      "reference_csv": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 8,
+        "HW": 2,
+        "FIN": 1
+      },
+      "db_sql": {
+        "CEO": 1,
+        "CFO": 1,
+        "CTO": 1,
+        "FIN": 1,
+        "HW": 2,
+        "SW": 8
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-05-31.countries",
+      "reference_csv": {
+        "US": 3,
+        "KR": 11
+      },
+      "db_sql": {
+        "KR": 11,
+        "US": 3
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-05-31.annual_base_run_rate_krw",
+      "reference_csv": 1877861000,
+      "db_sql": 1877861000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-05-31.annual_pbb_target_krw",
+      "reference_csv": 196616000,
+      "db_sql": 196616000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-05-31.on_leave",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-06-30.headcount",
+      "reference_csv": 17,
+      "db_sql": 17,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-06-30.opening",
+      "reference_csv": 14,
+      "db_sql": 14,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-06-30.hires",
+      "reference_csv": 3,
+      "db_sql": 3,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-06-30.exits",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-06-30.turnover_pct",
+      "reference_csv": 0.0,
+      "db_sql": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-06-30.groups",
+      "reference_csv": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 9,
+        "HW": 4,
+        "FIN": 1
+      },
+      "db_sql": {
+        "CEO": 1,
+        "CFO": 1,
+        "CTO": 1,
+        "FIN": 1,
+        "HW": 4,
+        "SW": 9
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-06-30.countries",
+      "reference_csv": {
+        "US": 4,
+        "KR": 13
+      },
+      "db_sql": {
+        "KR": 13,
+        "US": 4
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-06-30.annual_base_run_rate_krw",
+      "reference_csv": 2182821000,
+      "db_sql": 2182821000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-06-30.annual_pbb_target_krw",
+      "reference_csv": 273556000,
+      "db_sql": 273556000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-06-30.on_leave",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-07-31.headcount",
+      "reference_csv": 19,
+      "db_sql": 19,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-07-31.opening",
+      "reference_csv": 17,
+      "db_sql": 17,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-07-31.hires",
+      "reference_csv": 2,
+      "db_sql": 2,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-07-31.exits",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-07-31.turnover_pct",
+      "reference_csv": 0.0,
+      "db_sql": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-07-31.groups",
+      "reference_csv": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 10,
+        "HW": 5,
+        "FIN": 1
+      },
+      "db_sql": {
+        "CEO": 1,
+        "CFO": 1,
+        "CTO": 1,
+        "FIN": 1,
+        "HW": 5,
+        "SW": 10
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-07-31.countries",
+      "reference_csv": {
+        "US": 5,
+        "KR": 14
+      },
+      "db_sql": {
+        "KR": 14,
+        "US": 5
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-07-31.annual_base_run_rate_krw",
+      "reference_csv": 2436621000,
+      "db_sql": 2436621000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-07-31.annual_pbb_target_krw",
+      "reference_csv": 320906000,
+      "db_sql": 320906000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-07-31.on_leave",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-08-31.headcount",
+      "reference_csv": 19,
+      "db_sql": 19,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-08-31.opening",
+      "reference_csv": 19,
+      "db_sql": 19,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-08-31.hires",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-08-31.exits",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-08-31.turnover_pct",
+      "reference_csv": 0.0,
+      "db_sql": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-08-31.groups",
+      "reference_csv": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 10,
+        "HW": 5,
+        "FIN": 1
+      },
+      "db_sql": {
+        "CEO": 1,
+        "CFO": 1,
+        "CTO": 1,
+        "FIN": 1,
+        "HW": 5,
+        "SW": 10
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-08-31.countries",
+      "reference_csv": {
+        "US": 5,
+        "KR": 14
+      },
+      "db_sql": {
+        "KR": 14,
+        "US": 5
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-08-31.annual_base_run_rate_krw",
+      "reference_csv": 2436621000,
+      "db_sql": 2436621000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-08-31.annual_pbb_target_krw",
+      "reference_csv": 320906000,
+      "db_sql": 320906000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-08-31.on_leave",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-09-30.headcount",
+      "reference_csv": 19,
+      "db_sql": 19,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-09-30.opening",
+      "reference_csv": 19,
+      "db_sql": 19,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-09-30.hires",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-09-30.exits",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-09-30.turnover_pct",
+      "reference_csv": 0.0,
+      "db_sql": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-09-30.groups",
+      "reference_csv": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 10,
+        "HW": 5,
+        "FIN": 1
+      },
+      "db_sql": {
+        "CEO": 1,
+        "CFO": 1,
+        "CTO": 1,
+        "FIN": 1,
+        "HW": 5,
+        "SW": 10
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-09-30.countries",
+      "reference_csv": {
+        "US": 5,
+        "KR": 14
+      },
+      "db_sql": {
+        "KR": 14,
+        "US": 5
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-09-30.annual_base_run_rate_krw",
+      "reference_csv": 2436621000,
+      "db_sql": 2436621000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-09-30.annual_pbb_target_krw",
+      "reference_csv": 320906000,
+      "db_sql": 320906000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-09-30.on_leave",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-10-31.headcount",
+      "reference_csv": 22,
+      "db_sql": 22,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-10-31.opening",
+      "reference_csv": 19,
+      "db_sql": 19,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-10-31.hires",
+      "reference_csv": 3,
+      "db_sql": 3,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-10-31.exits",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-10-31.turnover_pct",
+      "reference_csv": 0.0,
+      "db_sql": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-10-31.groups",
+      "reference_csv": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 10,
+        "HW": 7,
+        "FIN": 2
+      },
+      "db_sql": {
+        "CEO": 1,
+        "CFO": 1,
+        "CTO": 1,
+        "FIN": 2,
+        "HW": 7,
+        "SW": 10
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-10-31.countries",
+      "reference_csv": {
+        "US": 6,
+        "KR": 16
+      },
+      "db_sql": {
+        "KR": 16,
+        "US": 6
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-10-31.annual_base_run_rate_krw",
+      "reference_csv": 2758905000,
+      "db_sql": 2758905000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-10-31.annual_pbb_target_krw",
+      "reference_csv": 346626000,
+      "db_sql": 346626000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-10-31.on_leave",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-11-30.headcount",
+      "reference_csv": 24,
+      "db_sql": 24,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-11-30.opening",
+      "reference_csv": 22,
+      "db_sql": 22,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-11-30.hires",
+      "reference_csv": 2,
+      "db_sql": 2,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-11-30.exits",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-11-30.turnover_pct",
+      "reference_csv": 0.0,
+      "db_sql": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-11-30.groups",
+      "reference_csv": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 12,
+        "HW": 7,
+        "FIN": 2
+      },
+      "db_sql": {
+        "CEO": 1,
+        "CFO": 1,
+        "CTO": 1,
+        "FIN": 2,
+        "HW": 7,
+        "SW": 12
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-11-30.countries",
+      "reference_csv": {
+        "US": 6,
+        "KR": 18
+      },
+      "db_sql": {
+        "KR": 18,
+        "US": 6
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-11-30.annual_base_run_rate_krw",
+      "reference_csv": 2951563000,
+      "db_sql": 2951563000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-11-30.annual_pbb_target_krw",
+      "reference_csv": 380828000,
+      "db_sql": 380828000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-11-30.on_leave",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-12-31.headcount",
+      "reference_csv": 22,
+      "db_sql": 22,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-12-31.opening",
+      "reference_csv": 24,
+      "db_sql": 24,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-12-31.hires",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-12-31.exits",
+      "reference_csv": 2,
+      "db_sql": 2,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-12-31.turnover_pct",
+      "reference_csv": 8.7,
+      "db_sql": 8.7,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-12-31.groups",
+      "reference_csv": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 10,
+        "HW": 7,
+        "FIN": 2
+      },
+      "db_sql": {
+        "CEO": 1,
+        "CFO": 1,
+        "CTO": 1,
+        "FIN": 2,
+        "HW": 7,
+        "SW": 10
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-12-31.countries",
+      "reference_csv": {
+        "US": 6,
+        "KR": 16
+      },
+      "db_sql": {
+        "KR": 16,
+        "US": 6
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-12-31.annual_base_run_rate_krw",
+      "reference_csv": 2744363000,
+      "db_sql": 2744363000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-12-31.annual_pbb_target_krw",
+      "reference_csv": 347980000,
+      "db_sql": 347980000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2022-12-31.on_leave",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-01-31.headcount",
+      "reference_csv": 25,
+      "db_sql": 25,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-01-31.opening",
+      "reference_csv": 22,
+      "db_sql": 22,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-01-31.hires",
+      "reference_csv": 3,
+      "db_sql": 3,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-01-31.exits",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-01-31.turnover_pct",
+      "reference_csv": 0.0,
+      "db_sql": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-01-31.groups",
+      "reference_csv": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 12,
+        "HW": 8,
+        "FIN": 2
+      },
+      "db_sql": {
+        "CEO": 1,
+        "CFO": 1,
+        "CTO": 1,
+        "FIN": 2,
+        "HW": 8,
+        "SW": 12
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-01-31.countries",
+      "reference_csv": {
+        "US": 6,
+        "KR": 19
+      },
+      "db_sql": {
+        "KR": 19,
+        "US": 6
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-01-31.annual_base_run_rate_krw",
+      "reference_csv": 3029471000,
+      "db_sql": 3029471000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-01-31.annual_pbb_target_krw",
+      "reference_csv": 394368000,
+      "db_sql": 394368000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-01-31.on_leave",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-02-28.headcount",
+      "reference_csv": 32,
+      "db_sql": 32,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-02-28.opening",
+      "reference_csv": 25,
+      "db_sql": 25,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-02-28.hires",
+      "reference_csv": 7,
+      "db_sql": 7,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-02-28.exits",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-02-28.turnover_pct",
+      "reference_csv": 0.0,
+      "db_sql": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-02-28.groups",
+      "reference_csv": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 15,
+        "HW": 12,
+        "FIN": 2
+      },
+      "db_sql": {
+        "CEO": 1,
+        "CFO": 1,
+        "CTO": 1,
+        "FIN": 2,
+        "HW": 12,
+        "SW": 15
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-02-28.countries",
+      "reference_csv": {
+        "US": 7,
+        "KR": 25
+      },
+      "db_sql": {
+        "KR": 25,
+        "US": 7
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-02-28.annual_base_run_rate_krw",
+      "reference_csv": 3803526000,
+      "db_sql": 3803526000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-02-28.annual_pbb_target_krw",
+      "reference_csv": 542294000,
+      "db_sql": 542294000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-02-28.on_leave",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-03-31.headcount",
+      "reference_csv": 35,
+      "db_sql": 35,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-03-31.opening",
+      "reference_csv": 32,
+      "db_sql": 32,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-03-31.hires",
+      "reference_csv": 4,
+      "db_sql": 4,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-03-31.exits",
+      "reference_csv": 1,
+      "db_sql": 1,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-03-31.turnover_pct",
+      "reference_csv": 2.99,
+      "db_sql": 2.99,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-03-31.groups",
+      "reference_csv": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 16,
+        "HW": 13,
+        "FIN": 2,
+        "DEP": 1
+      },
+      "db_sql": {
+        "CEO": 1,
+        "CFO": 1,
+        "CTO": 1,
+        "DEP": 1,
+        "FIN": 2,
+        "HW": 13,
+        "SW": 16
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-03-31.countries",
+      "reference_csv": {
+        "US": 7,
+        "KR": 28
+      },
+      "db_sql": {
+        "KR": 28,
+        "US": 7
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-03-31.annual_base_run_rate_krw",
+      "reference_csv": 4119568000,
+      "db_sql": 4119568000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-03-31.annual_pbb_target_krw",
+      "reference_csv": 615032000,
+      "db_sql": 615032000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-03-31.on_leave",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-04-30.headcount",
+      "reference_csv": 35,
+      "db_sql": 35,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-04-30.opening",
+      "reference_csv": 35,
+      "db_sql": 35,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-04-30.hires",
+      "reference_csv": 1,
+      "db_sql": 1,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-04-30.exits",
+      "reference_csv": 1,
+      "db_sql": 1,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-04-30.turnover_pct",
+      "reference_csv": 2.86,
+      "db_sql": 2.86,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-04-30.groups",
+      "reference_csv": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 17,
+        "HW": 12,
+        "FIN": 2,
+        "DEP": 1
+      },
+      "db_sql": {
+        "CEO": 1,
+        "CFO": 1,
+        "CTO": 1,
+        "DEP": 1,
+        "FIN": 2,
+        "HW": 12,
+        "SW": 17
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-04-30.countries",
+      "reference_csv": {
+        "US": 7,
+        "KR": 28
+      },
+      "db_sql": {
+        "KR": 28,
+        "US": 7
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-04-30.annual_base_run_rate_krw",
+      "reference_csv": 4254200000,
+      "db_sql": 4254200000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-04-30.annual_pbb_target_krw",
+      "reference_csv": 621473000,
+      "db_sql": 621473000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-04-30.on_leave",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-05-31.headcount",
+      "reference_csv": 35,
+      "db_sql": 35,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-05-31.opening",
+      "reference_csv": 35,
+      "db_sql": 35,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-05-31.hires",
+      "reference_csv": 1,
+      "db_sql": 1,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-05-31.exits",
+      "reference_csv": 1,
+      "db_sql": 1,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-05-31.turnover_pct",
+      "reference_csv": 2.86,
+      "db_sql": 2.86,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-05-31.groups",
+      "reference_csv": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 17,
+        "HW": 12,
+        "FIN": 2,
+        "DEP": 1
+      },
+      "db_sql": {
+        "CEO": 1,
+        "CFO": 1,
+        "CTO": 1,
+        "DEP": 1,
+        "FIN": 2,
+        "HW": 12,
+        "SW": 17
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-05-31.countries",
+      "reference_csv": {
+        "US": 7,
+        "KR": 28
+      },
+      "db_sql": {
+        "KR": 28,
+        "US": 7
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-05-31.annual_base_run_rate_krw",
+      "reference_csv": 4213068000,
+      "db_sql": 4213068000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-05-31.annual_pbb_target_krw",
+      "reference_csv": 589523000,
+      "db_sql": 589523000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-05-31.on_leave",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-06-30.headcount",
+      "reference_csv": 39,
+      "db_sql": 39,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-06-30.opening",
+      "reference_csv": 35,
+      "db_sql": 35,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-06-30.hires",
+      "reference_csv": 4,
+      "db_sql": 4,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-06-30.exits",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-06-30.turnover_pct",
+      "reference_csv": 0.0,
+      "db_sql": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-06-30.groups",
+      "reference_csv": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 18,
+        "HW": 13,
+        "FIN": 3,
+        "DEP": 1,
+        "SAL": 1
+      },
+      "db_sql": {
+        "CEO": 1,
+        "CFO": 1,
+        "CTO": 1,
+        "DEP": 1,
+        "FIN": 3,
+        "HW": 13,
+        "SAL": 1,
+        "SW": 18
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-06-30.countries",
+      "reference_csv": {
+        "US": 10,
+        "KR": 29
+      },
+      "db_sql": {
+        "KR": 29,
+        "US": 10
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-06-30.annual_base_run_rate_krw",
+      "reference_csv": 4668564000,
+      "db_sql": 4668564000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-06-30.annual_pbb_target_krw",
+      "reference_csv": 648142000,
+      "db_sql": 648142000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-06-30.on_leave",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-07-31.headcount",
+      "reference_csv": 41,
+      "db_sql": 41,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-07-31.opening",
+      "reference_csv": 39,
+      "db_sql": 39,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-07-31.hires",
+      "reference_csv": 2,
+      "db_sql": 2,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-07-31.exits",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-07-31.turnover_pct",
+      "reference_csv": 0.0,
+      "db_sql": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-07-31.groups",
+      "reference_csv": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 19,
+        "HW": 13,
+        "FIN": 3,
+        "DEP": 1,
+        "STR": 1,
+        "SAL": 1
+      },
+      "db_sql": {
+        "CEO": 1,
+        "CFO": 1,
+        "CTO": 1,
+        "DEP": 1,
+        "FIN": 3,
+        "HW": 13,
+        "SAL": 1,
+        "STR": 1,
+        "SW": 19
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-07-31.countries",
+      "reference_csv": {
+        "US": 11,
+        "KR": 30
+      },
+      "db_sql": {
+        "KR": 30,
+        "US": 11
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-07-31.annual_base_run_rate_krw",
+      "reference_csv": 4892217000,
+      "db_sql": 4892217000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-07-31.annual_pbb_target_krw",
+      "reference_csv": 726140000,
+      "db_sql": 726140000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-07-31.on_leave",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-08-31.headcount",
+      "reference_csv": 41,
+      "db_sql": 41,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-08-31.opening",
+      "reference_csv": 41,
+      "db_sql": 41,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-08-31.hires",
+      "reference_csv": 2,
+      "db_sql": 2,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-08-31.exits",
+      "reference_csv": 2,
+      "db_sql": 2,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-08-31.turnover_pct",
+      "reference_csv": 4.88,
+      "db_sql": 4.88,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-08-31.groups",
+      "reference_csv": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 18,
+        "HW": 14,
+        "FIN": 3,
+        "DEP": 1,
+        "STR": 1,
+        "SAL": 1
+      },
+      "db_sql": {
+        "CEO": 1,
+        "CFO": 1,
+        "CTO": 1,
+        "DEP": 1,
+        "FIN": 3,
+        "HW": 14,
+        "SAL": 1,
+        "STR": 1,
+        "SW": 18
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-08-31.countries",
+      "reference_csv": {
+        "US": 10,
+        "KR": 31
+      },
+      "db_sql": {
+        "KR": 31,
+        "US": 10
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-08-31.annual_base_run_rate_krw",
+      "reference_csv": 4839222000,
+      "db_sql": 4839222000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-08-31.annual_pbb_target_krw",
+      "reference_csv": 699643000,
+      "db_sql": 699643000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-08-31.on_leave",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-09-30.headcount",
+      "reference_csv": 41,
+      "db_sql": 41,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-09-30.opening",
+      "reference_csv": 41,
+      "db_sql": 41,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-09-30.hires",
+      "reference_csv": 1,
+      "db_sql": 1,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-09-30.exits",
+      "reference_csv": 1,
+      "db_sql": 1,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-09-30.turnover_pct",
+      "reference_csv": 2.44,
+      "db_sql": 2.44,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-09-30.groups",
+      "reference_csv": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 18,
+        "HW": 14,
+        "FIN": 3,
+        "DEP": 1,
+        "STR": 1,
+        "SAL": 1
+      },
+      "db_sql": {
+        "CEO": 1,
+        "CFO": 1,
+        "CTO": 1,
+        "DEP": 1,
+        "FIN": 3,
+        "HW": 14,
+        "SAL": 1,
+        "STR": 1,
+        "SW": 18
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-09-30.countries",
+      "reference_csv": {
+        "US": 11,
+        "KR": 30
+      },
+      "db_sql": {
+        "KR": 30,
+        "US": 11
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-09-30.annual_base_run_rate_krw",
+      "reference_csv": 4874022000,
+      "db_sql": 4874022000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-09-30.annual_pbb_target_krw",
+      "reference_csv": 699323000,
+      "db_sql": 699323000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-09-30.on_leave",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-10-31.headcount",
+      "reference_csv": 43,
+      "db_sql": 43,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-10-31.opening",
+      "reference_csv": 41,
+      "db_sql": 41,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-10-31.hires",
+      "reference_csv": 3,
+      "db_sql": 3,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-10-31.exits",
+      "reference_csv": 1,
+      "db_sql": 1,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-10-31.turnover_pct",
+      "reference_csv": 2.38,
+      "db_sql": 2.38,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-10-31.groups",
+      "reference_csv": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 19,
+        "HW": 15,
+        "FIN": 3,
+        "DEP": 1,
+        "STR": 1,
+        "SAL": 1
+      },
+      "db_sql": {
+        "CEO": 1,
+        "CFO": 1,
+        "CTO": 1,
+        "DEP": 1,
+        "FIN": 3,
+        "HW": 15,
+        "SAL": 1,
+        "STR": 1,
+        "SW": 19
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-10-31.countries",
+      "reference_csv": {
+        "US": 11,
+        "KR": 32
+      },
+      "db_sql": {
+        "KR": 32,
+        "US": 11
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-10-31.annual_base_run_rate_krw",
+      "reference_csv": 5057658000,
+      "db_sql": 5057658000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-10-31.annual_pbb_target_krw",
+      "reference_csv": 729679000,
+      "db_sql": 729679000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-10-31.on_leave",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-11-30.headcount",
+      "reference_csv": 50,
+      "db_sql": 50,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-11-30.opening",
+      "reference_csv": 43,
+      "db_sql": 43,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-11-30.hires",
+      "reference_csv": 7,
+      "db_sql": 7,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-11-30.exits",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-11-30.turnover_pct",
+      "reference_csv": 0.0,
+      "db_sql": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-11-30.groups",
+      "reference_csv": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 20,
+        "HW": 18,
+        "FIN": 3,
+        "DEP": 3,
+        "SAL": 2,
+        "STR": 1
+      },
+      "db_sql": {
+        "CEO": 1,
+        "CFO": 1,
+        "CTO": 1,
+        "DEP": 3,
+        "FIN": 3,
+        "HW": 18,
+        "SAL": 2,
+        "STR": 1,
+        "SW": 20
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-11-30.countries",
+      "reference_csv": {
+        "US": 13,
+        "KR": 37
+      },
+      "db_sql": {
+        "KR": 37,
+        "US": 13
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-11-30.annual_base_run_rate_krw",
+      "reference_csv": 5753828000,
+      "db_sql": 5753828000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-11-30.annual_pbb_target_krw",
+      "reference_csv": 838914000,
+      "db_sql": 838914000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-11-30.on_leave",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-12-31.headcount",
+      "reference_csv": 50,
+      "db_sql": 50,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-12-31.opening",
+      "reference_csv": 50,
+      "db_sql": 50,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-12-31.hires",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-12-31.exits",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-12-31.turnover_pct",
+      "reference_csv": 0.0,
+      "db_sql": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-12-31.groups",
+      "reference_csv": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 20,
+        "HW": 18,
+        "FIN": 3,
+        "DEP": 3,
+        "SAL": 2,
+        "STR": 1
+      },
+      "db_sql": {
+        "CEO": 1,
+        "CFO": 1,
+        "CTO": 1,
+        "DEP": 3,
+        "FIN": 3,
+        "HW": 18,
+        "SAL": 2,
+        "STR": 1,
+        "SW": 20
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-12-31.countries",
+      "reference_csv": {
+        "US": 13,
+        "KR": 37
+      },
+      "db_sql": {
+        "KR": 37,
+        "US": 13
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-12-31.annual_base_run_rate_krw",
+      "reference_csv": 5753828000,
+      "db_sql": 5753828000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-12-31.annual_pbb_target_krw",
+      "reference_csv": 838914000,
+      "db_sql": 838914000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2023-12-31.on_leave",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-01-31.headcount",
+      "reference_csv": 50,
+      "db_sql": 50,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-01-31.opening",
+      "reference_csv": 50,
+      "db_sql": 50,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-01-31.hires",
+      "reference_csv": 2,
+      "db_sql": 2,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-01-31.exits",
+      "reference_csv": 2,
+      "db_sql": 2,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-01-31.turnover_pct",
+      "reference_csv": 4.0,
+      "db_sql": 4.0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-01-31.groups",
+      "reference_csv": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 19,
+        "HW": 19,
+        "FIN": 3,
+        "DEP": 3,
+        "SAL": 2,
+        "STR": 1
+      },
+      "db_sql": {
+        "CEO": 1,
+        "CFO": 1,
+        "CTO": 1,
+        "DEP": 3,
+        "FIN": 3,
+        "HW": 19,
+        "SAL": 2,
+        "STR": 1,
+        "SW": 19
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-01-31.countries",
+      "reference_csv": {
+        "US": 12,
+        "KR": 38
+      },
+      "db_sql": {
+        "KR": 38,
+        "US": 12
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-01-31.annual_base_run_rate_krw",
+      "reference_csv": 5713704000,
+      "db_sql": 5713704000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-01-31.annual_pbb_target_krw",
+      "reference_csv": 847434000,
+      "db_sql": 847434000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-01-31.on_leave",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-02-29.headcount",
+      "reference_csv": 55,
+      "db_sql": 55,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-02-29.opening",
+      "reference_csv": 50,
+      "db_sql": 50,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-02-29.hires",
+      "reference_csv": 5,
+      "db_sql": 5,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-02-29.exits",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-02-29.turnover_pct",
+      "reference_csv": 0.0,
+      "db_sql": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-02-29.groups",
+      "reference_csv": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 22,
+        "HW": 19,
+        "FIN": 3,
+        "DEP": 3,
+        "SAL": 3,
+        "STR": 2
+      },
+      "db_sql": {
+        "CEO": 1,
+        "CFO": 1,
+        "CTO": 1,
+        "DEP": 3,
+        "FIN": 3,
+        "HW": 19,
+        "SAL": 3,
+        "STR": 2,
+        "SW": 22
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-02-29.countries",
+      "reference_csv": {
+        "US": 15,
+        "KR": 40
+      },
+      "db_sql": {
+        "KR": 40,
+        "US": 15
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-02-29.annual_base_run_rate_krw",
+      "reference_csv": 6277111000,
+      "db_sql": 6277111000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-02-29.annual_pbb_target_krw",
+      "reference_csv": 946491000,
+      "db_sql": 946491000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-02-29.on_leave",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-03-31.headcount",
+      "reference_csv": 59,
+      "db_sql": 59,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-03-31.opening",
+      "reference_csv": 55,
+      "db_sql": 55,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-03-31.hires",
+      "reference_csv": 4,
+      "db_sql": 4,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-03-31.exits",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-03-31.turnover_pct",
+      "reference_csv": 0.0,
+      "db_sql": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-03-31.groups",
+      "reference_csv": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 25,
+        "HW": 20,
+        "FIN": 3,
+        "DEP": 3,
+        "SAL": 3,
+        "STR": 2
+      },
+      "db_sql": {
+        "CEO": 1,
+        "CFO": 1,
+        "CTO": 1,
+        "DEP": 3,
+        "FIN": 3,
+        "HW": 20,
+        "SAL": 3,
+        "STR": 2,
+        "SW": 25
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-03-31.countries",
+      "reference_csv": {
+        "US": 16,
+        "KR": 43
+      },
+      "db_sql": {
+        "KR": 43,
+        "US": 16
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-03-31.annual_base_run_rate_krw",
+      "reference_csv": 6710721000,
+      "db_sql": 6710721000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-03-31.annual_pbb_target_krw",
+      "reference_csv": 993855000,
+      "db_sql": 993855000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-03-31.on_leave",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-04-30.headcount",
+      "reference_csv": 64,
+      "db_sql": 64,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-04-30.opening",
+      "reference_csv": 59,
+      "db_sql": 59,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-04-30.hires",
+      "reference_csv": 5,
+      "db_sql": 5,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-04-30.exits",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-04-30.turnover_pct",
+      "reference_csv": 0.0,
+      "db_sql": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-04-30.groups",
+      "reference_csv": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 26,
+        "HW": 23,
+        "FIN": 3,
+        "DEP": 3,
+        "SAL": 3,
+        "STR": 2,
+        "MKT": 1
+      },
+      "db_sql": {
+        "CEO": 1,
+        "CFO": 1,
+        "CTO": 1,
+        "DEP": 3,
+        "FIN": 3,
+        "HW": 23,
+        "MKT": 1,
+        "SAL": 3,
+        "STR": 2,
+        "SW": 26
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-04-30.countries",
+      "reference_csv": {
+        "US": 16,
+        "KR": 48
+      },
+      "db_sql": {
+        "KR": 48,
+        "US": 16
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-04-30.annual_base_run_rate_krw",
+      "reference_csv": 7464461000,
+      "db_sql": 7464461000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-04-30.annual_pbb_target_krw",
+      "reference_csv": 1098448000,
+      "db_sql": 1098448000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-04-30.on_leave",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-05-31.headcount",
+      "reference_csv": 64,
+      "db_sql": 64,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-05-31.opening",
+      "reference_csv": 64,
+      "db_sql": 64,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-05-31.hires",
+      "reference_csv": 1,
+      "db_sql": 1,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-05-31.exits",
+      "reference_csv": 1,
+      "db_sql": 1,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-05-31.turnover_pct",
+      "reference_csv": 1.56,
+      "db_sql": 1.56,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-05-31.groups",
+      "reference_csv": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 26,
+        "HW": 23,
+        "FIN": 3,
+        "DEP": 3,
+        "SAL": 3,
+        "STR": 2,
+        "MKT": 1
+      },
+      "db_sql": {
+        "CEO": 1,
+        "CFO": 1,
+        "CTO": 1,
+        "DEP": 3,
+        "FIN": 3,
+        "HW": 23,
+        "MKT": 1,
+        "SAL": 3,
+        "STR": 2,
+        "SW": 26
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-05-31.countries",
+      "reference_csv": {
+        "US": 16,
+        "KR": 48
+      },
+      "db_sql": {
+        "KR": 48,
+        "US": 16
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-05-31.annual_base_run_rate_krw",
+      "reference_csv": 7466378000,
+      "db_sql": 7466378000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-05-31.annual_pbb_target_krw",
+      "reference_csv": 1090960000,
+      "db_sql": 1090960000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-05-31.on_leave",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-06-30.headcount",
+      "reference_csv": 68,
+      "db_sql": 68,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-06-30.opening",
+      "reference_csv": 64,
+      "db_sql": 64,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-06-30.hires",
+      "reference_csv": 5,
+      "db_sql": 5,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-06-30.exits",
+      "reference_csv": 1,
+      "db_sql": 1,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-06-30.turnover_pct",
+      "reference_csv": 1.52,
+      "db_sql": 1.52,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-06-30.groups",
+      "reference_csv": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 29,
+        "HW": 24,
+        "FIN": 3,
+        "DEP": 3,
+        "SAL": 3,
+        "STR": 2,
+        "MKT": 1
+      },
+      "db_sql": {
+        "CEO": 1,
+        "CFO": 1,
+        "CTO": 1,
+        "DEP": 3,
+        "FIN": 3,
+        "HW": 24,
+        "MKT": 1,
+        "SAL": 3,
+        "STR": 2,
+        "SW": 29
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-06-30.countries",
+      "reference_csv": {
+        "US": 15,
+        "KR": 53
+      },
+      "db_sql": {
+        "KR": 53,
+        "US": 15
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-06-30.annual_base_run_rate_krw",
+      "reference_csv": 7799887000,
+      "db_sql": 7799887000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-06-30.annual_pbb_target_krw",
+      "reference_csv": 1144028000,
+      "db_sql": 1144028000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-06-30.on_leave",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-07-31.headcount",
+      "reference_csv": 70,
+      "db_sql": 70,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-07-31.opening",
+      "reference_csv": 68,
+      "db_sql": 68,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-07-31.hires",
+      "reference_csv": 2,
+      "db_sql": 2,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-07-31.exits",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-07-31.turnover_pct",
+      "reference_csv": 0.0,
+      "db_sql": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-07-31.groups",
+      "reference_csv": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 29,
+        "HW": 26,
+        "FIN": 3,
+        "DEP": 3,
+        "SAL": 3,
+        "STR": 2,
+        "MKT": 1
+      },
+      "db_sql": {
+        "CEO": 1,
+        "CFO": 1,
+        "CTO": 1,
+        "DEP": 3,
+        "FIN": 3,
+        "HW": 26,
+        "MKT": 1,
+        "SAL": 3,
+        "STR": 2,
+        "SW": 29
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-07-31.countries",
+      "reference_csv": {
+        "US": 15,
+        "KR": 55
+      },
+      "db_sql": {
+        "KR": 55,
+        "US": 15
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-07-31.annual_base_run_rate_krw",
+      "reference_csv": 8039211000,
+      "db_sql": 8039211000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-07-31.annual_pbb_target_krw",
+      "reference_csv": 1187509000,
+      "db_sql": 1187509000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-07-31.on_leave",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-08-31.headcount",
+      "reference_csv": 72,
+      "db_sql": 72,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-08-31.opening",
+      "reference_csv": 70,
+      "db_sql": 70,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-08-31.hires",
+      "reference_csv": 2,
+      "db_sql": 2,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-08-31.exits",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-08-31.turnover_pct",
+      "reference_csv": 0.0,
+      "db_sql": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-08-31.groups",
+      "reference_csv": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 30,
+        "HW": 27,
+        "FIN": 3,
+        "DEP": 3,
+        "SAL": 3,
+        "STR": 2,
+        "MKT": 1
+      },
+      "db_sql": {
+        "CEO": 1,
+        "CFO": 1,
+        "CTO": 1,
+        "DEP": 3,
+        "FIN": 3,
+        "HW": 27,
+        "MKT": 1,
+        "SAL": 3,
+        "STR": 2,
+        "SW": 30
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-08-31.countries",
+      "reference_csv": {
+        "US": 15,
+        "KR": 57
+      },
+      "db_sql": {
+        "KR": 57,
+        "US": 15
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-08-31.annual_base_run_rate_krw",
+      "reference_csv": 8225297000,
+      "db_sql": 8225297000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-08-31.annual_pbb_target_krw",
+      "reference_csv": 1224726000,
+      "db_sql": 1224726000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-08-31.on_leave",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-09-30.headcount",
+      "reference_csv": 74,
+      "db_sql": 74,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-09-30.opening",
+      "reference_csv": 72,
+      "db_sql": 72,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-09-30.hires",
+      "reference_csv": 4,
+      "db_sql": 4,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-09-30.exits",
+      "reference_csv": 2,
+      "db_sql": 2,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-09-30.turnover_pct",
+      "reference_csv": 2.74,
+      "db_sql": 2.74,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-09-30.groups",
+      "reference_csv": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 29,
+        "HW": 28,
+        "FIN": 3,
+        "DEP": 4,
+        "SAL": 4,
+        "MKT": 1,
+        "STR": 1,
+        "HR": 1
+      },
+      "db_sql": {
+        "CEO": 1,
+        "CFO": 1,
+        "CTO": 1,
+        "DEP": 4,
+        "FIN": 3,
+        "HR": 1,
+        "HW": 28,
+        "MKT": 1,
+        "SAL": 4,
+        "STR": 1,
+        "SW": 29
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-09-30.countries",
+      "reference_csv": {
+        "US": 15,
+        "KR": 59
+      },
+      "db_sql": {
+        "KR": 59,
+        "US": 15
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-09-30.annual_base_run_rate_krw",
+      "reference_csv": 8409617000,
+      "db_sql": 8409617000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-09-30.annual_pbb_target_krw",
+      "reference_csv": 1262619000,
+      "db_sql": 1262619000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-09-30.on_leave",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-10-31.headcount",
+      "reference_csv": 76,
+      "db_sql": 76,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-10-31.opening",
+      "reference_csv": 74,
+      "db_sql": 74,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-10-31.hires",
+      "reference_csv": 2,
+      "db_sql": 2,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-10-31.exits",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-10-31.turnover_pct",
+      "reference_csv": 0.0,
+      "db_sql": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-10-31.groups",
+      "reference_csv": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 29,
+        "HW": 29,
+        "FIN": 3,
+        "DEP": 5,
+        "SAL": 4,
+        "MKT": 1,
+        "STR": 1,
+        "HR": 1
+      },
+      "db_sql": {
+        "CEO": 1,
+        "CFO": 1,
+        "CTO": 1,
+        "DEP": 5,
+        "FIN": 3,
+        "HR": 1,
+        "HW": 29,
+        "MKT": 1,
+        "SAL": 4,
+        "STR": 1,
+        "SW": 29
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-10-31.countries",
+      "reference_csv": {
+        "US": 15,
+        "KR": 61
+      },
+      "db_sql": {
+        "KR": 61,
+        "US": 15
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-10-31.annual_base_run_rate_krw",
+      "reference_csv": 8589535000,
+      "db_sql": 8589535000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-10-31.annual_pbb_target_krw",
+      "reference_csv": 1294481000,
+      "db_sql": 1294481000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-10-31.on_leave",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-11-30.headcount",
+      "reference_csv": 81,
+      "db_sql": 81,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-11-30.opening",
+      "reference_csv": 76,
+      "db_sql": 76,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-11-30.hires",
+      "reference_csv": 6,
+      "db_sql": 6,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-11-30.exits",
+      "reference_csv": 1,
+      "db_sql": 1,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-11-30.turnover_pct",
+      "reference_csv": 1.27,
+      "db_sql": 1.27,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-11-30.groups",
+      "reference_csv": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 31,
+        "HW": 31,
+        "FIN": 4,
+        "DEP": 5,
+        "SAL": 4,
+        "MKT": 1,
+        "STR": 1,
+        "HR": 1
+      },
+      "db_sql": {
+        "CEO": 1,
+        "CFO": 1,
+        "CTO": 1,
+        "DEP": 5,
+        "FIN": 4,
+        "HR": 1,
+        "HW": 31,
+        "MKT": 1,
+        "SAL": 4,
+        "STR": 1,
+        "SW": 31
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-11-30.countries",
+      "reference_csv": {
+        "US": 16,
+        "KR": 65
+      },
+      "db_sql": {
+        "KR": 65,
+        "US": 16
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-11-30.annual_base_run_rate_krw",
+      "reference_csv": 9020123000,
+      "db_sql": 9020123000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-11-30.annual_pbb_target_krw",
+      "reference_csv": 1347059000,
+      "db_sql": 1347059000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-11-30.on_leave",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-12-31.headcount",
+      "reference_csv": 80,
+      "db_sql": 80,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-12-31.opening",
+      "reference_csv": 81,
+      "db_sql": 81,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-12-31.hires",
+      "reference_csv": 1,
+      "db_sql": 1,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-12-31.exits",
+      "reference_csv": 2,
+      "db_sql": 2,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-12-31.turnover_pct",
+      "reference_csv": 2.48,
+      "db_sql": 2.48,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-12-31.groups",
+      "reference_csv": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 30,
+        "HW": 31,
+        "FIN": 4,
+        "DEP": 5,
+        "SAL": 4,
+        "MKT": 1,
+        "STR": 1,
+        "HR": 1
+      },
+      "db_sql": {
+        "CEO": 1,
+        "CFO": 1,
+        "CTO": 1,
+        "DEP": 5,
+        "FIN": 4,
+        "HR": 1,
+        "HW": 31,
+        "MKT": 1,
+        "SAL": 4,
+        "STR": 1,
+        "SW": 30
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-12-31.countries",
+      "reference_csv": {
+        "US": 16,
+        "KR": 64
+      },
+      "db_sql": {
+        "KR": 64,
+        "US": 16
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-12-31.annual_base_run_rate_krw",
+      "reference_csv": 8866741000,
+      "db_sql": 8866741000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-12-31.annual_pbb_target_krw",
+      "reference_csv": 1325978000,
+      "db_sql": 1325978000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2024-12-31.on_leave",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-01-31.headcount",
+      "reference_csv": 83,
+      "db_sql": 83,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-01-31.opening",
+      "reference_csv": 80,
+      "db_sql": 80,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-01-31.hires",
+      "reference_csv": 4,
+      "db_sql": 4,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-01-31.exits",
+      "reference_csv": 1,
+      "db_sql": 1,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-01-31.turnover_pct",
+      "reference_csv": 1.23,
+      "db_sql": 1.23,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-01-31.groups",
+      "reference_csv": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 29,
+        "HW": 32,
+        "FIN": 5,
+        "DEP": 5,
+        "SAL": 4,
+        "MKT": 1,
+        "STR": 2,
+        "HR": 1,
+        "AI": 1
+      },
+      "db_sql": {
+        "AI": 1,
+        "CEO": 1,
+        "CFO": 1,
+        "CTO": 1,
+        "DEP": 5,
+        "FIN": 5,
+        "HR": 1,
+        "HW": 32,
+        "MKT": 1,
+        "SAL": 4,
+        "STR": 2,
+        "SW": 29
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-01-31.countries",
+      "reference_csv": {
+        "US": 16,
+        "KR": 67
+      },
+      "db_sql": {
+        "KR": 67,
+        "US": 16
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-01-31.annual_base_run_rate_krw",
+      "reference_csv": 9167613000,
+      "db_sql": 9167613000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-01-31.annual_pbb_target_krw",
+      "reference_csv": 1395399000,
+      "db_sql": 1395399000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-01-31.on_leave",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-02-28.headcount",
+      "reference_csv": 88,
+      "db_sql": 88,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-02-28.opening",
+      "reference_csv": 83,
+      "db_sql": 83,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-02-28.hires",
+      "reference_csv": 5,
+      "db_sql": 5,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-02-28.exits",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-02-28.turnover_pct",
+      "reference_csv": 0.0,
+      "db_sql": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-02-28.groups",
+      "reference_csv": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 30,
+        "HW": 35,
+        "FIN": 5,
+        "DEP": 5,
+        "SAL": 4,
+        "MKT": 1,
+        "STR": 2,
+        "HR": 2,
+        "AI": 1
+      },
+      "db_sql": {
+        "AI": 1,
+        "CEO": 1,
+        "CFO": 1,
+        "CTO": 1,
+        "DEP": 5,
+        "FIN": 5,
+        "HR": 2,
+        "HW": 35,
+        "MKT": 1,
+        "SAL": 4,
+        "STR": 2,
+        "SW": 30
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-02-28.countries",
+      "reference_csv": {
+        "US": 16,
+        "KR": 72
+      },
+      "db_sql": {
+        "KR": 72,
+        "US": 16
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-02-28.annual_base_run_rate_krw",
+      "reference_csv": 9622715000,
+      "db_sql": 9622715000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-02-28.annual_pbb_target_krw",
+      "reference_csv": 1499913000,
+      "db_sql": 1499913000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-02-28.on_leave",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-03-31.headcount",
+      "reference_csv": 90,
+      "db_sql": 90,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-03-31.opening",
+      "reference_csv": 88,
+      "db_sql": 88,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-03-31.hires",
+      "reference_csv": 5,
+      "db_sql": 5,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-03-31.exits",
+      "reference_csv": 3,
+      "db_sql": 3,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-03-31.turnover_pct",
+      "reference_csv": 3.37,
+      "db_sql": 3.37,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-03-31.groups",
+      "reference_csv": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 28,
+        "HW": 35,
+        "FIN": 5,
+        "DEP": 7,
+        "SAL": 4,
+        "MKT": 1,
+        "STR": 2,
+        "HR": 2,
+        "AI": 3
+      },
+      "db_sql": {
+        "AI": 3,
+        "CEO": 1,
+        "CFO": 1,
+        "CTO": 1,
+        "DEP": 7,
+        "FIN": 5,
+        "HR": 2,
+        "HW": 35,
+        "MKT": 1,
+        "SAL": 4,
+        "STR": 2,
+        "SW": 28
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-03-31.countries",
+      "reference_csv": {
+        "US": 15,
+        "KR": 75
+      },
+      "db_sql": {
+        "KR": 75,
+        "US": 15
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-03-31.annual_base_run_rate_krw",
+      "reference_csv": 9778767000,
+      "db_sql": 9778767000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-03-31.annual_pbb_target_krw",
+      "reference_csv": 1599087000,
+      "db_sql": 1599087000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-03-31.on_leave",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-04-30.headcount",
+      "reference_csv": 93,
+      "db_sql": 93,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-04-30.opening",
+      "reference_csv": 90,
+      "db_sql": 90,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-04-30.hires",
+      "reference_csv": 3,
+      "db_sql": 3,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-04-30.exits",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-04-30.turnover_pct",
+      "reference_csv": 0.0,
+      "db_sql": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-04-30.groups",
+      "reference_csv": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 28,
+        "HW": 35,
+        "FIN": 5,
+        "DEP": 8,
+        "SAL": 5,
+        "MKT": 1,
+        "STR": 2,
+        "HR": 2,
+        "AI": 4
+      },
+      "db_sql": {
+        "AI": 4,
+        "CEO": 1,
+        "CFO": 1,
+        "CTO": 1,
+        "DEP": 8,
+        "FIN": 5,
+        "HR": 2,
+        "HW": 35,
+        "MKT": 1,
+        "SAL": 5,
+        "STR": 2,
+        "SW": 28
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-04-30.countries",
+      "reference_csv": {
+        "US": 16,
+        "KR": 77
+      },
+      "db_sql": {
+        "KR": 77,
+        "US": 16
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-04-30.annual_base_run_rate_krw",
+      "reference_csv": 10569410000,
+      "db_sql": 10569410000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-04-30.annual_pbb_target_krw",
+      "reference_csv": 1762634000,
+      "db_sql": 1762634000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-04-30.on_leave",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-05-31.headcount",
+      "reference_csv": 95,
+      "db_sql": 95,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-05-31.opening",
+      "reference_csv": 93,
+      "db_sql": 93,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-05-31.hires",
+      "reference_csv": 2,
+      "db_sql": 2,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-05-31.exits",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-05-31.turnover_pct",
+      "reference_csv": 0.0,
+      "db_sql": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-05-31.groups",
+      "reference_csv": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 29,
+        "HW": 35,
+        "FIN": 5,
+        "DEP": 9,
+        "SAL": 5,
+        "MKT": 1,
+        "STR": 2,
+        "HR": 2,
+        "AI": 4
+      },
+      "db_sql": {
+        "AI": 4,
+        "CEO": 1,
+        "CFO": 1,
+        "CTO": 1,
+        "DEP": 9,
+        "FIN": 5,
+        "HR": 2,
+        "HW": 35,
+        "MKT": 1,
+        "SAL": 5,
+        "STR": 2,
+        "SW": 29
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-05-31.countries",
+      "reference_csv": {
+        "US": 16,
+        "KR": 79
+      },
+      "db_sql": {
+        "KR": 79,
+        "US": 16
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-05-31.annual_base_run_rate_krw",
+      "reference_csv": 10770674000,
+      "db_sql": 10770674000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-05-31.annual_pbb_target_krw",
+      "reference_csv": 1787187000,
+      "db_sql": 1787187000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-05-31.on_leave",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-06-30.headcount",
+      "reference_csv": 97,
+      "db_sql": 97,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-06-30.opening",
+      "reference_csv": 95,
+      "db_sql": 95,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-06-30.hires",
+      "reference_csv": 4,
+      "db_sql": 4,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-06-30.exits",
+      "reference_csv": 2,
+      "db_sql": 2,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-06-30.turnover_pct",
+      "reference_csv": 2.08,
+      "db_sql": 2.08,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-06-30.groups",
+      "reference_csv": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 29,
+        "HW": 35,
+        "FIN": 5,
+        "DEP": 10,
+        "SAL": 5,
+        "MKT": 1,
+        "STR": 2,
+        "HR": 2,
+        "AI": 5
+      },
+      "db_sql": {
+        "AI": 5,
+        "CEO": 1,
+        "CFO": 1,
+        "CTO": 1,
+        "DEP": 10,
+        "FIN": 5,
+        "HR": 2,
+        "HW": 35,
+        "MKT": 1,
+        "SAL": 5,
+        "STR": 2,
+        "SW": 29
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-06-30.countries",
+      "reference_csv": {
+        "US": 16,
+        "KR": 81
+      },
+      "db_sql": {
+        "KR": 81,
+        "US": 16
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-06-30.annual_base_run_rate_krw",
+      "reference_csv": 10939792000,
+      "db_sql": 10939792000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-06-30.annual_pbb_target_krw",
+      "reference_csv": 1837238000,
+      "db_sql": 1837238000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-06-30.on_leave",
+      "reference_csv": 3,
+      "db_sql": 3,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-07-31.headcount",
+      "reference_csv": 103,
+      "db_sql": 103,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-07-31.opening",
+      "reference_csv": 97,
+      "db_sql": 97,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-07-31.hires",
+      "reference_csv": 6,
+      "db_sql": 6,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-07-31.exits",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-07-31.turnover_pct",
+      "reference_csv": 0.0,
+      "db_sql": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-07-31.groups",
+      "reference_csv": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 33,
+        "HW": 35,
+        "FIN": 7,
+        "DEP": 10,
+        "SAL": 5,
+        "MKT": 1,
+        "STR": 2,
+        "HR": 2,
+        "AI": 5
+      },
+      "db_sql": {
+        "AI": 5,
+        "CEO": 1,
+        "CFO": 1,
+        "CTO": 1,
+        "DEP": 10,
+        "FIN": 7,
+        "HR": 2,
+        "HW": 35,
+        "MKT": 1,
+        "SAL": 5,
+        "STR": 2,
+        "SW": 33
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-07-31.countries",
+      "reference_csv": {
+        "US": 16,
+        "KR": 87
+      },
+      "db_sql": {
+        "KR": 87,
+        "US": 16
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-07-31.annual_base_run_rate_krw",
+      "reference_csv": 11437830000,
+      "db_sql": 11437830000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-07-31.annual_pbb_target_krw",
+      "reference_csv": 1923013000,
+      "db_sql": 1923013000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-07-31.on_leave",
+      "reference_csv": 1,
+      "db_sql": 1,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-08-31.headcount",
+      "reference_csv": 105,
+      "db_sql": 105,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-08-31.opening",
+      "reference_csv": 103,
+      "db_sql": 103,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-08-31.hires",
+      "reference_csv": 3,
+      "db_sql": 3,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-08-31.exits",
+      "reference_csv": 1,
+      "db_sql": 1,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-08-31.turnover_pct",
+      "reference_csv": 0.96,
+      "db_sql": 0.96,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-08-31.groups",
+      "reference_csv": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 35,
+        "HW": 34,
+        "FIN": 7,
+        "DEP": 11,
+        "SAL": 5,
+        "MKT": 1,
+        "STR": 2,
+        "HR": 2,
+        "AI": 5
+      },
+      "db_sql": {
+        "AI": 5,
+        "CEO": 1,
+        "CFO": 1,
+        "CTO": 1,
+        "DEP": 11,
+        "FIN": 7,
+        "HR": 2,
+        "HW": 34,
+        "MKT": 1,
+        "SAL": 5,
+        "STR": 2,
+        "SW": 35
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-08-31.countries",
+      "reference_csv": {
+        "US": 18,
+        "KR": 87
+      },
+      "db_sql": {
+        "KR": 87,
+        "US": 18
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-08-31.annual_base_run_rate_krw",
+      "reference_csv": 11723640000,
+      "db_sql": 11723640000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-08-31.annual_pbb_target_krw",
+      "reference_csv": 2001436000,
+      "db_sql": 2001436000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-08-31.on_leave",
+      "reference_csv": 2,
+      "db_sql": 2,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-09-30.headcount",
+      "reference_csv": 108,
+      "db_sql": 108,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-09-30.opening",
+      "reference_csv": 105,
+      "db_sql": 105,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-09-30.hires",
+      "reference_csv": 4,
+      "db_sql": 4,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-09-30.exits",
+      "reference_csv": 1,
+      "db_sql": 1,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-09-30.turnover_pct",
+      "reference_csv": 0.94,
+      "db_sql": 0.94,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-09-30.groups",
+      "reference_csv": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 36,
+        "HW": 33,
+        "FIN": 8,
+        "DEP": 12,
+        "SAL": 5,
+        "MKT": 1,
+        "STR": 2,
+        "HR": 3,
+        "AI": 5
+      },
+      "db_sql": {
+        "AI": 5,
+        "CEO": 1,
+        "CFO": 1,
+        "CTO": 1,
+        "DEP": 12,
+        "FIN": 8,
+        "HR": 3,
+        "HW": 33,
+        "MKT": 1,
+        "SAL": 5,
+        "STR": 2,
+        "SW": 36
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-09-30.countries",
+      "reference_csv": {
+        "US": 18,
+        "KR": 90
+      },
+      "db_sql": {
+        "KR": 90,
+        "US": 18
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-09-30.annual_base_run_rate_krw",
+      "reference_csv": 11937930000,
+      "db_sql": 11937930000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-09-30.annual_pbb_target_krw",
+      "reference_csv": 2029148000,
+      "db_sql": 2029148000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-09-30.on_leave",
+      "reference_csv": 1,
+      "db_sql": 1,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-10-31.headcount",
+      "reference_csv": 120,
+      "db_sql": 120,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-10-31.opening",
+      "reference_csv": 108,
+      "db_sql": 108,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-10-31.hires",
+      "reference_csv": 13,
+      "db_sql": 13,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-10-31.exits",
+      "reference_csv": 1,
+      "db_sql": 1,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-10-31.turnover_pct",
+      "reference_csv": 0.88,
+      "db_sql": 0.88,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-10-31.groups",
+      "reference_csv": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 39,
+        "HW": 40,
+        "FIN": 8,
+        "DEP": 13,
+        "SAL": 5,
+        "MKT": 1,
+        "STR": 2,
+        "HR": 4,
+        "AI": 5
+      },
+      "db_sql": {
+        "AI": 5,
+        "CEO": 1,
+        "CFO": 1,
+        "CTO": 1,
+        "DEP": 13,
+        "FIN": 8,
+        "HR": 4,
+        "HW": 40,
+        "MKT": 1,
+        "SAL": 5,
+        "STR": 2,
+        "SW": 39
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-10-31.countries",
+      "reference_csv": {
+        "US": 19,
+        "KR": 101
+      },
+      "db_sql": {
+        "KR": 101,
+        "US": 19
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-10-31.annual_base_run_rate_krw",
+      "reference_csv": 13128362000,
+      "db_sql": 13128362000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-10-31.annual_pbb_target_krw",
+      "reference_csv": 2210975000,
+      "db_sql": 2210975000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-10-31.on_leave",
+      "reference_csv": 1,
+      "db_sql": 1,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-11-30.headcount",
+      "reference_csv": 120,
+      "db_sql": 120,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-11-30.opening",
+      "reference_csv": 120,
+      "db_sql": 120,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-11-30.hires",
+      "reference_csv": 2,
+      "db_sql": 2,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-11-30.exits",
+      "reference_csv": 2,
+      "db_sql": 2,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-11-30.turnover_pct",
+      "reference_csv": 1.67,
+      "db_sql": 1.67,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-11-30.groups",
+      "reference_csv": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 39,
+        "HW": 39,
+        "FIN": 8,
+        "DEP": 13,
+        "SAL": 5,
+        "MKT": 2,
+        "STR": 2,
+        "HR": 4,
+        "AI": 5
+      },
+      "db_sql": {
+        "AI": 5,
+        "CEO": 1,
+        "CFO": 1,
+        "CTO": 1,
+        "DEP": 13,
+        "FIN": 8,
+        "HR": 4,
+        "HW": 39,
+        "MKT": 2,
+        "SAL": 5,
+        "STR": 2,
+        "SW": 39
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-11-30.countries",
+      "reference_csv": {
+        "US": 20,
+        "KR": 100
+      },
+      "db_sql": {
+        "KR": 100,
+        "US": 20
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-11-30.annual_base_run_rate_krw",
+      "reference_csv": 13145914000,
+      "db_sql": 13145914000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-11-30.annual_pbb_target_krw",
+      "reference_csv": 2178495000,
+      "db_sql": 2178495000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-11-30.on_leave",
+      "reference_csv": 1,
+      "db_sql": 1,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-12-31.headcount",
+      "reference_csv": 120,
+      "db_sql": 120,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-12-31.opening",
+      "reference_csv": 120,
+      "db_sql": 120,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-12-31.hires",
+      "reference_csv": 2,
+      "db_sql": 2,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-12-31.exits",
+      "reference_csv": 2,
+      "db_sql": 2,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-12-31.turnover_pct",
+      "reference_csv": 1.67,
+      "db_sql": 1.67,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-12-31.groups",
+      "reference_csv": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 40,
+        "HW": 37,
+        "FIN": 8,
+        "DEP": 14,
+        "SAL": 5,
+        "MKT": 2,
+        "STR": 2,
+        "HR": 4,
+        "AI": 5
+      },
+      "db_sql": {
+        "AI": 5,
+        "CEO": 1,
+        "CFO": 1,
+        "CTO": 1,
+        "DEP": 14,
+        "FIN": 8,
+        "HR": 4,
+        "HW": 37,
+        "MKT": 2,
+        "SAL": 5,
+        "STR": 2,
+        "SW": 40
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-12-31.countries",
+      "reference_csv": {
+        "US": 19,
+        "KR": 101
+      },
+      "db_sql": {
+        "KR": 101,
+        "US": 19
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-12-31.annual_base_run_rate_krw",
+      "reference_csv": 13131404000,
+      "db_sql": 13131404000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-12-31.annual_pbb_target_krw",
+      "reference_csv": 2173071000,
+      "db_sql": 2173071000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2025-12-31.on_leave",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-01-31.headcount",
+      "reference_csv": 126,
+      "db_sql": 126,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-01-31.opening",
+      "reference_csv": 120,
+      "db_sql": 120,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-01-31.hires",
+      "reference_csv": 6,
+      "db_sql": 6,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-01-31.exits",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-01-31.turnover_pct",
+      "reference_csv": 0.0,
+      "db_sql": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-01-31.groups",
+      "reference_csv": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 41,
+        "HW": 38,
+        "FIN": 9,
+        "DEP": 16,
+        "SAL": 6,
+        "MKT": 2,
+        "STR": 2,
+        "HR": 4,
+        "AI": 5
+      },
+      "db_sql": {
+        "AI": 5,
+        "CEO": 1,
+        "CFO": 1,
+        "CTO": 1,
+        "DEP": 16,
+        "FIN": 9,
+        "HR": 4,
+        "HW": 38,
+        "MKT": 2,
+        "SAL": 6,
+        "STR": 2,
+        "SW": 41
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-01-31.countries",
+      "reference_csv": {
+        "US": 20,
+        "KR": 106
+      },
+      "db_sql": {
+        "KR": 106,
+        "US": 20
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-01-31.annual_base_run_rate_krw",
+      "reference_csv": 13725704000,
+      "db_sql": 13725704000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-01-31.annual_pbb_target_krw",
+      "reference_csv": 2256703000,
+      "db_sql": 2256703000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-01-31.on_leave",
+      "reference_csv": 1,
+      "db_sql": 1,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-02-28.headcount",
+      "reference_csv": 131,
+      "db_sql": 131,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-02-28.opening",
+      "reference_csv": 126,
+      "db_sql": 126,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-02-28.hires",
+      "reference_csv": 6,
+      "db_sql": 6,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-02-28.exits",
+      "reference_csv": 1,
+      "db_sql": 1,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-02-28.turnover_pct",
+      "reference_csv": 0.78,
+      "db_sql": 0.78,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-02-28.groups",
+      "reference_csv": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 42,
+        "HW": 40,
+        "FIN": 9,
+        "DEP": 17,
+        "SAL": 6,
+        "MKT": 3,
+        "STR": 2,
+        "HR": 4,
+        "AI": 5
+      },
+      "db_sql": {
+        "AI": 5,
+        "CEO": 1,
+        "CFO": 1,
+        "CTO": 1,
+        "DEP": 17,
+        "FIN": 9,
+        "HR": 4,
+        "HW": 40,
+        "MKT": 3,
+        "SAL": 6,
+        "STR": 2,
+        "SW": 42
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-02-28.countries",
+      "reference_csv": {
+        "US": 20,
+        "KR": 111
+      },
+      "db_sql": {
+        "KR": 111,
+        "US": 20
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-02-28.annual_base_run_rate_krw",
+      "reference_csv": 14184404000,
+      "db_sql": 14184404000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-02-28.annual_pbb_target_krw",
+      "reference_csv": 2319998000,
+      "db_sql": 2319998000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-02-28.on_leave",
+      "reference_csv": 2,
+      "db_sql": 2,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-03-31.headcount",
+      "reference_csv": 134,
+      "db_sql": 134,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-03-31.opening",
+      "reference_csv": 131,
+      "db_sql": 131,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-03-31.hires",
+      "reference_csv": 5,
+      "db_sql": 5,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-03-31.exits",
+      "reference_csv": 2,
+      "db_sql": 2,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-03-31.turnover_pct",
+      "reference_csv": 1.51,
+      "db_sql": 1.51,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-03-31.groups",
+      "reference_csv": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 43,
+        "HW": 40,
+        "FIN": 9,
+        "DEP": 17,
+        "SAL": 7,
+        "MKT": 3,
+        "STR": 2,
+        "HR": 4,
+        "AI": 6
+      },
+      "db_sql": {
+        "AI": 6,
+        "CEO": 1,
+        "CFO": 1,
+        "CTO": 1,
+        "DEP": 17,
+        "FIN": 9,
+        "HR": 4,
+        "HW": 40,
+        "MKT": 3,
+        "SAL": 7,
+        "STR": 2,
+        "SW": 43
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-03-31.countries",
+      "reference_csv": {
+        "US": 21,
+        "KR": 113
+      },
+      "db_sql": {
+        "KR": 113,
+        "US": 21
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-03-31.annual_base_run_rate_krw",
+      "reference_csv": 14499804000,
+      "db_sql": 14499804000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-03-31.annual_pbb_target_krw",
+      "reference_csv": 2375539000,
+      "db_sql": 2375539000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-03-31.on_leave",
+      "reference_csv": 1,
+      "db_sql": 1,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-04-30.headcount",
+      "reference_csv": 137,
+      "db_sql": 137,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-04-30.opening",
+      "reference_csv": 134,
+      "db_sql": 134,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-04-30.hires",
+      "reference_csv": 3,
+      "db_sql": 3,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-04-30.exits",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-04-30.turnover_pct",
+      "reference_csv": 0.0,
+      "db_sql": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-04-30.groups",
+      "reference_csv": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 43,
+        "HW": 41,
+        "FIN": 9,
+        "DEP": 18,
+        "SAL": 7,
+        "MKT": 3,
+        "STR": 2,
+        "HR": 4,
+        "AI": 7
+      },
+      "db_sql": {
+        "AI": 7,
+        "CEO": 1,
+        "CFO": 1,
+        "CTO": 1,
+        "DEP": 18,
+        "FIN": 9,
+        "HR": 4,
+        "HW": 41,
+        "MKT": 3,
+        "SAL": 7,
+        "STR": 2,
+        "SW": 43
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-04-30.countries",
+      "reference_csv": {
+        "US": 22,
+        "KR": 115
+      },
+      "db_sql": {
+        "KR": 115,
+        "US": 22
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-04-30.annual_base_run_rate_krw",
+      "reference_csv": 15531300000,
+      "db_sql": 15531300000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-04-30.annual_pbb_target_krw",
+      "reference_csv": 2544308000,
+      "db_sql": 2544308000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-04-30.on_leave",
+      "reference_csv": 1,
+      "db_sql": 1,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-05-31.headcount",
+      "reference_csv": 140,
+      "db_sql": 140,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-05-31.opening",
+      "reference_csv": 137,
+      "db_sql": 137,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-05-31.hires",
+      "reference_csv": 5,
+      "db_sql": 5,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-05-31.exits",
+      "reference_csv": 2,
+      "db_sql": 2,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-05-31.turnover_pct",
+      "reference_csv": 1.44,
+      "db_sql": 1.44,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-05-31.groups",
+      "reference_csv": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 43,
+        "HW": 43,
+        "FIN": 9,
+        "DEP": 18,
+        "SAL": 6,
+        "MKT": 3,
+        "STR": 2,
+        "HR": 5,
+        "AI": 8
+      },
+      "db_sql": {
+        "AI": 8,
+        "CEO": 1,
+        "CFO": 1,
+        "CTO": 1,
+        "DEP": 18,
+        "FIN": 9,
+        "HR": 5,
+        "HW": 43,
+        "MKT": 3,
+        "SAL": 6,
+        "STR": 2,
+        "SW": 43
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-05-31.countries",
+      "reference_csv": {
+        "US": 22,
+        "KR": 118
+      },
+      "db_sql": {
+        "KR": 118,
+        "US": 22
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-05-31.annual_base_run_rate_krw",
+      "reference_csv": 15832100000,
+      "db_sql": 15832100000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-05-31.annual_pbb_target_krw",
+      "reference_csv": 2606642000,
+      "db_sql": 2606642000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-05-31.on_leave",
+      "reference_csv": 4,
+      "db_sql": 4,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-06-30.headcount",
+      "reference_csv": 145,
+      "db_sql": 145,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-06-30.opening",
+      "reference_csv": 140,
+      "db_sql": 140,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-06-30.hires",
+      "reference_csv": 7,
+      "db_sql": 7,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-06-30.exits",
+      "reference_csv": 2,
+      "db_sql": 2,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-06-30.turnover_pct",
+      "reference_csv": 1.4,
+      "db_sql": 1.4,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-06-30.groups",
+      "reference_csv": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 43,
+        "HW": 45,
+        "FIN": 9,
+        "DEP": 19,
+        "SAL": 6,
+        "MKT": 3,
+        "STR": 2,
+        "HR": 6,
+        "AI": 9
+      },
+      "db_sql": {
+        "AI": 9,
+        "CEO": 1,
+        "CFO": 1,
+        "CTO": 1,
+        "DEP": 19,
+        "FIN": 9,
+        "HR": 6,
+        "HW": 45,
+        "MKT": 3,
+        "SAL": 6,
+        "STR": 2,
+        "SW": 43
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-06-30.countries",
+      "reference_csv": {
+        "US": 24,
+        "KR": 121
+      },
+      "db_sql": {
+        "KR": 121,
+        "US": 24
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-06-30.annual_base_run_rate_krw",
+      "reference_csv": 16354800000,
+      "db_sql": 16354800000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-06-30.annual_pbb_target_krw",
+      "reference_csv": 2697041000,
+      "db_sql": 2697041000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-06-30.on_leave",
+      "reference_csv": 3,
+      "db_sql": 3,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-07-31.headcount",
+      "reference_csv": 154,
+      "db_sql": 154,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-07-31.opening",
+      "reference_csv": 145,
+      "db_sql": 145,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-07-31.hires",
+      "reference_csv": 10,
+      "db_sql": 10,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-07-31.exits",
+      "reference_csv": 1,
+      "db_sql": 1,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-07-31.turnover_pct",
+      "reference_csv": 0.67,
+      "db_sql": 0.67,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-07-31.groups",
+      "reference_csv": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 44,
+        "HW": 47,
+        "FIN": 9,
+        "DEP": 21,
+        "SAL": 7,
+        "MKT": 3,
+        "STR": 3,
+        "HR": 6,
+        "AI": 11
+      },
+      "db_sql": {
+        "AI": 11,
+        "CEO": 1,
+        "CFO": 1,
+        "CTO": 1,
+        "DEP": 21,
+        "FIN": 9,
+        "HR": 6,
+        "HW": 47,
+        "MKT": 3,
+        "SAL": 7,
+        "STR": 3,
+        "SW": 44
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-07-31.countries",
+      "reference_csv": {
+        "US": 26,
+        "KR": 128
+      },
+      "db_sql": {
+        "KR": 128,
+        "US": 26
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-07-31.annual_base_run_rate_krw",
+      "reference_csv": 17208100000,
+      "db_sql": 17208100000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-07-31.annual_pbb_target_krw",
+      "reference_csv": 2832315000,
+      "db_sql": 2832315000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-07-31.on_leave",
+      "reference_csv": 3,
+      "db_sql": 3,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-08-31.headcount",
+      "reference_csv": 164,
+      "db_sql": 164,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-08-31.opening",
+      "reference_csv": 154,
+      "db_sql": 154,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-08-31.hires",
+      "reference_csv": 10,
+      "db_sql": 10,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-08-31.exits",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-08-31.turnover_pct",
+      "reference_csv": 0.0,
+      "db_sql": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-08-31.groups",
+      "reference_csv": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 49,
+        "HW": 48,
+        "FIN": 10,
+        "DEP": 22,
+        "SAL": 7,
+        "MKT": 3,
+        "STR": 4,
+        "HR": 6,
+        "AI": 12
+      },
+      "db_sql": {
+        "AI": 12,
+        "CEO": 1,
+        "CFO": 1,
+        "CTO": 1,
+        "DEP": 22,
+        "FIN": 10,
+        "HR": 6,
+        "HW": 48,
+        "MKT": 3,
+        "SAL": 7,
+        "STR": 4,
+        "SW": 49
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-08-31.countries",
+      "reference_csv": {
+        "US": 28,
+        "KR": 136
+      },
+      "db_sql": {
+        "KR": 136,
+        "US": 28
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-08-31.annual_base_run_rate_krw",
+      "reference_csv": 18287500000,
+      "db_sql": 18287500000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-08-31.annual_pbb_target_krw",
+      "reference_csv": 2959636000,
+      "db_sql": 2959636000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-08-31.on_leave",
+      "reference_csv": 3,
+      "db_sql": 3,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-09-30.headcount",
+      "reference_csv": 168,
+      "db_sql": 168,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-09-30.opening",
+      "reference_csv": 164,
+      "db_sql": 164,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-09-30.hires",
+      "reference_csv": 7,
+      "db_sql": 7,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-09-30.exits",
+      "reference_csv": 3,
+      "db_sql": 3,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-09-30.turnover_pct",
+      "reference_csv": 1.81,
+      "db_sql": 1.81,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-09-30.groups",
+      "reference_csv": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 51,
+        "HW": 51,
+        "FIN": 10,
+        "DEP": 22,
+        "SAL": 7,
+        "MKT": 3,
+        "STR": 4,
+        "HR": 6,
+        "AI": 11
+      },
+      "db_sql": {
+        "AI": 11,
+        "CEO": 1,
+        "CFO": 1,
+        "CTO": 1,
+        "DEP": 22,
+        "FIN": 10,
+        "HR": 6,
+        "HW": 51,
+        "MKT": 3,
+        "SAL": 7,
+        "STR": 4,
+        "SW": 51
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-09-30.countries",
+      "reference_csv": {
+        "US": 31,
+        "KR": 137
+      },
+      "db_sql": {
+        "KR": 137,
+        "US": 31
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-09-30.annual_base_run_rate_krw",
+      "reference_csv": 18854000000,
+      "db_sql": 18854000000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-09-30.annual_pbb_target_krw",
+      "reference_csv": 3083576000,
+      "db_sql": 3083576000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-09-30.on_leave",
+      "reference_csv": 2,
+      "db_sql": 2,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-10-31.headcount",
+      "reference_csv": 175,
+      "db_sql": 175,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-10-31.opening",
+      "reference_csv": 168,
+      "db_sql": 168,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-10-31.hires",
+      "reference_csv": 8,
+      "db_sql": 8,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-10-31.exits",
+      "reference_csv": 1,
+      "db_sql": 1,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-10-31.turnover_pct",
+      "reference_csv": 0.58,
+      "db_sql": 0.58,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-10-31.groups",
+      "reference_csv": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 54,
+        "HW": 52,
+        "FIN": 10,
+        "DEP": 21,
+        "SAL": 9,
+        "MKT": 4,
+        "STR": 4,
+        "HR": 6,
+        "AI": 12
+      },
+      "db_sql": {
+        "AI": 12,
+        "CEO": 1,
+        "CFO": 1,
+        "CTO": 1,
+        "DEP": 21,
+        "FIN": 10,
+        "HR": 6,
+        "HW": 52,
+        "MKT": 4,
+        "SAL": 9,
+        "STR": 4,
+        "SW": 54
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-10-31.countries",
+      "reference_csv": {
+        "US": 33,
+        "KR": 142
+      },
+      "db_sql": {
+        "KR": 142,
+        "US": 33
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-10-31.annual_base_run_rate_krw",
+      "reference_csv": 19529100000,
+      "db_sql": 19529100000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-10-31.annual_pbb_target_krw",
+      "reference_csv": 3175208000,
+      "db_sql": 3175208000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-10-31.on_leave",
+      "reference_csv": 2,
+      "db_sql": 2,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-11-30.headcount",
+      "reference_csv": 181,
+      "db_sql": 181,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-11-30.opening",
+      "reference_csv": 175,
+      "db_sql": 175,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-11-30.hires",
+      "reference_csv": 7,
+      "db_sql": 7,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-11-30.exits",
+      "reference_csv": 1,
+      "db_sql": 1,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-11-30.turnover_pct",
+      "reference_csv": 0.56,
+      "db_sql": 0.56,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-11-30.groups",
+      "reference_csv": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 55,
+        "HW": 53,
+        "FIN": 10,
+        "DEP": 22,
+        "SAL": 10,
+        "MKT": 5,
+        "STR": 5,
+        "HR": 6,
+        "AI": 12
+      },
+      "db_sql": {
+        "AI": 12,
+        "CEO": 1,
+        "CFO": 1,
+        "CTO": 1,
+        "DEP": 22,
+        "FIN": 10,
+        "HR": 6,
+        "HW": 53,
+        "MKT": 5,
+        "SAL": 10,
+        "STR": 5,
+        "SW": 55
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-11-30.countries",
+      "reference_csv": {
+        "US": 36,
+        "KR": 145
+      },
+      "db_sql": {
+        "KR": 145,
+        "US": 36
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-11-30.annual_base_run_rate_krw",
+      "reference_csv": 20096600000,
+      "db_sql": 20096600000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-11-30.annual_pbb_target_krw",
+      "reference_csv": 3266992000,
+      "db_sql": 3266992000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-11-30.on_leave",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-12-12.headcount",
+      "reference_csv": 180,
+      "db_sql": 180,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-12-12.opening",
+      "reference_csv": 181,
+      "db_sql": 181,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-12-12.hires",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-12-12.exits",
+      "reference_csv": 1,
+      "db_sql": 1,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-12-12.turnover_pct",
+      "reference_csv": 0.55,
+      "db_sql": 0.55,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-12-12.groups",
+      "reference_csv": {
+        "CEO": 1,
+        "CTO": 1,
+        "CFO": 1,
+        "SW": 55,
+        "HW": 52,
+        "FIN": 10,
+        "DEP": 22,
+        "SAL": 10,
+        "MKT": 5,
+        "STR": 5,
+        "HR": 6,
+        "AI": 12
+      },
+      "db_sql": {
+        "AI": 12,
+        "CEO": 1,
+        "CFO": 1,
+        "CTO": 1,
+        "DEP": 22,
+        "FIN": 10,
+        "HR": 6,
+        "HW": 52,
+        "MKT": 5,
+        "SAL": 10,
+        "STR": 5,
+        "SW": 55
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-12-12.countries",
+      "reference_csv": {
+        "US": 36,
+        "KR": 144
+      },
+      "db_sql": {
+        "KR": 144,
+        "US": 36
+      },
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-12-12.annual_base_run_rate_krw",
+      "reference_csv": 20003600000,
+      "db_sql": 20003600000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-12-12.annual_pbb_target_krw",
+      "reference_csv": 3243742000,
+      "db_sql": 3243742000,
+      "pass": true
+    },
+    {
+      "metric": "monthly.2026-12-12.on_leave",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "recruitment.approved",
+      "reference_csv": 41,
+      "db_sql": 41,
+      "pass": true
+    },
+    {
+      "metric": "recruitment.status_counts",
+      "reference_csv": {
+        "Accepted": 7,
+        "Offer": 6,
+        "Interview": 15,
+        "Sourcing": 13
+      },
+      "db_sql": {
+        "Accepted": 7,
+        "Interview": 15,
+        "Offer": 6,
+        "Sourcing": 13
+      },
+      "pass": true
+    },
+    {
+      "metric": "recruitment.filled",
+      "reference_csv": 0,
+      "db_sql": 0,
+      "pass": true
+    },
+    {
+      "metric": "recruitment.fill_rate_pct",
+      "reference_csv": 0.0,
+      "db_sql": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "recruitment.median_approval_to_acceptance_days",
+      "reference_csv": 59,
+      "db_sql": 59.0,
+      "pass": true
+    },
+    {
+      "metric": "forecast.horizon",
+      "reference_csv": "2027-03-31",
+      "db_sql": "2027-03-31",
+      "pass": true
+    },
+    {
+      "metric": "forecast.target_hires",
+      "reference_csv": 41,
+      "db_sql": 41,
+      "pass": true
+    },
+    {
+      "metric": "forecast.target_headcount_if_all_hires_and_only_known_exits",
+      "reference_csv": 217,
+      "db_sql": 217,
+      "pass": true
+    },
+    {
+      "metric": "forecast.confirmed_hires",
+      "reference_csv": 7,
+      "db_sql": 7,
+      "pass": true
+    },
+    {
+      "metric": "forecast.confirmed_exits",
+      "reference_csv": 4,
+      "db_sql": 4,
+      "pass": true
+    },
+    {
+      "metric": "forecast.confirmed_headcount",
+      "reference_csv": 183,
+      "db_sql": 183,
+      "pass": true
+    },
+    {
+      "metric": "forecast.expected_additional_hires",
+      "reference_csv": 11.1,
+      "db_sql": 11.1,
+      "pass": true
+    },
+    {
+      "metric": "forecast.expected_headcount",
+      "reference_csv": 194.1,
+      "db_sql": 194.1,
+      "pass": true
+    },
+    {
+      "metric": "forecast.full_plan_headcount",
+      "reference_csv": 217,
+      "db_sql": 217,
+      "pass": true
+    },
+    {
+      "metric": "forecast.probability_assumptions",
+      "reference_csv": {
+        "Offer": 0.65,
+        "Interview": 0.35,
+        "Sourcing": 0.15
+      },
+      "db_sql": {
+        "Offer": 0.65,
+        "Interview": 0.35,
+        "Sourcing": 0.15
+      },
+      "pass": true
+    }
+  ]
+}

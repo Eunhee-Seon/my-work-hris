@@ -1,0 +1,13 @@
+﻿key,value,description
+company,NEXORA Computing,가상의 기업. 실제 회사와 무관
+cutoff,2026-12-12,재직 판정 기준일
+forecast_end,2027-03-31,채용 전망 종료일
+fx_usd_krw,1400,"가상 고정환율, 시장 환율 아님"
+2025_headcount,120,사용자 미지정 중간 규모 가정
+target_hires,41,2027 Q1 승인 채용 TO로 가정
+confirmed_hires,7,"가상 오퍼 수락, 입사 전"
+confirmed_exits,4,가상 예정 퇴사
+offer_probability,0.65,미확정 Offer 전환 시나리오 가정
+interview_probability,0.35,미확정 Interview 전환 시나리오 가정
+sourcing_probability,0.15,미확정 Sourcing 전환 시나리오 가정
+data_status,SYNTHETIC,모든 레코드 및 급여 가상; 실제 개인정보 없음

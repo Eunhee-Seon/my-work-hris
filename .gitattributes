@@ -1,0 +1,4 @@
+# seed CSVs are hash-verified: keep bytes exactly as-is
+data/*.csv -text
+data_extension/*.csv -text
+*.xlsx binary
