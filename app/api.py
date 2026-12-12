@@ -14,6 +14,7 @@ from .auth import Principal, current_user, get_conn, require, require_write_head
 from .db import now_utc, transaction
 from .services import analytics as AN
 from .services import calendar as CAL
+from .services import forecast as FC
 from .services import recruiting as RC
 from .services import certificates as CERT
 from .services import corehr as CH
@@ -801,6 +802,12 @@ def leaves(status: str | None = None, user: Principal = Depends(require("corehr.
 def analytics_workforce(org_id: str | None = None, as_of: str | None = None, user: Principal = Depends(require("analytics")), conn=Depends(get_conn)):
     from .services.workforce import workforce
     return workforce(conn, as_of or PE.business_date(conn), org_id or None)
+
+
+@router.get("/analytics/forecast")
+def analytics_forecast(fill_pct: float | None = Query(None, ge=0, le=100), exit_pct: float | None = Query(None, ge=0, le=20),
+                       raise_pct: float | None = Query(None, ge=-20, le=50), user: Principal = Depends(require("analytics")), conn=Depends(get_conn)):
+    return FC.build(conn, PE.business_date(conn), user.can("analytics.comp"), fill_pct, exit_pct, raise_pct)
 
 
 @router.get("/analytics/latest")

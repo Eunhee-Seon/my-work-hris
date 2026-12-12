@@ -220,3 +220,22 @@ def test_s9_hr_calendar(browser, base):
     shot(page, "s09_calendar")
     page.context.close()
     assert not ERRORS, ERRORS
+
+
+# S10. 전망 탭: 확정·데이터·가정 분리, 시나리오 변경은 가정만 바꿈
+def test_s10_forecast_tab(browser, base):
+    page = login(browser, base, "comphr")
+    page.goto(base + "/analytics.html?tab=4")
+    page.locator(".fc-card").first.wait_for()
+    card = page.locator(".fc-card").first
+    conf, scen = card.locator(".fc-v").nth(0).locator("b").inner_text(), card.locator(".fc-v").nth(2).locator("b").inner_text()
+    page.fill("#fcf input[name=fill_pct]", "0"); page.fill("#fcf input[name=exit_pct]", "0")
+    page.click("#fcf button.primary")
+    page.wait_for_function("""c => { const v = document.querySelectorAll('.fc-card')[0].querySelectorAll('.fc-v b'); return v[2].textContent !== c; }""", arg=scen)
+    card = page.locator(".fc-card").first
+    vals = [card.locator(".fc-v").nth(i).locator("b").inner_text() for i in (0, 2)]
+    assert vals[0] == conf and float(vals[1].replace(",", "")) == float(conf.replace(",", ""))   # 0% fill + 0% exits → scenario = confirmed
+    assert page.locator(".fc-cost").count() == 3
+    shot(page, "s10_forecast")
+    page.context.close()
+    assert not ERRORS, ERRORS
