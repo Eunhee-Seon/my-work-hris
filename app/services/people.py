@@ -276,7 +276,7 @@ def employee_360(conn, user: Principal, eid: str, d: str) -> dict | None:
     if "restricted" in sections:
         r = conn.execute("SELECT * FROM restricted_personal WHERE employee_id=?", (eid,)).fetchone()
         out["restricted"] = dict(r) if r else None
-        p = conn.execute("SELECT birth_date, personal_email, mobile FROM employee_profiles WHERE employee_id=?", (eid,)).fetchone()
+        p = conn.execute("SELECT gender, birth_date, personal_email, mobile FROM employee_profiles WHERE employee_id=?", (eid,)).fetchone()
         if p:
             out["restricted"] = {**(out["restricted"] or {}), **dict(p)}
     if "recruiting_ref" in sections:

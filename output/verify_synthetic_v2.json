@@ -1,7 +1,7 @@
 {
  "profile": "synthetic_v2",
  "cutoff": "2026-12-12",
- "checked": 80,
+ "checked": 81,
  "failed": 0,
  "expected_v2_deltas": 10,
  "items": [
@@ -7441,6 +7441,15 @@
    "check": "연락처는 가상(.invalid / TEST 토큰)",
    "expected": 0,
    "actual": 0,
+   "pass": true,
+   "kind": "CHECK",
+   "note": ""
+  },
+  {
+   "area": "privacy",
+   "check": "가상 성별 = 오버레이(이름 기준, 225명 전원)",
+   "expected": [],
+   "actual": [],
    "pass": true,
    "kind": "CHECK",
    "note": ""

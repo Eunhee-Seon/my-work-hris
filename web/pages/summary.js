@@ -55,7 +55,8 @@ App.page({title: 'People Analytics 요약', crumb: [['summary.html', 'People Ana
       const u = new URLSearchParams(location.search); Object.entries(v).forEach(([k, x]) => x ? u.set(k, x) : u.delete(k)); history.replaceState(null, '', '?' + u);
       document.getElementById('wfb').innerHTML = `<div class="kpis">
         <div class="kpi"><b>${F(w.headcount)}</b><span>재직 (휴직 포함 · 사번 distinct)</span></div>
-        <div class="kpi"><b class="blank">${E(w.gender.status)}</b><span>성별 인원·비율 (${E(w.gender.note)})</span></div>
+        ${w.gender.status === 'OK' ? `<div class="kpi"><b>${F(w.gender.female)} · ${F(w.gender.male)}</b><span>여성 ${F(w.gender.female_pct, 1)}% · 남성 ${F(w.gender.male_pct, 1)}%${w.gender.unknown ? ` · 미확인 ${w.gender.unknown}` : ''} (${E(w.gender.note)})</span></div>`
+          : `<div class="kpi"><b class="blank">${E(w.gender.status)}</b><span>성별 인원·비율 (${E(w.gender.note)})</span></div>`}
         <div class="kpi"><b>${pc(w.research_adv.pct)}</b><span>연구직(Tech) 석·박사 ${w.research_adv.adv}/${w.research_adv.n}</span></div>
         <div class="kpi"><b>${pc(w.tech.pct)}</b><span>Tech ${w.tech.tech} / Non-Tech ${w.tech.non_tech}</span></div>
         <div class="kpi"><b>${pc(w.entry.new_pct)}</b><span>신입 ${w.entry.new} / 경력 ${w.entry.experienced} 입사</span></div></div>

@@ -261,10 +261,10 @@
           ${d.hire_cost === undefined ? '' : `<dt>채용 업체·채널</dt><dd>${d.hire_cost ? E(d.hire_cost.vendor || d.hire_cost.channel || '—') : '<span class="blank">기록 없음</span>'}</dd>`}</dl>
           ${d.hire_cost && d.hire_cost.contract ? sect('채용 수수료 · 계약 · 환급') + costHtml(d.hire_cost) : d.hire_cost && d.hire_cost.channel ? '<div class="hint" style="margin-top:8px">직접 채용 비용 기록 없음 (수수료가 없는 채널이거나 비용 미입력)</div>' : ''}`; },
       restricted: () => { const r = d.restricted || {};
-        const FL = [['birth_date', '생년월일'], ['personal_email', '개인 이메일 (가상)'], ['mobile', '휴대전화 (테스트 토큰)'], ['visa_type', 'VISA 종류'], ['visa_expiry', 'VISA 만료일'], ['family_status', '가족 상황'], ['dependent_children', '부양 자녀 수'], ['emergency_contact_name', '비상연락처 이름'],
+        const FL = [['gender', '성별 (가상)'], ['birth_date', '생년월일'], ['personal_email', '개인 이메일 (가상)'], ['mobile', '휴대전화 (테스트 토큰)'], ['visa_type', 'VISA 종류'], ['visa_expiry', 'VISA 만료일'], ['family_status', '가족 상황'], ['dependent_children', '부양 자녀 수'], ['emergency_contact_name', '비상연락처 이름'],
           ['emergency_contact_number', '비상연락처 번호'], ['emergency_relationship', '관계'], ['veteran_status', '보훈 대상'], ['disability_status', '장애 여부']];
         return `<div class="warnbox">제한 개인정보입니다. 조회 사실이 감사 로그에 기록됩니다.</div>${sect('가족 · 비상연락 · 보훈 · 장애 · VISA', has('restricted.edit') ? '<button class="sm" id="editRestricted">수정</button>' : '')}
-          <dl class="kv">${FL.map(([k, l]) => `<dt>${l}</dt><dd>${r[k] !== null && r[k] !== undefined && r[k] !== '' ? E(r[k]) : '<span class="blank">없음</span>'}</dd>`).join('')}</dl>`; },
+          <dl class="kv">${FL.map(([k, l]) => `<dt>${l}</dt><dd>${r[k] !== null && r[k] !== undefined && r[k] !== '' ? E(k === 'gender' ? ({F: '여성', M: '남성'})[r[k]] || r[k] : r[k]) : '<span class="blank">없음</span>'}</dd>`).join('')}</dl>`; },
     };
     const show = t => {
       document.querySelectorAll('.tabs button').forEach(x => { x.classList.toggle('on', x.dataset.t === t); x.setAttribute('aria-selected', x.dataset.t === t); });

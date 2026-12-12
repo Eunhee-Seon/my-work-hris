@@ -7,4 +7,4 @@ def test_health(db_file, monkeypatch):
     r = TestClient(app).get("/api/health")
     assert r.status_code == 200
     body = r.json()
-    assert body["synthetic"] is True and body["seed_files"] == 42 and body["schema_version"] == "0010_synthetic_v2.sql"
+    assert body["synthetic"] is True and body["seed_files"] == 42 and body["schema_version"] == "0011_profile_gender.sql"

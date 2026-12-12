@@ -29,6 +29,18 @@ def _bands(values, edges, labels):
     return [{"label": l, "n": c[l]} for l in labels]
 
 
+def _gender(values, k):
+    known = [v for v in values if v]
+    if not known:
+        return {"status": "미확인", "note": "성별 기록 없음 (추정하지 않음)"}
+    if len(values) < k:
+        return {"status": "비공개", "note": f"{k}명 미만 소집단"}
+    f, m = known.count("F"), known.count("M")
+    return {"status": "OK", "female": f, "male": m, "unknown": len(values) - len(known),
+            "female_pct": round(f / len(values) * 100, 1), "male_pct": round(m / len(values) * 100, 1),
+            "note": "가상 데모 속성 (V2 이름 기준 생성)"}
+
+
 def _top(counter: Counter, k=10):
     return [{"name": n, "n": v} for n, v in counter.most_common(k)]
 
@@ -36,7 +48,7 @@ def _top(counter: Counter, k=10):
 def workforce(conn, d: str, org_id: str | None = None) -> dict:
     p = {"d": d}
     rows = conn.execute(f"""
-        SELECT e.employee_id, e.employment_type, s.hire_date, a.org_id, a.job_title, o.function, w.work_country, pf.birth_date
+        SELECT e.employee_id, e.employment_type, s.hire_date, a.org_id, a.job_title, o.function, w.work_country, pf.birth_date, pf.gender
         FROM employees e
         JOIN employment_spells s ON s.employee_id = e.employee_id AND s.hire_date <= :d AND (s.exit_date IS NULL OR :d < s.exit_date)
         LEFT JOIN assignments a ON a.employee_id = e.employee_id AND a.assignment_type = 'PRIMARY' AND a.valid_from <= :d AND (a.valid_to IS NULL OR :d < a.valid_to)
@@ -89,7 +101,7 @@ def workforce(conn, d: str, org_id: str | None = None) -> dict:
     pct = lambda a, b: round(a / b * 100, 1) if b else None  # noqa: E731
     return {
         "as_of": d, "org_id": org_id, "headcount": n, "min_group_size": k,
-        "gender": {"status": "미확인", "note": "성별 필드가 DB에 없습니다 (추정하지 않음)"},
+        "gender": _gender([emp[i]["gender"] for i in ids], k),
         "degrees": degrees,
         "research_adv": {"n": len(tech), "adv": tech_adv, "pct": pct(tech_adv, len(tech))},
         "age": {"known": len(ages), "unknown": n - len(ages), "avg": mean(ages) if age_ok else None, "suppressed": bool(ages) and not age_ok,
