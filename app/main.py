@@ -2,9 +2,11 @@
 from __future__ import annotations
 
 from fastapi import FastAPI
+from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from . import db as dbm
+from . import readonly as RO
 from .api import router
 from .services import metrics as M
 
@@ -14,7 +16,11 @@ app.include_router(router)
 
 @app.middleware("http")
 async def security_headers(request, call_next):
+    if RO.READONLY and request.method not in ("GET", "HEAD", "OPTIONS") and request.url.path not in RO.ALLOWED_WRITES:
+        return JSONResponse({"detail": RO.MESSAGE}, status_code=403)          # read-only showcase: nothing can be changed
     resp = await call_next(request)
+    if RO.READONLY:
+        resp.headers["X-Robots-Tag"] = "noindex, nofollow"
     resp.headers["X-Content-Type-Options"] = "nosniff"
     # Employee 360 modal frames employee.html from the same origin; any other site still cannot frame the app (clickjacking).
     resp.headers["X-Frame-Options"] = "SAMEORIGIN"
@@ -39,6 +45,8 @@ def health():
 
 
 # public demo (aggregates only) and the local app UI. Uploaded files / DB / PDFs never live under these folders.
-(dbm.ROOT / "public").mkdir(exist_ok=True)
-app.mount("/public", StaticFiles(directory=dbm.ROOT / "public", html=True), name="public")
+if not RO.READONLY:
+    (dbm.ROOT / "public").mkdir(exist_ok=True)
+if (dbm.ROOT / "public").is_dir():                       # not shipped in the read-only deployment
+    app.mount("/public", StaticFiles(directory=dbm.ROOT / "public", html=True), name="public")
 app.mount("/", StaticFiles(directory=dbm.ROOT / "web", html=True), name="web")

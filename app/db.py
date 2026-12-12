@@ -14,6 +14,9 @@ DEFAULT_DB = ROOT / "var" / "hris.db"
 
 
 def db_path() -> Path:
+    from . import readonly
+    if readonly.READONLY:
+        return readonly.db_path()
     return Path(os.environ.get("HRIS_DB", DEFAULT_DB))
 
 

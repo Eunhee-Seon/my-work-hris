@@ -169,6 +169,9 @@ def _token_hash(token: str) -> str:
 
 def login(conn, login_name: str, password: str) -> str | None:
     u = conn.execute("SELECT * FROM users WHERE login = ? AND is_active = 1", (login_name,)).fetchone()
+    from . import readonly
+    if readonly.READONLY:
+        return readonly.make_token(u["user_id"], SESSION_HOURS) if u and readonly.check_password(password) else None
     if not u or not verify_password(password, u["password_hash"]):
         return None
     token = secrets.token_urlsafe(32)
@@ -179,15 +182,22 @@ def login(conn, login_name: str, password: str) -> str | None:
 
 
 def logout(conn, token: str) -> None:
+    if token.startswith("ro."):
+        return                                   # stateless read-only session: the cookie is simply deleted
     conn.execute("UPDATE sessions SET revoked_at = ? WHERE session_hash = ?", (dbm.now_utc(), _token_hash(token)))
 
 
 def principal_from_token(conn, token: str | None) -> Principal | None:
     if not token:
         return None
-    s = conn.execute("""SELECT u.* FROM sessions s JOIN users u USING(user_id)
+    from . import readonly
+    if readonly.READONLY:
+        uid = readonly.read_token(token)
+        s = uid and conn.execute("SELECT * FROM users WHERE user_id = ? AND is_active = 1", (uid,)).fetchone()
+    else:
+        s = conn.execute("""SELECT u.* FROM sessions s JOIN users u USING(user_id)
                         WHERE s.session_hash = ? AND s.revoked_at IS NULL AND s.expires_at > ? AND u.is_active = 1""",
-                     (_token_hash(token), datetime.now(timezone.utc).isoformat())).fetchone()
+                         (_token_hash(token), datetime.now(timezone.utc).isoformat())).fetchone()
     if not s:
         return None
     roles = [(r["role"], r["scope"]) for r in conn.execute(

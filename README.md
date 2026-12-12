@@ -23,3 +23,9 @@
 
 ## 범위 및 제한
 원본 CSV는 시드이며 실제 운영 DB의 역할을 하지 않습니다. 추가 시드의 조직 이력은 신설일 기준 초기 버전이며 실제 개편/명칭 변경은 미모델링. 직책/보고선/국가 변경 이력은 불완전하므로 과거 직책·법인·보고선은 미확인 상태로 표시하거나 시드 확장 필요. 재입사도 미모델링. 평가/연구/근태/성과급 데이터는 가상의 운영 예시이며 분석 엔진에 아직 연동되지 않았습니다. 실제 발급·PDF·업로드·인증·웹 화면·DB 마이그레이션 미구현. 스톡 거래와 발급/감사/승인 기록은 빈 시드로 실제 작업 중 생성합니다. 독립 SQL 검증은 기본 HC/보상/TO 지표 일부에 한함. 회사·개인 식별 정보와 보상 수준은 공개용 합성 데이터만 사용하세요. 기존 수업 저장소는 참고용, 수정하지 않습니다.
+
+## Read-only showcase on Vercel
+For showing the screens to others. Nothing can be changed there; all writes stay local.
+1. `python scripts/export_demo_db.py` — copies `var/hris_synthetic_v2.db` (or a given DB) to `deploy/hris_demo.db` (sessions removed). Commit it.
+2. Vercel: import the repo (FastAPI preset, entry `index.py`), set env `HRIS_READONLY=1` and `HRIS_DEMO_PASSWORD=<shared password>` (optional `HRIS_SESSION_SECRET`).
+3. Viewers log in with the demo account names and that password. Save actions return "조회 전용 데모" (403). Responses carry `X-Robots-Tag: noindex`.

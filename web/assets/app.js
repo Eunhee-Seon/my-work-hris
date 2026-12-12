@@ -89,7 +89,7 @@ const App = (() => {
     const roleKo = {HR_ADMIN: 'HR 관리자', HR_OPS: 'HR 운영', COMP_HR: '보상 담당', RECRUITER: '채용 담당', MANAGER: '조직장', EXEC_FINANCE: '경영진', EMPLOYEE: '임직원'};
     document.body.innerHTML = `<div class="shell"><nav class="side" aria-label="주 메뉴"><div class="brand"><span class="mark">N</span><div><b>NEXORA HRIS</b><small>가상 데이터 데모</small></div></div>${nav}</nav>
       <main><div class="topbar"><div class="gsearch" role="search"><input id="gq" placeholder="직원 이름·사번·영문명, 조직 검색" autocomplete="off" aria-label="전역 검색"><div class="gresults" id="gr"></div></div>
-      <span class="spacer"></span>${meta.seed_profile === 'synthetic_v2' ? `<span class="profile-badge" title="${esc(meta.source)}">Synthetic V2 데모 DB</span>` : ''}<span class="demo" title="100% 합성 데이터">DEMO</span>
+      <span class="spacer"></span>${meta.seed_profile === 'synthetic_v2' ? `<span class="profile-badge" title="${esc(meta.source)}">Synthetic V2 데모 DB</span>` : ''}${meta.read_only ? '<span class="profile-badge" title="저장·변경은 로컬 환경에서만 동작합니다">조회 전용</span>' : ''}<span class="demo" title="100% 합성 데이터">DEMO</span>
       <button class="ghost sm" id="lang" title="Language">${LANG === 'en' ? '한국어' : 'EN'}</button>
       <div class="who"><b>${esc(me.display_name)}</b><br>${me.roles.map(r => esc(roleKo[r.role] || r.role)).join(' · ')}</div>
       <button class="sm" id="logout">${esc(T('로그아웃'))}</button></div>

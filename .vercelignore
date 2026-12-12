@@ -1,0 +1,8 @@
+# read-only showcase deployment: runtime needs app/, web/, migrations/, deploy/hris_demo.db (+ seed CSVs referenced by checks)
+tests/
+output/
+public/
+scripts/
+var/
+NEXORA_DATA_V2/generator/
+*.xlsx

@@ -9,6 +9,7 @@ import uuid
 from fastapi import APIRouter, Body, Depends, HTTPException, Query, Request, Response
 
 from . import auth as A
+from . import readonly as RO
 from .auth import Principal, current_user, get_conn, require, require_write_header
 from .db import now_utc, transaction
 from .services import analytics as AN
@@ -55,7 +56,7 @@ def login(response: Response, body: dict = Body(...), conn=Depends(get_conn)):
     token = A.login(conn, str(body.get("login", "")), str(body.get("password", "")))
     if not token:
         raise HTTPException(401, "invalid credentials")
-    response.set_cookie(A.COOKIE, token, httponly=True, samesite="strict", max_age=A.SESSION_HOURS * 3600)
+    response.set_cookie(A.COOKIE, token, httponly=True, samesite="strict", secure=RO.READONLY, max_age=A.SESSION_HOURS * 3600)
     return {"ok": True}
 
 
@@ -80,7 +81,8 @@ def meta(user: Principal = Depends(current_user), conn=Depends(get_conn)):
     s = conn.execute("SELECT run_id, as_of_date, created_at, status FROM snapshot_runs ORDER BY created_at DESC, rowid DESC LIMIT 1").fetchone()
     return {"business_date": PE.business_date(conn), "cutoff": setting(conn, "cutoff"), "data_status": setting(conn, "data_status"),
             "source": ("var/hris_synthetic_v2.db (seed: baseline + NEXORA_DATA_V2 + 현실화 오버레이)" if setting(conn, "seed_profile") == "synthetic_v2"
-                       else "var/hris.db (seed: data/ + data_extension/)"), "seed_profile": setting(conn, "seed_profile"), "latest_quality": dict(q) if q else None,
+                       else "var/hris.db (seed: data/ + data_extension/)"), "seed_profile": setting(conn, "seed_profile"),
+            "read_only": RO.READONLY, "latest_quality": dict(q) if q else None,
             "latest_snapshot": dict(s) if s else None,
             "decisions": [dict(r) for r in conn.execute("SELECT key, value, description FROM app_settings WHERE source LIKE 'USER_DECISION%'")]}
 
