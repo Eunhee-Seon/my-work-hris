@@ -16,10 +16,12 @@ import shutil
 import time
 from pathlib import Path
 
-READONLY = os.environ.get("HRIS_READONLY") == "1"
+# On Vercel (VERCEL=1, set by the platform) the filesystem is read-only, so the app is always read-only there.
+READONLY = os.environ.get("HRIS_READONLY") == "1" or os.environ.get("VERCEL") == "1"
 # Open view (HRIS_OPEN_VIEW=1, read-only only): no login wall. Visitors see the app as HRIS_VIEW_AS (default hradmin);
 # the login page can still switch to another demo account (any password) to show role differences. Writes stay blocked.
-OPEN = READONLY and os.environ.get("HRIS_OPEN_VIEW") == "1"
+OPEN = READONLY and (os.environ.get("HRIS_OPEN_VIEW") == "1"
+                     or (os.environ.get("VERCEL") == "1" and not os.environ.get("HRIS_DEMO_PASSWORD")))   # Vercel default: open view
 VIEW_AS = os.environ.get("HRIS_VIEW_AS", "hradmin")
 BUNDLE = Path(__file__).resolve().parents[1] / "deploy" / "hris_demo.db"
 RUNTIME = Path(os.environ.get("TMPDIR", "/tmp")) / "hris_demo.db"

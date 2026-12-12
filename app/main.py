@@ -46,7 +46,10 @@ def health():
 
 # public demo (aggregates only) and the local app UI. Uploaded files / DB / PDFs never live under these folders.
 if not RO.READONLY:
-    (dbm.ROOT / "public").mkdir(exist_ok=True)
+    try:
+        (dbm.ROOT / "public").mkdir(exist_ok=True)
+    except OSError:                                      # read-only filesystem: the aggregate page is simply not served
+        pass
 if (dbm.ROOT / "public").is_dir():                       # not shipped in the read-only deployment
     app.mount("/public", StaticFiles(directory=dbm.ROOT / "public", html=True), name="public")
 app.mount("/", StaticFiles(directory=dbm.ROOT / "web", html=True), name="web")
