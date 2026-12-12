@@ -13,6 +13,7 @@ from . import readonly as RO
 from .auth import Principal, current_user, get_conn, require, require_write_header
 from .db import now_utc, transaction
 from .services import analytics as AN
+from .services import calendar as CAL
 from .services import recruiting as RC
 from .services import certificates as CERT
 from .services import corehr as CH
@@ -111,6 +112,14 @@ def workspace(user: Principal = Depends(current_user), conn=Depends(get_conn)):
             FROM recruit_refund_cases f JOIN employees e USING(employee_id) WHERE f.status IN ('UNDER_REVIEW','REPLACEMENT_PENDING') ORDER BY f.exit_date""")]
     actions = [dict(r) for r in conn.execute("SELECT * FROM hr_actions WHERE status IN ('OPEN','IN_PROGRESS') ORDER BY due_date")]
     return {"business_date": d, "upcoming_events": ev, "pending": pend, "actions": actions}
+
+
+@router.get("/calendar")
+def calendar(d_from: str = Query(..., alias="from"), d_to: str = Query(..., alias="to"), user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    d_from, d_to = _date(conn, d_from), _date(conn, d_to)
+    if d_to < d_from or (int(d_to[:4]) - int(d_from[:4])) > 2:
+        raise HTTPException(422, "기간은 from ≤ to, 2년 이내")
+    return CAL.events(conn, user, d_from, d_to, PE.business_date(conn))
 
 
 @router.post("/actions", dependencies=W)

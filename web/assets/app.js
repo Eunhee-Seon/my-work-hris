@@ -53,7 +53,7 @@ const App = (() => {
 
   // ---------------------------------------------------------------- navigation (permission based; "soon" = not built yet)
   const NAV = [
-    ['Workspace', [['index.html', '홈', null]]],
+    ['Workspace', [['index.html', '홈', null], ['calendar.html', 'HR Calendar', null]]],
     ['Core HR', [['employees.html', '임직원 관리', 'directory'], ['org.html', '조직 관리', 'org'], ['corehr.html', '인사발령', 'corehr.request|corehr.approve'],
       ['lifecycle.html', '입퇴사 관리', 'corehr.request|corehr.approve'], ['leave.html', '근태 및 휴직', 'corehr.request'], ['certificates.html', '증명서 발급', 'cert.request|cert.review']]],
     ['Talent & Rewards', [['recruiting.html', '채용 관리', 'recruiting'], ['performance.html', '평가 관리', 'performance.view'], ['compensation.html', '보상 관리', 'comp.request|analytics.comp'],
@@ -421,6 +421,9 @@ const App = (() => {
       + dev(pv.changes, '변경 상세 (원천 레코드)');
   }
 
+  // HR Calendar group colours (calendar.html + home 주요 일정); label text always shown, colour is secondary
+  const CAL_COLORS = {lifecycle: '#22252A', leave: '#245D99', recruiting: '#C99A06', review: '#6B4FA0', comp: '#176B4D', stock: '#0F7C86',
+    visa: '#B42318', research: '#8C929B', transfer: '#875500', action: '#E0A800'};
   function chart(el, option) {
     if (!window.echarts) { el.innerHTML = '<div class="muted">차트 라이브러리 미로드 — 아래 표 참조</div>'; return; }
     const c = echarts.init(el); c.setOption({color: ['#22252A', '#C99A06', '#245D99', '#176B4D', '#B42318', '#8C929B'],
@@ -431,6 +434,6 @@ const App = (() => {
   new MutationObserver(() => document.querySelectorAll('.kpi b:not(.long)').forEach(b => { if (b.textContent.trim().length > 7) b.classList.add('long'); }))
     .observe(document.documentElement, {childList: true, subtree: true});
   const hasUnsaved = () => $$('.modal-bg').some(b => b._dirty && b._dirty());
-  return {openEmployee, closeEmployee, _embedLoaded, hasUnsaved, _setOnWrite: fn => { onWrite = fn; }, EMBED, firstAllowed, back, api, page, table, grid, esc, fmt, tag, statusTag, form, fields, read, modal, toast, attachPickers, orgList, requests, impactHtml, chart, qs, L, KO, dev, $, $$, initials, errorState, T};
+  return {openEmployee, closeEmployee, _embedLoaded, hasUnsaved, _setOnWrite: fn => { onWrite = fn; }, EMBED, firstAllowed, back, api, page, table, grid, esc, fmt, tag, statusTag, form, fields, read, modal, toast, attachPickers, orgList, requests, impactHtml, chart, CAL_COLORS, qs, L, KO, dev, $, $$, initials, errorState, T};
 })();
 window.App = App;   // same-origin Employee 360 modal: the framed card reaches the parent's App (const globals are not window properties)

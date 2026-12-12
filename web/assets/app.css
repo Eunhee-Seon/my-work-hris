@@ -350,3 +350,43 @@ body.embed .tabs{position:sticky;top:var(--head-h,0px);background:var(--surface)
 .pa-stats b{display:block;font-size:19px;font-weight:700;font-variant-numeric:tabular-nums}
 .pa-stats span{font-size:11.5px;color:var(--muted)}
 .pa .hint{margin-top:16px}
+
+/* ---------- HR Calendar ---------- */
+.cal-head{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.cal-head h2{font-size:20px;font-weight:700;margin:0 6px;min-width:120px;text-align:center}
+.cal-head #prev,.cal-head #next{width:32px;height:32px;padding:0;font-size:18px;line-height:1;display:grid;place-items:center}
+.cal-cnt{margin-left:auto;font-size:12.5px}
+.cal-filter{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.cal-f{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid var(--border);border-radius:999px;background:var(--surface);font-size:12.5px;cursor:pointer;user-select:none}
+.cal-f input{position:absolute;opacity:0;pointer-events:none}
+.cal-f i{width:10px;height:10px;border-radius:3px;background:var(--c)}
+.cal-f small{color:var(--muted);font-variant-numeric:tabular-nums}
+.cal-f.off{opacity:.45} .cal-f.off i{background:transparent;box-shadow:inset 0 0 0 1.5px var(--c)}
+.cal-f:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
+.cal-wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+.cal{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.cal-w{display:grid;grid-template-columns:repeat(7,1fr);background:var(--surface-2);border-bottom:1px solid var(--border)}
+.cal-w span{padding:8px 10px;font-size:12px;font-weight:600;color:var(--muted)}
+.cal-w span:first-child{color:var(--danger)}
+.cal-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.cal-d{min-height:112px;padding:6px 6px 8px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:3px;cursor:pointer;min-width:0}
+.cal-d:nth-child(7n){border-right:0}
+.cal-d:hover{background:#FCFCFD}
+.cal-d.out{background:var(--surface-2)} .cal-d.out .n{color:var(--faint)}
+.cal-d.sel{background:var(--accent-wash)}
+.cal-d .n{font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums;width:24px;height:24px;display:grid;place-items:center;border-radius:50%}
+.cal-d.today .n{background:var(--accent);color:var(--ink)}
+.cal-ev{display:block;font-size:11.5px;line-height:1.35;padding:2px 6px 2px 8px;border-radius:6px;background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--ink);
+  box-shadow:inset 3px 0 0 var(--c);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal-ev:hover{text-decoration:none;background:color-mix(in srgb,var(--c) 20%,#fff)}
+.cal-ev b{font-weight:600}
+.cal-more{border:0;background:none;padding:0 4px;font-size:11.5px;color:var(--link);text-align:left;cursor:pointer}
+.cal-side{position:sticky;top:72px;max-height:calc(100vh - 96px);overflow:auto;margin:0;border-radius:14px}
+.cal-side h2{display:inline-block;margin-right:8px}
+.cal-list{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.cal-li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 8px;align-items:center}
+.cal-li .cal-ev{grid-column:2;font-size:12.5px;white-space:normal}
+.cal-li .dt{grid-column:1;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.cal-li .dd{grid-column:2;font-size:11.5px;color:var(--muted)}
+.home-cal{display:flex;flex-direction:column;gap:6px}
+.home-cal .cal-li{grid-template-columns:52px minmax(0,1fr)}

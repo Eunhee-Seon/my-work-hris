@@ -195,3 +195,28 @@ def test_s8_org_pan_and_workforce(browser, base):
     shot(page, "s08_workforce")
     page.context.close()
     assert not ERRORS, ERRORS
+
+
+# S9. HR Calendar: 월 이동·필터·일정 클릭(360 모달) · 홈 주요 일정 7/30일
+def test_s9_hr_calendar(browser, base):
+    page = login(browser, base, "hradmin")
+    page.locator("#soonb .cal-li, #soonb .empty").first.wait_for()
+    page.click("#soon [data-w='30']")
+    n30 = page.locator("#soonb .cal-li").count()
+    page.click("#soon [data-w='7']")
+    assert page.locator("#soonb .cal-li").count() <= n30
+    page.goto(base + "/calendar.html?m=2027-01")
+    page.locator(".cal-d").first.wait_for()
+    assert page.locator(".cal-head h2").inner_text() == "2027년 1월"
+    n = page.locator(".cal-g .cal-ev").count()
+    assert n > 0 and page.locator(".cal-ev", has_text="TO목표").count() > 0
+    page.locator(".cal-f", has_text="채용").click()                         # filter off → recruiting chips gone, URL keeps it
+    assert page.locator(".cal-g .cal-ev", has_text="TO목표").count() == 0 and "off=recruiting" in page.url
+    page.click("#next"); page.locator(".cal-head h2", has_text="2027년 2월").wait_for()
+    page.click("#prev"); page.locator(".cal-head h2", has_text="2027년 1월").wait_for()
+    page.locator(".cal-f", has_text="채용").click()
+    page.locator(".cal-g .cal-ev", has_text="휴직").first.click()           # employee event → Employee 360 modal
+    frame(page).locator(".card-head").wait_for()
+    shot(page, "s09_calendar")
+    page.context.close()
+    assert not ERRORS, ERRORS
