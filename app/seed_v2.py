@@ -124,7 +124,7 @@ def load_synthetic_v2(conn) -> dict:
         ins("employee_profiles", "INSERT INTO employee_profiles(employee_id,english_name,birth_date,work_email,personal_email,mobile,data_source) VALUES (?,?,?,?,?,?,?)",
             [(p["employee_id"], p["english_name"], p["birth_date"], p["work_email"], p["personal_email"], p["mobile"], "SYNTHETIC_V2")
              for p in prof])
-        conn.executemany("UPDATE employee_profiles SET gender=? WHERE employee_id=?",          # overlay: fictional, name-consistent
+        conn.executemany("UPDATE employee_profiles SET gender=? WHERE employee_id=?",          # overlay: fictional, ~80% M target
                          [(g["gender"], g["employee_id"]) for g in _read(OVL / "gender_profile.csv")])
         for p in prof:
             conn.execute("""UPDATE restricted_personal SET emergency_contact_name=?, emergency_contact_number=?, row_version=row_version+1

@@ -122,7 +122,7 @@ def test_v6_workforce_composition(env):
     assert w["headcount"] == 180 and w["status"]["on_leave"] == 4                  # on-leave counted inside the 180
     assert sum(b["n"] for b in w["degrees"]) == 180 and sum(b["n"] for b in w["tenure"]["bands"]) == 180
     assert w["tech"]["tech"] + w["tech"]["non_tech"] == 180
-    assert w["gender"]["status"] == "OK" and w["gender"]["female"] + w["gender"]["male"] == 180   # fictional, name-consistent (V2 overlay)
+    assert w["gender"]["status"] == "OK" and w["gender"]["female"] + w["gender"]["male"] == 180   # fictional (V2 overlay, ~80% M)
     assert {c["name"]: c["n"] for c in w["country"]} == {"KR": 144, "US": 36}
     assert w["research_adv"]["pct"] >= 70
     hw = ok(cl["hradmin"].get("/api/analytics/workforce", params={"org_id": "HW"}))

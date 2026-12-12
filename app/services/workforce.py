@@ -38,7 +38,7 @@ def _gender(values, k):
     f, m = known.count("F"), known.count("M")
     return {"status": "OK", "female": f, "male": m, "unknown": len(values) - len(known),
             "female_pct": round(f / len(values) * 100, 1), "male_pct": round(m / len(values) * 100, 1),
-            "note": "가상 데모 속성 (V2 이름 기준 생성)"}
+            "note": "가상 데모 속성 (남성 약 80% 목표로 생성)"}
 
 
 def _top(counter: Counter, k=10):

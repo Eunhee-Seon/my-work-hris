@@ -232,7 +232,7 @@ def run(conn, write: bool = True) -> dict:
     check("privacy", "연락처는 가상(.invalid / TEST 토큰)", 0, one("""SELECT COUNT(*) FROM employee_profiles WHERE work_email NOT LIKE '%.invalid'
         OR personal_email NOT LIKE '%.invalid' OR mobile NOT LIKE 'TEST-%'"""))
     gp = {g["employee_id"]: g["gender"] for g in R(ROOT / "data_synthetic_v2" / "gender_profile.csv")}
-    check("privacy", "가상 성별 = 오버레이(이름 기준, 225명 전원)", [], [e for e, g in gp.items()
+    check("privacy", "가상 성별 = 오버레이(225명 전원)", [], [e for e, g in gp.items()
           if one("SELECT gender FROM employee_profiles WHERE employee_id=?", e) != g] + ([] if len(gp) == 225 else ["count"]))
     check("privacy", "review_views 미적재", 0, one("SELECT COUNT(*) FROM seed_files WHERE file_name LIKE '%review_views%'"))
 

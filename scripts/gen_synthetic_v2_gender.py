@@ -1,9 +1,11 @@
 """Synthetic gender for the synthetic_v2 demo profile (NEXORA_DATA_V2 has no gender field).
 
-Deterministic: the gender typically associated with the fictional given name; names used for both genders get a stable
-hash-based assignment. Fictional demo attribute only — not inferred from or about any real person.
+Deterministic. Target mix ~80% male / 20% female (typical of semiconductor R&D; demo realism request 2026-12-12).
+Female = female-typical given names, in a stable hash order, up to the 20% target; everyone else is male. Some
+female-typical names are therefore marked M (basis RATIO_ADJUSTED). Fictional demo attribute only — not inferred
+from or about any real person.
 
-Writes: data_synthetic_v2/gender_profile.csv (employee_id, gender F|M, basis NAME_TYPICAL|AMBIGUOUS_ASSIGNED)
+Writes: data_synthetic_v2/gender_profile.csv (employee_id, gender F|M, basis NAME_TYPICAL|AMBIGUOUS_ASSIGNED|RATIO_ADJUSTED)
 Run:    python scripts/gen_synthetic_v2_gender.py
 """
 import csv
@@ -20,6 +22,9 @@ MALE = {"도윤", "도현", "민재", "성민", "시우", "예준", "우진", "�
         "Arjun", "Daniel", "David", "Dev", "Eric", "Ethan", "Felix", "Lucas", "Lukas", "Michael", "Nathan", "Noah", "Vikram"}
 
 
+FEMALE_SHARE = 0.20
+
+
 def given(display_name: str, english_name: str) -> str:
     if display_name and all("가" <= ch <= "힣" for ch in display_name):
         return display_name[1:]                          # Korean: surname is the first syllable
@@ -29,17 +34,21 @@ def given(display_name: str, english_name: str) -> str:
 def main():
     with open(SRC, encoding="utf-8-sig", newline="") as f:
         rows = list(csv.DictReader(f))
+    h = lambda eid: hashlib.sha256(("nexora-gender:" + eid).encode()).hexdigest()
+    fem = sorted((r["employee_id"] for r in rows if given(r["display_name"], r["english_name"]) in FEMALE), key=h)
+    keep_f = set(fem[:round(len(rows) * FEMALE_SHARE)])
     out = []
     for r in rows:
-        g = given(r["display_name"], r["english_name"])
-        if g in FEMALE:
+        g, eid = given(r["display_name"], r["english_name"]), r["employee_id"]
+        if eid in keep_f:
             sex, basis = "F", "NAME_TYPICAL"
+        elif g in FEMALE:
+            sex, basis = "M", "RATIO_ADJUSTED"
         elif g in MALE:
             sex, basis = "M", "NAME_TYPICAL"
         else:                                            # names used for both genders (지민, 수빈, Alex, Taylor, ...)
-            sex = "F" if int(hashlib.sha256(("nexora-gender:" + r["employee_id"]).encode()).hexdigest(), 16) % 2 else "M"
-            basis = "AMBIGUOUS_ASSIGNED"
-        out.append({"employee_id": r["employee_id"], "gender": sex, "basis": basis})
+            sex, basis = "M", "AMBIGUOUS_ASSIGNED"
+        out.append({"employee_id": eid, "gender": sex, "basis": basis})
     with open(OUT, "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["employee_id", "gender", "basis"])
         w.writeheader()
