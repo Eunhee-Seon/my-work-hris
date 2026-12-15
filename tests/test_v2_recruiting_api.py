@@ -180,6 +180,31 @@ def test_channels_costs_analytics(env):
     ok(c["hrops"].post("/api/recruiting/costs", json={"cost_date": "2027-01-15", "cost_type": "SHARED", "amount": "1", "currency": "KRW", "description": "x"}, headers=H), 403)
 
 
+
+def test_cost_categories_referral_event(env):
+    c, conn = env
+    r = c["recruiter"]
+    base = {"cost_date": "2027-02-01", "amount": "300000", "currency": "KRW"}
+    assert "추천인" in err(r.post("/api/recruiting/costs", json={**base, "cost_type": "DIRECT", "requisition_id": S["r1"], "cost_category": "REFERRAL_BONUS", "description": "추천 보상"}, headers=H))
+    assert "같음" in err(r.post("/api/recruiting/costs", json={**base, "cost_type": "DIRECT", "requisition_id": S["r1"], "cost_category": "REFERRAL_BONUS",
+                                                                "referrer_employee_id": "NX0004", "employee_id": "NX0004", "description": "x"}, headers=H))
+    ok(r.post("/api/recruiting/costs", json={**base, "cost_type": "DIRECT", "requisition_id": S["r1"], "cost_category": "REFERRAL_BONUS",
+                                             "referrer_employee_id": "NX0004", "description": "사내추천 보상 1차"}, headers=H))
+    assert "행사명" in err(r.post("/api/recruiting/costs", json={**base, "cost_type": "SHARED", "cost_category": "EVENT", "description": "x"}, headers=H))
+    ok(r.post("/api/recruiting/costs", json={**base, "cost_type": "SHARED", "cost_category": "EVENT", "event_name": "가상 테크 채용 설명회",
+                                             "period_start": "2027-02-01", "period_end": "2027-02-02", "description": "부스·운영비"}, headers=H))
+    assert "추천인은" in err(r.post("/api/recruiting/costs", json={**base, "cost_type": "SHARED", "cost_category": "JOB_AD", "referrer_employee_id": "NX0004", "description": "x"}, headers=H))
+    assert err(r.post("/api/recruiting/costs", json={**base, "cost_type": "SHARED", "cost_category": "NOPE", "description": "x"}, headers=H))
+    v = ok(r.get("/api/recruiting/channels"))
+    ref = next(k for k in v["costs"] if k["description"] == "사내추천 보상 1차")
+    assert ref["category"] == "REFERRAL_BONUS" and not ref["category_inferred"] and ref["referrer_name"]
+    ev = next(k for k in v["costs"] if k.get("event_name") == "가상 테크 채용 설명회")
+    assert ev["category_ko"] == "채용 행사·캠페인"
+    b = {(x["year"], x["category"]): x for x in v["by_category"]}
+    assert b[("2027", "사내추천 보상")]["krw"] >= 300000 and b[("2027", "채용 행사·캠페인")]["krw"] == 300000
+    # older rows keep NULL in the DB; the category is only inferred for display
+    assert conn.execute("SELECT COUNT(*) FROM recruit_costs WHERE cost_category IS NULL").fetchone()[0] > 0
+
 def test_quality_clean(env):
     c, conn = env
     from verify.quality import run_quality

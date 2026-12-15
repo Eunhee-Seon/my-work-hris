@@ -10,10 +10,15 @@ App.page({title: '채용 채널 및 비용', crumb: [['recruiting.html', '채용
           {key: 'contracts', label: '계약', render: c => c.contracts.map(k => `${k.active ? '<span class="tag t-ok">유효</span>' : '<span class="tag t-mute">종료</span>'} ${E(k.vendor)} · ${k.fee_basis === 'PCT_OF_BASE' ? fee(k) : `${E(k.fee_basis_ko)} ${fee(k)}`}${k.guarantee_months ? ` · 보증 ${k.guarantee_months}개월` : k.guarantee_days ? ` · 보증 ${k.guarantee_days}일` : ''}${k.remedy_ko ? ` · ${E(k.remedy_ko)}` : ''}${(k.bands || []).length ? ` <span class="muted">[${k.bands.map(b => `${b.from_month_inclusive}~${b.to_month_exclusive}개월 미만 ${F(b.refund_pct)}%`).join(', ')}]</span>` : ''}${k.notice_days ? ` <span class="muted">· 통보 ${k.notice_days}일 내</span>` : ''} <span class="muted">(${E(k.start_date)}~${E(k.end_date || '')})</span>${k.doc_link ? ` <a href="${E(k.doc_link)}" target="_blank" rel="noopener">계약서(가상)</a>` : ''}`).join('<br>') || '<span class="blank">계약 없음</span>'}], v.channels)}
         <div class="hint">지원·입사 수는 후보자 기록(과거 시드 포함) 기준입니다.</div></div>
       <div class="panel"><div class="sect"><h3>채용 비용</h3>${ed ? '<div class="acts"><button class="sm primary" id="addCost">+ 비용 기록</button></div>' : ''}</div>
-        ${T([{key: 'cost_date', label: '발생일'}, {key: 'type_ko', label: '구분'}, {key: 'channel_name', label: '채널'},
+        ${(() => { const ys = [...new Set(v.by_category.map(b => b.year))].sort().reverse().slice(0, 3), cats = [...new Set(v.by_category.map(b => b.category))];
+          return ys.length ? `<h4 style="margin:4px 0 6px">분류별 합계 (KRW 환산, 취소 제외)</h4>` + T([{key: 'c', label: '분류'}, ...ys.map(y => ({key: y, label: y, num: 1, render: r => r[y] ? F(r[y].krw) + ` <span class="muted">(${r[y].n})</span>` : ''}))],
+            cats.map(c => Object.assign({c}, ...ys.map(y => ({[y]: v.by_category.find(b => b.year === y && b.category === c)})))).filter(r => ys.some(y => r[y])))
+            + '<div class="hint">분류가 없던 기존 기록은 채널 유형·계약으로 추정해 집계합니다(목록에 \'추정\' 표시, DB에는 쓰지 않음). 환급은 차감.</div>' : ''; })()}
+        ${T([{key: 'cost_date', label: '발생일'}, {key: 'type_ko', label: '구분'}, {key: 'category_ko', label: '분류', render: c => `${E(c.category_ko)}${c.category_inferred ? ' <span class="tag t-mute">추정</span>' : ''}`}, {key: 'channel_name', label: '채널'},
           {key: 'requisition_id', label: '귀속 TO', render: c => c.requisition_id ? `<a href="to.html?id=${encodeURIComponent(c.requisition_id)}">${E(c.requisition_id)}</a>` : '<span class="muted">공통</span>'},
           {key: 'amount', label: '금액', num: 1, render: c => `${c.cost_type === 'REFUND' ? '−' : ''}${E(c.currency)} ${F(c.amount)}`}, {key: 'amount_krw', label: 'KRW 환산', num: 1, render: c => c.amount_krw === null ? '—' : (c.cost_type === 'REFUND' ? '−' : '') + F(c.amount_krw)},
-          {key: 'description', label: '내용'}, {key: 'created_by_name', label: '기록자'},
+          {key: 'description', label: '내용', render: c => `${E(c.description)}${c.event_name ? `<br><span class="muted">행사: ${E(c.event_name)}</span>` : ''}${c.referrer_name ? `<br><span class="muted">추천인 ${E(c.referrer_name)}${c.hire_name ? ` → 입사 ${E(c.hire_name)}` : ''}</span>` : ''}${c.period_start ? `<br><span class="muted">기간 ${E(c.period_start)} ~ ${E(c.period_end || '')}</span>` : ''}`},
+          {key: 'created_by_name', label: '기록자'},
           {key: 'status', label: '상태', render: c => c.status === 'CANCELLED' ? `<span class="tag t-mute">취소</span> <span class="muted">${E(c.cancel_reason)}</span>` : (ed ? `<button class="ghost sm" data-cancel="${E(c.cost_id)}">기록 취소</button>` : '')}], v.costs, {empty: '기록된 비용 없음'})}
         <div class="hint">직접 비용·환불은 TO에 귀속, 공통 비용(구독료·채용 행사 등)은 귀속하지 않습니다. KRW 환산은 시드 고정 가정 환율. 회계 금액이 아닙니다.</div></div>
       <div class="panel" id="refunds"><div class="sect"><h3>헤드헌팅 조기퇴사 환급</h3><span class="hint">검토 대기 ${rf.rows.filter(open).length}건</span></div>
@@ -40,11 +45,14 @@ App.page({title: '채용 채널 및 비용', crumb: [['recruiting.html', '채용
       {name: 'doc_link', label: '계약서 링크', full: true}, {name: 'note', label: '비고', full: true}])}</div>`,
       onOk: m => go('/api/recruiting/contracts', App.read(m.body), '추가했습니다')}));
     on('addCost', () => App.modal({title: '채용 비용 기록', wide: true, footNote: '저장 후 수정 불가 (취소 후 재입력) · 감사 기록', body: `<div class="form">${App.fields([
-      {name: 'cost_type', label: '구분', type: 'select', required: true, options: Object.entries(v.cost_types)}, {name: 'cost_date', label: '발생일', type: 'date', required: true, value: today},
+      {name: 'cost_category', label: '분류', type: 'select', required: true, options: Object.entries(v.cost_categories), hint: '예: 헤드헌팅사 수수료, 채용 플랫폼·비즈니스 SNS 이용료, 공고 광고, 채용 행사, 사내추천 보상'},
+      {name: 'cost_type', label: '구분', type: 'select', required: true, options: Object.entries(v.cost_types), hint: '특정 TO 채용에 든 비용 = 직접, 여러 채용 공통(구독·행사 등) = 공통'}, {name: 'cost_date', label: '발생일', type: 'date', required: true, value: today},
       {name: 'channel_id', label: '채널', type: 'select', options: chOpts, blank: '채널 없음'}, {name: 'requisition_id', label: '귀속 TO (직접·환불)', type: 'select', options: v.requisitions, blank: '귀속 없음 (공통)'},
       {name: 'amount', label: '금액', type: 'number', min: 1, required: true}, {name: 'currency', label: '통화', type: 'select', required: true, blank: false, options: ['KRW', 'USD']},
+      {name: 'event_name', label: '행사·캠페인명 (행사일 때)'}, {name: 'referrer_employee_id', label: '추천인 (사내추천 보상)', type: 'employee'}, {name: 'employee_id', label: '입사자 (해당 시)', type: 'employee'},
+      {name: 'period_start', label: '이용·행사 기간 시작', type: 'date'}, {name: 'period_end', label: '이용·행사 기간 종료', type: 'date'},
       {name: 'description', label: '내용', required: true, full: true}])}</div>`,
-      onOk: m => go('/api/recruiting/costs', App.read(m.body), '기록했습니다')}));
+      onOk: m => { const b = App.read(m.body); if (b.cost_category === 'REFUND') delete b.cost_category; return go('/api/recruiting/costs', b, '기록했습니다'); }}));
     el.querySelectorAll('[data-confirm]').forEach(b => b.onclick = () => { const f = rf.rows.find(x => x.refund_case_id === b.dataset.confirm);
       App.modal({title: `환급 확정 — ${f.display_name} (${f.refund_case_id})`, okLabel: '확정', footNote: '확정 후 수정 불가 · 확정 환급액만 순비용에서 차감 · 감사 기록',
         body: `<div class="note">수수료 ${F(f.fee_krw)} · 예상 환급 ${f.estimated_refund_krw === null ? '—' : F(f.estimated_refund_krw)} (자동 계산, 검토용)${f.note ? `<br>${E(f.note)}` : ''}</div><div class="form">${App.fields([

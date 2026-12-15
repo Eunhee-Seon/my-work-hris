@@ -29,6 +29,8 @@ STAGE_ORDER = ["Applied", "Screen", "Interview", "Offer", "Accepted", "Joined"]
 OPEN_STATUSES = ("Sourcing", "Interview", "Offer", "Accepted")
 FEE_BASIS_KO = {"PCT_OF_BASE": "입사자 기본연봉의 %", "FIXED_PER_HIRE": "입사 1명당 고정액", "SUBSCRIPTION": "기간 구독료", "OTHER": "기타"}
 COST_TYPE_KO = {"DIRECT": "직접 비용 (TO 귀속)", "SHARED": "공통 비용", "REFUND": "환불 (TO 귀속)"}
+COST_CATEGORY_KO = {"AGENCY_FEE": "헤드헌팅 수수료", "PLATFORM_FEE": "채용 플랫폼 이용료·성공보수", "JOB_AD": "채용 공고·광고",
+                    "SUBSCRIPTION": "인재 검색·구독", "EVENT": "채용 행사·캠페인", "REFERRAL_BONUS": "사내추천 보상", "UNIVERSITY": "산학·대학 연계", "OTHER": "기타"}
 CHANNEL_TYPE_KO = {"AGENCY": "서치펌·에이전시", "JOB_BOARD": "채용 사이트", "REFERRAL": "추천", "DIRECT": "다이렉트 소싱", "UNIVERSITY": "대학", "OTHER": "기타"}
 
 
@@ -530,6 +532,20 @@ def save_funnel(conn, user: Principal, gid: str, body: dict) -> dict:
 
 
 # ------------------------------------------------------------------ channels, contracts, costs
+def _category(conn, k: dict) -> tuple[str | None, bool]:
+    """(category, inferred). Rows recorded before categories existed get a display-only guess from type / channel / contract."""
+    if k.get("cost_category"):
+        return k["cost_category"], False
+    if k["cost_type"] == "REFUND":
+        return None, False
+    ct = conn.execute("SELECT channel_type FROM recruit_channels WHERE channel_id=?", (k["channel_id"],)).fetchone() if k.get("channel_id") else None
+    fb = conn.execute("SELECT fee_basis FROM channel_contracts WHERE contract_id=?", (k["contract_id"],)).fetchone() if k.get("contract_id") else None
+    if fb and fb[0] == "SUBSCRIPTION":
+        return "SUBSCRIPTION", True
+    guess = {"AGENCY": "AGENCY_FEE", "JOB_BOARD": "PLATFORM_FEE", "REFERRAL": "REFERRAL_BONUS", "UNIVERSITY": "UNIVERSITY"}.get(ct[0] if ct else "")
+    return guess or "OTHER", True
+
+
 def channels_view(conn, user: Principal) -> dict:
     _can_view(user)
     d = _today(conn)
@@ -545,9 +561,23 @@ def channels_view(conn, user: Principal) -> dict:
             k["remedy_ko"] = REMEDY_KO.get(k.get("remedy") or "", k.get("remedy"))
             k["bands"] = [dict(b) for b in conn.execute("SELECT from_month_inclusive, to_month_exclusive, refund_pct FROM contract_refund_bands WHERE contract_id=? ORDER BY 1", (k["contract_id"],))]
     costs = [dict(r) | {"type_ko": COST_TYPE_KO[r["cost_type"]], "amount_krw": round(r["amount"] * fx.get(r["currency"], 0)) if r["currency"] in fx else None}
-             for r in conn.execute("""SELECT k.*, c.name channel_name, u.display_name created_by_name FROM recruit_costs k LEFT JOIN recruit_channels c USING(channel_id)
-                                      JOIN users u ON u.user_id=k.created_by ORDER BY k.cost_date DESC, k.created_at DESC""")]
+             for r in conn.execute("""SELECT k.*, c.name channel_name, u.display_name created_by_name, rf.display_name referrer_name, he.display_name hire_name
+                                      FROM recruit_costs k LEFT JOIN recruit_channels c USING(channel_id) JOIN users u ON u.user_id=k.created_by
+                                      LEFT JOIN employees rf ON rf.employee_id=k.referrer_employee_id LEFT JOIN employees he ON he.employee_id=k.employee_id
+                                      ORDER BY k.cost_date DESC, k.created_at DESC""")]
+    by_cat: dict = {}
+    for k in costs:
+        cat, inf = _category(conn, k)
+        k["category"], k["category_inferred"] = cat, inf
+        k["category_ko"] = COST_CATEGORY_KO.get(cat, "환급") if cat else "환급 (차감)"
+        if k["status"] != "ACTIVE" or k["amount_krw"] is None:
+            continue
+        b = by_cat.setdefault((k["cost_date"][:4], k["category_ko"]), {"year": k["cost_date"][:4], "category": k["category_ko"], "n": 0, "krw": 0, "inferred": 0})
+        b["n"] += 1
+        b["krw"] += -k["amount_krw"] if k["cost_type"] == "REFUND" else k["amount_krw"]
+        b["inferred"] += int(inf)
     return {"as_of": d, "channels": chs, "costs": costs, "can_edit": user.can("recruiting.edit"), "fee_basis": FEE_BASIS_KO, "cost_types": COST_TYPE_KO,
+            "cost_categories": COST_CATEGORY_KO, "by_category": sorted(by_cat.values(), key=lambda b: (b["year"], -b["krw"]), reverse=False),
             "channel_types": CHANNEL_TYPE_KO,
             "requisitions": [r[0] for r in conn.execute("SELECT requisition_id FROM requisitions ORDER BY requisition_id DESC")]}
 
@@ -623,11 +653,38 @@ def add_cost(conn, user: Principal, body: dict) -> dict:
     if body["currency"] not in ("KRW", "USD"):
         raise HRValidationError("통화 KRW/USD")
     cd = _date(body["cost_date"], "발생일")
+    cat = body.get("cost_category") or None
+    if cat is not None and cat not in COST_CATEGORY_KO:
+        raise HRValidationError("알 수 없는 비용 분류")      # optional in the API (older clients); required on the screen
+    if t == "REFUND":
+        cat = None
+    ref, hire = body.get("referrer_employee_id") or None, body.get("employee_id") or None
+    for e, label in ((ref, "추천인"), (hire, "입사자")):
+        if e and not row(conn, "employees", "employee_id", e):
+            raise HRValidationError(f"{label} 사번 없음: {e}")
+    if cat == "REFERRAL_BONUS":
+        if not ref:
+            raise HRValidationError("사내추천 보상은 추천인 필수")
+        if not (hire or rid):
+            raise HRValidationError("사내추천 보상은 입사자 또는 귀속 TO 필수")
+        if hire and ref == hire:
+            raise HRValidationError("추천인과 입사자가 같음")
+    elif ref:
+        raise HRValidationError("추천인은 사내추천 보상에만 입력")
+    ev = (body.get("event_name") or "").strip() or None
+    if cat == "EVENT" and not ev:
+        raise HRValidationError("채용 행사·캠페인은 행사명 필수")
+    ps = _date(body["period_start"], "기간 시작") if body.get("period_start") else None
+    pe = _date(body["period_end"], "기간 종료") if body.get("period_end") else None
+    if ps and pe and pe < ps:
+        raise HRValidationError("기간 종료가 시작보다 빠름")
     cid = uuid.uuid4().hex
     with transaction(conn):
         cost = _next_id(conn, "recruit_costs", "cost_id", "RC", 5)
-        conn.execute("""INSERT INTO recruit_costs(cost_id,cost_date,cost_type,channel_id,requisition_id,contract_id,amount,currency,description,created_by,created_at)
-                        VALUES (?,?,?,?,?,?,?,?,?,?,?)""", (cost, cd, t, ch, rid, k, _int(body["amount"], "금액", False, 1), body["currency"], body["description"].strip(), user.user_id, now_utc()))
+        conn.execute("""INSERT INTO recruit_costs(cost_id,cost_date,cost_type,channel_id,requisition_id,contract_id,amount,currency,description,created_by,created_at,
+                        employee_id,cost_category,referrer_employee_id,event_name,period_start,period_end)
+                        VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""", (cost, cd, t, ch, rid, k, _int(body["amount"], "금액", False, 1), body["currency"], body["description"].strip(),
+                                                                user.user_id, now_utc(), hire, cat, ref, ev, ps, pe))
         audit(conn, user.user_id, "COST_ADD", "recruit_costs", cost, None, dict(body), correlation_id=cid)
     return {"cost_id": cost}
 
