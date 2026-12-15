@@ -3,14 +3,15 @@ window.renderForecast = async (el) => {
   const E = App.esc, F = App.fmt, T = App.table;
   const LAYER = {conf: ['확정 일정', '#8C929B'], data: ['데이터 기반 예측', '#245D99'], scen: ['사용자 가정', '#C99A06']};
   const tag = k => `<span class="fc-tag" style="--c:${LAYER[k][1]}">${LAYER[k][0]}</span>`;
-  el.innerHTML = '<div class="empty">전망 계산 중…</div>';
+  el.innerHTML = '<div id="fcmain"><div class="empty">전망 계산 중…</div></div><div id="fco"></div>';
+  const main = el.querySelector('#fcmain');
   let d = await App.api('/api/analytics/forecast');
   const draw = () => {
     const best = H => (d.backtest.find(b => b.horizon === H && b.best) || {}).window;
     const dflt = d.defaults, used = d.assumptions_used, comp = 'raise_pct' in used;
     const inp = (k, label, unit, step) => `<label>${label}<span class="fc-in"><input type="number" name="${k}" step="${step}" value="${used[k] ?? ''}">${unit}</span>
       <small>데이터 기본값 ${dflt[k].value ?? '미확인'}${unit} · ${E(dflt[k].basis)} (n=${dflt[k].n})</small></label>`;
-    el.innerHTML = `<div class="panel"><div class="ph"><h2>인력 전망 3 · 6 · 12개월</h2><span class="muted">기준일 ${E(d.as_of)} · 현재 재직 ${F(d.headcount)}명 · 완결 월 ${d.complete_months}개</span></div>
+    main.innerHTML = `<div class="panel"><div class="ph"><h2>인력 전망 3 · 6 · 12개월</h2><span class="muted">기준일 ${E(d.as_of)} · 현재 재직 ${F(d.headcount)}명 · 완결 월 ${d.complete_months}개</span></div>
         <div class="fc-legend">${tag('conf')} 이미 등록·확정된 입퇴사만 ${tag('data')} 과거 월평균 순증 추세 ${tag('scen')} 아래 입력한 충원율·퇴사율·인상률</div>
         <div class="fc-cards">${d.rows.map(r => `<div class="fc-card"><h4>${r.horizon}개월 후 <small>${E(r.date)}</small></h4>
           <div class="fc-v" style="--c:${LAYER.conf[1]}"><span>확정</span><b>${F(r.confirmed_hc)}</b><em>+${r.confirmed_hires} / −${r.confirmed_exits}</em></div>
@@ -46,4 +47,5 @@ window.renderForecast = async (el) => {
     el.querySelector('#fcr').onclick = async () => { d = await App.api('/api/analytics/forecast'); draw(); };
   };
   draw();
+  if (window.renderOrgReport) window.renderOrgReport(el.querySelector('#fco')).catch(x => { el.querySelector('#fco').innerHTML = `<div class="note">${E(x.message)}</div>`; });
 };

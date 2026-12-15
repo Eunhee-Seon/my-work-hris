@@ -417,3 +417,18 @@ body.embed .tabs{position:sticky;top:var(--head-h,0px);background:var(--surface)
 .cb-bar span{display:block;height:100%}
 .cb-legend{display:flex;gap:12px;font-size:12px;color:#5B616B;margin-top:8px}
 .cb-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+/* org size report */
+.or-head{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:10px 0 6px}
+.or-card{border:1px solid var(--border);border-radius:10px;padding:12px 14px;background:#fff}
+.or-card.now{background:#F7F8FA}
+.or-card h4{margin:0 0 4px;font-size:13px}.or-card h4 small{color:#8C929B;font-weight:400;margin-left:4px}
+.or-big{font-size:26px;font-weight:700;line-height:1.2}.or-big small{font-size:13px;font-weight:400;margin-left:2px}
+.or-h3{font-size:14px;margin:14px 0 4px}
+@media print{
+  body.print-org .side, body.print-org .topbar, body.print-org .crumb, body.print-org .phead, body.print-org .subnav, body.print-org .tabs, body.print-org .no-print{display:none !important}
+  body.print-org main .panel:not(.org-report), body.print-org #fcmain, body.print-org .note{display:none !important}
+  body.print-org .shell{display:block}body.print-org main{margin:0;padding:0}
+  body.print-org .org-report{border:0;box-shadow:none}
+  body.print-org .tablewrap{max-height:none;overflow:visible}
+  body.print-org details.fold{display:block}body.print-org details.fold>*{display:block}
+}

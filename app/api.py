@@ -16,6 +16,7 @@ from .services import analytics as AN
 from .services import calendar as CAL
 from .services import access as ACC
 from .services import calibration as CB
+from .services import orgsize as OS
 from .services import forecast as FC
 from .services import recruiting as RC
 from .services import certificates as CERT
@@ -810,6 +811,11 @@ def analytics_workforce(org_id: str | None = None, as_of: str | None = None, use
 def analytics_forecast(fill_pct: float | None = Query(None, ge=0, le=100), exit_pct: float | None = Query(None, ge=0, le=20),
                        raise_pct: float | None = Query(None, ge=-20, le=50), user: Principal = Depends(require("analytics")), conn=Depends(get_conn)):
     return FC.build(conn, PE.business_date(conn), user.can("analytics.comp"), fill_pct, exit_pct, raise_pct)
+
+
+@router.get("/analytics/org-forecast")
+def analytics_org_forecast(user: Principal = Depends(require("analytics")), conn=Depends(get_conn)):
+    return OS.build(conn, PE.business_date(conn))
 
 
 @router.get("/analytics/latest")
