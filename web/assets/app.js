@@ -86,7 +86,7 @@ const App = (() => {
       const links = items.filter(i => can(me, i[2])).map(i => `<a href="${i[0]}" class="${i[0] === here ? 'active' : ''}">${esc(T(i[1]))}${i[3] ? `<span class="soon">${esc(T('준비 중'))}</span>` : ''}</a>`).join('');
       return links ? `${h ? `<h6>${esc(T(h))}</h6>` : ''}${links}` : '';
     }).join('');
-    const roleKo = {HR_ADMIN: 'HR 관리자', HR_OPS: 'HR 운영', COMP_HR: '보상 담당', RECRUITER: '채용 담당', MANAGER: '조직장', EXEC_FINANCE: '경영진', EMPLOYEE: '임직원'};
+    const roleKo = {HR_LEAD: '인사팀장', HR_ADMIN: 'HR 관리자', HR_OPS: 'HR 운영', COMP_HR: '보상 담당', RECRUITER: '채용 담당', MANAGER: '조직장', EXEC_FINANCE: '경영진', EMPLOYEE: '임직원'};
     document.body.innerHTML = `<div class="shell"><nav class="side" aria-label="주 메뉴"><div class="brand"><span class="mark">N</span><div><b>NEXORA HRIS</b><small>가상 데이터 데모</small></div></div>${nav}</nav>
       <main><div class="topbar"><div class="gsearch" role="search"><input id="gq" placeholder="직원 이름·사번·영문명, 조직 검색" autocomplete="off" aria-label="전역 검색"><div class="gresults" id="gr"></div></div>
       <span class="spacer"></span>${meta.seed_profile === 'synthetic_v2' ? `<span class="profile-badge" title="${esc(meta.source)}">Synthetic V2 데모 DB</span>` : ''}${meta.read_only ? '<span class="profile-badge" title="저장·변경은 로컬 환경에서만 동작합니다">조회 전용</span>' : ''}<span class="demo" title="100% 합성 데이터">DEMO</span>

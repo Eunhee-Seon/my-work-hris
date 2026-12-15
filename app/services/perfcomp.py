@@ -205,7 +205,7 @@ def linkage(conn, user: Principal, eid: str) -> list[dict]:
     if not (see_perf and (see_comp or see_bonus)):
         return []
     revs = [dict(r) for r in conn.execute("SELECT * FROM performance_reviews WHERE employee_id=? ORDER BY year", (eid,))]
-    if user.employee_id == eid and not (user.role_names & {"COMP_HR", "MANAGER", "HR_ADMIN"}):
+    if user.employee_id == eid and not (user.role_names & {"COMP_HR", "MANAGER", "HR_ADMIN", "HR_LEAD"}):
         revs = [r for r in revs if r["status"] == "FINAL"]
     hist = comp_history(conn, eid) if see_comp else []
     bon = {r["review_id"]: dict(r) for r in conn.execute("SELECT * FROM bonus_payments WHERE employee_id=?", (eid,))} if see_bonus else {}
@@ -421,7 +421,7 @@ def review_detail(conn, user: Principal, review_id: str) -> dict:
     secs = _sections(conn, user, eid)
     if "performance" not in secs:
         raise PermissionError("performance")
-    if user.employee_id == eid and rv["status"] != "FINAL" and not (user.role_names & {"COMP_HR", "MANAGER", "HR_ADMIN"}):
+    if user.employee_id == eid and rv["status"] != "FINAL" and not (user.role_names & {"COMP_HR", "MANAGER", "HR_ADMIN", "HR_LEAD"}):
         raise PermissionError("performance")
     start, end = _period(conn, rv)
     det = row(conn, "review_details", "review_id", review_id) or {}

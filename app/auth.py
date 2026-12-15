@@ -67,6 +67,10 @@ ROLE_ACTIONS = {
     "EMPLOYEE": {"cert.request", "self"},
     "PUBLIC": set(),
 }
+# HR lead (인사팀장): every section and every staff action, plus access management (only this role may change roles).
+ROLE_SECTIONS["HR_LEAD"] = set(SECTIONS)
+ROLE_ACTIONS["HR_LEAD"] = set().union(*(a for r, a in ROLE_ACTIONS.items() if r not in ("EMPLOYEE", "PUBLIC"))) | {"access.manage"}
+ROLES = list(ROLE_SECTIONS)
 
 
 @dataclass
@@ -136,6 +140,7 @@ def in_scope(conn, scope: str, self_emp: str | None, target: str, as_of: str) ->
 # ------------------------------------------------------------------ demo users
 DEMO_USERS = [
     # user_id, login, name, employee_id, [(role, scope)]
+    ("U-HRLEAD", "hrlead", "HR Lead (demo)", "NX0095", [("HR_LEAD", "ALL"), ("EMPLOYEE", "SELF")]),
     ("U-HRADMIN", "hradmin", "HR Admin (demo)", "NX0095", [("HR_ADMIN", "ALL"), ("EMPLOYEE", "SELF")]),
     ("U-HROPS", "hrops", "HR Operations (demo)", None, [("HR_OPS", "ALL")]),
     ("U-COMP", "comphr", "Compensation HR (demo)", None, [("COMP_HR", "ALL")]),
@@ -151,15 +156,18 @@ def demo_password() -> str:
 
 
 def seed_demo_users(conn: sqlite3.Connection) -> str:
-    if conn.execute("SELECT COUNT(*) FROM users").fetchone()[0]:
+    """Insert demo accounts that are missing (an existing DB gains accounts added later, e.g. hrlead)."""
+    have = {r[0] for r in conn.execute("SELECT user_id FROM users")}
+    todo = [u for u in DEMO_USERS if u[0] not in have]
+    if not todo:
         return "already-present"
     pw = demo_password()
     with dbm.transaction(conn):
-        for uid, login, name, emp, roles in DEMO_USERS:
+        for uid, login, name, emp, roles in todo:
             conn.execute("INSERT INTO users VALUES (?,?,?,?,?,1,?)", (uid, login, name, emp, hash_password(pw), dbm.now_utc()))
             for role, scope in roles:
                 conn.execute("INSERT INTO role_assignments VALUES (?,?,?,?,NULL)", (uid, role, scope, "2022-01-01"))
-    return "seeded"
+    return "seeded" if not have else f"added {len(todo)}"
 
 
 # ------------------------------------------------------------------ sessions
@@ -204,7 +212,7 @@ def principal_from_token(conn, token: str | None) -> Principal | None:
     if not s:
         return None
     roles = [(r["role"], r["scope"]) for r in conn.execute(
-        "SELECT role, scope FROM role_assignments WHERE user_id = ? AND (valid_to IS NULL OR valid_to > date('now'))", (s["user_id"],))]
+        "SELECT role, scope FROM role_assignments WHERE user_id = ? AND valid_from <= date('now') AND (valid_to IS NULL OR valid_to > date('now'))", (s["user_id"],))]
     return Principal(s["user_id"], s["login"], s["display_name"], s["employee_id"], roles)
 
 

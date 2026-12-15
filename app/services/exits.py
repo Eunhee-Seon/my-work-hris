@@ -82,7 +82,7 @@ def exit_view(conn, user: Principal, eid: str, sections: set) -> list[dict]:
             r = conn.execute("""SELECT r.requisition_id, c.channel FROM requisitions r LEFT JOIN candidates c ON c.candidate_id=r.accepted_candidate_id
                                 WHERE r.filled_employee_id=?""", (eid,)).fetchone()
             from .recruiting import hire_cost
-            hc = hire_cost(conn, eid) if (user.can("recruiting") or user.can("recruiting.edit") or "HR_ADMIN" in user.role_names) else None
+            hc = hire_cost(conn, eid) if (user.can("recruiting") or user.can("recruiting.edit") or user.role_names & {"HR_ADMIN", "HR_LEAD"}) else None
             x["hiring"] = {"requisition_id": r and r["requisition_id"], "channel": r and r["channel"], "cost": hc,
                            "cost_note": None if hc and hc.get("cost_id") else "직접 채용 비용 기록 없음"}
         if "performance" in sections or "exit_summary" in sections:

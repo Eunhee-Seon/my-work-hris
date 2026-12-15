@@ -248,7 +248,7 @@ def employee_360(conn, user: Principal, eid: str, d: str) -> dict | None:
         out["stock"] = [{**g, **vesting(conn, g["grant_id"], d)} for g in _rows(conn, "SELECT * FROM stock_grants WHERE employee_id=?", (eid,))]
     if "performance" in sections:
         revs = _rows(conn, "SELECT * FROM performance_reviews WHERE employee_id=? ORDER BY year", (eid,))
-        if user.employee_id == eid and not (user.role_names & {"COMP_HR", "MANAGER", "HR_ADMIN"}):
+        if user.employee_id == eid and not (user.role_names & {"COMP_HR", "MANAGER", "HR_ADMIN", "HR_LEAD"}):
             revs = [r for r in revs if r["status"] == "FINAL"]
         for r in revs:
             r["goals"] = _rows(conn, "SELECT * FROM performance_goals WHERE review_id=? ORDER BY goal_id", (r["review_id"],))
@@ -287,7 +287,7 @@ def employee_360(conn, user: Principal, eid: str, d: str) -> dict | None:
             WHERE r.filled_employee_id=?""", (eid,))
         from .recruiting import employee_offer, hire_cost
         out["offer"] = employee_offer(conn, eid)
-        if user.can("recruiting") or user.can("recruiting.edit") or "HR_ADMIN" in user.role_names:
+        if user.can("recruiting") or user.can("recruiting.edit") or user.role_names & {"HR_ADMIN", "HR_LEAD"}:
             out["hire_cost"] = hire_cost(conn, eid)
     if ("exit_summary" in sections or "exit_interview" in sections) and sp:
         from .exits import exit_view

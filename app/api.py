@@ -105,7 +105,7 @@ def workspace(user: Principal = Depends(current_user), conn=Depends(get_conn)):
     if user.can("quality"):
         q = conn.execute("SELECT run_id FROM quality_runs ORDER BY ran_at DESC, rowid DESC LIMIT 1").fetchone()
         pend["quality_open_items"] = [dict(r) for r in conn.execute("SELECT rule_id, severity, status, error_count, description FROM quality_results WHERE run_id=? AND status<>'PASS'", (q[0],))] if q else []
-    if user.can("cert.review") and "restricted" in A.ROLE_SECTIONS.get("HR_ADMIN", set()) and "HR_ADMIN" in user.role_names:
+    if user.can("cert.review") and "restricted" in A.ROLE_SECTIONS.get("HR_ADMIN", set()) and user.role_names & {"HR_ADMIN", "HR_LEAD"}:
         pend["visa_expiring_90d"] = [dict(r) for r in conn.execute("""SELECT r.employee_id, r.visa_type, r.visa_expiry FROM restricted_personal r
             JOIN employment_spells s ON s.employee_id=r.employee_id AND s.exit_date IS NULL WHERE r.visa_expiry < date(?, '+90 day')""", (d,))]
     if user.can("recruiting.edit"):
