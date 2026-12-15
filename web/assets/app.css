@@ -432,3 +432,8 @@ body.embed .tabs{position:sticky;top:var(--head-h,0px);background:var(--surface)
   body.print-org .tablewrap{max-height:none;overflow:visible}
   body.print-org details.fold{display:block}body.print-org details.fold>*{display:block}
 }
+/* salary round plan */
+.rp-plan>div{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:6px 0}
+.rp-plan label{display:inline-flex;gap:6px;align-items:center;font-size:13px}
+.rp-l{min-width:110px;font-weight:600;font-size:13px}
+.rp-kpi{margin-top:10px}

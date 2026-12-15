@@ -779,6 +779,15 @@ def create_round(conn, user: Principal, body: dict) -> dict:
     return round_view(conn, user, rid)
 
 
+def _float_or_none(v, label):
+    if v in (None, ""):
+        return None
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        raise HRValidationError(f"{label}: 숫자가 아님")
+
+
 def _resolve_line(line: dict, inp: dict) -> int | None:
     """Base change entered as rate, amount or new base: whichever is given, all must agree (rounding to the unit)."""
     cur = line["current_base"]
@@ -824,7 +833,20 @@ def update_lines(conn, user: Principal, rid: str, lines: list[dict], actor_actio
             if not ln:
                 raise HRValidationError(f"대상자가 아님: {inp.get('employee_id')}")
             ln = dict(ln)
-            nb = _resolve_line(ln, inp)
+            bp, ex = ln.get("base_pct"), ln.get("extra_amount")
+            if "base_pct" in inp or "extra_amount" in inp:          # plan components: new_base = base × (1 + rate) + extra share
+                bp = _float_or_none(inp["base_pct"], "기본 인상률") if "base_pct" in inp else bp
+                ex = _int_or_none(inp["extra_amount"], "추가 배분액") if "extra_amount" in inp else ex
+                if bp is not None and not -20 <= bp <= 50:
+                    raise HRValidationError(f"{ln['employee_id']}: 기본 인상률은 -20 ~ 50%")
+                if ex is not None and ex < 0:
+                    raise HRValidationError(f"{ln['employee_id']}: 추가 배분액은 0 이상")
+                nb = None if bp is None and ex is None else round(ln["current_base"] * (1 + (bp or 0) / 100)) + (ex or 0)
+            elif any(k in inp for k in ("new_base", "raise_pct", "raise_amount")):
+                nb = _resolve_line(ln, inp)
+                bp, ex = (float(inp["raise_pct"]) if inp.get("raise_pct") not in (None, "") and nb is not None else None), None
+            else:
+                nb = ln["new_base"]
             pbb = _int_or_none(inp.get("new_pbb_target"), "변경 후 목표 PBB") if "new_pbb_target" in inp else ln["new_pbb_target"]
             types = inp.get("change_types", json.loads(ln["change_types"]))
             if isinstance(types, str):
@@ -838,14 +860,74 @@ def update_lines(conn, user: Principal, rid: str, lines: list[dict], actor_actio
             if (nb is not None or pbb is not None) and not types:
                 raise HRValidationError(f"{ln['employee_id']}: 변경 유형 필수")
             new = {"new_base": nb, "new_pbb_target": pbb, "change_types": json.dumps(types), "link_review": link,
-                   "comment": (inp.get("comment") if "comment" in inp else ln["comment"]) or None}
+                   "comment": (inp.get("comment") if "comment" in inp else ln["comment"]) or None, "base_pct": bp, "extra_amount": ex}
             if any(new[k] != ln[k] for k in new):
-                conn.execute("UPDATE salary_round_lines SET new_base=?, new_pbb_target=?, change_types=?, link_review=?, comment=? WHERE round_id=? AND employee_id=?",
+                conn.execute("UPDATE salary_round_lines SET new_base=?, new_pbb_target=?, change_types=?, link_review=?, comment=?, base_pct=?, extra_amount=? WHERE round_id=? AND employee_id=?",
                              (*new.values(), rid, ln["employee_id"]))
                 changed.append({"employee_id": ln["employee_id"], "before": {k: ln[k] for k in new}, "after": new})
         if changed:
             audit(conn, user.user_id, actor_action, "salary_rounds", rid, None, {"changed": changed}, correlation_id=rid)
     return {"changed": len(changed), **round_view(conn, user, rid)}
+
+
+POSITIONS = {"EXEC": "임원", "GROUP_LEAD": "그룹장", "TEAM_LEAD": "팀장", "MEMBER": "팀원"}
+
+
+def positions_at(conn, d: str) -> dict[str, str]:
+    """employee_id -> EXEC / GROUP_LEAD / TEAM_LEAD from org_leadership valid on d (highest role wins); others are MEMBER."""
+    rank = {"EXEC": 3, "GROUP": 2, "TEAM": 1}
+    out: dict[str, tuple[int, str]] = {}
+    for r in conn.execute("""SELECT l.employee_id, o.org_type FROM org_leadership l JOIN organizations o USING(org_id)
+                             WHERE l.valid_from <= ? AND (l.valid_to IS NULL OR ? < l.valid_to)""", (d, d)):
+        k = rank.get(r["org_type"], 0)
+        if k and k > out.get(r["employee_id"], (0, ""))[0]:
+            out[r["employee_id"]] = (k, {3: "EXEC", 2: "GROUP_LEAD", 1: "TEAM_LEAD"}[k])
+    return {e: v[1] for e, v in out.items()}
+
+
+def save_round_plan(conn, user: Principal, rid: str, body: dict) -> dict:
+    """Store the position base rates, grade add-ons and extra pool (all HR input). apply=true fills base_pct on the lines:
+    base_pct = position rate + add-on of the line's final grade. Extra shares already entered are kept."""
+    if not user.can("comp.request"):
+        raise PermissionError("comp.request")
+    r = _round(conn, rid)
+    if r["status"] != "DRAFT":
+        raise HRValidationError("초안 상태에서만 수정 가능")
+    gs = grades(conn)
+    pos = {k: _float_or_none(v, "직책 기본률") for k, v in (body.get("position") or {}).items() if k in POSITIONS}
+    bonus = {k: _float_or_none(v, "등급 가산률") for k, v in (body.get("grade_bonus") or {}).items() if k in gs}
+    pos = {k: v for k, v in pos.items() if v is not None}
+    bonus = {k: v for k, v in bonus.items() if v is not None}
+    if any(not -20 <= v <= 50 for v in [*pos.values(), *bonus.values()]):
+        raise HRValidationError("인상률은 -20 ~ 50%")
+    pool = _int_or_none(body.get("extra_pool_krw"), "추가 재원") if "extra_pool_krw" in body else r["extra_pool_krw"]
+    plan = {"position": pos, "grade_bonus": bonus}
+    with transaction(conn):
+        conn.execute("UPDATE salary_rounds SET plan_json=?, extra_pool_krw=? WHERE round_id=?", (json.dumps(plan), pool, rid))
+        audit(conn, user.user_id, "ROUND_PLAN", "salary_rounds", rid, {"plan": r["plan_json"] and json.loads(r["plan_json"]), "extra_pool_krw": r["extra_pool_krw"]},
+              {"plan": plan, "extra_pool_krw": pool}, correlation_id=rid)
+    if not body.get("apply"):
+        return round_view(conn, user, rid)
+    if not pos:
+        raise HRValidationError("직책 기본률을 하나 이상 입력")
+    ctype = body.get("change_type")
+    if not ctype:
+        raise HRValidationError("변경 유형 선택")
+    only_blank = body.get("only_blank", True) not in (False, 0, "0", "false")
+    where = positions_at(conn, min(r["effective_date"], _today(conn)))
+    lines = []
+    for ln in conn.execute("""SELECT l.*, v.final_grade FROM salary_round_lines l LEFT JOIN performance_reviews v ON v.review_id=l.review_id
+                              WHERE l.round_id=?""", (rid,)):
+        p = where.get(ln["employee_id"], "MEMBER")
+        if p not in pos or (only_blank and ln["base_pct"] is not None):
+            continue
+        add = bonus.get(ln["final_grade"]) if ln["final_grade"] else None
+        types = json.loads(ln["change_types"])
+        lines.append({"employee_id": ln["employee_id"], "base_pct": round(pos[p] + (add or 0), 4),
+                      "link_review": 1 if add is not None else ln["link_review"], "change_types": [ctype] + [t for t in types if t != ctype]})
+    if not lines:
+        raise HRValidationError("적용할 대상 없음 (모두 입력됐거나 해당 직책 기본률이 비어 있음)")
+    return update_lines(conn, user, rid, lines, actor_action="ROUND_PLAN_APPLY")
 
 
 def apply_grade_guide(conn, user: Principal, rid: str, body: dict) -> dict:
@@ -883,7 +965,12 @@ def round_view(conn, user: Principal, rid: str) -> dict:
     lines = [dict(x) for x in conn.execute("""SELECT l.*, e.display_name, r.year review_year_, r.final_grade FROM salary_round_lines l JOIN employees e USING(employee_id)
                                              LEFT JOIN performance_reviews r ON r.review_id=l.review_id WHERE l.round_id=? ORDER BY l.employee_id""", (rid,))]
     fx = {"KRW": 1.0, "USD": r["fx_usd_krw"]}
+    pos = positions_at(conn, min(r["effective_date"], d))
     for ln in lines:
+        ln["position"] = pos.get(ln["employee_id"], "MEMBER")
+        ln["position_ko"] = POSITIONS[ln["position"]]
+        ln["current_total"] = ln["current_base"] + ln["current_pbb"]
+        ln["base_raise"] = round(ln["current_base"] * ln["base_pct"] / 100) if ln["base_pct"] is not None else None
         a = _assignment_at(conn, ln["employee_id"], min(r["effective_date"], d))
         ln["org_id"], ln["org_name"], ln["job_title"] = a and a["org_id"], a and a["org_name"], a and a["job_title"]
         ln["change_types"] = json.loads(ln["change_types"])
@@ -892,6 +979,7 @@ def round_view(conn, user: Principal, rid: str) -> dict:
         ln["pbb_delta"] = ln["new_pbb_target"] - ln["current_pbb"] if ln["new_pbb_target"] is not None else None
     sim = simulate(conn, r, lines, fx)
     out = {**r, "created_by_name": _user_name(conn, r["created_by"]), "simulation": sim, "n_lines": len(lines),
+           "plan": json.loads(r["plan_json"]) if r["plan_json"] else None, "positions": POSITIONS,
            "request": r["request_id"] and row(conn, "hr_change_requests", "request_id", r["request_id"])}
     if see_lines:
         out["lines"] = lines
@@ -912,15 +1000,23 @@ def simulate(conn, r, lines, fx) -> dict:
                 return v.get("org_name") or o
             o = v.get("parent_org_id")
         return o or "미확인"
-    by_ccy, by_group, by_grade = {}, {}, {}
+    by_ccy, by_group, by_grade, by_pos = {}, {}, {}, {}
     pcts = []
     for ln in lines:
-        c = by_ccy.setdefault(ln["currency"], {"currency": ln["currency"], "headcount": 0, "changed": 0, "base_before": 0, "base_after": 0, "pbb_before": 0, "pbb_after": 0})
+        c = by_ccy.setdefault(ln["currency"], {"currency": ln["currency"], "headcount": 0, "changed": 0, "base_before": 0, "base_after": 0, "pbb_before": 0, "pbb_after": 0,
+                                               "base_raise": 0, "extra": 0, "other_raise": 0})
         c["headcount"] += 1
         after = ln["new_base"] if ln["new_base"] is not None else ln["current_base"]
         pafter = ln["new_pbb_target"] if ln["new_pbb_target"] is not None else ln["current_pbb"]
         c["changed"] += int(ln["new_base"] is not None or ln["new_pbb_target"] is not None)
         c["base_before"] += ln["current_base"]; c["base_after"] += after
+        br = round(ln["current_base"] * ln["base_pct"] / 100) if ln.get("base_pct") is not None else 0
+        c["base_raise"] += br; c["extra"] += ln.get("extra_amount") or 0
+        c["other_raise"] += (after - ln["current_base"]) - br - (ln.get("extra_amount") or 0)     # direct edits / Excel (no components)
+        if ln.get("position"):
+            ps = by_pos.setdefault((ln["position"], ln["currency"]), {"position": ln.get("position_ko") or ln["position"], "order": list(POSITIONS).index(ln["position"]),
+                                                                     "currency": ln["currency"], "headcount": 0, "base_before": 0, "base_after": 0, "extra": 0})
+            ps["headcount"] += 1; ps["base_before"] += ln["current_base"]; ps["base_after"] += after; ps["extra"] += ln.get("extra_amount") or 0
         c["pbb_before"] += ln["current_pbb"]; c["pbb_after"] += pafter
         if ln["pct"] is not None:
             pcts.append(ln["pct"])
@@ -928,7 +1024,7 @@ def simulate(conn, r, lines, fx) -> dict:
         gr["headcount"] += 1; gr["raised"] += int(ln["pct"] is not None); gr["base_before"] += ln["current_base"]; gr["base_after"] += after
         g = by_group.setdefault((group_of(ln["org_id"]), ln["currency"]), {"group": group_of(ln["org_id"]), "currency": ln["currency"], "headcount": 0, "base_before": 0, "base_after": 0})
         g["headcount"] += 1; g["base_before"] += ln["current_base"]; g["base_after"] += after
-    for c in list(by_ccy.values()) + list(by_group.values()) + list(by_grade.values()):
+    for c in list(by_ccy.values()) + list(by_group.values()) + list(by_grade.values()) + list(by_pos.values()):
         c["increase"] = c["base_after"] - c["base_before"]
         c["increase_pct"] = round(c["increase"] / c["base_before"] * 100, 2) if c["base_before"] else None
     total = None
@@ -938,8 +1034,18 @@ def simulate(conn, r, lines, fx) -> dict:
         total = {"base_before_krw": round(bb), "base_after_krw": round(ba), "increase_krw": round(ba - bb),
                  "increase_pct": round((ba - bb) / bb * 100, 2) if bb else None,
                  "budget_krw": r["budget_krw"], "budget_diff_krw": r["budget_krw"] - round(ba - bb) if r["budget_krw"] is not None else None,
-                 "fx_basis": f"USD 1 = KRW {r['fx_usd_krw']:,} ({r['fx_basis_date']} 기준, 라운드 입력값)" if r["fx_usd_krw"] else "KRW 단일 통화"}
+                 "fx_basis": f"USD 1 = KRW {r['fx_usd_krw']:,} ({r['fx_basis_date']} 기준, 라운드 입력값)" if r["fx_usd_krw"] else "KRW 단일 통화",
+                 "base_raise_krw": round(sum(c["base_raise"] * fx[c["currency"]] for c in by_ccy.values())),
+                 "extra_krw": round(sum(c["extra"] * fx[c["currency"]] for c in by_ccy.values())),
+                 "other_raise_krw": round(sum(c["other_raise"] * fx[c["currency"]] for c in by_ccy.values())),
+                 "comp_before_krw": round(sum((c["base_before"] + c["pbb_before"]) * fx[c["currency"]] for c in by_ccy.values())),
+                 "comp_after_krw": round(sum((c["base_after"] + c["pbb_after"]) * fx[c["currency"]] for c in by_ccy.values()))}
+    pool = r["extra_pool_krw"] if "extra_pool_krw" in r.keys() else None
+    extra = {"pool_krw": pool, "used_krw": total["extra_krw"] if total else None,
+             "remaining_krw": pool - total["extra_krw"] if total and pool is not None else None,
+             "note": None if total else "USD 대상자가 있어 환율을 입력해야 추가 재원 사용액(원화)을 합산할 수 있습니다"}
     return {"by_currency": sorted(by_ccy.values(), key=lambda x: x["currency"]), "by_group": sorted(by_group.values(), key=lambda x: (x["currency"], x["group"])),
+            "by_position": sorted(by_pos.values(), key=lambda x: (x["currency"], x["order"])), "extra_pool": extra,
             "by_grade": sorted(by_grade.values(), key=lambda x: (x["currency"], (grades(conn) + ["평가 없음"]).index(x["grade"]) if x["grade"] in grades(conn) + ["평가 없음"] else 99)),
             "total_krw": total, "total_note": None if total else "다통화 대상 — 환율·기준일을 입력해야 원화 통합 합계를 표시합니다 (원통화별 합계는 위 표)",
             "avg_pct": round(statistics.mean(pcts), 2) if pcts else None, "median_pct": round(statistics.median(pcts), 2) if pcts else None, "n_raised": len(pcts),

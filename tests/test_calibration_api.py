@@ -95,3 +95,39 @@ def test_k4_round_grade_guide(env):
     # only_blank keeps earlier input
     v2 = c.post(f"/api/comp/rounds/{rid}/grade-guide", json={"guide": {"A": 9, "B": 2}, "change_type": "PERF_MERIT"}, headers=H).json()
     assert all(l["new_base"] == round(l["current_base"] * 1.05) for l in v2["lines"] if l["final_grade"] == "A")
+
+
+def test_k5_round_plan_position_grade_pool(env):
+    cs, conn = env
+    c = cs["comphr"]
+    r = c.post("/api/comp/rounds", json={"year": 2027, "name": "직책 기준 테스트", "effective_date": "2027-04-01", "review_year": 2025,
+                                          "fx_usd_krw": 1400, "fx_basis_date": "2026-12-01"}, headers=H).json()
+    rid = r["round_id"]
+    plan = {"position": {"EXEC": 2, "GROUP_LEAD": 3, "TEAM_LEAD": 3.5, "MEMBER": 4}, "grade_bonus": {"S": 3, "A": 2, "B": 1}, "extra_pool_krw": 50000000}
+    v = c.put(f"/api/comp/rounds/{rid}/plan", json={**plan, "apply": False}, headers=H).json()
+    assert v["plan"]["position"]["MEMBER"] == 4 and v["extra_pool_krw"] == 50000000 and all(l["base_pct"] is None for l in v["lines"])
+    assert c.put(f"/api/comp/rounds/{rid}/plan", json={**plan, "apply": True}, headers=H).status_code == 422           # change type required
+    v = c.put(f"/api/comp/rounds/{rid}/plan", json={**plan, "apply": True, "change_type": "PERF_MERIT"}, headers=H).json()
+    from app.services import perfcomp as PC
+    pos = PC.positions_at(conn, "2026-12-12")
+    pmap = {"EXEC": 2, "GROUP_LEAD": 3, "TEAM_LEAD": 3.5, "MEMBER": 4}
+    for l in v["lines"]:
+        exp = pmap[pos.get(l["employee_id"], "MEMBER")] + {"S": 3, "A": 2, "B": 1}.get(l["final_grade"], 0)
+        assert abs(l["base_pct"] - exp) < 1e-9 and l["new_base"] == round(l["current_base"] * (1 + exp / 100))
+        assert l["current_total"] == l["current_base"] + l["current_pbb"]
+    assert {l["position"] for l in v["lines"]} >= {"TEAM_LEAD", "MEMBER"}
+    # extra pool shares: KRW + USD line, remaining = pool - used (USD at the round's fx)
+    krw = next(l for l in v["lines"] if l["currency"] == "KRW"); usd = next(l for l in v["lines"] if l["currency"] == "USD")
+    v = c.put(f"/api/comp/rounds/{rid}/lines", json={"lines": [{"employee_id": krw["employee_id"], "extra_amount": 3000000},
+                                                              {"employee_id": usd["employee_id"], "extra_amount": 1000}]}, headers=H).json()
+    k2 = next(l for l in v["lines"] if l["employee_id"] == krw["employee_id"])
+    assert k2["new_base"] == round(k2["current_base"] * (1 + k2["base_pct"] / 100)) + 3000000 and k2["base_pct"] == krw["base_pct"]
+    ep = v["simulation"]["extra_pool"]
+    assert ep["used_krw"] == 3000000 + 1000 * 1400 and ep["remaining_krw"] == 50000000 - ep["used_krw"]
+    t = v["simulation"]["total_krw"]
+    assert t["increase_krw"] == t["base_raise_krw"] + t["extra_krw"] + t["other_raise_krw"]
+    # only_blank keeps lines that already have a base rate; extra shares survive a full re-apply
+    v = c.put(f"/api/comp/rounds/{rid}/plan", json={**plan, "position": {"MEMBER": 9}, "apply": True, "change_type": "PERF_MERIT", "only_blank": False}, headers=H).json()
+    k3 = next(l for l in v["lines"] if l["employee_id"] == krw["employee_id"])
+    assert k3["extra_amount"] == 3000000
+    assert c.put(f"/api/comp/rounds/{rid}/lines", json={"lines": [{"employee_id": krw["employee_id"], "extra_amount": -1}]}, headers=H).status_code == 422

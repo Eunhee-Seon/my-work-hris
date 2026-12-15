@@ -236,13 +236,13 @@ def test_p10_round_create_and_simulate(browser, base):
     page.wait_for_url(lambda u: "round.html" in u)
     S["round"] = page.url.split("id=")[1]
     page.fill("#lq", EID)
-    row = page.locator("tr", has_text=EID).filter(has=page.locator("[data-k=pct]"))
+    row = page.locator("tr", has_text=EID).filter(has=page.locator("[data-k=bp]"))
     row.wait_for()
     assert "2026 A" in row.inner_text()                                   # latest final review shown as reference only
-    assert row.locator("[data-k=pct]").input_value() == ""                # no grade-based suggestion
-    row.locator("[data-k=pct]").fill("3")
+    assert row.locator("[data-k=bp]").input_value() == ""                 # no grade-based suggestion (plan values are HR input)
+    row.locator("[data-k=bp]").fill("3")
     nb = round(S["new_base"] * 1.03)
-    assert row.locator("[data-k=base]").input_value() == str(nb)
+    assert row.locator("[data-nb]").inner_text() == f"{nb:,}"
     row.locator("[data-k=type]").select_option("PERF_MERIT")
     row.locator("[data-k=link]").check()
     page.click("#save")

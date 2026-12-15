@@ -888,3 +888,8 @@ def calibration_pay(body: dict = Body(...), user: Principal = Depends(current_us
 @router.post("/comp/rounds/{rid}/grade-guide", dependencies=W)
 def round_grade_guide(rid: str, body: dict = Body(...), user: Principal = Depends(current_user), conn=Depends(get_conn)):
     return _errors(lambda: PC.apply_grade_guide(conn, user, rid, body))
+
+
+@router.put("/comp/rounds/{rid}/plan", dependencies=W)
+def round_plan(rid: str, body: dict = Body(...), user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    return _errors(lambda: PC.save_round_plan(conn, user, rid, body))
