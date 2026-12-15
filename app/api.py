@@ -15,6 +15,7 @@ from .db import now_utc, transaction
 from .services import analytics as AN
 from .services import calendar as CAL
 from .services import access as ACC
+from .services import calibration as CB
 from .services import forecast as FC
 from .services import recruiting as RC
 from .services import certificates as CERT
@@ -850,3 +851,34 @@ def admin_revoke(uid: str, body: dict = Body(...), user: Principal = Depends(req
 @router.post("/admin/users/{uid}/active", dependencies=W)
 def admin_active(uid: str, body: dict = Body(...), user: Principal = Depends(require("access.manage")), conn=Depends(get_conn)):
     return _errors(lambda: ACC.set_active(conn, user, uid, body))
+
+
+# ------------------------------------------------------------------ review calibration + pay link
+@router.get("/performance/calibration")
+def calibration_board(year: int, user: Principal = Depends(require("performance.view")), conn=Depends(get_conn)):
+    return _errors(lambda: CB.board(conn, user, year))
+
+
+@router.put("/performance/calibration", dependencies=W)
+def calibration_save(body: dict = Body(...), user: Principal = Depends(require("performance.manage")), conn=Depends(get_conn)):
+    return _errors(lambda: CB.save(conn, user, body.get("items") or []))
+
+
+@router.post("/performance/calibration/move", dependencies=W)
+def calibration_move(body: dict = Body(...), user: Principal = Depends(require("performance.manage")), conn=Depends(get_conn)):
+    return _errors(lambda: CB.move(conn, user, body.get("review_ids") or [], body.get("to")))
+
+
+@router.put("/performance/calibration/guide", dependencies=W)
+def calibration_guide(body: dict = Body(...), user: Principal = Depends(require("performance.manage")), conn=Depends(get_conn)):
+    return _errors(lambda: CB.save_guide(conn, user, int(body.get("year")), body.get("guide")))
+
+
+@router.post("/performance/calibration/pay-preview")
+def calibration_pay(body: dict = Body(...), user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    return _errors(lambda: CB.pay_preview(conn, user, int(body.get("year")), body.get("guide") or {}))
+
+
+@router.post("/comp/rounds/{rid}/grade-guide", dependencies=W)
+def round_grade_guide(rid: str, body: dict = Body(...), user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    return _errors(lambda: PC.apply_grade_guide(conn, user, rid, body))

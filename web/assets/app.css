@@ -412,3 +412,8 @@ body.embed .tabs{position:sticky;top:var(--head-h,0px);background:var(--surface)
 .acc-role{display:flex;gap:10px;align-items:center;padding:3px 0}
 .acc-role .hint{margin:0}
 .acc-role.ended{opacity:.55;text-decoration:line-through}
+/* calibration */
+.cb-bar{display:flex;width:180px;height:12px;border-radius:3px;overflow:hidden;background:#EEF0F3;gap:1px}
+.cb-bar span{display:block;height:100%}
+.cb-legend{display:flex;gap:12px;font-size:12px;color:#5B616B;margin-top:8px}
+.cb-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}

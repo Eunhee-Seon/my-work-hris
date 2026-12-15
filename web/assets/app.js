@@ -65,11 +65,12 @@ const App = (() => {
   const SUBNAV = {
     pa: [['summary.html', '요약', 'analytics'], ['attrition.html', '퇴사 분석', 'analytics'], ['perfcomp.html', '평가·보상 분석', 'analytics.comp|performance.manage'], ['analytics.html', '상세 지표', 'analytics']],
     rc: [['recruiting.html', '채용 TO 관리', 'recruiting'], ['recruit_channels.html', '채용 채널 및 비용', 'recruiting'], ['recruit_analytics.html', '채용 분석', 'recruiting']],
+    pf: [['performance.html', '평가 목록', 'performance.view'], ['calibration.html', '캘리브레이션', 'performance.view']],
     data: [['excel.html', 'Excel 일괄 처리', 'excel.export|excel.import'], ['quality.html', '데이터 검증', 'quality'], ['audit.html', '감사 로그', 'audit.view']],
   };
   const can = (me, perm) => !perm || perm.split('|').some(p => me.actions.includes(p));
   const ACTIVE_ALIAS = {'employee.html': 'employees.html', 'hire.html': 'lifecycle.html', 'analytics.html': 'summary.html', 'attrition.html': 'summary.html', 'perfcomp.html': 'summary.html',
-    'excel.html': 'data.html', 'quality.html': 'data.html', 'audit.html': 'data.html', 'review.html': 'performance.html', 'compchange.html': 'compensation.html', 'round.html': 'compensation.html',
+    'excel.html': 'data.html', 'quality.html': 'data.html', 'audit.html': 'data.html', 'review.html': 'performance.html', 'calibration.html': 'performance.html', 'compchange.html': 'compensation.html', 'round.html': 'compensation.html',
     'to.html': 'recruiting.html', 'recruit_channels.html': 'recruiting.html', 'recruit_analytics.html': 'recruiting.html'};
 
   let ME = null, META = null;

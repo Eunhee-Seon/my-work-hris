@@ -25,7 +25,7 @@ OPEN = READONLY and (os.environ.get("HRIS_OPEN_VIEW") == "1"
 VIEW_AS = os.environ.get("HRIS_VIEW_AS", "hradmin")
 BUNDLE = Path(__file__).resolve().parents[1] / "deploy" / "hris_demo.db"
 RUNTIME = Path(os.environ.get("TMPDIR", "/tmp")) / "hris_demo.db"
-ALLOWED_WRITES = ("/api/auth/login", "/api/auth/logout")
+ALLOWED_WRITES = ("/api/auth/login", "/api/auth/logout", "/api/performance/calibration/pay-preview")   # pay-preview computes, writes nothing
 MESSAGE = "조회 전용 데모입니다. 저장·변경 기능은 로컬 환경에서만 동작합니다."
 
 

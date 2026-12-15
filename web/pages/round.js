@@ -27,9 +27,11 @@
           ${App.table([{key: 'currency', label: '통화'}, {key: 'headcount', label: '대상자', num: 1}, {key: 'changed', label: '변경 입력', num: 1}, {key: 'base_before', label: '기존 Base 총액', num: 1}, {key: 'base_after', label: '변경 후 총액', num: 1},
             {key: 'increase', label: '증가액', num: 1}, {key: 'increase_pct', label: '증가율 %', num: 1, d: 2}, {key: 'pbb', label: '목표 PBB 증가', num: 1, render: x => F(x.pbb_after - x.pbb_before)}], s.by_currency)}
           <details class="fold"><summary>조직(그룹)별</summary>${App.table([{key: 'group', label: '그룹'}, {key: 'currency', label: '통화'}, {key: 'headcount', label: '인원', num: 1}, {key: 'base_before', label: '기존', num: 1}, {key: 'base_after', label: '변경 후', num: 1},
-            {key: 'increase', label: '증가액', num: 1}, {key: 'increase_pct', label: '증가율 %', num: 1, d: 2}], s.by_group)}</details></div>
-        ${r.lines ? `<div class="panel"><div class="sect"><h3>대상자</h3><div class="acts"><input id="lq" placeholder="이름·사번·조직" value="${E(q)}" style="width:180px"><label class="hint"><input type="checkbox" id="lonly" ${only ? 'checked' : ''}> 변경 입력만</label></div></div>
-          <div class="hint">인상률이나 변경 Base 중 하나를 입력하면 나머지가 계산됩니다. 평가등급으로 인상률을 자동 제안하지 않습니다. 복수 변경 유형은 Excel로 입력할 수 있습니다.</div>
+            {key: 'increase', label: '증가액', num: 1}, {key: 'increase_pct', label: '증가율 %', num: 1, d: 2}], s.by_group)}</details>
+          <details class="fold" open><summary>평가등급별</summary>${App.table([{key: 'grade', label: '등급'}, {key: 'currency', label: '통화'}, {key: 'headcount', label: '인원', num: 1}, {key: 'raised', label: '인상 입력', num: 1},
+            {key: 'base_before', label: '기존', num: 1}, {key: 'base_after', label: '변경 후', num: 1}, {key: 'increase', label: '증가액', num: 1}, {key: 'increase_pct', label: '증가율 %', num: 1, d: 2}], s.by_grade || [])}</details></div>
+        ${r.lines ? `<div class="panel"><div class="sect"><h3>대상자</h3><div class="acts">${edit() ? '<button class="sm" id="gg">등급별 인상률 적용</button>' : ''}<input id="lq" placeholder="이름·사번·조직" value="${E(q)}" style="width:180px"><label class="hint"><input type="checkbox" id="lonly" ${only ? 'checked' : ''}> 변경 입력만</label></div></div>
+          <div class="hint">인상률이나 변경 Base 중 하나를 입력하면 나머지가 계산됩니다. 평가등급으로 인상률을 자동 제안하지 않습니다. '등급별 인상률 적용'은 직접 입력한 값으로만 채웁니다. 복수 변경 유형은 Excel로 입력할 수 있습니다.</div>
           ${App.table([{key: 'employee_id', label: '사번'}, {key: 'display_name', label: '이름', render: l => `<a href="employee.html?id=${encodeURIComponent(l.employee_id)}&tab=comp" style="white-space:nowrap">${E(l.display_name)}</a>`},
             {key: 'org_name', label: '조직'}, {key: 'job_title', label: '직무'}, {key: 'final_grade', label: '최근 평가', render: l => l.review_id ? `<a href="review.html?id=${encodeURIComponent(l.review_id)}">${E(l.review_year_)} ${E(l.final_grade)}</a>` : '<span class="blank">없음</span>'},
             {key: 'current_base', label: '현재 Base', num: 1, render: l => `${E(l.currency)} ${F(l.current_base)}`},
@@ -61,6 +63,14 @@
       }));
       const on = (i, f) => { const b = document.getElementById(i); if (b) b.onclick = f; };
       on('save', save);
+      on('gg', async () => { if (dirty.size && !(await save())) return; const gs = lk.grades;
+        App.modal({title: '등급별 인상률 적용', okLabel: '적용', body: `<div class="note">확정 평가등급이 있는 대상자에게 입력한 인상률을 채우고 '평가 근거'를 표시합니다. 값은 회사 정책이 아니라 이 라운드에서 직접 정하는 값입니다. 적용 후에도 개인별로 고칠 수 있고, 결재 전에는 실제 연봉이 바뀌지 않습니다.</div>
+          <div class="form">${App.fields([...gs.map(g => ({name: 'g_' + g, label: `${g} 인상률 %`, type: 'number'})), {name: 'change_type', label: '변경 유형', type: 'select', required: true, options: TYPES.map(t => [t.code, t.name_ko])},
+            {name: 'only_blank', label: '적용 범위', type: 'select', blank: false, options: [['1', '아직 입력하지 않은 대상자만'], ['0', '해당 등급 전원 (기존 입력 덮어씀)']]}])}</div>`,
+          onOk: async m => { const v = App.read(m.body), guide = {};
+            gs.forEach(g => { if (v['g_' + g] !== '' && v['g_' + g] !== undefined && v['g_' + g] !== null) guide[g] = v['g_' + g]; });
+            const res = await App.api(`/api/comp/rounds/${encodeURIComponent(rid)}/grade-guide`, {method: 'POST', body: {guide, change_type: v.change_type, only_blank: v.only_blank === '1'}});
+            r = res; App.toast(`적용했습니다 (${res.changed}명)`); draw(); }}); });
       on('submit', async () => { if (dirty.size && !(await save())) return;
         App.modal({title: '결재 요청', okLabel: '결재 요청', body: `<div class="note">변경 입력 대상자 ${r.lines.filter(l => l.new_base !== null || l.new_pbb_target !== null).length}명 · 연간 증가액 ${r.simulation.total_krw ? '₩' + F(r.simulation.total_krw.increase_krw) : '원통화별 표 참조'}. 승인되면 효력일(${E(r.effective_date)}) 기준으로 직원별 보상 이력이 생성됩니다. 요청 후에는 수정할 수 없습니다(반려 시 초안으로 돌아옴).</div>`,
           onOk: async () => { r = await App.api(`/api/comp/rounds/${encodeURIComponent(rid)}/submit`, {method: 'POST'}); App.toast('결재 요청했습니다'); draw(); }}); });

@@ -537,15 +537,23 @@ def link_evidence(conn, user: Principal, review_id: str, body: dict) -> dict:
     return review_detail(conn, user, review_id)
 
 
+def manages_perf(conn, user: Principal, eid: str, d: str) -> bool:
+    """Performance visibility through a staff role. EMPLOYEE·SELF alone does not put one's own review on a management screen."""
+    from ..auth import ROLE_SECTIONS, in_scope
+    return any(r != "EMPLOYEE" and "performance" in ROLE_SECTIONS.get(r, set()) and in_scope(conn, s, user.employee_id, eid, d) for r, s in user.roles)
+
+
 def review_list(conn, user: Principal, year: int, status: str | None = None, q: str | None = None) -> list[dict]:
     d = _today(conn)
     rows = [dict(r) for r in conn.execute("""SELECT r.*, e.display_name, d.org_name_at_review, d.job_title_at_review,
             (SELECT COUNT(*) FROM review_participants p WHERE p.review_id=r.review_id) n_participants,
             (SELECT group_concat(e2.display_name, ', ') FROM review_participants p JOIN employees e2 USING(employee_id) WHERE p.review_id=r.review_id AND p.role='EVALUATOR') evaluators
-            FROM performance_reviews r JOIN employees e USING(employee_id) LEFT JOIN review_details d USING(review_id) WHERE r.year=? ORDER BY r.employee_id""", (year,))]
+            , c.proposed_grade, c.calibrated_grade
+            FROM performance_reviews r JOIN employees e USING(employee_id) LEFT JOIN review_details d USING(review_id) LEFT JOIN review_calibrations c USING(review_id)
+            WHERE r.year=? ORDER BY r.employee_id""", (year,))]
     out = []
     for r in rows:
-        if "performance" not in user.sections_for(conn, r["employee_id"], d):
+        if not manages_perf(conn, user, r["employee_id"], d):
             continue
         if status == "OPEN" and r["status"] == "FINAL" or status == "FINAL" and r["status"] != "FINAL":
             continue
@@ -840,6 +848,32 @@ def update_lines(conn, user: Principal, rid: str, lines: list[dict], actor_actio
     return {"changed": len(changed), **round_view(conn, user, rid)}
 
 
+def apply_grade_guide(conn, user: Principal, rid: str, body: dict) -> dict:
+    """Fill raise % per grade that the user typed in (no default guide exists). Only lines with a FINAL review grade; the review is
+    marked as the basis (link_review). only_blank keeps lines that already have an input."""
+    gs = grades(conn)
+    pct = {g: float(v) for g, v in (body.get("guide") or {}).items() if g in gs and v not in (None, "")}
+    if not pct:
+        raise HRValidationError("등급별 인상률을 하나 이상 입력")
+    if any(not -20 <= v <= 50 for v in pct.values()):
+        raise HRValidationError("인상률은 -20 ~ 50%")
+    ctype = body.get("change_type")
+    if not ctype:
+        raise HRValidationError("변경 유형 선택")
+    only_blank = body.get("only_blank", True) not in (False, 0, "0", "false")
+    lines = []
+    for ln in conn.execute("""SELECT l.*, r.final_grade FROM salary_round_lines l LEFT JOIN performance_reviews r ON r.review_id=l.review_id
+                              WHERE l.round_id=?""", (rid,)):
+        if ln["final_grade"] not in pct or (only_blank and ln["new_base"] is not None):
+            continue
+        types = json.loads(ln["change_types"])
+        lines.append({"employee_id": ln["employee_id"], "raise_pct": pct[ln["final_grade"]], "link_review": 1,
+                      "change_types": [ctype] + [t for t in types if t != ctype]})
+    if not lines:
+        raise HRValidationError("적용할 대상 없음 (해당 등급이 있는 대상자가 없거나 모두 입력됨)")
+    return update_lines(conn, user, rid, lines, actor_action="ROUND_GRADE_GUIDE")
+
+
 def round_view(conn, user: Principal, rid: str) -> dict:
     if not (user.can("comp.request") or user.can("analytics.comp") or user.can("corehr.approve")):
         raise PermissionError("comp.view")
@@ -878,7 +912,7 @@ def simulate(conn, r, lines, fx) -> dict:
                 return v.get("org_name") or o
             o = v.get("parent_org_id")
         return o or "미확인"
-    by_ccy, by_group = {}, {}
+    by_ccy, by_group, by_grade = {}, {}, {}
     pcts = []
     for ln in lines:
         c = by_ccy.setdefault(ln["currency"], {"currency": ln["currency"], "headcount": 0, "changed": 0, "base_before": 0, "base_after": 0, "pbb_before": 0, "pbb_after": 0})
@@ -890,9 +924,11 @@ def simulate(conn, r, lines, fx) -> dict:
         c["pbb_before"] += ln["current_pbb"]; c["pbb_after"] += pafter
         if ln["pct"] is not None:
             pcts.append(ln["pct"])
+        gr = by_grade.setdefault((ln.get("final_grade") or "평가 없음", ln["currency"]), {"grade": ln.get("final_grade") or "평가 없음", "currency": ln["currency"], "headcount": 0, "raised": 0, "base_before": 0, "base_after": 0})
+        gr["headcount"] += 1; gr["raised"] += int(ln["pct"] is not None); gr["base_before"] += ln["current_base"]; gr["base_after"] += after
         g = by_group.setdefault((group_of(ln["org_id"]), ln["currency"]), {"group": group_of(ln["org_id"]), "currency": ln["currency"], "headcount": 0, "base_before": 0, "base_after": 0})
         g["headcount"] += 1; g["base_before"] += ln["current_base"]; g["base_after"] += after
-    for c in list(by_ccy.values()) + list(by_group.values()):
+    for c in list(by_ccy.values()) + list(by_group.values()) + list(by_grade.values()):
         c["increase"] = c["base_after"] - c["base_before"]
         c["increase_pct"] = round(c["increase"] / c["base_before"] * 100, 2) if c["base_before"] else None
     total = None
@@ -904,6 +940,7 @@ def simulate(conn, r, lines, fx) -> dict:
                  "budget_krw": r["budget_krw"], "budget_diff_krw": r["budget_krw"] - round(ba - bb) if r["budget_krw"] is not None else None,
                  "fx_basis": f"USD 1 = KRW {r['fx_usd_krw']:,} ({r['fx_basis_date']} 기준, 라운드 입력값)" if r["fx_usd_krw"] else "KRW 단일 통화"}
     return {"by_currency": sorted(by_ccy.values(), key=lambda x: x["currency"]), "by_group": sorted(by_group.values(), key=lambda x: (x["currency"], x["group"])),
+            "by_grade": sorted(by_grade.values(), key=lambda x: (x["currency"], (grades(conn) + ["평가 없음"]).index(x["grade"]) if x["grade"] in grades(conn) + ["평가 없음"] else 99)),
             "total_krw": total, "total_note": None if total else "다통화 대상 — 환율·기준일을 입력해야 원화 통합 합계를 표시합니다 (원통화별 합계는 위 표)",
             "avg_pct": round(statistics.mean(pcts), 2) if pcts else None, "median_pct": round(statistics.median(pcts), 2) if pcts else None, "n_raised": len(pcts),
             "basis": "연간 기본연봉(run-rate) 기준. 기본연봉에 주 12시간 한도 고정 OT 포함 — OT 별도 합산 없음. 목표 PBB 증가는 별도 표시"}
