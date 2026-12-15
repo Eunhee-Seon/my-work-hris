@@ -14,6 +14,7 @@ from .auth import Principal, current_user, get_conn, require, require_write_head
 from .db import now_utc, transaction
 from .services import analytics as AN
 from .services import calendar as CAL
+from .services import access as ACC
 from .services import forecast as FC
 from .services import recruiting as RC
 from .services import certificates as CERT
@@ -828,3 +829,24 @@ def analytics_latest(user: Principal = Depends(require("analytics")), conn=Depen
 @router.post("/analytics/publish", dependencies=W)
 def analytics_publish(user: Principal = Depends(require("corehr.approve")), conn=Depends(get_conn)):
     return AN.publish(conn)
+
+
+# ------------------------------------------------------------------ access management (HR lead only)
+@router.get("/admin/users")
+def admin_users(user: Principal = Depends(require("access.manage")), conn=Depends(get_conn)):
+    return ACC.users(conn, user)
+
+
+@router.post("/admin/users/{uid}/roles", dependencies=W)
+def admin_grant(uid: str, body: dict = Body(...), user: Principal = Depends(require("access.manage")), conn=Depends(get_conn)):
+    return _errors(lambda: ACC.grant(conn, user, uid, body))
+
+
+@router.post("/admin/users/{uid}/roles/revoke", dependencies=W)
+def admin_revoke(uid: str, body: dict = Body(...), user: Principal = Depends(require("access.manage")), conn=Depends(get_conn)):
+    return _errors(lambda: ACC.revoke(conn, user, uid, body))
+
+
+@router.post("/admin/users/{uid}/active", dependencies=W)
+def admin_active(uid: str, body: dict = Body(...), user: Principal = Depends(require("access.manage")), conn=Depends(get_conn)):
+    return _errors(lambda: ACC.set_active(conn, user, uid, body))

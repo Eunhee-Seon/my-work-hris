@@ -59,7 +59,7 @@ const App = (() => {
     ['Talent & Rewards', [['recruiting.html', '채용 관리', 'recruiting'], ['performance.html', '평가 관리', 'performance.view'], ['compensation.html', '보상 관리', 'comp.request|analytics.comp'],
       ['coming.html?m=learning', '교육 관리', 'directory', 'soon']]],
     ['Analytics', [['summary.html', 'People Analytics', 'analytics'], ['coming.html?m=wfp', 'Workforce Planning', 'analytics', 'soon']]],
-    ['Administration', [['data.html', '데이터 관리', 'excel.export|excel.import|quality|audit.view'], ['settings.html', '시스템 설정', 'settings.edit|comp.request']]],
+    ['Administration', [['data.html', '데이터 관리', 'excel.export|excel.import|quality|audit.view'], ['settings.html', '시스템 설정', 'settings.edit|comp.request'], ['access.html', '권한 관리', 'access.manage']]],
   ];
   // pages grouped under one menu item get a tab strip (sub-navigation) instead of separate menu entries
   const SUBNAV = {

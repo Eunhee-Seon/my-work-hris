@@ -42,3 +42,41 @@ def test_a2_other_roles_unchanged(env):
     cs, _ = env
     assert "compensation" not in A.ROLE_SECTIONS["HR_ADMIN"] and "performance" not in A.ROLE_SECTIONS["HR_ADMIN"]
     assert cs["hradmin"].get("/api/analytics/forecast").json()["base_run_rate_krw"] is None
+
+
+def test_a3_access_management(env):
+    cs, conn = env
+    for who in ("hradmin", "comphr", "manager"):
+        assert cs[who].get("/api/admin/users").status_code == 403
+        assert cs[who].post("/api/admin/users/U-RECRUIT/roles", json={"role": "HR_LEAD", "scope": "ALL", "reason": "x"}, headers=H).status_code == 403
+    lead = cs["hrlead"]
+    d = lead.get("/api/admin/users").json()
+    assert {u["login"] for u in d["users"]} >= {"hrlead", "hradmin", "comphr"}
+    # grant manager EXEC_FINANCE → analytics opens on the next request; revoke → closed again
+    assert cs["manager"].get("/api/analytics/forecast").status_code == 403
+    r = lead.post("/api/admin/users/U-MANAGER/roles", json={"role": "EXEC_FINANCE", "scope": "ALL", "reason": "test"}, headers=H)
+    assert r.status_code == 200
+    assert cs["manager"].get("/api/analytics/forecast").status_code == 200          # effective on the next request
+    assert lead.post("/api/admin/users/U-MANAGER/roles", json={"role": "EXEC_FINANCE", "scope": "ALL", "reason": "dup"}, headers=H).status_code == 422
+    assert lead.post("/api/admin/users/U-MANAGER/roles/revoke", json={"role": "EXEC_FINANCE", "scope": "ALL", "reason": "test"}, headers=H).status_code == 200
+    assert cs["manager"].get("/api/analytics/forecast").status_code == 403
+    # validation
+    bad = [{"role": "PUBLIC", "scope": "ALL"}, {"role": "HR_OPS", "scope": "SELF"}, {"role": "EMPLOYEE", "scope": "ALL"}, {"role": "HR_OPS", "scope": "ORG:NOPE"}]
+    for b in bad:
+        assert lead.post("/api/admin/users/U-RECRUIT/roles", json={**b, "reason": "x"}, headers=H).status_code == 422
+    # self-protection
+    assert lead.post("/api/admin/users/U-HRLEAD/roles/revoke", json={"role": "HR_LEAD", "scope": "ALL", "reason": "x"}, headers=H).status_code == 422
+    assert lead.post("/api/admin/users/U-HRLEAD/active", json={"active": False, "reason": "x"}, headers=H).status_code == 422
+    # audited
+    acts = [r[0] for r in conn.execute("SELECT action FROM audit_logs WHERE entity='role_assignments' AND entity_id='U-MANAGER' ORDER BY audit_id")]
+    assert acts[-2:] == ["ROLE_GRANT", "ROLE_REVOKE"]
+
+
+def test_a4_deactivate_ends_sessions(env):
+    cs, conn = env
+    lead = cs["hrlead"]
+    assert lead.post("/api/admin/users/U-COMP/active", json={"active": False, "reason": "test"}, headers=H).status_code == 200
+    assert cs["comphr"].get("/api/meta").status_code == 401
+    assert lead.post("/api/admin/users/U-COMP/active", json={"active": True, "reason": "test"}, headers=H).status_code == 200
+    sysu = conn.execute("SELECT user_id FROM users WHERE login LIKE 'system-%'").fetchone()[0]
+    assert lead.post(f"/api/admin/users/{sysu}/active", json={"active": True, "reason": "x"}, headers=H).status_code == 422
