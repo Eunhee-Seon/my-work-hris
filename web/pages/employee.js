@@ -296,7 +296,7 @@
     const finals = (d.performance || []).filter(r => r.status === 'FINAL');
     const ACT = {
       transfer: () => eventModal({title: `인사발령 — ${b.display_name}`, type: 'TRANSFER', intro: `<div class="note">현재 소속 <b>${E(b.org_name || '')}</b> · 직무 <b>${E(b.job_title || '')}</b>. 기존 발령은 효력일 전날까지로 종료되고 새 발령이 생성됩니다.</div>`,
-        specs: [{name: 'effective_date', label: '발령 효력일', type: 'date', required: true}, {name: 'to_org_id', label: '발령 조직', type: 'org', required: true},
+        specs: [{name: 'effective_date', label: '발령 효력일', type: 'date', required: true}, {name: 'to_org_id', label: '발령 조직', type: 'org', required: true, hint: '신설·개편 조직은 개편 효력일 이후 날짜로만 발령할 수 있습니다'},
           {name: 'job_title', label: '직무 (변경 시)', type: 'select', options: lk.job_titles, blank: '현재 직무 유지'}], payload: v => ({employee_id: id, ...v})}),
       comp: () => eventModal({title: `보상 변경 — ${b.display_name}`, type: 'COMP_CHANGE',
         intro: curComp ? `<div class="note">현재 ${E(curComp.currency)} 기본연봉 <b>${F(curComp.annual_base)}</b> · 목표 PBB <b>${F(curComp.annual_pbb_target)}</b> (${E(curComp.valid_from)}~). 기본연봉에는 주 12시간 한도 고정 OT가 포함됩니다. 빈 칸은 변경 없음. 인상률은 자동 계산됩니다.</div>` : '<div class="warnbox">보상 정보 열람 권한이 없거나 현재 보상이 없습니다.</div>',

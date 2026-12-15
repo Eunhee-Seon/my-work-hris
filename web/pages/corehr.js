@@ -8,7 +8,7 @@ App.page({title: '인사발령 관리', crumb: ['인사발령 관리'], desc: '�
     const open = () => {
       const m = App.modal({title: '인사발령 등록', wide: true, okLabel: '결재 요청', footNote: '승인 후 반영',
         body: `<div class="form">${App.fields([{name: 'employee_id', label: '대상 직원', type: 'employee', required: true}, {name: 'effective_date', label: '발령 효력일', type: 'date', required: true},
-          {name: 'to_org_id', label: '발령 조직', type: 'org', required: true}, {name: 'job_title', label: '직무 (변경 시)', type: 'select', options: lk.job_titles, blank: '현재 직무 유지'}])}</div>
+          {name: 'to_org_id', label: '발령 조직', type: 'org', required: true, hint: '신설·개편 조직으로의 발령은 조직개편이 승인된 뒤, 개편 효력일 이후 날짜로만 등록됩니다 (개편 신청서에 인원 배치를 함께 넣어도 됩니다)'}, {name: 'job_title', label: '직무 (변경 시)', type: 'select', options: lk.job_titles, blank: '현재 직무 유지'}])}</div>
           <div style="margin-top:12px"><button type="button" class="sm" data-pv>영향 미리보기</button></div><div data-impact></div>`,
         onOk: async m => { const p = App.read(m.body); const pv = await App.api('/api/corehr/preview', {method: 'POST', body: {type: 'TRANSFER', payload: p}});
           m.body.querySelector('[data-impact]').innerHTML = App.impactHtml(pv); if (!pv.ok) return false;

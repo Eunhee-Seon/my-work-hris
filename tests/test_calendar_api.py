@@ -66,7 +66,9 @@ def test_c3_permissions(env):
         if e["employee_id"]:
             assert A.primary_org(conn, e["employee_id"], "2026-12-12") in hw, e
     assert {e["employee_id"] for e in cal["employee"]["events"]} <= {"NX0004", None}
-    assert all(e["type"] == "ACTION_DUE" for e in cal["exec"]["events"])
+    # exec: action items + company-level org changes (no employee rows)
+    assert all(e["type"] == "ACTION_DUE" or e["group"] == "org" for e in cal["exec"]["events"])
+    assert not any(e["employee_id"] for e in cal["exec"]["events"])
 
 
 def test_c4_links_and_validation(env):
@@ -75,3 +77,14 @@ def test_c4_links_and_validation(env):
     c = cal["_client"]
     assert c.get("/api/calendar", params={"from": "2027-02-01", "to": "2027-01-01"}).status_code == 422
     assert c.get("/api/calendar", params={"from": "2027-01-01", "to": "bad"}).status_code == 422
+
+
+def test_c5_org_reorg_events_from_versions(env):
+    cal, conn = env
+    later = conn.execute("""SELECT COUNT(*) FROM organization_versions v WHERE v.valid_from BETWEEN :f AND :t
+                            AND EXISTS (SELECT 1 FROM organization_versions p WHERE p.org_id=v.org_id AND p.valid_from < v.valid_from)""", {"f": RNG["from"], "t": RNG["to"]}).fetchone()[0]
+    first = conn.execute("""SELECT COUNT(*) FROM (SELECT org_id, MIN(valid_from) d FROM organization_versions GROUP BY org_id) WHERE d BETWEEN :f AND :t""", {"f": RNG["from"], "t": RNG["to"]}).fetchone()[0]
+    ev = [e for e in cal["hradmin"]["events"] if e["group"] == "org"]
+    assert sum(e["type"] == "ORG_CHANGE" for e in ev) == later and sum(e["type"] == "ORG_CREATE" for e in ev) == first
+    assert all(e["link"].startswith("org.html?focus=") for e in ev)
+    assert not [e for e in cal["employee"]["events"] if e["group"] == "org"]          # needs the org action

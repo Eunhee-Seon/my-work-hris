@@ -23,15 +23,16 @@ TYPES = {
     "VISA_EXPIRY": ("비자 만료", "visa", "S:restricted"),
     "RESEARCH_START": ("전문연구요원 복무 시작", "research", "S:research"), "RESEARCH_END": ("전문연구요원 복무 만료 예정", "research", "S:research"),
     "TRANSFER": ("인사발령", "transfer", "S:org_history"),
+    "ORG_CREATE": ("조직 신설", "org", "A:org"), "ORG_CHANGE": ("조직 변경", "org", "A:org"), "ORG_CLOSE": ("조직 폐지", "org", "A:org"),
     "ACTION_DUE": ("대응 과제 기한", "action", "A:analytics"),
 }
 GROUPS = {"lifecycle": "입퇴사", "leave": "휴복직", "recruiting": "채용", "review": "평가", "comp": "보상", "stock": "Stock Option",
-          "visa": "VISA", "research": "전문연구요원", "transfer": "인사발령", "action": "대응 과제"}
+          "visa": "VISA", "research": "전문연구요원", "transfer": "인사발령", "org": "조직개편", "action": "대응 과제"}
 SHORT = {"HIRE": "입사", "EXIT": "퇴사", "PLANNED_HIRE": "입사예정", "PLANNED_EXIT": "퇴사예정", "LEAVE_START": "휴직", "LEAVE_RETURN": "복직",
          "LEAVE_RETURN_PLAN": "복직예정", "REQ_TARGET": "TO목표", "GUARANTEE_END": "보증종료", "REFUND_NOTICE": "환급기한", "REVIEW_PERIOD_END": "평가마감",
          "REVIEW_FINAL": "평가확정", "COMP_CHANGE": "보상변경", "BONUS_PAID": "성과급", "SALARY_ROUND": "연봉조정", "STOCK_GRANT": "SO부여",
          "STOCK_CLIFF": "SO클리프", "STOCK_VESTED": "SO베스팅", "VISA_EXPIRY": "비자만료", "RESEARCH_START": "전문연편입", "RESEARCH_END": "전문연만료",
-         "TRANSFER": "발령", "ACTION_DUE": "과제기한"}
+         "TRANSFER": "발령", "ORG_CREATE": "조직신설", "ORG_CHANGE": "조직변경", "ORG_CLOSE": "조직폐지", "ACTION_DUE": "과제기한"}
 UNAVAILABLE = {"PROBATION_END": "수습 기간 데이터 없음 (DB에 수습 종료일·기간 필드가 없어 표시하지 않음)"}
 
 
@@ -152,6 +153,24 @@ def events(conn, user: Principal, d_from: str, d_to: str, as_of: str) -> dict:
     if allowed("TRANSFER"):
         for r in q("SELECT employee_id, effective_date, event_type, from_org_id, to_org_id FROM transfer_events WHERE effective_date BETWEEN ? AND ?", *rng):
             add("TRANSFER", r["effective_date"], r["employee_id"], f"{r['from_org_id'] or ''} → {r['to_org_id'] or ''}", f"employee.html?id={r['employee_id']}&tab=history")
+    if allowed("ORG_CHANGE"):
+        # organization_versions: first version = 신설, later version = 이름/상위 변경, last version ending without successor = 폐지
+        vers: dict[str, list] = {}
+        for r in q("SELECT org_id, org_name, parent_org_id, valid_from, valid_to FROM organization_versions ORDER BY org_id, valid_from"):
+            vers.setdefault(r["org_id"], []).append(r)
+        for oid, vs in vers.items():
+            for i, v in enumerate(vs):
+                lk = f"org.html?focus={oid}&as_of={v['valid_from']}"
+                if i == 0:
+                    add("ORG_CREATE", v["valid_from"], None, f"{v['org_name']} ({oid}) · 상위 {v['parent_org_id'] or '—'}", lk, oid)
+                else:
+                    p0 = vs[i - 1]
+                    what = [f"이름 {p0['org_name']} → {v['org_name']}"] if p0["org_name"] != v["org_name"] else []
+                    what += [f"상위 {p0['parent_org_id'] or '—'} → {v['parent_org_id'] or '—'}"] if p0["parent_org_id"] != v["parent_org_id"] else []
+                    add("ORG_CHANGE", v["valid_from"], None, f"{v['org_name']} ({oid}) · {', '.join(what) or '버전 변경'}", lk, oid)
+            last = vs[-1]
+            if last["valid_to"]:
+                add("ORG_CLOSE", last["valid_to"], None, f"{last['org_name']} ({oid})", f"org.html?focus={oid}&as_of={vs[-1]['valid_from']}", oid)
     if allowed("ACTION_DUE"):
         for r in q("SELECT action_id, title, status, due_date FROM hr_actions WHERE status IN ('OPEN','IN_PROGRESS') AND due_date BETWEEN ? AND ?", *rng):
             add("ACTION_DUE", r["due_date"], None, f"{r['title']} · {r['status']}", "summary.html#act", r["action_id"])
