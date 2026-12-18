@@ -13,33 +13,44 @@
       const s = r.simulation, t = s.total_krw;
       const q = (document.getElementById('lq') || {}).value || '', only = (document.getElementById('lonly') || {}).checked;
       const lines = (r.lines || []).filter(l => (!q || (l.employee_id + ' ' + l.display_name + ' ' + (l.org_name || '')).toLowerCase().includes(q.toLowerCase())) && (!only || l.new_base !== null || l.new_pbb_target !== null || dirty.has(l.employee_id)));
+      const won = v => (v < 0 ? '−₩' : '₩') + F(Math.abs(v));
+      const bar = (parts) => { const pos = parts.filter(p => p[1] > 0), sum = pos.reduce((a, p) => a + p[1], 0) || 1;
+        return `<div class="rd-bar">${pos.map(p => `<i class="${p[2]}" style="width:${p[1] / sum * 100}%" title="${E(p[0])} ${won(p[1])}"></i>`).join('')}</div>
+          <div class="rd-legend">${parts.filter(p => p[1]).map(p => `<span><i class="${p[2]}"></i>${E(p[0])} <b>${won(p[1])}</b></span>`).join('')}</div>`; };
+      const used = t && t.budget_krw ? Math.max(0, Math.min(100, t.increase_krw / t.budget_krw * 100)) : null;
       el.innerHTML = `<a href="compensation.html" class="backlink">← 보상 관리</a>
-        <div class="panel"><div class="grid2"><dl class="kv"><dt>상태</dt><dd>${App.statusTag(r.status)}${r.request ? ` <span class="muted">결재 ${E(r.request.request_id)} · ${E(App.L('status', r.request.status))}</span>` : ''}</dd>
-          <dt>효력일</dt><dd>${E(r.effective_date)}</dd><dt>참고 평가</dt><dd>${r.review_year ? E(r.review_year) + '년 확정 평가' : '최근 확정 평가'} <span class="muted">(참고 표시 · 자동 반영 없음)</span></dd></dl>
-          <dl class="kv"><dt>대상자</dt><dd>${F(r.n_lines)}명</dd><dt>작성</dt><dd>${E(r.created_by_name)} · ${E(r.created_at.slice(0, 10))}</dd><dt>환율</dt><dd>${r.fx_usd_krw ? `USD 1 = KRW ${F(r.fx_usd_krw)} (${E(r.fx_basis_date)} 기준)` : '<span class="blank">미입력 — 원통화별로만 집계</span>'}</dd></dl></div>
-          <div class="acts" style="margin-top:10px">${edit() ? '<button id="save" class="primary">입력 저장</button><button id="xlDown">Excel 내려받기</button><button id="xlUp">Excel 업로드</button><button id="submit">결재 요청</button><button id="cancel" class="ghost">라운드 취소</button>' : ''}
-            ${r.status === 'APPLIED' ? '<span class="tag t-ok">반영 완료 — 직원별 보상 이력 생성됨</span>' : ''}${r.status === 'REVIEW' ? '<span class="hint">결재 대기 중 — 승인 전에는 실제 연봉이 바뀌지 않습니다</span>' : ''}</div></div>
+        <div class="panel rd-head"><div class="rd-facts">
+            <div><span>상태</span>${r.status === 'APPLIED' ? '<span class="tag t-ok">반영 완료 — 직원별 보상 이력 생성됨</span>' : App.statusTag(r.status)}${r.request ? ` <small class="muted">결재 ${E(r.request.request_id)} · ${E(App.L('status', r.request.status))}</small>` : ''}</div>
+            <div><span>효력일</span><b>${E(r.effective_date)}</b></div>
+            <div><span>대상자</span><b>${F(r.n_lines)}명</b></div>
+            <div><span>참고 평가</span><b>${r.review_year ? E(r.review_year) + '년 확정' : '최근 확정'}</b><small class="muted">참고 표시 · 자동 반영 없음</small></div>
+            <div><span>환율</span>${r.fx_usd_krw ? `<b>USD 1 = ₩${F(r.fx_usd_krw)}</b><small class="muted">${E(r.fx_basis_date)} 기준</small>` : '<span class="blank">미입력 — 원통화별 집계</span>'}</div>
+            <div><span>작성</span><b>${E(r.created_by_name)}</b><small class="muted">${E(r.created_at.slice(0, 10))}</small></div></div>
+          ${edit() ? '<div class="acts rd-acts"><button id="save" class="primary">입력 저장</button><button id="xlDown">Excel 내려받기</button><button id="xlUp">Excel 업로드</button><button id="submit">결재 요청</button><button id="cancel" class="ghost">라운드 취소</button></div>' : ''}
+          ${r.status === 'REVIEW' ? '<div class="rd-msg"><span class="hint">결재 대기 중 — 승인 전에는 실제 연봉이 바뀌지 않습니다</span></div>' : ''}</div>
         ${planPanel()}
-        <div class="panel"><div class="sect"><h3>인건비 시뮬레이션</h3><span class="hint">${E(s.basis)}</span></div>
-          ${t ? `<div class="kpirow"><div>기존 기본연봉 총액<b>₩${F(t.base_before_krw)}</b></div><div>변경 후 총액<b>₩${F(t.base_after_krw)}</b></div><div>연간 증가액<b>₩${F(t.increase_krw)}</b></div>
-            <div>증가율<b>${F(t.increase_pct, 2)}%</b></div><div>평균 / 중앙 인상률<b>${s.avg_pct === null ? '—' : F(s.avg_pct, 2) + '% / ' + F(s.median_pct, 2) + '%'}</b></div>
-            <div>승인 예산 대비<b class="${t.budget_diff_krw !== null && t.budget_diff_krw < 0 ? 'neg' : ''}">${t.budget_diff_krw === null ? '예산 미입력' : (t.budget_diff_krw >= 0 ? '잔여 ₩' : '초과 ₩') + F(Math.abs(t.budget_diff_krw))}</b></div></div>
-            <div class="hint">${E(t.fx_basis)} · 인상 대상 ${s.n_raised}명</div>
-            <div class="kpirow rp-kpi"><div>현재 인건비 (기본+목표 PBB)<b>₩${F(t.comp_before_krw)}</b></div><div>변경 후 인건비<b>₩${F(t.comp_after_krw)}</b></div>
-              <div>기본 인상 (직책+등급)<b>₩${F(t.base_raise_krw)}</b></div><div>추가 재원 배분<b>₩${F(t.extra_krw)}</b></div>
-              ${t.other_raise_krw ? `<div>직접 입력·Excel<b>₩${F(t.other_raise_krw)}</b></div>` : ''}
-              <div>추가 재원 잔여<b id="poolLeft" class="${s.extra_pool.remaining_krw !== null && s.extra_pool.remaining_krw < 0 ? 'neg' : ''}">${s.extra_pool.pool_krw === null ? '재원 미입력' : '₩' + F(s.extra_pool.remaining_krw)}</b></div></div>` : `<div class="warnbox">${E(s.total_note)}</div>`}
+        <div class="panel rd-sim"><div class="sect"><h3>인건비 시뮬레이션</h3><span class="hint">${E(s.basis)}${t ? ' · ' + E(t.fx_basis) : ''}</span></div>
+          ${t ? `<div class="kpirow rd-stats">
+              <div class="rd-stat"><span>인건비 (기본 + 목표 PBB)</span><b>₩${F(t.comp_after_krw)}</b><small>현재 ₩${F(t.comp_before_krw)} · <em class="up">+${F(t.comp_before_krw ? (t.comp_after_krw / t.comp_before_krw - 1) * 100 : 0, 2)}%</em></small></div>
+              <div class="rd-stat"><span>기본연봉 연간 증가액</span><b>₩${F(t.increase_krw)}</b><small>₩${F(t.base_before_krw)} → ₩${F(t.base_after_krw)} · <em class="up">+${F(t.increase_pct, 2)}%</em></small></div>
+              <div class="rd-stat"><span>평균 / 중앙 인상률</span><b>${s.avg_pct === null ? '—' : F(s.avg_pct, 2) + '% / ' + F(s.median_pct, 2) + '%'}</b><small>인상 대상 ${F(s.n_raised)}명 / ${F(r.n_lines)}명</small></div>
+              <div class="rd-stat"><span>승인 예산 대비</span><b class="${t.budget_diff_krw !== null && t.budget_diff_krw < 0 ? 'neg' : ''}">${t.budget_diff_krw === null ? '예산 미입력' : (t.budget_diff_krw >= 0 ? '잔여 ₩' : '초과 ₩') + F(Math.abs(t.budget_diff_krw))}</b>
+                ${used === null ? '<small>예산을 넣으면 사용률이 표시됩니다</small>' : `<div class="rd-meter"><i class="${t.budget_diff_krw < 0 ? 'over' : ''}" style="width:${used}%"></i></div><small>예산 ₩${F(t.budget_krw)} 중 ${F(t.increase_krw / t.budget_krw * 100, 1)}% 사용</small>`}</div></div>
+            <div class="rd-split"><div><div class="rd-sub">증가액 구성</div>${bar([['기본 인상 (직책+등급)', t.base_raise_krw, 's1'], ['추가 재원 배분', t.extra_krw, 's2'], ['직접 입력·Excel·반올림 차이', t.other_raise_krw || 0, 's3']])}</div>
+              <div class="rd-pool"><span>추가 재원 잔여</span><b id="poolLeft" class="${s.extra_pool.remaining_krw !== null && s.extra_pool.remaining_krw < 0 ? 'neg' : ''}">${s.extra_pool.pool_krw === null ? '재원 미입력' : '₩' + F(s.extra_pool.remaining_krw)}</b>${s.extra_pool.pool_krw === null ? '' : `<small class="muted">재원 ₩${F(s.extra_pool.pool_krw)}</small>`}</div></div>` : `<div class="warnbox">${E(s.total_note)}</div>`}
+          <div class="rd-sub" style="margin-top:14px">통화별</div>
           ${App.table([{key: 'currency', label: '통화'}, {key: 'headcount', label: '대상자', num: 1}, {key: 'changed', label: '변경 입력', num: 1}, {key: 'base_before', label: '기존 Base 총액', num: 1}, {key: 'base_after', label: '변경 후 총액', num: 1},
             {key: 'increase', label: '증가액', num: 1}, {key: 'increase_pct', label: '증가율 %', num: 1, d: 2}, {key: 'pbb', label: '목표 PBB 증가', num: 1, render: x => F(x.pbb_after - x.pbb_before)}], s.by_currency)}
-          <details class="fold"><summary>조직(그룹)별</summary>${App.table([{key: 'group', label: '그룹'}, {key: 'currency', label: '통화'}, {key: 'headcount', label: '인원', num: 1}, {key: 'base_before', label: '기존', num: 1}, {key: 'base_after', label: '변경 후', num: 1},
-            {key: 'increase', label: '증가액', num: 1}, {key: 'increase_pct', label: '증가율 %', num: 1, d: 2}], s.by_group)}</details>
+          <div class="rd-folds">
           <details class="fold" open><summary>직책별</summary>${App.table([{key: 'position', label: '직책'}, {key: 'currency', label: '통화'}, {key: 'headcount', label: '인원', num: 1},
             {key: 'base_before', label: '기존', num: 1}, {key: 'base_after', label: '변경 후', num: 1}, {key: 'extra', label: '추가 배분', num: 1}, {key: 'increase', label: '증가액', num: 1}, {key: 'increase_pct', label: '증가율 %', num: 1, d: 2}], s.by_position || [])}</details>
           <details class="fold"><summary>평가등급별</summary>${App.table([{key: 'grade', label: '등급'}, {key: 'currency', label: '통화'}, {key: 'headcount', label: '인원', num: 1}, {key: 'raised', label: '인상 입력', num: 1},
-            {key: 'base_before', label: '기존', num: 1}, {key: 'base_after', label: '변경 후', num: 1}, {key: 'increase', label: '증가액', num: 1}, {key: 'increase_pct', label: '증가율 %', num: 1, d: 2}], s.by_grade || [])}</details></div>
+            {key: 'base_before', label: '기존', num: 1}, {key: 'base_after', label: '변경 후', num: 1}, {key: 'increase', label: '증가액', num: 1}, {key: 'increase_pct', label: '증가율 %', num: 1, d: 2}], s.by_grade || [])}</details>
+          <details class="fold"><summary>조직(그룹)별</summary>${App.table([{key: 'group', label: '그룹'}, {key: 'currency', label: '통화'}, {key: 'headcount', label: '인원', num: 1}, {key: 'base_before', label: '기존', num: 1}, {key: 'base_after', label: '변경 후', num: 1},
+            {key: 'increase', label: '증가액', num: 1}, {key: 'increase_pct', label: '증가율 %', num: 1, d: 2}], s.by_group)}</details></div></div>
         ${r.lines ? `<div class="panel"><div class="sect"><h3>대상자</h3><div class="acts"><input id="lq" placeholder="이름·사번·조직" value="${E(q)}" style="width:180px"><label class="hint"><input type="checkbox" id="lonly" ${only ? 'checked' : ''}> 변경 입력만</label></div></div>
-          <div class="hint">기본률(%)과 추가 배분액을 넣으면 변경 후 Base = 현재 Base × (1 + 기본률) + 추가 배분액으로 계산됩니다. 평가등급으로 인상률을 자동 제안하지 않습니다. 위 '인상 기준'은 직접 입력한 값으로만 채우며, 사람별로 고칠 수 있습니다. 복수 변경 유형은 Excel로 입력할 수 있습니다.</div>
-          ${App.table([{key: 'employee_id', label: '사번'}, {key: 'display_name', label: '이름', render: l => `<a href="employee.html?id=${encodeURIComponent(l.employee_id)}&tab=comp" style="white-space:nowrap">${E(l.display_name)}</a>`},
+          <div class="hint">변경 후 Base = 현재 Base × (1 + 기본률) + 추가 배분액 · 평가등급으로 인상률을 자동 제안하지 않음 · 복수 변경 유형은 Excel로 입력</div>
+          <div class="rd-lines">${App.table([{key: 'employee_id', label: '사번'}, {key: 'display_name', label: '이름', render: l => `<a href="employee.html?id=${encodeURIComponent(l.employee_id)}&tab=comp" style="white-space:nowrap">${E(l.display_name)}</a>`},
             {key: 'org_name', label: '조직'}, {key: 'final_grade', label: '최근 평가', render: l => l.review_id ? `<a href="review.html?id=${encodeURIComponent(l.review_id)}">${E(l.review_year_)} ${E(l.final_grade)}</a>` : '<span class="blank">없음</span>'},
             {key: 'position_ko', label: '직책', render: l => `<span class="nw">${E(l.position_ko)}</span>`},
             {key: 'current_base', label: '현재 Base', num: 1, render: l => `<span class="nw">${E(l.currency)} ${F(l.current_base)}</span>`},
@@ -52,7 +63,7 @@
             {key: 'change_types', label: '유형', render: l => edit() ? `<select data-k="type" data-e="${E(l.employee_id)}" aria-label="변경 유형"><option value="">—</option>${TYPES.map(t => `<option value="${t.code}" ${l.change_types[0] === t.code ? 'selected' : ''}>${E(t.name_ko)}</option>`).join('')}</select>${l.change_types.length > 1 ? ` +${l.change_types.length - 1}` : ''}` : l.change_types.map(c => E(TN[c] || c)).join(', ')},
             {key: 'link_review', label: '평가 근거', render: l => edit() ? (l.review_id ? `<input type="checkbox" data-k="link" data-e="${E(l.employee_id)}" ${l.link_review ? 'checked' : ''} aria-label="평가 연계">` : '') : l.link_review ? '연계' : ''},
             {key: 'comment', label: '검토 의견', render: l => edit() ? `<input data-k="comment" data-e="${E(l.employee_id)}" value="${E(l.comment || '')}" style="width:140px">` : E(l.comment || '')},
-            {key: 'status', label: '상태', render: l => l.result_comp_id ? '<span class="tag t-ok">반영</span>' : (l.new_base !== null || l.new_pbb_target !== null) ? (r.status === 'APPLIED' ? '' : '<span class="tag t-warn">입력</span>') : ''}], lines, {empty: '해당 없음'})}</div>`
+            {key: 'status', label: '상태', render: l => l.result_comp_id ? '<span class="tag t-ok">반영</span>' : (l.new_base !== null || l.new_pbb_target !== null) ? (r.status === 'APPLIED' ? '' : '<span class="tag t-warn">입력</span>') : ''}], lines, {empty: '해당 없음'})}</div></div>`
           : '<div class="note">대상자별 상세는 보상 담당자만 볼 수 있습니다. 위 집계만 표시합니다.</div>'}`;
       wire();
     }
@@ -60,16 +71,29 @@
     function planPanel() {
       if (!r.lines) return '';
       const pl = r.plan || {position: {}, grade_bonus: {}}, ro = !edit();
-      const box = (name, val, w = 70) => ro ? `<b>${val ?? '—'}</b>` : `<input type="number" step="any" name="${name}" value="${val ?? ''}" style="width:${w}px">`;
-      return `<div class="panel"><div class="sect"><h3>인상 기준</h3><span class="hint">모든 값은 이 라운드에서 직접 정하는 값입니다 (시스템 기본값 없음). 최종 기본률 = 직책 기본률 + 평가등급 가산률</span></div>
+      const box = (name, val, w = 64) => ro ? `<b>${val ?? '—'}</b>` : `<input type="number" step="any" name="${name}" value="${val ?? ''}" style="width:${w}px">`;
+      const P = Object.entries(r.positions);
+      return `<div class="panel"><div class="sect"><h3>인상 기준</h3><span class="hint">이 라운드에서 직접 정하는 값 (시스템 기본값 없음) · 최종 기본률 = 직책 기본률 + 평가등급 가산률</span></div>
         <form id="plan" class="rp-plan">
-          <div><span class="rp-l">직책 기본률 %</span>${Object.entries(r.positions).map(([k, v]) => `<label>${E(v)} ${box('p_' + k, pl.position[k])}</label>`).join('')}</div>
-          <div><span class="rp-l">등급 가산률 %</span>${lk.grades.map(g => `<label>${g} ${box('g_' + g, pl.grade_bonus[g], 60)}</label>`).join('')}<span class="hint">평가 없음 = 가산 0</span></div>
-          <div><span class="rp-l">추가 재원 (원)</span><label>${box('extra_pool_krw', r.extra_pool_krw, 150)}</label>
+          <div class="rd-mx-wrap"><table class="rd-mx"><thead><tr><th class="c0">직책 기본률 % ＼ 등급 가산 %p</th>${lk.grades.map(g => `<th><div class="g">${g}</div>${box('g_' + g, pl.grade_bonus[g], 56)}</th>`).join('')}<th><div class="g">평가 없음</div><span class="muted">+0</span></th></tr></thead>
+            <tbody>${P.map(([k, v]) => `<tr><th class="c0"><span>${E(v)}</span>${box('p_' + k, pl.position[k])}</th>${[...lk.grades, ''].map(g => `<td data-mx="${k}|${g}"></td>`).join('')}</tr>`).join('')}</tbody></table></div>
+          <div class="rd-mx-note hint">칸 = 해당 직책·등급 대상자에게 채워질 최종 기본률(%). 비어 있으면 적용하지 않습니다. 사람별로 아래 표에서 고칠 수 있습니다.</div>
+          <div class="rd-planrow"><label>추가 재원 (원) ${box('extra_pool_krw', r.extra_pool_krw, 150)}</label>
             ${ro ? '' : `<label>변경 유형 <select name="change_type">${TYPES.map(t => `<option value="${t.code}">${E(t.name_ko)}</option>`).join('')}</select></label>
-            <label>적용 범위 <select name="only_blank"><option value="1">기본률이 비어 있는 대상자만</option><option value="0">전원 (기본률 덮어씀, 추가 배분액 유지)</option></select></label>`}</div>
-          ${ro ? '' : '<div class="acts"><button type="button" id="planSave">기준 저장</button><button type="button" class="primary" id="planApply">기준 적용 → 사람별 기본률 채우기</button></div>'}
-        </form><div class="hint">추가 재원은 아래 표의 '추가 배분액'에 사람마다 직접 입력합니다. 잔여는 위 시뮬레이션에 바로 반영되고, 재원을 넘으면 빨간색으로 표시됩니다. 직책은 효력일(미래면 오늘) 기준 조직장 이력에서 가져옵니다.</div></div>`;
+            <label>적용 범위 <select name="only_blank"><option value="1">기본률이 비어 있는 대상자만</option><option value="0">전원 (기본률 덮어씀, 추가 배분액 유지)</option></select></label>
+            <span class="acts"><button type="button" id="planSave">기준 저장</button><button type="button" class="primary" id="planApply">기준 적용 → 사람별 기본률 채우기</button></span>`}</div>
+        </form><div class="hint">추가 재원은 아래 표의 '추가 배분액'에 사람마다 입력합니다. 잔여는 시뮬레이션에 바로 반영되고 재원을 넘으면 빨간색으로 표시됩니다. 직책은 효력일(미래면 오늘) 기준 조직장 이력에서 가져옵니다.</div></div>`;
+    }
+    function matrix() {
+      const f = document.getElementById('plan'); if (!f) return;
+      const pl = r.plan || {position: {}, grade_bonus: {}};
+      const num = (n, d) => { const i = f.querySelector(`[name="${n}"]`); const v = i ? i.value : d; return v === '' || v === null || v === undefined ? null : parseFloat(v); };
+      const vals = Object.keys(r.positions).flatMap(k => [...lk.grades, ''].map(g => { const p = num('p_' + k, pl.position[k]), b = g ? num('g_' + g, pl.grade_bonus[g]) : 0;
+        return [k, g, p === null ? null : Math.round((p + (b || 0)) * 100) / 100]; }));
+      const xs = vals.map(x => x[2]).filter(x => x !== null), lo = Math.min(...xs), hi = Math.max(...xs);
+      vals.forEach(([k, g, v]) => { const c = f.querySelector(`[data-mx="${k}|${g}"]`); if (!c) return;
+        c.textContent = v === null ? '—' : `${F(v, v % 1 ? 2 : 0)}%`; c.classList.toggle('blank', v === null);
+        c.style.setProperty('--a', v === null || hi === lo ? 0.08 : (0.06 + 0.34 * (v - lo) / (hi - lo)).toFixed(2)); });
     }
     function planBody(apply) {
       const v = App.read(document.getElementById('plan')), position = {}, grade_bonus = {};
@@ -86,6 +110,7 @@
       const left = Math.round(r.extra_pool_krw - used); b.textContent = '₩' + F(left); b.classList.toggle('neg', left < 0);
     }
     function wire() {
+      matrix(); const pf = document.getElementById('plan'); if (pf) pf.addEventListener('input', matrix);
       const lq = document.getElementById('lq'), lo = document.getElementById('lonly');
       if (lq) { lq.oninput = () => { clearTimeout(lq._t); lq._t = setTimeout(() => { const pos = lq.selectionStart; draw(); const n = document.getElementById('lq'); n.focus(); n.setSelectionRange(pos, pos); }, 250); }; lo.onchange = draw; }
       el.querySelectorAll('[data-k]').forEach(inp => inp.addEventListener(inp.type === 'checkbox' || inp.tagName === 'SELECT' ? 'change' : 'input', () => {
