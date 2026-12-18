@@ -339,10 +339,14 @@ def evidence_for(conn, eid: str, start: str | None = None, end: str | None = Non
                              FROM achievement_members m JOIN achievements a USING(achievement_id) WHERE m.employee_id=?""", (eid,)):
         out.append({"type": "ACHIEVEMENT", "id": a["achievement_id"], "title": a["title"], "date": a["occurred_date"], "dates": [["발생", a["occurred_date"]]],
                     "status": {"IN_PROGRESS": "진행", "COMPLETED": "완료", "CANCELLED": "취소"}[a["status"]], "role": f"{a['role']} ({a['member_order']}/{a['n']})",
-                    "subtype": ACH_TYPES.get(a["type"], a["type"]), "link": a["link"], "in_period": inp(a["occurred_date"])})
+                    "subtype": ACH_TYPES.get(a["type"], a["type"]), "link": a["link"], "description": a["description"], "note": a["note"],
+                    "in_period": inp(a["occurred_date"])})
     for a in conn.execute("SELECT * FROM awards WHERE employee_id=? AND status='ACTIVE'", (eid,)):
         out.append({"type": "AWARD", "id": a["award_id"], "title": f"{a['award_type']} — {a['reason']}", "date": a["award_date"], "dates": [["포상", a["award_date"]]],
                     "status": "포상", "role": "수상", "in_period": inp(a["award_date"])})
+    names = dict(conn.execute("SELECT employee_id, display_name FROM employees"))
+    for x in out:
+        x["members"] = [{"employee_id": m, "name": names.get(m, m)} for m in _evidence_members(conn, x["type"], x["id"])]
     return sorted(out, key=lambda x: x["date"], reverse=True)
 
 
@@ -449,6 +453,10 @@ def review_detail(conn, user: Principal, review_id: str) -> dict:
     if "bonus" in secs:
         out["bonus"] = [b for b in bonus_rows(conn, eid) if b["review_id"] == review_id]
     out["can_manage"] = user.can("performance.manage") and "performance" in secs
+    if out["can_manage"]:   # previous / next in the same year's list the user manages (performance.html order)
+        ids = [x["review_id"] for x in review_list(conn, user, rv["year"])]
+        i = ids.index(review_id) if review_id in ids else -1
+        out["nav"] = {"pos": i + 1, "n": len(ids), "prev": ids[i - 1] if i > 0 else None, "next": ids[i + 1] if 0 <= i < len(ids) - 1 else None}
     return out
 
 

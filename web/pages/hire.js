@@ -12,9 +12,9 @@ App.page({title: '신규 직원 등록', crumb: [['lifecycle.html', '입퇴사 �
     let step = 0;
     const to = () => tos.find(t => t.requisition_id === S.requisition_id);
     function body() {
-      if (step === 0) return `<div class="form"><div class="field full">등록 경로 <span class="req">*</span>
-          <label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="radio" name="source" value="TO" ${S.source === 'TO' ? 'checked' : ''}> 채용 TO 연계 (오퍼 수락 완료 TO)</label>
-          <label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="radio" name="source" value="DIRECT" ${S.source === 'DIRECT' ? 'checked' : ''}> HR 직접 등록 (TO 없음 — 사유 필수, 승인 이력 관리)</label></div></div>
+      if (step === 0) return `<div class="field"><span class="flabel">등록 경로 <span class="req">*</span></span><div class="choices">
+          <label class="choice"><input type="radio" name="source" value="TO" ${S.source === 'TO' ? 'checked' : ''}><span><b>채용 TO 연계</b><small>오퍼 수락이 끝난 TO에서 등록</small></span></label>
+          <label class="choice"><input type="radio" name="source" value="DIRECT" ${S.source === 'DIRECT' ? 'checked' : ''}><span><b>HR 직접 등록</b><small>TO 없이 등록 — 사유 필수, 승인 이력 관리</small></span></label></div></div>
         <div id="srcbox" style="margin-top:12px"></div>`;
       if (step === 1) return `<div class="form">${App.fields([{name: 'display_name', label: '이름', required: true}, {name: 'name_en', label: '영문명'},
           {name: 'nationality', label: '국적', type: 'select', required: true, options: lk.nationalities}, {name: 'employment_type', label: '고용형태', type: 'select', required: true, blank: false, options: lk.employment_types.map(x => [x, App.L('emp', x)])},

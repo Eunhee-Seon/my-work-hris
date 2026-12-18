@@ -21,6 +21,23 @@ s.backup(d)
 s.close()
 d.execute("DELETE FROM sessions")
 d.commit()
+# Showcase only: example headcount targets so the 인원 목표 page has something to show. Written to the exported copy only,
+# labelled as synthetic examples; the local source DB keeps no targets (targets are HR-lead input, no defaults).
+sys.path.insert(0, str(ROOT))
+from app.auth import Principal  # noqa: E402
+from app.services import hcpace as HP, people as PE  # noqa: E402
+d.row_factory = sqlite3.Row
+if not d.execute("SELECT 1 FROM headcount_targets").fetchone():
+    asof = PE.business_date(d)
+    year = int(asof[:4]) + (1 if asof[5:7] == "12" else 0)
+    pace = HP.build(d, Principal("export", "", "", None, [("HR_LEAD", "ALL")]), year, asof)
+    note = "합성 예시 — 데모 화면용 (현재 인원 × 1.15, 실제 계획 아님)"
+    rows = [(None, pace["total"]["headcount"])] + [(u["unit"], u["headcount"]) for u in pace["units"] if u["org_type"] == "GROUP" and not u["small"]]
+    for org, hc in rows:
+        d.execute("INSERT INTO headcount_targets(year, org_id, target_hc, note, set_by, set_at) VALUES (?,?,?,?, 'U-HRLEAD', ?)",
+                  (year, org, round(hc * 1.15), note, asof + "T00:00:00+00:00"))
+    d.commit()
+    print(f"example targets: {year}, {len(rows)} rows")
 d.execute("VACUUM")
 d.close()
 print(f"{src} -> {dst} ({dst.stat().st_size:,} bytes)")

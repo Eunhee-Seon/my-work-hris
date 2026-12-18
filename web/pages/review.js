@@ -13,30 +13,42 @@
     const pctS = p => p === null || p === undefined ? '<span class="blank">산출 불가</span>' : `${p > 0 ? '+' : ''}${F(p, 1)}%`;
     const emp = (id, n) => `<a href="employee.html?id=${encodeURIComponent(id)}">${E(n || id)}</a>`;
     const inPeriod = r.evidence.filter(e => e.in_period), other = r.evidence.filter(e => !e.in_period);
-    el.innerHTML = `<a href="#" class="backlink" id="back">← 돌아가기</a>
-      <div class="panel"><div class="grid2"><dl class="kv">
-        <dt>대상자</dt><dd>${emp(r.employee_id, r.display_name)} <span class="muted">${E(r.employee_id)}</span></dd>
-        <dt>평가 대상 기간</dt><dd>${E(r.period_start)} ~ ${E(r.period_end)} <span class="muted">(연 1회)</span></dd>
-        <dt>평가 당시 소속·직무</dt><dd>${r.snapshot.org_id ? `<a href="org.html?focus=${encodeURIComponent(r.snapshot.org_id)}&as_of=${E(r.period_end)}">${E(r.snapshot.org_name)}</a>` : '—'} · ${E(r.snapshot.job_title || '—')} <div class="hint">${E(r.snapshot.source)}</div></dd>
-        <dt>진행 상태</dt><dd>${App.statusTag(r.status)}${r.finalized_date ? ` <span class="muted">확정 ${E(r.finalized_date)}</span>` : ''}</dd></dl>
-      <dl class="kv"><dt>성과평가</dt><dd>${r.performance_score ?? '<span class="blank">미입력</span>'} <span class="muted">/ 5</span></dd><dt>역량평가</dt><dd>${r.competency_score ?? '<span class="blank">미입력</span>'} <span class="muted">/ 5</span></dd>
-        <dt>종합 평가등급</dt><dd><b style="font-size:18px">${E(r.final_grade || '—')}</b>${r.revision_no ? ` <span class="tag t-warn">정정 ${r.revision_no}회</span>` : ''}</dd>
-        <dt>평가서</dt><dd>${r.doc_link ? `<a href="${E(r.doc_link)}" target="_blank" rel="noopener">열기</a>` : '<span class="blank">없음</span>'}</dd></dl></div>
-        <div class="acts" style="margin-top:10px" id="ra"></div></div>
+    const FLOW = ['DRAFT', 'IN_REVIEW', 'CALIBRATION', 'FINAL'], fi = FLOW.indexOf(r.status);
+    const prev = r.history.find(h => h.year === r.year - 1), nav = r.nav;
+    const rate = g => g.target && g.actual !== null && g.actual !== undefined ? F(g.actual / g.target * 100, 0) + '%' : '—';
+    el.innerHTML = `<div class="rv-wrap"><div class="rv-top"><a href="#" class="backlink" id="back">← 돌아가기</a>
+        ${nav ? `<span class="rv-nav"><span class="hint">${r.year}년 목록 ${nav.pos} / ${nav.n}</span>
+          ${nav.prev ? `<a class="btn sm" href="review.html?id=${encodeURIComponent(nav.prev)}">← 이전</a>` : '<button class="sm" disabled>← 이전</button>'}
+          ${nav.next ? `<a class="btn sm" href="review.html?id=${encodeURIComponent(nav.next)}">다음 →</a>` : '<button class="sm" disabled>다음 →</button>'}</span>` : ''}</div>
+      <div class="panel rv-hero">
+        <div class="rv-who">
+          <div class="rv-name">${emp(r.employee_id, r.display_name)} <span class="muted">${E(r.employee_id)}</span></div>
+          <div class="sub">${r.snapshot.org_id ? `<a href="org.html?focus=${encodeURIComponent(r.snapshot.org_id)}&as_of=${E(r.period_end)}">${E(r.snapshot.org_name)}</a>` : '—'} · ${E(r.snapshot.job_title || '—')}
+            <span class="hint">(${E(r.snapshot.source)})</span></div>
+          <div class="sub">평가 기간 ${E(r.period_start)} ~ ${E(r.period_end)} · 연 1회</div>
+          <ol class="rv-flow">${FLOW.map((s, i) => `<li class="${i < fi ? 'done' : i === fi ? 'cur' : ''}">${E(App.L('status', s))}</li>`).join('')}</ol>
+          <div class="sub">${r.finalized_date ? `확정 ${E(r.finalized_date)}` : '확정 전'}${r.revision_no ? ` · <span class="tag t-warn">정정 ${r.revision_no}회</span>` : ''}
+            · 평가자 ${r.participants.length ? r.participants.map(p => `${E(ROLE[p.role])} ${emp(p.employee_id, p.display_name)}`).join(', ') : '<span class="muted">기록 없음</span>'}
+            · 평가서 ${r.doc_link && /^https?:/.test(r.doc_link) ? `<a href="${E(r.doc_link)}" target="_blank" rel="noopener">열기</a>` : r.doc_link ? `<span class="src">${E(r.doc_link)}</span>` : '<span class="muted">없음</span>'}</div>
+          <div class="acts" id="ra" style="margin-top:10px"></div></div>
+        <div class="rv-score">
+          <div class="rv-grade"><small>종합 등급</small><b>${E(r.final_grade || '—')}</b></div>
+          <dl class="kv rv-kv"><dt>성과평가</dt><dd>${r.performance_score ?? '<span class="blank">미입력</span>'} <span class="muted">/ 5</span></dd>
+            <dt>역량평가</dt><dd>${r.competency_score ?? '<span class="blank">미입력</span>'} <span class="muted">/ 5</span></dd>
+            <dt>전년 등급</dt><dd>${prev ? `<a href="review.html?id=${encodeURIComponent(prev.review_id)}">${E(prev.final_grade || '진행 중')}</a>` : '<span class="muted">없음</span>'}</dd></dl></div></div>
 
-      <div class="panel"><div class="sect"><h3>평가자 · 참여자</h3></div>
-        ${T([{key: 'role', label: '역할', render: p => E(ROLE[p.role])}, {key: 'display_name', label: '이름', render: p => emp(p.employee_id, p.display_name)}, {key: 'employee_id', label: '사번'}], r.participants, {empty: '등록된 평가자 없음 (시드 평가에는 평가자 기록이 없음)'})}</div>
-
-      <div class="panel"><div class="sect"><h3>평가 의견</h3></div><dl class="kv">
-        <dt>평가 의견</dt><dd style="white-space:pre-wrap">${E(r.comments) || '<span class="blank">—</span>'}</dd><dt>주요 강점</dt><dd style="white-space:pre-wrap">${E(r.strengths) || '<span class="blank">—</span>'}</dd>
-        <dt>개선·육성 필요사항</dt><dd style="white-space:pre-wrap">${E(r.development) || '<span class="blank">—</span>'}</dd></dl>
-        ${r.goals.length ? `<div class="sect"><h3>목표 및 주요 성과</h3></div>` + T([{key: 'goal_name', label: '목표'}, {key: 'unit', label: '단위'}, {key: 'target', label: '목표', num: 1}, {key: 'actual', label: '실적', num: 1}, {key: 'weight_pct', label: '가중치 %', num: 1}], r.goals) : ''}</div>
+      <div class="panel"><div class="sect"><h3>목표 및 주요 성과</h3><span class="hint">달성률 = 실적 ÷ 목표 (단순 비율, 등급 계산에 쓰지 않음)</span></div>
+        ${T([{key: 'goal_name', label: '목표'}, {key: 'unit', label: '단위'}, {key: 'target', label: '목표', num: 1}, {key: 'actual', label: '실적', num: 1}, {key: '_r', label: '달성률', num: 1, render: rate}, {key: 'weight_pct', label: '가중치 %', num: 1}], r.goals, {empty: '등록된 목표 없음'})}</div>
 
       <div class="panel"><div class="sect"><h3>성과 증빙자료</h3><div class="acts"><a href="employee.html?id=${encodeURIComponent(r.employee_id)}&tab=perf" class="btn sm">성과자료 등록·관리</a></div></div>
-        <div class="note">${E(r.evidence_note)} 특허는 출원일과 등록일이 다른 평가 기간에 속할 수 있어 날짜를 구분해 표시합니다. ${open ? '평가에 참고한 자료를 선택하면 확정 시점의 참조로 고정됩니다.' : '확정 당시 참조한 자료가 고정되어 있습니다.'}</div>
+        <div class="note">${E(r.evidence_note)} 제목을 누르면 상세가 열립니다. ${open ? '평가에 참고한 자료를 선택하면 확정 시점의 참조로 고정됩니다.' : '확정 당시 참조한 자료가 고정되어 있습니다.'}</div>
         <h4 style="margin:12px 0 6px">평가 대상 기간의 자료 (${inPeriod.length})</h4>${evTable(inPeriod)}
         ${other.length ? `<details class="fold"><summary>그 밖의 기간 자료 <span class="muted">(${other.length})</span></summary>${evTable(other)}</details>` : ''}</div>
 
+      <div class="panel"><div class="sect"><h3>평가 의견</h3></div><dl class="kv">
+        <dt>평가 의견</dt><dd style="white-space:pre-wrap">${E(r.comments) || '<span class="blank">—</span>'}</dd><dt>주요 강점</dt><dd style="white-space:pre-wrap">${E(r.strengths) || '<span class="blank">—</span>'}</dd>
+        <dt>개선·육성 필요사항</dt><dd style="white-space:pre-wrap">${E(r.development) || '<span class="blank">—</span>'}</dd></dl></div></div>`;
+    el.querySelector('.rv-wrap').insertAdjacentHTML('beforeend', `
       ${'comp_links' in r || 'bonus' in r ? `<div class="panel"><div class="sect"><h3>연계 보상 결정</h3><span class="hint">이 평가를 근거로 명시한 기록만 표시합니다</span></div>
         ${'comp_links' in r ? T([{key: 'valid_from', label: '보상 효력일'}, {key: 'reflect', label: '반영연도', render: c => E(c.valid_from.slice(0, 4))}, {key: 'prev_base', label: '변경 전', num: 1},
           {key: 'annual_base', label: '변경 후', num: 1, render: c => `<a href="compchange.html?id=${encodeURIComponent(c.comp_id)}">${F(c.annual_base)}</a>`}, {key: 'pct', label: '인상률', num: 1, render: c => `<a href="compchange.html?id=${encodeURIComponent(c.comp_id)}">${pctS(c.pct)}</a>`},
@@ -44,15 +56,23 @@
         ${'bonus' in r ? `<h4 style="margin:12px 0 6px">PBB 지급</h4>` + T([{key: 'target_amount', label: '목표 PBB', num: 1, render: x => x.target_amount ? F(x.target_amount) : '<span class="blank">미확인</span>'}, {key: 'amount', label: '확정 지급액', num: 1},
           {key: 'rate_pct', label: '지급률', num: 1, render: x => x.rate_pct === null ? '—' : F(x.rate_pct, 1) + '%'}, {key: 'currency', label: '통화'}, {key: 'paid_date', label: '지급일', render: x => E(x.paid_date || x.planned_date || '')},
           {key: 'payment_status', label: '상태', render: x => App.statusTag(x.payment_status)}], r.bonus, {empty: '지급 기록 없음'}) : ''}</div>` : ''}
-
       <div class="panel"><div class="sect"><h3>과거 평가 이력</h3></div>
         ${T([{key: 'year', label: '연도'}, {key: 'final_grade', label: '등급', render: h => h.review_id === r.review_id ? `<b>${E(h.final_grade || '진행 중')}</b> (현재 화면)` : `<a href="review.html?id=${encodeURIComponent(h.review_id)}">${E(h.final_grade || '진행 중')}</a>`},
           {key: 'status', label: '상태', render: h => App.statusTag(h.status)}, {key: 'finalized_date', label: '확정일'}], r.history)}
         ${r.revisions.length ? `<h4 style="margin:12px 0 6px">확정 후 정정 이력</h4>` + T([{key: 'revision_no', label: '차수', num: 1}, {key: 'approved_at', label: '일시', render: x => E(x.approved_at.slice(0, 16).replace('T', ' '))},
-          {key: 'g', label: '등급 변경', render: x => `${E(JSON.parse(x.before_json).final_grade)} → ${E(JSON.parse(x.after_json).final_grade)}`}, {key: 'reason', label: '사유'}, {key: 'approved_by_name', label: '처리자'}], r.revisions) : ''}</div>`;
-
+          {key: 'g', label: '등급 변경', render: x => `${E(JSON.parse(x.before_json).final_grade)} → ${E(JSON.parse(x.after_json).final_grade)}`}, {key: 'reason', label: '사유'}, {key: 'approved_by_name', label: '처리자'}], r.revisions) : ''}</div>`);
+    el.querySelectorAll('[data-evd]').forEach(a => a.onclick = e => { e.preventDefault(); evModal(r.evidence[+a.dataset.evd]); });
+    function evModal(x) {
+      App.modal({title: x.title, cancelLabel: '닫기', body: `<dl class="kv">
+        <dt>유형</dt><dd>${E(x.subtype || ETYPE[x.type])}</dd><dt>일자</dt><dd>${x.dates.map(d => `${E(d[0])} ${E(d[1])}`).join(' · ')}</dd>
+        <dt>상태</dt><dd>${E(x.status || '—')}</dd><dt>이 직원의 역할</dt><dd>${E(x.role || '—')}</dd>
+        <dt>참여자</dt><dd>${x.members.map(m => emp(m.employee_id, m.name)).join(', ') || '—'}</dd>
+        ${x.description ? `<dt>설명</dt><dd style="white-space:pre-wrap">${E(x.description)}</dd>` : ''}${x.note ? `<dt>메모</dt><dd style="white-space:pre-wrap">${E(x.note)}</dd>` : ''}
+        <dt>문서</dt><dd>${x.link && /^https?:/.test(x.link) ? `<a href="${E(x.link)}" target="_blank" rel="noopener">외부 문서 열기</a>` : x.link ? `<span class="src">${E(x.link)}</span> <span class="hint">문서 관리 시스템 번호 (링크 아님)</span>` : '<span class="muted">없음</span>'}</dd>
+        <dt>평가 참조</dt><dd>${x.linked ? '참조됨' : '참조 안 함'}</dd></dl>`});
+    }
     function evTable(rows) {
-      return T([{key: 'type', label: '유형', render: e => `<span class="tag t-mute">${E(e.subtype || ETYPE[e.type])}</span>`}, {key: 'title', label: '제목', render: e => e.link ? `<a href="${E(e.link)}" target="_blank" rel="noopener">${E(e.title)}</a>` : E(e.title)},
+      return T([{key: 'type', label: '유형', render: e => `<span class="tag t-mute">${E(e.subtype || ETYPE[e.type])}</span>`}, {key: 'title', label: '제목', render: e => `<a href="#" data-evd="${r.evidence.indexOf(e)}">${E(e.title)}</a>`},
         {key: 'dates', label: '일자', render: e => e.dates.map(x => `${E(x[0])} ${E(x[1])}`).join('<br>')}, {key: 'status', label: '상태'}, {key: 'role', label: '참여 역할'},
         {key: 'linked', label: '평가 참조', render: e => mg && open ? `<label><input type="checkbox" data-ev="${E(e.type)}|${E(e.id)}" ${e.linked ? 'checked' : ''}> 참조</label>` : e.linked ? '<span class="tag t-acc">참조됨</span>' : ''}], rows, {empty: '없음'});
     }

@@ -16,6 +16,8 @@ from .services import analytics as AN
 from .services import calendar as CAL
 from .services import access as ACC
 from .services import calibration as CB
+from .services import comptrack as CT
+from .services import hcpace as HP
 from .services import orgsize as OS
 from .services import forecast as FC
 from .services import recruiting as RC
@@ -310,12 +312,16 @@ def cert_request(body: dict = Body(...), user: Principal = Depends(current_user)
     return _errors(lambda: CERT.request_certificate(conn, user, body))
 
 
+_CERT_REQ = """SELECT q.*, e.display_name, ur.display_name requester_name, uv.display_name reviewer_name FROM certificate_requests q
+    LEFT JOIN employees e USING(employee_id) LEFT JOIN users ur ON ur.user_id=q.requester_user_id LEFT JOIN users uv ON uv.user_id=q.reviewer_user_id"""
+
+
 @router.get("/certificates/requests")
 def cert_requests(user: Principal = Depends(current_user), conn=Depends(get_conn)):
     if user.can("cert.review") or user.can("cert.issue"):
-        rows = conn.execute("SELECT * FROM certificate_requests ORDER BY requested_at DESC").fetchall()
+        rows = conn.execute(_CERT_REQ + " ORDER BY q.requested_at DESC").fetchall()
     elif user.employee_id:
-        rows = conn.execute("SELECT * FROM certificate_requests WHERE employee_id=? ORDER BY requested_at DESC", (user.employee_id,)).fetchall()
+        rows = conn.execute(_CERT_REQ + " WHERE q.employee_id=? ORDER BY q.requested_at DESC", (user.employee_id,)).fetchall()
     else:
         raise HTTPException(403, "no certificate access")
     return [dict(r) for r in rows]
@@ -329,7 +335,10 @@ def cert_decide(rid: str, body: dict = Body(...), user: Principal = Depends(curr
 @router.get("/certificates/issues")
 def cert_ledger(user: Principal = Depends(current_user), conn=Depends(get_conn)):
     base = """SELECT i.issue_id, i.request_id, i.certificate_no, i.issued_at, i.issuer_user_id, i.template_version, i.document_hash, i.status,
-              i.replaces_issue_id, i.revoked_at, i.reason, q.employee_id, q.type, q.language FROM certificate_issues i JOIN certificate_requests q USING(request_id)"""
+              i.replaces_issue_id, i.revoked_at, i.reason, q.employee_id, q.type, q.language, q.purpose, e.display_name, u.display_name issuer_name,
+              (SELECT certificate_no FROM certificate_issues o WHERE o.issue_id=i.replaces_issue_id) replaces_no
+              FROM certificate_issues i JOIN certificate_requests q USING(request_id) LEFT JOIN employees e ON e.employee_id=q.employee_id
+              LEFT JOIN users u ON u.user_id=i.issuer_user_id"""
     if user.can("cert.issue") or user.can("cert.review"):
         return [dict(r) for r in conn.execute(base + " ORDER BY i.issued_at DESC")]
     if user.employee_id:
@@ -569,6 +578,35 @@ async def review_excel_upload(request: Request, commit: int = 0, user: Principal
     return _errors(lambda: PC.review_import(conn, user, data, bool(commit)))
 
 
+@router.get("/analytics/headcount-pace")
+def headcount_pace(year: int | None = None, as_of: str | None = None, user: Principal = Depends(require("analytics")), conn=Depends(get_conn)):
+    d = _date(conn, as_of)
+    if year is None:
+        live = [r[0] for r in conn.execute("SELECT DISTINCT year FROM headcount_targets WHERE superseded_at IS NULL AND year >= ?", (int(d[:4]),))]
+        year = min(live) if live else int(d[:4]) + (1 if d[5:7] == "12" else 0)
+    return HP.build(conn, user, year, d)
+
+
+@router.get("/analytics/headcount-targets/history")
+def headcount_target_history(year: int, user: Principal = Depends(require("analytics")), conn=Depends(get_conn)):
+    return HP.history(conn, year)
+
+
+@router.put("/analytics/headcount-targets", dependencies=W)
+def headcount_targets_save(body: dict = Body(...), user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    return _errors(lambda: HP.save_targets(conn, user, body))
+
+
+@router.put("/analytics/headcount-pace/settings", dependencies=W)
+def headcount_pace_settings(body: dict = Body(...), user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    return _errors(lambda: HP.save_settings(conn, user, body))
+
+
+@router.get("/comp/tracking")
+def comp_tracking(as_of: str | None = None, user: Principal = Depends(require("analytics.comp")), conn=Depends(get_conn)):
+    return CT.build(conn, _date(conn, as_of))
+
+
 @router.get("/analytics/perfcomp")
 def perfcomp_analytics(as_of: str | None = None, user: Principal = Depends(current_user), conn=Depends(get_conn)):
     return _errors(lambda: PC.analytics(conn, user, _date(conn, as_of)))
@@ -787,9 +825,14 @@ def leaves(status: str | None = None, user: Principal = Depends(require("corehr.
     d = PE.business_date(conn)
     sql = """SELECT l.*, e.display_name, t.name_ko, t.restricted FROM leave_records l JOIN employees e USING(employee_id) JOIN leave_types t USING(leave_type)"""
     rows = [dict(r) for r in conn.execute(sql + " ORDER BY l.start_date DESC")]
+    pending = {json.loads(p["payload_json"]).get("leave_id") for p in conn.execute(
+        "SELECT payload_json FROM hr_change_requests WHERE type='LEAVE_RETURN' AND status='PENDING'")}
     out = []
     for r in rows:
-        r["current"] = r["status"] == "APPROVED" and r["start_date"] <= d < (r["actual_return_date"] or r["planned_return_date"])
+        # no processed return yet = still on leave, even past the planned date (shown as overdue, not dropped)
+        r["current"] = r["status"] == "APPROVED" and r["start_date"] <= d and (r["actual_return_date"] is None or d < r["actual_return_date"])
+        r["overdue"] = r["current"] and r["actual_return_date"] is None and r["planned_return_date"] <= d
+        r["return_pending"] = r["leave_id"] in pending
         if status == "CURRENT" and not r["current"]:
             continue
         if status and status not in ("CURRENT",) and r["status"] != status:

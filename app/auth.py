@@ -69,7 +69,7 @@ ROLE_ACTIONS = {
 }
 # HR lead (인사팀장): every section and every staff action, plus access management (only this role may change roles).
 ROLE_SECTIONS["HR_LEAD"] = set(SECTIONS)
-ROLE_ACTIONS["HR_LEAD"] = set().union(*(a for r, a in ROLE_ACTIONS.items() if r not in ("EMPLOYEE", "PUBLIC"))) | {"access.manage"}
+ROLE_ACTIONS["HR_LEAD"] = set().union(*(a for r, a in ROLE_ACTIONS.items() if r not in ("EMPLOYEE", "PUBLIC"))) | {"access.manage", "target.manage"}
 ROLES = list(ROLE_SECTIONS)
 
 

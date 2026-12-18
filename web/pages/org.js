@@ -9,7 +9,7 @@ App.page({title: '조직 관리', crumb: ['조직 관리'], desc: '조직을 클
       <div class="orgbar"><label class="sub">기준일 <input type="date" id="asof" value="${E(asOf)}"></label><button class="sm" id="todayBtn">오늘</button>
         <div class="picker" style="min-width:240px"><input id="osearch" placeholder="조직·직원 검색" autocomplete="off" aria-label="조직도 검색"><div class="opts" id="sres"></div></div>
         <span style="flex:1"></span><span class="sub" id="hcinfo"></span>
-        <button class="sm" id="zo" aria-label="축소">−</button><span class="sub" id="zl">100%</span><button class="sm" id="zi" aria-label="확대">+</button><button class="sm" id="fit" title="화면 맞춤">화면 맞춤</button><button class="sm" id="ctr" title="선택 조직(없으면 최상위)을 가운데로">중앙 정렬</button>
+        <button class="sm" id="zo" aria-label="축소">−</button><span class="sub" id="zl">100%</span><button class="sm" id="zi" aria-label="확대">+</button><button class="sm" id="fit" title="화면 맞춤">화면 맞춤</button><button class="sm" id="ctr" title="선택 조직(없으면 최상위)을 가운데로">중앙 정렬</button><span class="olegend"><i class="t-EXEC"></i>경영 <i class="t-GROUP"></i>그룹 <i class="t-TEAM"></i>팀</span>
         <button class="sm" id="expAll">모두 펼치기</button><button class="sm" id="colAll">접기</button></div>
       <div class="orgviewport" id="vp"><div class="orgcanvas" id="cv"></div></div>
       <div class="hint" style="margin-top:6px">인원 = 주소속 기준(사번 중복 없음). 겸직은 별도 표시하고 인원에 더하지 않습니다. 조직장 이력이 없는 기간은 "조직장 미확인"으로 표시합니다.</div></div>
@@ -33,7 +33,7 @@ App.page({title: '조직 관리', crumb: ['조직 관리'], desc: '조직을 클
     function node(n) {
       const open = expanded.has(n.org_id), kids = n.children.length;
       return `<li><div class="onode t-${E(n.org_type)} ${selected === n.org_id ? 'sel' : ''}" data-o="${E(n.org_id)}" tabindex="0" role="treeitem" aria-expanded="${kids ? open : ''}">
-        <div class="ty">${E(App.L('orgType', n.org_type))}</div><div class="nm">${E(n.org_name)}</div>
+        <div class="nm" title="${E(App.L('orgType', n.org_type))} 조직">${E(n.org_name)}</div>
         ${n.leader ? `<div class="ld">${E(n.leader.role)} · ${E(n.leader.name)}</div>` : '<div class="ld none">조직장 미확인</div>'}
         <div class="hc">직속 ${n.direct_headcount}명${kids ? ` · 하위 포함 ${n.total_headcount}명` : ''}${n.concurrent.length ? ` · 겸직 ${n.concurrent.length}` : ''}</div>
         ${kids ? `<span class="tog ${open ? 'open' : ''}" aria-hidden="true">${open ? '−' : kids}</span>` : ''}</div>

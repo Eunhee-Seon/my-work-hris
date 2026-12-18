@@ -106,7 +106,7 @@ def test_p04_review_edit_and_evidence(browser, base):
     page.locator(".toast", has_text="저장했습니다").wait_for()
     page.wait_for_load_state("load")
     page.get_by_text("브라우저 검수: 목표 대비 우수").wait_for()
-    page.locator("td", has_text="평가자").first.wait_for()
+    page.locator(".rv-who a[href*='NX0010']").first.wait_for()          # evaluator now listed in the review header
     ev = page.locator("[data-ev]")
     if ev.count():
         ev.first.check()

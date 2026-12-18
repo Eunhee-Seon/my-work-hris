@@ -30,8 +30,9 @@ def test_a1_lead_sees_everything(env):
     cs, conn = env
     assert A.ROLE_SECTIONS["HR_LEAD"] == set(A.SECTIONS)
     others = set().union(*(a for r, a in A.ROLE_ACTIONS.items() if r not in ("HR_LEAD", "EMPLOYEE", "PUBLIC")))
-    assert others | {"access.manage"} == A.ROLE_ACTIONS["HR_LEAD"]
-    assert not any("access.manage" in a for r, a in A.ROLE_ACTIONS.items() if r != "HR_LEAD")
+    lead_only = {"access.manage", "target.manage"}                      # role management, headcount targets
+    assert others | lead_only == A.ROLE_ACTIONS["HR_LEAD"]
+    assert not any(lead_only & a for r, a in A.ROLE_ACTIONS.items() if r != "HR_LEAD")
     n = conn.execute("SELECT COUNT(*) FROM performance_reviews WHERE year=2025").fetchone()[0]
     assert len(cs["hrlead"].get("/api/performance/list?year=2025").json()["rows"]) == n
     fc = cs["hrlead"].get("/api/analytics/forecast").json()
