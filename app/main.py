@@ -28,6 +28,8 @@ async def security_headers(request, call_next):
     resp.headers["Referrer-Policy"] = "same-origin"
     if request.url.path.startswith("/api/"):
         resp.headers.setdefault("Cache-Control", "no-store")
+    else:
+        resp.headers.setdefault("Cache-Control", "no-cache")    # static pages/JS/CSS: revalidate (ETag) so UI updates show without a hard refresh
     return resp
 
 

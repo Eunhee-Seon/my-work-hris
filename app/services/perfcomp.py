@@ -166,6 +166,7 @@ def comp_history(conn, eid) -> list[dict]:
         c["prev_comp_id"] = prev and prev["comp_id"]
         c["prev_base"] = prev and prev["annual_base"]
         c["prev_currency"] = prev and prev["currency"]
+        c["prev_pbb_target"] = prev and prev["annual_pbb_target"]
         c["delta"] = c["annual_base"] - prev["annual_base"] if prev and prev["currency"] == c["currency"] else None
         c["pct"] = _pct(prev, c) if prev else None
         c["pct_note"] = None if not prev or c["pct"] is not None else "통화가 달라 직접 비교 불가 — 산출 불가"
@@ -715,16 +716,22 @@ def timeline(conn, user: Principal, eid: str, d: str) -> list[dict]:
     if "compensation" in secs:
         for h in comp_history(conn, eid):
             if h["kind"] == "HIRE":
-                add(h["valid_from"], "보상", f"입사 처우 {h['currency']} {h['annual_base']:,}", "comp", h["comp_id"])
+                add(h["valid_from"], "보상", f"입사 처우 기본연봉 {h['currency']} {h['annual_base']:,} · 목표 PBB {h['currency']} {h['annual_pbb_target']:,}", "comp", h["comp_id"])
             elif h["prev_base"] != h["annual_base"]:
                 pct = (f" ({h['pct']:+.1f}".rstrip("0").rstrip(".") + "%)") if h["pct"] is not None else ""
-                add(h["valid_from"], "보상", f"연봉 {h['prev_base']:,} → {h['annual_base']:,} {h['currency']}{pct}", "comp", h["comp_id"],
+                pp = h.get("prev_pbb_target")
+                pbb = f"목표 PBB {pp:,} → {h['annual_pbb_target']:,}" if pp is not None and pp != h["annual_pbb_target"] else f"목표 PBB {h['annual_pbb_target']:,}"
+                add(h["valid_from"], "보상", f"연봉 {h['prev_base']:,} → {h['annual_base']:,} {h['currency']}{pct} · {pbb}", "comp", h["comp_id"],
                     recorded=h["detail"] and h["detail"]["created_at"][:10])
             else:
                 add(h["valid_from"], "보상", f"목표 PBB 변경 → {h['annual_pbb_target']:,} {h['currency']}", "comp", h["comp_id"])
     if "bonus" in secs:
         for b in bonus_rows(conn, eid):
-            add(b["paid_date"] or b["payment_date"], "PBB", f"{b['year']}년 성과 PBB {b['currency']} {b['amount']:,} ({ {'PAID': '지급', 'SCHEDULED': '지급 예정', 'CANCELLED': '취소'}[b['payment_status']] })", "comp", b["payment_id"])
+            st = {'PAID': '지급', 'SCHEDULED': '지급 예정', 'CANCELLED': '취소'}[b['payment_status']]
+            g = f" ({b['final_grade']})" if "performance" in secs and b.get("final_grade") else ""
+            tg = f"목표 {b['currency']} {b['target_amount']:,} → " if b["target_amount"] else ""
+            rate = f" ({b['rate_pct']:g}%)" if b["rate_pct"] is not None else ""
+            add(b["paid_date"] or b["payment_date"], "PBB", f"{b['year']}년 성과 PBB{g} · {tg}확정 {b['currency']} {b['amount']:,}{rate} · {st}", "comp", b["payment_id"])
     if "stock" in secs:
         for g in conn.execute("SELECT * FROM stock_grants WHERE employee_id=?", (eid,)):
             add(g["grant_date"], "Stock Option", f"{g['shares_granted']:,}주 부여 (행사가 USD {g['exercise_price_usd']})", "comp", g["grant_id"])
