@@ -509,3 +509,10 @@ ul.notes{margin:0;padding-left:18px;font-size:12.5px;color:var(--muted);line-hei
 .ch-kind{flex:0 0 auto;font-size:12px;font-weight:600;color:var(--g);min-width:64px}
 .ch-t{flex:1 1 300px} .ch-rec{font-size:11px;color:var(--faint)}
 .ch-list li.cx .ch-t{text-decoration:line-through;color:var(--faint)}
+/* People Analytics: 인사이트 */
+.ins-list{margin:6px 0 4px;padding-left:18px;line-height:1.7} .ins-list li{margin:2px 0}
+.ins-ai{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.ins-ask{display:flex;gap:8px;margin-bottom:6px} .ins-ask input{flex:1}
+.ins-out{margin-top:10px;padding:12px 14px;border:1px solid var(--border);border-radius:var(--r);background:var(--surface-2)}
+.ins-out h4{margin:8px 0 4px}
+.ins-badge{display:inline-block;font-size:12px;padding:2px 8px;border-radius:var(--r-tag);background:var(--info-wash);color:var(--info)}

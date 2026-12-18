@@ -1,0 +1,164 @@
+"""People Analytics insight (인사이트): numbers the system already computed (headcount pace, attrition, yearly pay tracking)
+are turned into a short brief.
+
+- Rule-based brief: always available, deterministic, not labelled AI.
+- AI brief (optional): only when ANTHROPIC_API_KEY is set on the server. Claude gets the same aggregate facts as JSON
+  (no names, no employee ids, groups under K already suppressed by the source services) and writes an interpretation.
+  It must not invent numbers, claim causes or significance, or recommend actions about individuals. The output is shown
+  labelled 'AI 생성 · 검토 필요'. Each call is audit-logged with the facts that were sent. Nothing is stored in the browser.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import re
+import uuid
+
+from ..auth import Principal
+from ..db import now_utc, transaction
+from . import comptrack as CT
+from . import exits as EX
+from . import hcpace as HP
+from . import people as PE
+from .audit import audit
+
+MODEL = "claude-opus-5-5"
+
+
+def facts(conn, user: Principal) -> dict:
+    d = PE.business_date(conn)
+    year = int(d[:4]) + (1 if d[5:7] == "12" else 0)
+    hp = HP.build(conn, user, year, d)
+    t = hp["total"]
+    a = EX.attrition(conn, d, k=5, early_months=12)
+    out = {"as_of": d, "data": "100% 합성 데이터 (가상 회사)",
+           "headcount": {"now": t["headcount"], "target_year": year, "target": t["target"], "months_left": t["months_left"],
+                         "forecast_by_method": {m["label"]: {"year_end": m["proj"], "past_error_mae": m["mae"]} for m in t["methods"].values()},
+                         "scenario_open_to": t["bridge"], "need_monthly": t.get("need_monthly"), "best_past_monthly_net": t["best_run"]["max_monthly"],
+                         "compare": hp["compare"]},
+           "attrition": {"by_year": a["by_year"], "early_exit": a["early"], "official_reasons_top": a["official_reasons"][:5],
+                         "by_group_12m": [g for g in a["by_group_12m"] if not g["suppressed"]]}}
+    if user.can("analytics.comp"):
+        ct = CT.build(conn, d)
+        out["pay"] = [{"year": y["year"], "partial": y["partial"], "labour_cost_change_pct": (y.get("cost") or {}).get("change_pct"),
+                       "stayers_base_change_pct": (y.get("cost") or {}).get("stay_base_pct"),
+                       "actual_avg_raise_pct": (y.get("actual") or {}).get("avg_pct"),
+                       "raise_by_grade": {g["grade"]: g["avg_pct"] for g in (y.get("actual") or {}).get("by_grade", []) if g["avg_pct"] is not None},
+                       "plan": [{"base_by_position": p["position"], "grade_addon_pp": p["grade_bonus"]} for p in y["plans"]]}
+                      for y in ct["years"] if not y["future"]][-3:]
+    text = json.dumps(out, ensure_ascii=False)
+    if re.search(r"NX\d{4}", text):          # never send an employee id
+        raise RuntimeError("insight facts contain an employee id")
+    return out
+
+
+def rules(f: dict) -> list[dict]:
+    """Plain comparisons of the facts, worded neutrally. Each item says which number it reads."""
+    out = []
+    h = f["headcount"]
+    fc = h["forecast_by_method"]
+    lo, hi = min(v["year_end"] for v in fc.values()), max(v["year_end"] for v in fc.values())
+    out.append({"title": "인원 전망", "detail": f"{h['target_year']}년 말 인원은 과거 흐름이 이어지면 {lo:.0f}~{hi:.0f}명 범위입니다 (현재 {h['now']}명)."
+                + (f" 목표 {h['target']}명." if h["target"] else " 목표는 아직 입력되지 않았습니다."), "basis": "인원 목표 화면의 두 방식 전망"})
+    if h["target"] and h.get("need_monthly") is not None and h["best_past_monthly_net"] is not None and h["need_monthly"] > h["best_past_monthly_net"]:
+        out.append({"title": "목표 달성 속도", "detail": f"목표까지 월 {h['need_monthly']:.1f}명 순증이 필요한데, 과거 같은 길이 구간의 최고 월평균은 {h['best_past_monthly_net']:.1f}명이었습니다.",
+                    "basis": "필요 순증 vs 과거 최고"})
+    c = h["compare"]
+    out.append({"title": "입·퇴사 비교", "detail": f"{c['label']}: 입사 {c['current']['hires']}명(이전 {c['previous']['hires']}), 퇴사 {c['current']['exits']}명(이전 {c['previous']['exits']}).",
+                "basis": "기간 비교 (원인 판정 아님)"})
+    yrs = [y for y in f["attrition"]["by_year"] if y["rate_pct"] is not None and not y["partial"]]
+    if len(yrs) >= 2:
+        a, b = yrs[-2], yrs[-1]
+        out.append({"title": "연간 퇴사율", "detail": f"{b['year']}년 {b['rate_pct']}% (전년 {a['rate_pct']}%).", "basis": "연간 퇴사 ÷ 평균 인원"})
+    e = f["attrition"]["early_exit"]
+    if e["share_of_exits_pct"] is not None:
+        out.append({"title": "조기 퇴사", "detail": f"전체 퇴사 중 입사 1년 미만 비중이 {e['share_of_exits_pct']}%입니다 (입사 코호트 기준 {e['cohort_rate_pct']}%).",
+                    "basis": "조기 퇴사 정의: 12개월 미만"})
+    for y in (f.get("pay") or [])[-1:]:
+        g = y["raise_by_grade"]
+        if len(g) >= 2:
+            out.append({"title": f"{y['year']}년 인상률", "detail": f"평균 {y['actual_avg_raise_pct']}%, 등급별 " + ", ".join(f"{k} {v}%" for k, v in g.items())
+                        + f". 인건비 run-rate 변화 {y['labour_cost_change_pct']}% (입·퇴사 포함).", "basis": "평가와 명시 연결된 변경만 등급별 집계"})
+    return out
+
+
+_NUM = re.compile(r"\d[\d,]*(?:\.\d+)?")
+
+
+def _known_numbers(f: dict) -> set[str]:
+    out = set()
+    for t in _NUM.findall(json.dumps(f, ensure_ascii=False)):
+        v = float(t.replace(",", ""))
+        out |= {f"{v:g}", f"{round(v):g}", f"{round(v, 1):g}", f"{abs(v):g}"}
+    return out
+
+
+def unverified(text: str, known: set[str]) -> list[str]:
+    """Numbers in an AI sentence that do not appear in the facts (years and counts up to 12 are allowed)."""
+    bad = []
+    for t in _NUM.findall(text):
+        v = float(t.replace(",", ""))
+        if f"{v:g}" in known or f"{round(v, 1):g}" in known or v <= 12 or (2000 <= v <= 2100 and v == int(v)):
+            continue
+        bad.append(t)
+    return bad
+
+
+def ai_available() -> bool:
+    return bool(os.environ.get("ANTHROPIC_API_KEY"))
+
+
+SYSTEM = """당신은 인사팀을 돕는 People Analytics 분석가입니다. 사용자는 인사 담당자이며, 아래 JSON은 HRIS가 이미 계산한 집계 수치입니다(100% 합성 데이터).
+규칙:
+- JSON에 있는 숫자만 인용하세요. 새 숫자를 만들거나 추정치를 계산해 내지 마세요. 계산이 필요하면 어떤 두 숫자를 비교했는지 밝히세요.
+- 인과관계나 통계적 유의성을 주장하지 마세요. '~때문'이 아니라 '~와 함께 나타남', '확인해 볼 만함'으로 쓰세요.
+- 전망은 과거 흐름이 이어진다는 가정임을 밝히세요.
+- 특정 개인에 대한 판단·조치를 제안하지 마세요. 집단·제도 수준에서 확인할 질문을 제안하세요.
+- 한국어로, 짧고 구체적으로 쓰세요."""
+
+SCHEMA = {"type": "object", "additionalProperties": False, "required": ["headline", "insights", "check_next", "caveats"],
+          "properties": {
+              "headline": {"type": "string"},
+              "insights": {"type": "array", "items": {"type": "object", "additionalProperties": False, "required": ["title", "detail", "numbers_used"],
+                                                      "properties": {"title": {"type": "string"}, "detail": {"type": "string"},
+                                                                     "numbers_used": {"type": "array", "items": {"type": "string"}}}}},
+              "check_next": {"type": "array", "items": {"type": "string"}},
+              "caveats": {"type": "array", "items": {"type": "string"}}}}
+
+
+def ai_brief(conn, user: Principal, question: str | None = None) -> dict:
+    if not ai_available():
+        raise PermissionError("AI 해석은 서버에 API 키가 설정된 경우에만 사용할 수 있습니다")
+    import anthropic
+    f = facts(conn, user)
+    q = (question or "").strip()[:500]
+    if re.search(r"NX\d{4}", q):
+        raise ValueError("질문에 사번을 넣지 마세요 (집계 수치만 해석합니다)")
+    prompt = f"<facts>\n{json.dumps(f, ensure_ascii=False)}\n</facts>\n\n" + (f"질문: {q}" if q else "이 수치로 이번 분기 인사팀이 볼 만한 점을 정리해 주세요.")
+    client = anthropic.Anthropic()
+    r = client.beta.messages.create(
+        model=MODEL, max_tokens=8000, system=SYSTEM,
+        messages=[{"role": "user", "content": prompt}],
+        output_config={"effort": "medium", "format": {"type": "json_schema", "schema": SCHEMA}},
+        betas=["server-side-fallback-2026-07-01"], fallbacks="default")
+    if r.stop_reason == "refusal":
+        raise ValueError("AI가 이 요청에 답하지 않았습니다")
+    if r.stop_reason == "max_tokens":
+        raise ValueError("AI 응답이 길이 제한에 걸렸습니다. 질문을 줄여 다시 시도하세요")
+    out = json.loads(next(b.text for b in r.content if b.type == "text"))
+    known = _known_numbers(f)
+    for x in out["insights"]:               # server-side check: every number should come from the facts
+        x["unverified_numbers"] = unverified(x["detail"] + " " + " ".join(x["numbers_used"]), known)
+    out["unverified_count"] = sum(len(x["unverified_numbers"]) for x in out["insights"])
+    with transaction(conn):
+        audit(conn, user.user_id, "AI_INSIGHT", "insight", uuid.uuid4().hex[:12], None,
+              {"model": r.model, "question": q or None, "facts_sha256": hashlib.sha256(json.dumps(f, ensure_ascii=False, sort_keys=True).encode()).hexdigest(),
+               "input_tokens": r.usage.input_tokens, "output_tokens": r.usage.output_tokens}, correlation_id=uuid.uuid4().hex)
+    return {**out, "model": r.model, "generated_at": now_utc(), "as_of": f["as_of"]}
+
+
+def brief(conn, user: Principal) -> dict:
+    f = facts(conn, user)
+    return {"as_of": f["as_of"], "rules": rules(f), "ai_available": ai_available(), "facts": f,
+            "note": "규칙 기반 요약은 화면의 집계 수치를 비교한 것입니다. 원인 판정이 아니며 100% 합성 데이터입니다."}

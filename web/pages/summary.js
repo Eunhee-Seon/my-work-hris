@@ -22,7 +22,8 @@ App.page({title: 'People Analytics 요약', crumb: [['summary.html', 'People Ana
     </div><div class="panel pa-card"><h2>예정 입·퇴사</h2><div class="sub">확정 예정 입·퇴사. 입사·퇴사 처리되면 Completed로 바뀌어 전망에서 중복 집계되지 않음</div>
     ${App.table([{key: 'effective_date', label: '효력일'}, {key: 'event_type', label: '유형'}, {key: 'org_id', label: '조직'}, {key: 'requisition_id', label: 'TO'}, {key: 'employee_id', label: '사번'}, {key: 'status', label: '상태', render: r => App.statusTag(r.status)}], ws.upcoming_events)}</div></div>
     <div class="panel pa-card"><h2>적용 중인 정책 결정</h2>${App.table([{key: 'description', label: '내용'}, {key: 'value', label: '값'}], meta.decisions)}${App.dev(meta.decisions.map(d => d.key).join(', '), '설정 키')}</div>`;
-  el.innerHTML = html;
+  el.innerHTML = (canA ? '<div class="panel ins" id="ins"><div class="empty">인사이트 불러오는 중…</div></div>' : '') + html;
+  if (canA) insights(document.getElementById('ins'));
 
   // 인력 구성: live DB aggregates (사번 distinct, 휴직 포함), filtered by org subtree; no fields inferred (없으면 미확인)
   const wff = document.getElementById('wff');
@@ -121,3 +122,32 @@ App.page({title: 'People Analytics 요약', crumb: [['summary.html', 'People Ana
   const act = document.getElementById('act');
   if (act) act.onsubmit = async e => { e.preventDefault(); try { await App.api('/api/actions', {method: 'POST', body: {...App.form(act), source_version: a && a.run_id}}); location.reload(); } catch (x) { alert(x.message); } };
 }});
+
+/* 인사이트: rule-based brief from the computed aggregates (always), and an optional AI brief when the server has an API key.
+   Only aggregate numbers go to the AI (server-side); nothing is stored in the browser. */
+async function insights(box) {
+  const E = App.esc;
+  let b;
+  try { b = await App.api('/api/analytics/insights'); } catch (e) { box.innerHTML = `<div class="note">인사이트를 불러오지 못했습니다 (${E(e.message)})</div>`; return; }
+  box.innerHTML = `<div class="sect"><h3>이번 기준일 인사이트</h3><span class="hint">기준일 ${E(b.as_of)} · ${E(b.note)}</span></div>
+    <ul class="ins-list">${b.rules.map(r => `<li><b>${E(r.title)}</b> ${E(r.detail)} <span class="src-tag">${E(r.basis)}</span></li>`).join('')}</ul>
+    <div class="ins-ai">${b.ai_available ? `<form id="aif" class="ins-ask"><input name="question" maxlength="500" placeholder="질문 (선택) — 예: 조기 퇴사 비중을 어떻게 봐야 할까?"><button class="primary">AI 해석 받기</button></form>
+        <div class="hint">집계 수치만 서버에서 AI(Claude)로 보냅니다. 이름·사번은 보내지 않으며 호출은 감사 로그에 남습니다.</div><div id="aio"></div>`
+      : `<div class="hint">AI 해석은 서버에 API 키가 설정된 환경에서만 켜집니다. 지금은 규칙 기반 요약만 표시합니다.</div>`}</div>`;
+  const f = document.getElementById('aif');
+  if (!f) return;
+  f.onsubmit = async ev => {
+    ev.preventDefault();
+    const out = document.getElementById('aio'), btn = f.querySelector('button');
+    btn.disabled = true; out.innerHTML = '<div class="empty">AI가 수치를 해석하는 중… (수십 초 걸릴 수 있음)</div>';
+    try {
+      const r = await App.api('/api/analytics/insights/ai', {method: 'POST', body: App.read(f)});
+      out.innerHTML = `<div class="ins-out"><div class="ins-badge">AI 생성 · 검토 필요 · ${E(r.model)} · ${E(r.generated_at.slice(0, 16).replace('T', ' '))}</div>
+        <h4>${E(r.headline)}</h4><ul class="ins-list">${r.insights.map(x => `<li><b>${E(x.title)}</b> ${E(x.detail)}${x.numbers_used.length ? ` <span class="src-tag">${x.numbers_used.map(E).join(' · ')}</span>` : ''}${x.unverified_numbers.length ? ` <span class="tag t-warn" title="집계 수치에서 찾지 못한 숫자">수치 확인 필요: ${x.unverified_numbers.map(E).join(', ')}</span>` : ''}</li>`).join('')}</ul>
+        ${r.check_next.length ? `<h4>확인해 볼 질문</h4><ul class="notes">${r.check_next.map(x => `<li>${E(x)}</li>`).join('')}</ul>` : ''}
+        ${r.caveats.length ? `<h4>주의</h4><ul class="notes">${r.caveats.map(x => `<li>${E(x)}</li>`).join('')}</ul>` : ''}
+        <div class="hint">AI 해석은 참고용입니다. 인과·유의성 판단이 아니며 숫자는 위 집계에서만 인용하도록 지시했습니다. 100% 합성 데이터.</div></div>`;
+    } catch (e) { out.innerHTML = `<div class="note">${E(e.message)}</div>`; }
+    btn.disabled = false;
+  };
+}

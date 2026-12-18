@@ -29,7 +29,7 @@ App.page({title: '연도별 보상 추적', crumb: [['compensation.html', '보�
       const posRows = Object.entries(d.positions).map(([k, ko]) => ({ko, plan: pl.map(p => p.position[k] ?? null), act: a && a.by_position.find(x => x.position === k)}));
       const grRows = d.grades.map(g => ({g, plan: pl.map(p => p.grade_bonus[g] ?? null), act: a && a.by_grade.find(x => x.grade === g),
         sim: pl.map(p => (p.by_grade.find(x => x.grade === g && x.currency === 'KRW') || {}).increase_pct ?? null)}));
-      const pcol = (i, lab) => pl.map((p, j) => ({key: '_p' + j + i, label: pl.length > 1 ? `${lab} · ${p.effective_date.slice(5)}` : lab, num: 1, render: r => r.plan[j] === null ? '<span class="muted">미입력</span>' : (i === 'g' ? '+' + F(r.plan[j], 2) + '%p' : F(r.plan[j], 2) + '%')}));
+      const pcol = (i, lab) => pl.map((p, j) => ({key: '_p' + j + i, label: pl.length > 1 ? `${lab} · ${p.effective_date.slice(5)}` : lab, num: 1, render: r => r.plan[j] === null ? '<span class="muted">미입력</span>' : (i === 'g' ? (r.plan[j] > 0 ? '+' : '') + F(r.plan[j], 2) + '%p' : F(r.plan[j], 2) + '%')}));
       document.getElementById('one').innerHTML = `<div class="panel"><div class="sect"><h3>${y.year}년 요약</h3>${y.future ? '<span class="tag t-info">계획 연도</span>' : y.partial ? '<span class="tag t-warn">진행 중</span>' : ''}</div>
           <ul class="ct-lines">${lines.map(l => `<li>${l}</li>`).join('')}</ul>
           ${c ? `<div class="kpirow"><div>연초 인건비<b>${M(c.start_krw)}</b></div><div>${y.partial ? '기준일' : '연말'} 인건비<b>${M(c.end_krw)}</b></div><div>인건비 변화율<b>${c.change_pct === null ? '—' : P(c.change_pct)}</b></div>

@@ -1,74 +1,107 @@
-"""Demo-only history for the synthetic_v2 DB: past salary-round plans and review grade paths, so the 연도별 추적 and
-등급 결정 과정 screens have something to show. Opt-in (`py -m app.cli demo-history --profile synthetic_v2`, and the demo export).
+"""Demo-only history for the synthetic_v2 DB, so 연도별 추적 and 등급 결정 과정 have realistic content.
+Opt-in (`py -m app.cli demo-history --profile synthetic_v2`, and the demo export). The seed CSVs are never touched;
+this rewrites the demo DB only, and `verify` against the seed is not meant for a DB after this step.
 
-- Salary rounds: one APPLIED round per past year with a common effective date. The plan is back-calculated from that year's
-  synthetic raises (median % by position; grade add-on = median of explicitly linked grade − median of all linked), and the
-  lines point at the existing compensation rows. Nothing in compensation_history / comp_change_details is changed.
+- Annual raises (each year's common effective date) are regenerated from a synthetic yearly policy table:
+  base rate per year + grade add-on (%p) by the previous year's FINAL grade, small noise, floor 0. Later off-cycle changes
+  keep their original ratio, so each person's chain stays consistent. Hire offers are unchanged.
+- One APPLIED salary round per policy year carries that plan; its lines point at the compensation rows, and annual rows get
+  an explicit review link (comp_change_details) to the grade used.
 - Grade paths: for past FINAL reviews, self -> leader -> calibration 1차 (sometimes 2차) -> final, ending at the stored grade.
-All rows are labelled 합성 예시 and written by the system account. Not a company policy and not a model of one.
+All of it is labelled 합성 예시 and written by the system account. Not a company policy and not a model of one.
 """
 from __future__ import annotations
 
 import json
 import random
-import statistics
 from collections import Counter
 
 from .db import transaction
 from .services import perfcomp as PC
 
 SYS = "SYS-SYNTHETIC-V2"
-LABEL = "합성 예시 — 데모 화면용, 그해 합성 인상 실적에서 역산한 값 (실제 정책 아님)"
-MIN_N = 3
+LABEL = "합성 예시 — 데모 화면용 가상 정책표 (실제 정책 아님)"
+# year: (base %, grade add-on %p, why — a fictional business context for the demo)
+POLICY = {
+    2023: (4.0, {"S": 4.0, "A": 2.0, "B": 0.0, "C": -2.0, "D": -4.0}, "평년 수준"),
+    2024: (2.5, {"S": 3.0, "A": 1.5, "B": 0.0, "C": -1.5, "D": -2.5}, "긴축 — 매출 둔화 가정"),
+    2025: (5.0, {"S": 5.0, "A": 2.5, "B": 0.0, "C": -2.0, "D": -5.0}, "투자 유치 후 시장 대응 가정"),
+    2026: (3.5, {"S": 4.0, "A": 2.0, "B": 0.0, "C": -1.5, "D": -3.5}, "평년 복귀"),
+}
+EXEC_ADJ = -1.0          # executives: base − 1.0%p (pay set separately in many companies; demo only)
+NOISE = 0.2
 
 
-def _half(x: float) -> float:
-    return round(x * 2) / 2
+def _unit(cur):
+    return 10_000 if cur == "KRW" else 100
 
 
 def _rounds(conn, today: str) -> int:
-    hist = {e[0]: PC.comp_history(conn, e[0]) for e in conn.execute("SELECT DISTINCT employee_id FROM compensation_history")}
-    ch = [h for hs in hist.values() for h in hs if h["kind"] == "CHANGE" and h["pct"] is not None and h["delta"] and h["valid_from"] < today]
-    n = 0
-    for y in sorted({h["valid_from"][:4] for h in ch}):
-        ys = [h for h in ch if h["valid_from"][:4] == y]
-        eff, cnt = Counter(h["valid_from"] for h in ys).most_common(1)[0]
-        if cnt < 5:
-            continue
-        rows = [h for h in ys if h["valid_from"] == eff]
-        pos = PC.positions_at(conn, eff)
-        by_pos = {}
-        for h in rows:
-            by_pos.setdefault(pos.get(h["employee_id"], "MEMBER"), []).append(h["pct"])
-        plan_pos = {p: _half(statistics.median(v)) for p, v in by_pos.items() if len(v) >= MIN_N}
-        linked = [h for h in rows if h["review"] and h["review"].get("final_grade")]
-        bonus = {}
-        if len(linked) >= MIN_N:
-            mid = statistics.median(h["pct"] for h in linked)
-            for g in PC.grades(conn):
-                v = [h["pct"] for h in linked if h["review"]["final_grade"] == g]
-                if len(v) >= MIN_N:
-                    bonus[g] = _half(statistics.median(v) - mid)
-        rid = f"RD-DEMO-{y}"
-        usd = conn.execute("SELECT rate_to_krw FROM fx_rates WHERE currency='USD' AND valid_from <= ? AND (valid_to IS NULL OR ? < valid_to)", (eff, eff)).fetchone()
+    rows = [dict(r) for r in conn.execute("SELECT * FROM compensation_history ORDER BY employee_id, valid_from")]
+    by_emp: dict[str, list] = {}
+    for r in rows:
+        by_emp.setdefault(r["employee_id"], []).append(r)
+    # the common effective date of each policy year = most frequent start date of a raise that year
+    eff = {}
+    for y in POLICY:
+        c = Counter(r["valid_from"] for r in rows if r["valid_from"][:4] == str(y))
+        if c and c.most_common(1)[0][1] >= 5 and c.most_common(1)[0][0] < today:
+            eff[y] = c.most_common(1)[0][0]
+    det = {r["comp_id"]: dict(r) for r in conn.execute("SELECT * FROM comp_change_details")}
+    grade_of = {r["review_id"]: r["final_grade"] for r in conn.execute("SELECT review_id, final_grade FROM performance_reviews WHERE status='FINAL'")}
+    prev_review = {(r["employee_id"], r["year"]): r["review_id"] for r in conn.execute("SELECT employee_id, year, review_id FROM performance_reviews WHERE status='FINAL'")}
+    lines: dict[int, list] = {y: [] for y in eff}
+    for y, d in eff.items():
+        base, add, why = POLICY[y]
+        pos = PC.positions_at(conn, d)
+        usd = conn.execute("SELECT rate_to_krw FROM fx_rates WHERE currency='USD' AND valid_from <= ? AND (valid_to IS NULL OR ? < valid_to)", (d, d)).fetchone()
+        plan = {"position": {p: base + (EXEC_ADJ if p == "EXEC" else 0) for p in PC.POSITIONS}, "grade_bonus": add}
         conn.execute("""INSERT INTO salary_rounds(round_id, year, name, effective_date, review_year, fx_usd_krw, fx_basis_date, status, note, created_by, created_at, plan_json)
                         VALUES (?,?,?,?,?,?,?, 'DRAFT', ?, ?, ?, ?)""",
-                     (rid, int(y), f"{y} 정기 연봉조정 (합성 예시)", eff, int(y) - 1, usd and usd[0], usd and eff, LABEL, SYS, f"{y}-02-15T00:00:00+00:00",
-                      json.dumps({"position": plan_pos, "grade_bonus": bonus})))
-        for h in rows:
-            prev = conn.execute("SELECT comp_id, annual_pbb_target FROM compensation_history WHERE employee_id=? AND valid_to=?", (h["employee_id"], eff)).fetchone()
-            if not prev:
+                     (f"RD-DEMO-{y}", y, f"{y} 정기 연봉조정 (합성 예시)", d, y - 1, usd and usd[0], usd and d, f"{LABEL} · 기본 {base}% — {why}",
+                      SYS, f"{y}-02-15T00:00:00+00:00", json.dumps(plan)))
+    for eid, hs in by_emp.items():
+        new_prev = None
+        for i, h in enumerate(hs):
+            if i == 0:
+                new_prev = h["annual_base"]
                 continue
-            ref = h["review"] or conn.execute("""SELECT review_id FROM performance_reviews WHERE employee_id=? AND status='FINAL' AND finalized_date < ?
-                                                 ORDER BY year DESC""", (h["employee_id"], eff)).fetchone()
+            o = hs[i - 1]
+            y = int(h["valid_from"][:4])
+            annual = eff.get(y) == h["valid_from"] and h["annual_base"] > o["annual_base"] and h["currency"] == o["currency"]
+            if annual:
+                dt = det.get(h["comp_id"]) or {}
+                rid = dt.get("review_id") or prev_review.get((eid, y - 1))
+                g = grade_of.get(rid)
+                base, add, _ = POLICY[y]
+                pos = PC.positions_at(conn, h["valid_from"]).get(eid, "MEMBER")
+                pct = base + (add.get(g, 0.0) if g else 0.0) + (EXEC_ADJ if pos == "EXEC" else 0) + random.Random(h["comp_id"]).uniform(-NOISE, NOISE)
+                pct = max(0.0, round(pct, 1))
+                nb = round(new_prev * (1 + pct / 100) / _unit(h["currency"])) * _unit(h["currency"])
+                lines[y].append((eid, o["comp_id"], h, new_prev, nb, rid, g, pct))
+                if h["comp_id"] in det:
+                    if not dt.get("round_id"):
+                        conn.execute("UPDATE comp_change_details SET round_id=? WHERE comp_id=?", (f"RD-DEMO-{y}", h["comp_id"]))
+                else:
+                    conn.execute("""INSERT INTO comp_change_details(comp_id, employee_id, change_types, reason, review_id, round_id, requested_by, approved_by, created_at)
+                                    VALUES (?,?,?,?,?,?,?,?,?)""", (h["comp_id"], eid, json.dumps(["PERF_MERIT"] if g else ["GENERAL"]),
+                                    "정기 연봉조정 (합성 예시)", rid if g else None, f"RD-DEMO-{y}", SYS, SYS, h["valid_from"] + "T00:00:00+00:00"))
+            elif o["currency"] == h["currency"] and o["annual_base"]:
+                nb = round(new_prev * h["annual_base"] / o["annual_base"] / _unit(h["currency"])) * _unit(h["currency"])
+            else:
+                nb = h["annual_base"]
+            if nb != h["annual_base"]:
+                conn.execute("UPDATE compensation_history SET annual_base=?, row_version=row_version+1 WHERE comp_id=?", (nb, h["comp_id"]))
+            new_prev = nb
+    for y, ls in lines.items():
+        for eid, prev_id, h, cur, nb, rid, g, pct in ls:
+            pbb = conn.execute("SELECT annual_pbb_target FROM compensation_history WHERE comp_id=?", (prev_id,)).fetchone()[0]
             conn.execute("""INSERT INTO salary_round_lines(round_id, employee_id, base_comp_id, currency, current_base, current_pbb, review_id, link_review,
                             new_base, new_pbb_target, change_types, comment, result_comp_id, base_pct) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
-                         (rid, h["employee_id"], prev["comp_id"], h["currency"], h["prev_base"], prev["annual_pbb_target"],
-                          ref and ref["review_id"], 1 if h["review"] else 0, h["annual_base"], h["annual_pbb_target"],
-                          json.dumps(["PERF_MERIT"] if h["review"] else ["GENERAL"]), "합성 예시", h["comp_id"], h["pct"]))
-        conn.execute("UPDATE salary_rounds SET status='APPLIED', applied_at=? WHERE round_id=?", (eff + "T00:00:00+00:00", rid))
-        n += 1
-    return n
+                         (f"RD-DEMO-{y}", eid, prev_id, h["currency"], cur, pbb, rid, 1 if g else 0, nb, h["annual_pbb_target"],
+                          json.dumps(["PERF_MERIT"] if g else ["GENERAL"]), "합성 예시", h["comp_id"], pct))
+        conn.execute("UPDATE salary_rounds SET status='APPLIED', applied_at=? WHERE round_id=?", (eff[y] + "T00:00:00+00:00", f"RD-DEMO-{y}"))
+    return len(eff)
 
 
 def _paths(conn) -> int:

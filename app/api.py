@@ -18,6 +18,7 @@ from .services import access as ACC
 from .services import calibration as CB
 from .services import comptrack as CT
 from .services import hcpace as HP
+from .services import insight as INS
 from .services import orgsize as OS
 from .services import forecast as FC
 from .services import recruiting as RC
@@ -860,6 +861,24 @@ def analytics_forecast(fill_pct: float | None = Query(None, ge=0, le=100), exit_
 @router.get("/analytics/org-forecast")
 def analytics_org_forecast(user: Principal = Depends(require("analytics")), conn=Depends(get_conn)):
     return OS.build(conn, PE.business_date(conn))
+
+
+@router.get("/analytics/insights")
+def analytics_insights(user: Principal = Depends(require("analytics")), conn=Depends(get_conn)):
+    return INS.brief(conn, user)
+
+
+@router.post("/analytics/insights/ai", dependencies=W)
+def analytics_insights_ai(body: dict = Body(default={}), user: Principal = Depends(require("analytics")), conn=Depends(get_conn)):
+    import anthropic
+    try:
+        return INS.ai_brief(conn, user, (body or {}).get("question"))
+    except PermissionError as e:
+        raise HTTPException(503, str(e))
+    except ValueError as e:
+        raise HTTPException(422, str(e))
+    except anthropic.APIError as e:          # rate limit, auth, connection: say so, never a fake answer
+        raise HTTPException(502, f"AI 호출 실패: {type(e).__name__}")
 
 
 @router.get("/analytics/latest")
