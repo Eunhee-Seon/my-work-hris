@@ -1,7 +1,8 @@
 """HR Calendar: read-only view over dates that already exist in the DB. No calendar table, nothing is generated.
 
-Every event comes from one source row (or a date derived from that row's own terms: stock cliff = grant + cliff_months,
+Every event comes from one source row (or a date derived from that row's own terms:
 headhunter guarantee end = hire + contract guarantee_months). Types without source data are reported as unavailable.
+Stock options are managed by accounting, not as HR calendar events (shown on the 보상 tab only).
 Row visibility follows the employee-record sections (auth.ROLE_SECTIONS + row scope); TO/action items follow actions.
 """
 from __future__ import annotations
@@ -19,19 +20,18 @@ TYPES = {
     "REFUND_NOTICE": ("환급 통지 기한", "recruiting", "A:recruiting"),
     "REVIEW_PERIOD_END": ("평가 기간 종료", "review", "A:performance.view"), "REVIEW_FINAL": ("평가 확정", "review", "S:performance"),
     "COMP_CHANGE": ("보상 변경", "comp", "S:compensation"), "BONUS_PAID": ("성과급 지급", "comp", "S:bonus"), "SALARY_ROUND": ("연봉조정 반영", "comp", "A:comp.request"),
-    "STOCK_GRANT": ("스톡옵션 부여", "stock", "S:stock"), "STOCK_CLIFF": ("스톡옵션 클리프", "stock", "S:stock"), "STOCK_VESTED": ("베스팅 완료", "stock", "S:stock"),
     "VISA_EXPIRY": ("비자 만료", "visa", "S:restricted"),
     "RESEARCH_START": ("전문연구요원 복무 시작", "research", "S:research"), "RESEARCH_END": ("전문연구요원 복무 만료 예정", "research", "S:research"),
     "TRANSFER": ("인사발령", "transfer", "S:org_history"),
     "ORG_CREATE": ("조직 신설", "org", "A:org"), "ORG_CHANGE": ("조직 변경", "org", "A:org"), "ORG_CLOSE": ("조직 폐지", "org", "A:org"),
     "ACTION_DUE": ("대응 과제 기한", "action", "A:analytics"),
 }
-GROUPS = {"lifecycle": "입퇴사", "leave": "휴복직", "recruiting": "채용", "review": "평가", "comp": "보상", "stock": "Stock Option",
+GROUPS = {"lifecycle": "입퇴사", "leave": "휴복직", "recruiting": "채용", "review": "평가", "comp": "보상",
           "visa": "VISA", "research": "전문연구요원", "transfer": "인사발령", "org": "조직개편", "action": "대응 과제"}
 SHORT = {"HIRE": "입사", "EXIT": "퇴사", "PLANNED_HIRE": "입사예정", "PLANNED_EXIT": "퇴사예정", "LEAVE_START": "휴직", "LEAVE_RETURN": "복직",
          "LEAVE_RETURN_PLAN": "복직예정", "REQ_TARGET": "TO목표", "GUARANTEE_END": "보증종료", "REFUND_NOTICE": "환급기한", "REVIEW_PERIOD_END": "평가마감",
-         "REVIEW_FINAL": "평가확정", "COMP_CHANGE": "보상변경", "BONUS_PAID": "성과급", "SALARY_ROUND": "연봉조정", "STOCK_GRANT": "SO부여",
-         "STOCK_CLIFF": "SO클리프", "STOCK_VESTED": "SO베스팅", "VISA_EXPIRY": "비자만료", "RESEARCH_START": "전문연편입", "RESEARCH_END": "전문연만료",
+         "REVIEW_FINAL": "평가확정", "COMP_CHANGE": "보상변경", "BONUS_PAID": "성과급", "SALARY_ROUND": "연봉조정",
+         "VISA_EXPIRY": "비자만료", "RESEARCH_START": "전문연편입", "RESEARCH_END": "전문연만료",
          "TRANSFER": "발령", "ORG_CREATE": "조직신설", "ORG_CHANGE": "조직변경", "ORG_CLOSE": "조직폐지", "ACTION_DUE": "과제기한"}
 UNAVAILABLE = {"PROBATION_END": "수습 기간 데이터 없음 (DB에 수습 종료일·기간 필드가 없어 표시하지 않음)"}
 
@@ -133,14 +133,6 @@ def events(conn, user: Principal, d_from: str, d_to: str, as_of: str) -> dict:
     if allowed("SALARY_ROUND"):
         for r in q("SELECT round_id, name, status, effective_date FROM salary_rounds WHERE effective_date BETWEEN ? AND ?", *rng):
             add("SALARY_ROUND", r["effective_date"], None, f"{r['name']} · {r['status']}", f"round.html?id={r['round_id']}", r["round_id"])
-    if allowed("STOCK_GRANT"):
-        for r in q("SELECT employee_id, grant_id, grant_date, cliff_months, vesting_months, shares_granted FROM stock_grants WHERE grant_status<>'CANCELLED'"):
-            lk = f"employee.html?id={r['employee_id']}&tab=comp"
-            add("STOCK_GRANT", r["grant_date"], r["employee_id"], f"{r['grant_id']} · {r['shares_granted']:,}주", lk)
-            if r["cliff_months"]:
-                add("STOCK_CLIFF", add_months(r["grant_date"], r["cliff_months"]), r["employee_id"], f"{r['grant_id']} · 부여 후 {r['cliff_months']}개월", lk)
-            if r["vesting_months"]:
-                add("STOCK_VESTED", add_months(r["grant_date"], r["vesting_months"]), r["employee_id"], f"{r['grant_id']} · 부여 후 {r['vesting_months']}개월", lk)
     if allowed("VISA_EXPIRY"):
         for r in q("""SELECT p.employee_id, p.visa_type, p.visa_expiry FROM restricted_personal p JOIN employment_spells s
                       ON s.employee_id=p.employee_id AND (s.exit_date IS NULL OR s.exit_date > p.visa_expiry) WHERE p.visa_expiry BETWEEN ? AND ?""", *rng):

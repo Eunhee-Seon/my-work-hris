@@ -50,6 +50,7 @@ def test_p02_employee_360(browser, base):
     kf = page.locator(".keyfacts")
     kf.wait_for()
     assert "최근 확정 평가" in kf.inner_text() and "2025 B" in kf.inner_text()
+    assert not any(w in kf.inner_text() for w in ("기본연봉", "인상률", "PBB", "Stock"))   # pay stays in the 보상 tab only
     tabs = page.locator(".tabs button").all_inner_texts()
     assert {"기본정보", "평가·성과", "보상"} <= set(tabs) and "제한정보" not in tabs and "기타 인사기록" in tabs
     shot(page, "p02_360_comphr")
@@ -359,15 +360,23 @@ def test_p14_discipline(browser, base):
 def test_p15_timeline(browser, base):
     page = login(browser, base, "comphr")
     page.goto(f"{base}/employee.html?id={EID}&tab=history")
-    tl = page.locator("#tab table").first
-    tl.locator("td", has_text="평가").first.wait_for()
-    kinds = set(tl.locator("tbody tr td:nth-child(2)").all_inner_texts())
+    tl = page.locator("#chron")
+    tl.locator(".ch-kind", has_text="평가").first.wait_for()
+    kinds = set(tl.locator(".ch-kind").all_inner_texts())
     assert {"입사", "평가", "보상", "포상"} <= kinds and "징계" not in kinds, kinds
+    # pay amounts are masked until the viewer ticks "금액 보기" (view only, not stored)
+    pay = tl.locator(".ch-list li.g-pay .ch-t").first
+    assert "•••" in pay.inner_text()
+    page.check("#chAmt")
+    assert "•••" not in tl.locator(".ch-list li.g-pay .ch-t").first.inner_text()
+    tl.locator("[data-cf=perf]").click()
+    assert set(tl.locator(".ch-kind").all_inner_texts()) == {"평가"}
+    tl.locator("[data-cf=all]").click()
     shot(page, "p15_timeline")
     tl.locator(f"a[href='review.html?id={RID}']").first.click()
     page.wait_for_url(lambda u: "review.html" in u)
     page.go_back()
-    page.locator("#tab table").first.wait_for()
+    page.locator("#chron .ch-list").first.wait_for()
     assert "tab=history" in page.url
     page.context.close()
 

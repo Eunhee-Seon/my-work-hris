@@ -453,6 +453,11 @@ def review_detail(conn, user: Principal, review_id: str) -> dict:
     if "bonus" in secs:
         out["bonus"] = [b for b in bonus_rows(conn, eid) if b["review_id"] == review_id]
     out["can_manage"] = user.can("performance.manage") and "performance" in secs
+    if user.employee_id != eid:   # grade path (본인 -> 조직장 -> 캘리브레이션 n차 -> 확정): reviewers only, not the reviewee
+        c = row(conn, "review_calibrations", "review_id", review_id) or {}
+        out["grade_steps"] = [dict(r) for r in conn.execute("""SELECT s.stage, s.round_no, s.grade, s.note, s.entered_at, COALESCE(u.display_name, s.entered_by) AS entered_by_name
+            FROM review_grade_steps s LEFT JOIN users u ON u.user_id=s.entered_by WHERE s.review_id=? ORDER BY s.step_id""", (review_id,))]
+        out["grade_now"] = {k: c.get(k) for k in ("self_grade", "proposed_grade", "calibrated_grade")}
     if out["can_manage"]:   # previous / next in the same year's list the user manages (performance.html order)
         ids = [x["review_id"] for x in review_list(conn, user, rv["year"])]
         i = ids.index(review_id) if review_id in ids else -1

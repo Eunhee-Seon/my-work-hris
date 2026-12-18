@@ -1,5 +1,5 @@
 /* HR Calendar: month view over dates already in the DB (GET /api/calendar). Read-only; nothing is registered here. */
-App.page({title: 'HR Calendar', desc: '입퇴사·휴복직·채용·평가·보상·Stock Option·VISA·전문연구요원·인사발령 일정을 기존 데이터에서 자동으로 모아 보여줍니다. 데이터가 없는 일정은 만들지 않습니다.',
+App.page({title: 'HR Calendar', desc: '입퇴사·휴복직·채용·평가·보상·VISA·전문연구요원·인사발령 일정을 기존 데이터에서 자동으로 모아 보여줍니다. 데이터가 없는 일정은 만들지 않습니다.',
   render: async (el, {today}) => {
   const E = App.esc;
   let ym = /^\d{4}-\d{2}$/.test(App.qs.get('m') || '') ? App.qs.get('m') : today.slice(0, 7);

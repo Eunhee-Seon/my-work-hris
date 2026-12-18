@@ -37,6 +37,8 @@
             <dt>역량평가</dt><dd>${r.competency_score ?? '<span class="blank">미입력</span>'} <span class="muted">/ 5</span></dd>
             <dt>전년 등급</dt><dd>${prev ? `<a href="review.html?id=${encodeURIComponent(prev.review_id)}">${E(prev.final_grade || '진행 중')}</a>` : '<span class="muted">없음</span>'}</dd></dl></div></div>
 
+      ${'grade_steps' in r ? gradePath() : ''}
+
       <div class="panel"><div class="sect"><h3>목표 및 주요 성과</h3><span class="hint">달성률 = 실적 ÷ 목표 (단순 비율, 등급 계산에 쓰지 않음)</span></div>
         ${T([{key: 'goal_name', label: '목표'}, {key: 'unit', label: '단위'}, {key: 'target', label: '목표', num: 1}, {key: 'actual', label: '실적', num: 1}, {key: '_r', label: '달성률', num: 1, render: rate}, {key: 'weight_pct', label: '가중치 %', num: 1}], r.goals, {empty: '등록된 목표 없음'})}</div>
 
@@ -62,6 +64,24 @@
         ${r.revisions.length ? `<h4 style="margin:12px 0 6px">확정 후 정정 이력</h4>` + T([{key: 'revision_no', label: '차수', num: 1}, {key: 'approved_at', label: '일시', render: x => E(x.approved_at.slice(0, 16).replace('T', ' '))},
           {key: 'g', label: '등급 변경', render: x => `${E(JSON.parse(x.before_json).final_grade)} → ${E(JSON.parse(x.after_json).final_grade)}`}, {key: 'reason', label: '사유'}, {key: 'approved_by_name', label: '처리자'}], r.revisions) : ''}</div>`);
     el.querySelectorAll('[data-evd]').forEach(a => a.onclick = e => { e.preventDefault(); evModal(r.evidence[+a.dataset.evd]); });
+    function gradePath() {
+      const ST = {SELF: '본인 평가', LEADER: '조직장 평가', CALIBRATION: '캘리브레이션', FINAL: '확정'};
+      const lab = x => x.stage === 'CALIBRATION' ? `${x.round_no}차 캘리브레이션` : ST[x.stage];
+      const last = {};                       // latest entry per stage/round = the path; earlier edits stay in the log below
+      r.grade_steps.forEach(x => { last[x.stage === 'CALIBRATION' ? 'C' + x.round_no : x.stage] = x; });
+      const path = ['SELF', 'LEADER', ...Object.keys(last).filter(k => k[0] === 'C'), 'FINAL'].map(k => last[k] || (k === 'FINAL' && r.final_grade ? {stage: 'FINAL', grade: r.final_grade, legacy: 1} : {stage: k, none: 1}));
+      const prevG = i => path.slice(0, i).reverse().find(p => p.grade)?.grade;
+      return `<div class="panel"><div class="sect"><h3>등급 결정 과정</h3><span class="hint">본인 → 조직장 → 캘리브레이션(차수별) → 확정 · 평가 대상자 본인에게는 표시하지 않음</span></div>
+        <ol class="gp">${path.map((x, i) => { const pg = prevG(i), ch = x.grade && pg && pg !== x.grade;
+          return `<li class="${x.none ? 'none' : ''}"><small>${E(x.none ? ST[x.stage] : lab(x))}</small><b>${x.none ? '—' : E(x.grade || '삭제')}</b>
+            ${ch ? `<span class="tag t-warn">${E(pg)} → ${E(x.grade)}</span>` : ''}
+            <span class="hint">${x.none ? '기록 없음' : x.legacy ? '원천 데이터 (과정 기록 없음)' : `${E(x.entered_at.slice(0, 10))} · ${E(x.entered_by_name)}`}</span>
+            ${x.note ? `<span class="hint">사유: ${E(x.note)}</span>` : ''}</li>`; }).join('')}</ol>
+        ${r.grade_steps.length ? `<details class="fold"><summary>입력 기록 전체 <span class="muted">(${r.grade_steps.length})</span></summary>` +
+          T([{key: 'entered_at', label: '일시', render: x => E(x.entered_at.slice(0, 16).replace('T', ' '))}, {key: 'stage', label: '단계', render: x => E(lab(x))},
+            {key: 'grade', label: '등급', render: x => E(x.grade || '삭제')}, {key: 'note', label: '사유'}, {key: 'entered_by_name', label: '입력자'}], r.grade_steps) + '</details>'
+          : '<div class="hint">이 평가에는 단계별 입력 기록이 없습니다 (이 기능 도입 전 데이터).</div>'}</div>`;
+    }
     function evModal(x) {
       App.modal({title: x.title, cancelLabel: '닫기', body: `<dl class="kv">
         <dt>유형</dt><dd>${E(x.subtype || ETYPE[x.type])}</dd><dt>일자</dt><dd>${x.dates.map(d => `${E(d[0])} ${E(d[1])}`).join(' · ')}</dd>

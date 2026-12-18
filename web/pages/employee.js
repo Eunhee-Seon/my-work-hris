@@ -28,12 +28,9 @@
       (has('cert.issue') || (self && has('cert.request'))) && '<button data-act="cert">증명서 발급</button>',
       has('corehr.request') && active && '<button class="danger" data-act="exit">퇴사 처리</button>',
     ].filter(Boolean).join('');
+    // pay (base, raise, PBB, stock) is shown only inside the 보상 tab — not in the header everyone with the card open sees first
     const key = [
-      sm.comp && `<span>현재 기본연봉 <b>${compLink(sm.comp.comp_id, money(sm.comp.currency, sm.comp.annual_base))}</b></span>`,
-      sm.comp && `<span>최근 인상률 <b>${sm.last_raise ? compLink(sm.last_raise.comp_id, pctS(sm.last_raise.pct)) + ` <small class="muted">(${E(sm.last_raise.valid_from)})</small>` : '<span class="blank">없음</span>'}</b></span>`,
       'last_grade' in sm && `<span>최근 확정 평가 <b>${sm.last_grade ? revLink(sm.last_grade.review_id, `${sm.last_grade.year} ${sm.last_grade.final_grade}`) : '<span class="blank">없음</span>'}</b></span>`,
-      sm.comp && `<span>목표 PBB <b>${money(sm.comp.currency, sm.comp.annual_pbb_target)}</b></span>`,
-      sm.stock && `<span>Stock Option <b>${F(sm.stock.granted)}주</b> <small class="muted">(베스팅 ${F(sm.stock.vested)} · 잔여 ${F(sm.stock.outstanding)})</small></span>`,
     ].filter(Boolean).join('');
 
     const TABS = [['basic', '기본정보', true], ['edu', '학력·경력', 'education' in d], ['history', '인사이력', 'assignments' in d || 'leave' in d],
@@ -150,6 +147,42 @@
     const KIND_CLS = {'입사': 't-ok', '퇴사': 't-bad', '인사발령': 't-info', '평가': 't-acc', '보상': 't-acc', 'PBB': 't-acc', 'Stock Option': 't-acc', '포상': 't-ok', '징계': 't-bad'};
     const ev = (r) => { const tgt = r.kind === '평가' ? `review.html?id=${encodeURIComponent(r.ref)}` : r.kind === '보상' ? `compchange.html?id=${encodeURIComponent(r.ref)}` : null;
       return tgt ? `<a href="${tgt}">${E(r.title)}</a>` : r.tab && r.tab !== 'history' ? `<a href="#" data-goto="${E(r.tab)}">${E(r.title)}</a>` : E(r.title); };
+    // 통합 인사 연대기: tenure strip + filter chips + year-grouped vertical timeline. Pay amounts are masked until "금액 보기" (this view only, not stored).
+    const CG = {'입사': 'hr', '퇴사': 'out', '인사발령': 'hr', '직무 변경': 'hr', '직책': 'hr', '겸직': 'hr', '휴직': 'leave', '복직': 'leave',
+      '평가': 'perf', '보상': 'pay', 'PBB': 'pay', 'Stock Option': 'pay', '포상': 'rew', '징계': 'out'};
+    const CGN = {hr: '인사·조직', leave: '휴직·복직', perf: '평가', pay: '보상', rew: '포상', out: '퇴사·징계'};
+    const cg = r => CG[r.kind] || 'hr';
+    const chs = {f: 'all', amt: false};
+    const mask = t => t.replace(/\(\s*[+-]?\d+(\.\d+)?%\)/g, '(•••%)').replace(/\d{1,3}(,\d{3})+|\d{4,}(?!년)/g, '•••').replace(/USD [\d.]+/g, 'USD •••').replace(/\d+주/g, '•••주');
+    function chron() {
+      const tl = d.timeline || [];
+      if (!tl.length) return '<div class="empty">기록 없음</div>';
+      const cnt = {}; tl.forEach(r => cnt[cg(r)] = (cnt[cg(r)] || 0) + 1);
+      const hasPay = !!cnt.pay, rows = tl.filter(r => chs.f === 'all' || cg(r) === chs.f);
+      // tenure strip: first hire -> exit or today, one tick per event
+      const t0 = new Date(b.hire_date || tl[tl.length - 1].date), t1 = new Date(b.exit_date || new Date().toISOString().slice(0, 10));
+      const span = Math.max(1, t1 - t0), pos = x => Math.min(100, Math.max(0, (new Date(x) - t0) / span * 100));
+      const years = []; for (let y = t0.getFullYear() + 1; y <= t1.getFullYear(); y++) years.push(y);
+      const strip = `<div class="ch-strip" aria-hidden="true"><div class="ch-bar"></div>
+        ${years.map(y => `<span class="ch-yr" style="left:${pos(y + '-01-01')}%">${y}</span>`).join('')}
+        ${tl.filter(r => chs.f === 'all' || cg(r) === chs.f).map(r => `<i class="ch-tick g-${cg(r)}" style="left:${pos(r.date)}%" title="${E(r.date)} ${E(r.kind)}"></i>`).join('')}
+        <span class="ch-end l">${E(b.hire_date || '')} 입사</span><span class="ch-end r">${b.exit_date ? E(b.exit_date) + ' 퇴사' : '오늘'}</span></div>`;
+      const chips = `<div class="ch-chips"><button class="ch-chip ${chs.f === 'all' ? 'on' : ''}" data-cf="all">전체 <b>${tl.length}</b></button>
+        ${Object.keys(CGN).filter(k => cnt[k]).map(k => `<button class="ch-chip ${chs.f === k ? 'on' : ''}" data-cf="${k}"><i class="g-${k}"></i>${CGN[k]} <b>${cnt[k]}</b></button>`).join('')}
+        ${hasPay ? `<label class="ch-amt"><input type="checkbox" id="chAmt" ${chs.amt ? 'checked' : ''}> 금액 보기</label>` : ''}</div>`;
+      const byY = {}; rows.forEach(r => (byY[r.date.slice(0, 4)] = byY[r.date.slice(0, 4)] || []).push(r));
+      const body = Object.keys(byY).sort().reverse().map(y => `<section class="ch-year"><h4>${y}<span class="muted">${byY[y].length}건</span></h4><ol class="ch-list">
+        ${byY[y].map(r => { const t = cg(r) === 'pay' && !chs.amt ? {...r, title: mask(r.title)} : r;
+          return `<li class="g-${cg(r)}${r.status === 'CANCELLED' ? ' cx' : ''}"><time>${E(r.date.slice(5).replace('-', '.'))}</time>
+            <span class="ch-kind">${E(r.kind)}</span><span class="ch-t">${ev(t)}</span>${r.recorded_at ? `<span class="ch-rec">등록 ${E(r.recorded_at)}</span>` : ''}</li>`; }).join('')}</ol></section>`).join('');
+      return strip + chips + (body || '<div class="empty">해당 구분 기록 없음</div>');
+    }
+    function wireChron() {
+      const box = document.getElementById('chron'); if (!box) return;
+      box.querySelectorAll('[data-cf]').forEach(x => x.onclick = () => { chs.f = x.dataset.cf; box.innerHTML = chron(); wireChron(); });
+      const a = document.getElementById('chAmt'); if (a) a.onchange = () => { chs.amt = a.checked; box.innerHTML = chron(); wireChron(); };
+      box.querySelectorAll('[data-goto]').forEach(x => x.onclick = e => { e.preventDefault(); show(x.dataset.goto); });
+    }
     const R = {
       basic: () => `${sect('인적 사항', canEdit ? '<button class="sm" id="editBasic">수정</button>' : '')}
         <div class="grid2"><dl class="kv"><dt>이름</dt><dd>${E(b.display_name)}</dd><dt>영문명</dt><dd>${E(b.name_en) || '<span class="blank">미입력</span>'}</dd>
@@ -178,8 +211,7 @@
         + `<div class="hint">${det ? '학교·회사명은 실존 기관명을 라벨로만 사용한 <b>가상 이력</b>입니다. 지도교수·연구실은 가상이며 실제 인물·조직과 무관합니다. 경력 유형은 기록에서 계산한 설명 라벨입니다 (평가 아님).'
           : '학교·회사는 공개 저장소 원칙에 따라 가상 코드로 관리합니다.'}</div>`; },
       history: () => `${sect('통합 인사 연대기', '<span class="hint">원천 기록(발령·평가·보상·포상 등)에서 자동 구성 · 권한 없는 항목은 표시하지 않음</span>')}
-        ${T([{key: 'date', label: '효력일'}, {key: 'kind', label: '구분', render: r => `<span class="tag ${KIND_CLS[r.kind] || 't-mute'}">${E(r.kind)}</span>`}, {key: 'title', label: '내용', render: ev},
-          {key: 'recorded_at', label: '시스템 등록일', render: r => r.recorded_at ? E(r.recorded_at) : '<span class="blank">원천 데이터</span>'}], d.timeline, {empty: '기록 없음'})}
+        <div id="chron">${chron()}</div>
         ${d.assignments ? fold('인사발령 이력', `${has('corehr.request') && active ? '<div class="acts" style="margin:6px 0"><button class="sm" data-act="transfer">+ 인사발령</button></div>' : ''}
           ${T([{key: 'valid_from', label: '시작일'}, {key: 'valid_to', label: '종료일', render: r => cur(r.valid_to)},
           {key: 'assignment_type', label: '구분', render: r => r.assignment_type === 'PRIMARY' ? '주소속' : '겸직'}, {key: 'org_name', label: '조직', render: r => orgLink(r.org_id, r.org_name)}, {key: 'job_title', label: '직무'},
@@ -382,6 +414,7 @@
         {name: 'emergency_relationship', label: '관계'}, {name: 'veteran_status', label: '보훈 대상'}, {name: 'disability_status', label: '장애 여부'}], d.restricted || {})}</div>`,
         onOk: async m => { await App.api(`/api/employees/${encodeURIComponent(id)}/restricted`, {method: 'PUT', body: App.read(m.body)}); App.toast('저장했습니다'); setTimeout(() => reload('restricted'), 300); }}));
       document.querySelectorAll('[data-goto]').forEach(a => a.onclick = e => { e.preventDefault(); show(a.dataset.goto); });
+      wireChron();
       document.querySelectorAll('[data-iv]').forEach(x => x.onclick = () => interviewModal(d.exits.find(s => s.spell_id === x.dataset.iv)));
       on('addReason', () => App.modal({title: '퇴사 세부 사유 추가', okLabel: '추가', body: `<div class="note">기본 11개 분류 아래에 세부 사유를 추가합니다. 현재: ${CATS.filter(c => c.parent_code).map(c => E(c.name_ko)).join(', ') || '없음'}</div><div class="form">${App.fields([
         {name: 'parent_code', label: '상위 분류', type: 'select', required: true, options: CATS.filter(c => !c.parent_code).map(c => [c.code, c.name_ko])}, {name: 'name', label: '세부 사유', required: true}])}</div>`,

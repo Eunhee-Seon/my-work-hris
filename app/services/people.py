@@ -209,9 +209,9 @@ def employee_360(conn, user: Principal, eid: str, d: str) -> dict | None:
         out["position_note"] = "직책 SSOT=org_leadership. 리더 이력이 없는 기간은 공란(추정하지 않음)."
     if "education_career" in sections:
         out["education"] = _rows(conn, """SELECT e.*, d.school_name, d.school_country, d.department, d.major major_detail, d.specialization, d.lab_name lab_detail,
-            d.advisor_name FROM education e LEFT JOIN education_details d USING(education_id) WHERE employee_id=? ORDER BY start_date""", (eid,))
+            d.advisor_name FROM education e LEFT JOIN education_details d USING(education_id) WHERE employee_id=? ORDER BY start_date DESC, end_date DESC""", (eid,))
         out["career"] = _rows(conn, """SELECT c.*, d.company_name, d.company_type, d.company_country, d.org_name, d.job_title, d.rank_title, d.responsibility, d.relevance
-            FROM career_history c LEFT JOIN career_details d USING(career_id) WHERE employee_id=? ORDER BY start_date""", (eid,))
+            FROM career_history c LEFT JOIN career_details d USING(career_id) WHERE employee_id=? ORDER BY start_date DESC, end_date DESC""", (eid,))
         snap = conn.execute("SELECT highest_degree, education_months, prior_experience_months FROM seed_employee_snapshot WHERE employee_id=?", (eid,)).fetchone()
         from .comp import months_between
         prior = sum(months_between(c["start_date"], c["end_date"]) for c in out["career"])

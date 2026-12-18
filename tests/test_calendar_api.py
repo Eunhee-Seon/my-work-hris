@@ -58,9 +58,11 @@ def test_c2_counts_match_source_rows(env):
 def test_c3_permissions(env):
     cal, conn = env
     # HR_ADMIN has no comp/stock sections; hradmin sees pay events only for their own record (EMPLOYEE·SELF = NX0095)
-    pay = {"COMP_CHANGE", "BONUS_PAID", "STOCK_GRANT", "STOCK_CLIFF", "STOCK_VESTED"}
+    pay = {"COMP_CHANGE", "BONUS_PAID"}
     assert {e["employee_id"] for e in cal["hradmin"]["events"] if e["type"] in pay} <= {"NX0095"}
-    assert types(cal["comphr"]) & {"COMP_CHANGE", "STOCK_GRANT"} and "VISA_EXPIRY" not in types(cal["comphr"])
+    assert "COMP_CHANGE" in types(cal["comphr"]) and "VISA_EXPIRY" not in types(cal["comphr"])
+    # stock options are accounting's, not HR calendar events (user decision)
+    assert not any(e["type"].startswith("STOCK") or e["group"] == "stock" for k, c in cal.items() if k != "_client" for e in c["events"])
     hw = A.org_subtree(conn, "HW", "2026-12-12")
     for e in cal["manager"]["events"]:
         if e["employee_id"]:

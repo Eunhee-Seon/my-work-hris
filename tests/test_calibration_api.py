@@ -131,3 +131,31 @@ def test_k5_round_plan_position_grade_pool(env):
     k3 = next(l for l in v["lines"] if l["employee_id"] == krw["employee_id"])
     assert k3["extra_amount"] == 3000000
     assert c.put(f"/api/comp/rounds/{rid}/lines", json={"lines": [{"employee_id": krw["employee_id"], "extra_amount": -1}]}, headers=H).status_code == 422
+
+
+def test_k9_grade_path_history(env):
+    """본인 -> 조직장 -> 캘리브레이션 1차, 2차 -> 확정 is kept append-only and shown to reviewers, not the reviewee."""
+    import sqlite3
+    cs, conn = env
+    c = cs["hrlead"]
+    rows = [r for r in c.get("/api/performance/calibration?year=2026").json()["rows"] if r["status"] == "IN_REVIEW" and r["employee_id"] != "NX0004"]
+    rid = rows[-1]["review_id"]
+    put = lambda it: c.put("/api/performance/calibration", json={"items": [{"review_id": rid, **it}]}, headers=H)
+    assert put({"self_grade": "S"}).status_code == 200 and put({"proposed_grade": "A"}).status_code == 200
+    assert c.post("/api/performance/calibration/move", json={"review_ids": [rid], "to": "CALIBRATION"}, headers=H).status_code == 200
+    assert put({"self_grade": "A"}).status_code == 422                       # self grade closes after the review stage
+    assert put({"calibrated_grade": "A", "note": "본부 회의"}).status_code == 200
+    assert put({"calibrated_grade": "B", "note": "전사 2차 회의"}).status_code == 200
+    assert c.post("/api/performance/calibration/move", json={"review_ids": [rid], "to": "FINAL"}, headers=H).status_code == 200
+    d = c.get(f"/api/performance/reviews/{rid}").json()
+    assert [(s["stage"], s["round_no"], s["grade"]) for s in d["grade_steps"]] == [("SELF", 1, "S"), ("LEADER", 1, "A"), ("CALIBRATION", 1, "A"), ("CALIBRATION", 2, "B"), ("FINAL", 1, "B")]
+    assert d["grade_steps"][3]["note"] == "전사 2차 회의" and d["final_grade"] == "B"
+    with pytest.raises(sqlite3.DatabaseError):
+        conn.execute("DELETE FROM review_grade_steps WHERE review_id=?", (rid,))
+    # the reviewee never gets the path (employee = NX0004, own FINAL review); a reviewer does
+    own = conn.execute("SELECT review_id FROM performance_reviews WHERE employee_id='NX0004' AND status='FINAL' ORDER BY year DESC").fetchone()[0]
+    e = TestClient(c.app)
+    assert e.post("/api/auth/login", json={"login": "employee", "password": PW}).status_code == 200
+    me = e.get(f"/api/performance/reviews/{own}")
+    assert me.status_code == 200 and "grade_steps" not in me.json()
+    assert c.get(f"/api/performance/reviews/{own}").json()["grade_steps"] == []

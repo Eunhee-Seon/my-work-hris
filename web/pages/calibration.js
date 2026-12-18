@@ -1,6 +1,6 @@
 /* 평가 캘리브레이션: 제안 등급(평가자) → 조정 등급(캘리브레이션) → 일괄 확정. 본부별 분포를 참고 분포(HR 입력, 강제 없음)와 비교.
    보상 권한이 있으면 등급별 인상률(사용자 입력 가정)로 인건비 영향을 미리 봅니다 — 저장·반영 없음. */
-App.page({title: '평가 관리', crumb: ['평가 관리', '캘리브레이션'], desc: '제안 등급과 조정 등급을 입력하고 본부별 분포를 비교한 뒤 일괄 확정합니다. 등급은 사람이 정하며 점수로 계산하지 않습니다',
+App.page({title: '평가 관리', crumb: ['평가 관리', '캘리브레이션'], desc: '본인·조직장 평가와 캘리브레이션 등급을 입력하고 본부별 분포를 비교한 뒤 일괄 확정합니다. 등급은 사람이 정하며 점수로 계산하지 않습니다',
   render: async (el, {today}) => {
     const E = App.esc, F = App.fmt, qs = App.qs;
     let year = +(qs.get('year') || today.slice(0, 4)), div = qs.get('div') || '', st = qs.get('st') || 'OPEN';
@@ -19,11 +19,11 @@ App.page({title: '평가 관리', crumb: ['평가 관리', '캘리브레이션']
           <label>평가연도<select name="year">${d.years.map(y => `<option ${y === year ? 'selected' : ''}>${y}</option>`).join('')}</select></label>
           <label>본부<select name="div"><option value="">전체</option>${[...new Set(d.rows.map(r => r.division))].sort().map(v => `<option ${v === div ? 'selected' : ''}>${E(v)}</option>`).join('')}</select></label>
           <label>상태<select name="st"><option value="OPEN" ${st === 'OPEN' ? 'selected' : ''}>진행 중</option><option value="ALL" ${st === 'ALL' ? 'selected' : ''}>전체</option></select></label></form>
-        <div class="kpirow"><div>대상<b>${F(d.rows.length)}</b></div><div>제안 등급 입력<b>${F(n(r => r.proposed_grade || r.status === 'FINAL'))}</b></div>
+        <div class="kpirow"><div>대상<b>${F(d.rows.length)}</b></div><div>조직장 평가 입력<b>${F(n(r => r.proposed_grade || r.status === 'FINAL'))}</b></div>
           <div>캘리브레이션 단계<b>${F(n(r => r.status === 'CALIBRATION'))}</b></div><div>확정<b>${F(n(r => r.status === 'FINAL'))}</b></div></div>
         <div class="hint">${E(d.note)}</div></div>
 
-      <div class="panel"><div class="sect"><h3>본부별 등급 분포</h3><span class="hint">현재 등급 = 확정 → 조정 → 제안 순으로 있는 값</span>
+      <div class="panel"><div class="sect"><h3>본부별 등급 분포</h3><span class="hint">현재 등급 = 확정 → 캘리브레이션 → 조직장 평가 순으로 있는 값</span>
         ${mg ? '<div class="acts"><button class="sm" id="guide">참고 분포 설정</button></div>' : ''}</div>
         ${App.table([{key: 'division', label: '본부', render: s => s.division === '전체' ? '<b>전체</b>' : E(s.division)}, {key: 'n', label: '대상', num: 1}, {key: 'graded', label: '등급 있음', num: 1},
           ...d.grades.map(g => ({key: g, label: g, num: 1, render: s => `${F(s.current[g])} <span class="muted">${s.graded ? F(pct(s.current[g], s.graded), 1) + '%' : ''}</span>`})),
@@ -36,14 +36,15 @@ App.page({title: '평가 관리', crumb: ['평가 관리', '캘리브레이션']
 
       <div class="panel"><div class="sect"><h3>대상자</h3>
         ${mg ? `<div class="acts"><button class="ghost" id="all">전체 선택</button><button id="save" class="primary">입력 저장</button><button id="toCal">선택 → 캘리브레이션</button><button id="toFin">선택 → 확정</button></div>` : ''}</div>
-        <div class="hint">제안 등급은 검토 중·캘리브레이션 단계에서, 조정 등급은 캘리브레이션 단계에서만 입력합니다. 확정하면 조정 등급(없으면 제안 등급)이 최종 등급이 되고 잠깁니다.</div>
+        <div class="hint">본인 평가(자기평가서 기준)는 검토 단계까지, 조직장 평가는 확정 전까지, 캘리브레이션 등급은 캘리브레이션 단계에서만 입력합니다. 캘리브레이션 등급을 다시 바꾸면 2차·3차 조정으로 이력이 쌓입니다. 확정하면 캘리브레이션 등급(없으면 조직장 평가)이 최종 등급이 되고 잠깁니다.</div>
         ${App.table([
           ...(mg ? [{key: '_c', label: '선택', render: r => r.status === 'FINAL' ? '' : `<input type="checkbox" data-sel="${E(r.review_id)}" data-st="${E(r.status)}">`}] : []),
           {key: 'display_name', label: '이름', render: r => `<a class="nw" href="review.html?id=${encodeURIComponent(r.review_id)}">${E(r.display_name)}</a> <span class="muted">${E(r.employee_id)}</span>`},
           {key: 'division', label: '본부'}, {key: 'org_name', label: '조직'}, {key: 'status', label: '상태', render: r => App.statusTag(r.status)},
           {key: 'performance_score', label: '성과', num: 1}, {key: 'competency_score', label: '역량', num: 1}, {key: 'prev_grade', label: `${year - 1} 등급`},
-          {key: 'proposed_grade', label: '제안 등급', render: r => sel(r, 'proposed_grade', mg && r.status !== 'FINAL')},
-          {key: 'calibrated_grade', label: '조정 등급', render: r => sel(r, 'calibrated_grade', mg && r.status === 'CALIBRATION')},
+          {key: 'self_grade', label: '본인 평가', render: r => sel(r, 'self_grade', mg && (r.status === 'DRAFT' || r.status === 'IN_REVIEW'))},
+          {key: 'proposed_grade', label: '조직장 평가', render: r => sel(r, 'proposed_grade', mg && r.status !== 'FINAL')},
+          {key: 'calibrated_grade', label: '캘리브레이션', render: r => sel(r, 'calibrated_grade', mg && r.status === 'CALIBRATION')},
           {key: 'final_grade', label: '최종', render: r => r.final_grade ? `<b>${E(r.final_grade)}</b>` : ''},
           {key: 'note', label: '조정 사유', render: r => mg && r.status === 'CALIBRATION' ? `<input data-k="note" data-r="${E(r.review_id)}" value="${E(r.note || '')}" style="width:150px">` : E(r.note || '')}],
           rows, {empty: '해당 없음'})}</div>`;
@@ -51,7 +52,7 @@ App.page({title: '평가 관리', crumb: ['평가 관리', '캘리브레이션']
     }
     function sel(r, k, editable) {
       if (!editable) return E(r[k] || '') || '<span class="blank">—</span>';
-      return `<select data-k="${k}" data-r="${E(r.review_id)}" aria-label="${k === 'proposed_grade' ? '제안 등급' : '조정 등급'}"><option value="">—</option>${d.grades.map(g => `<option ${r[k] === g ? 'selected' : ''}>${g}</option>`).join('')}</select>`;
+      return `<select data-k="${k}" data-r="${E(r.review_id)}" aria-label="${({self_grade: '본인 평가', proposed_grade: '조직장 평가', calibrated_grade: '캘리브레이션'})[k]}"><option value="">—</option>${d.grades.map(g => `<option ${r[k] === g ? 'selected' : ''}>${g}</option>`).join('')}</select>`;
     }
     async function reload() { d = await App.api(`/api/performance/calibration?year=${year}`); dirty.clear(); draw(); }
     function wire() {

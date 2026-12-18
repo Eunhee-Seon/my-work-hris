@@ -424,7 +424,7 @@ const App = (() => {
   }
 
   // HR Calendar group colours (calendar.html + home 주요 일정); label text always shown, colour is secondary
-  const CAL_COLORS = {lifecycle: '#22252A', leave: '#245D99', recruiting: '#C99A06', review: '#6B4FA0', comp: '#176B4D', stock: '#0F7C86',
+  const CAL_COLORS = {lifecycle: '#22252A', leave: '#245D99', recruiting: '#C99A06', review: '#6B4FA0', comp: '#176B4D',
     visa: '#B42318', research: '#8C929B', transfer: '#875500', org: '#A1467E', action: '#E0A800'};
   function chart(el, option) {
     if (!window.echarts) { el.innerHTML = '<div class="muted">차트 라이브러리 미로드 — 아래 표 참조</div>'; return; }

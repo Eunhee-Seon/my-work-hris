@@ -1,8 +1,9 @@
 """Review calibration (평가 캘리브레이션) and its pay preview.
 
-Flow: IN_REVIEW (evaluator enters a proposed grade) -> CALIBRATION (calibrated grade, compared by division) -> FINAL
+Flow: self-assessment grade (본인 평가, entered from the self-review form) -> IN_REVIEW (evaluator enters a proposed grade) -> CALIBRATION (calibrated grade, compared by division) -> FINAL
 (final_grade = calibrated grade, or the proposed grade when calibration kept it). Grades are entered by people; nothing
-here computes a grade from scores. The reference distribution is HR input shown for comparison only.
+here computes a grade from scores. Every entry is also appended to review_grade_steps (append-only), so the path
+본인 -> 조직장 -> 캘리브레이션 1차, 2차 ... -> 확정 stays visible after the current values change. The reference distribution is HR input shown for comparison only.
 
 The pay preview multiplies each person's current base by a raise % per grade that the user types in. It writes nothing,
 and there is no default guide: the system never proposes a grade -> raise rule.
@@ -43,7 +44,7 @@ def _rows(conn, user, year):
     prev = {r["employee_id"]: r["final_grade"] for r in conn.execute("SELECT employee_id, final_grade FROM performance_reviews WHERE year=? AND status='FINAL'", (year - 1,))}
     out = []
     for r in conn.execute("""SELECT r.review_id, r.employee_id, r.status, r.performance_score, r.competency_score, r.final_grade, e.display_name,
-                             c.proposed_grade, c.calibrated_grade, c.note FROM performance_reviews r JOIN employees e USING(employee_id)
+                             c.self_grade, c.proposed_grade, c.calibrated_grade, c.note FROM performance_reviews r JOIN employees e USING(employee_id)
                              LEFT JOIN review_calibrations c USING(review_id) WHERE r.year=? ORDER BY r.employee_id""", (year,)):
         if not _manages_perf(conn, user, r["employee_id"], d):
             continue
@@ -100,22 +101,37 @@ def save(conn, user, items: list[dict]) -> dict:
             rv = _review_for_edit(conn, user, it.get("review_id"))
             if rv["status"] not in EDITABLE:
                 raise HRValidationError(f"{rv['employee_id']}: 확정된 평가는 캘리브레이션 대상이 아님 (정정 절차 사용)")
-            cur = row(conn, "review_calibrations", "review_id", rv["review_id"]) or {"proposed_grade": None, "calibrated_grade": None, "note": None}
-            new = {k: (it[k] or None) if k in it else cur[k] for k in ("proposed_grade", "calibrated_grade", "note")}
-            for k in ("proposed_grade", "calibrated_grade"):
+            cur = row(conn, "review_calibrations", "review_id", rv["review_id"]) or {"self_grade": None, "proposed_grade": None, "calibrated_grade": None, "note": None}
+            new = {k: (it[k] or None) if k in it else cur[k] for k in ("self_grade", "proposed_grade", "calibrated_grade", "note")}
+            for k in ("self_grade", "proposed_grade", "calibrated_grade"):
                 if new[k] is not None and new[k] not in gs:
                     raise HRValidationError(f"{rv['employee_id']}: 등급은 {'/'.join(PC.grades(conn))} 중 하나")
             if new["calibrated_grade"] != cur["calibrated_grade"] and rv["status"] != "CALIBRATION":
                 raise HRValidationError(f"{rv['employee_id']}: 조정 등급은 캘리브레이션 단계에서만 입력")
+            if new["self_grade"] != cur["self_grade"] and rv["status"] not in ("DRAFT", "IN_REVIEW"):
+                raise HRValidationError(f"{rv['employee_id']}: 본인 평가 등급은 검토 단계까지만 입력")
             if new == {k: cur[k] for k in new}:
                 continue
-            conn.execute("""INSERT INTO review_calibrations(review_id, proposed_grade, calibrated_grade, note, updated_by, updated_at) VALUES (?,?,?,?,?,?)
-                            ON CONFLICT(review_id) DO UPDATE SET proposed_grade=excluded.proposed_grade, calibrated_grade=excluded.calibrated_grade,
-                            note=excluded.note, updated_by=excluded.updated_by, updated_at=excluded.updated_at""",
-                         (rv["review_id"], new["proposed_grade"], new["calibrated_grade"], new["note"], user.user_id, now_utc()))
+            ts = now_utc()
+            conn.execute("""INSERT INTO review_calibrations(review_id, self_grade, proposed_grade, calibrated_grade, note, updated_by, updated_at) VALUES (?,?,?,?,?,?,?)
+                            ON CONFLICT(review_id) DO UPDATE SET self_grade=excluded.self_grade, proposed_grade=excluded.proposed_grade,
+                            calibrated_grade=excluded.calibrated_grade, note=excluded.note, updated_by=excluded.updated_by, updated_at=excluded.updated_at""",
+                         (rv["review_id"], new["self_grade"], new["proposed_grade"], new["calibrated_grade"], new["note"], user.user_id, ts))
+            for k, stage in (("self_grade", "SELF"), ("proposed_grade", "LEADER"), ("calibrated_grade", "CALIBRATION")):
+                if new[k] != cur[k]:
+                    _step(conn, rv["review_id"], stage, new[k], new["note"] if stage == "CALIBRATION" else None, user.user_id, ts)
             audit(conn, user.user_id, "REVIEW_CALIBRATE", "review_calibrations", rv["review_id"], {k: cur[k] for k in new}, new, correlation_id=cid)
             changed += 1
     return {"changed": changed}
+
+
+def _step(conn, rid, stage, grade, note, by, ts):
+    """Append one entry; each change of the calibrated grade is the next calibration round (1차, 2차 ...)."""
+    n = 1
+    if stage == "CALIBRATION":
+        n = conn.execute("SELECT COUNT(*) FROM review_grade_steps WHERE review_id=? AND stage='CALIBRATION'", (rid,)).fetchone()[0] + 1
+    conn.execute("INSERT INTO review_grade_steps(review_id, stage, round_no, grade, note, entered_by, entered_at) VALUES (?,?,?,?,?,?,?)",
+                 (rid, stage, n, grade, note, by, ts))
 
 
 def move(conn, user, review_ids: list[str], to: str) -> dict:
@@ -138,6 +154,7 @@ def move(conn, user, review_ids: list[str], to: str) -> dict:
                 if not g:
                     raise HRValidationError(f"{rv['employee_id']}: 제안·조정 등급이 없어 확정할 수 없음")
                 PC.finalize_snapshot(conn, user, rid)
+                _step(conn, rid, "FINAL", g, None, user.user_id, now_utc())
                 conn.execute("UPDATE performance_reviews SET status='FINAL', final_grade=?, finalized_date=? WHERE review_id=?", (g, d, rid))
             else:
                 conn.execute("UPDATE performance_reviews SET status='CALIBRATION' WHERE review_id=?", (rid,))
