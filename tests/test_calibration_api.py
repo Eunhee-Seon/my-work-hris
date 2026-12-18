@@ -144,12 +144,20 @@ def test_k9_grade_path_history(env):
     assert put({"self_grade": "S"}).status_code == 200 and put({"proposed_grade": "A"}).status_code == 200
     assert c.post("/api/performance/calibration/move", json={"review_ids": [rid], "to": "CALIBRATION"}, headers=H).status_code == 200
     assert put({"self_grade": "A"}).status_code == 422                       # self grade closes after the review stage
+    assert put({"proposed_grade": "B"}).status_code == 200                  # correction of the leader grade: kept, not lost
     assert put({"calibrated_grade": "A", "note": "본부 회의"}).status_code == 200
-    assert put({"calibrated_grade": "B", "note": "전사 2차 회의"}).status_code == 200
+    assert put({"calibrated_grade": "B", "note": "본부 회의 (오입력 수정)"}).status_code == 200   # same round -> correction
+    assert c.post("/api/performance/calibration/next-round", json={"review_ids": [rid], "note": "전사 2차 회의"}, headers=H).status_code == 200
+    assert put({"calibrated_grade": "C", "note": "전사 2차 회의"}).status_code == 200
+    b = [x for x in c.get("/api/performance/calibration?year=2026").json()["rows"] if x["review_id"] == rid][0]
+    assert b["cal_round"] == 2 and b["calibrated_grade"] == "C"
     assert c.post("/api/performance/calibration/move", json={"review_ids": [rid], "to": "FINAL"}, headers=H).status_code == 200
+    assert c.post(f"/api/performance/reviews/{rid}/correction", json={"final_grade": "B", "reason": "이의 신청 인용"}, headers=H).status_code == 200
     d = c.get(f"/api/performance/reviews/{rid}").json()
-    assert [(s["stage"], s["round_no"], s["grade"]) for s in d["grade_steps"]] == [("SELF", 1, "S"), ("LEADER", 1, "A"), ("CALIBRATION", 1, "A"), ("CALIBRATION", 2, "B"), ("FINAL", 1, "B")]
-    assert d["grade_steps"][3]["note"] == "전사 2차 회의" and d["final_grade"] == "B"
+    assert [(s["stage"], s["round_no"], s["grade"]) for s in d["grade_steps"]] == [
+        ("SELF", 1, "S"), ("LEADER", 1, "A"), ("LEADER", 1, "B"), ("CALIBRATION", 1, "A"), ("CALIBRATION", 1, "B"),
+        ("CALIBRATION", 2, "B"), ("CALIBRATION", 2, "C"), ("FINAL", 1, "C"), ("FINAL", 1, "B")]
+    assert d["final_grade"] == "B" and "이의 신청 인용" in d["grade_steps"][-1]["note"]
     with pytest.raises(sqlite3.DatabaseError):
         conn.execute("DELETE FROM review_grade_steps WHERE review_id=?", (rid,))
     # the reviewee never gets the path (employee = NX0004, own FINAL review); a reviewer does

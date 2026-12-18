@@ -67,18 +67,20 @@
     function gradePath() {
       const ST = {SELF: '본인 평가', LEADER: '조직장 평가', CALIBRATION: '캘리브레이션', FINAL: '확정'};
       const lab = x => x.stage === 'CALIBRATION' ? `${x.round_no}차 캘리브레이션` : ST[x.stage];
-      const last = {};                       // latest entry per stage/round = the path; earlier edits stay in the log below
-      r.grade_steps.forEach(x => { last[x.stage === 'CALIBRATION' ? 'C' + x.round_no : x.stage] = x; });
+      const key = x => x.stage === 'CALIBRATION' ? 'C' + x.round_no : x.stage;
+      const last = {}, hist = {};             // latest entry per stage/round = the path; earlier values = corrections (all kept in the log)
+      r.grade_steps.forEach(x => { const k = key(x); (hist[k] = hist[k] || []).push(x); last[k] = x; });
       const path = ['SELF', 'LEADER', ...Object.keys(last).filter(k => k[0] === 'C'), 'FINAL'].map(k => last[k] || (k === 'FINAL' && r.final_grade ? {stage: 'FINAL', grade: r.final_grade, legacy: 1} : {stage: k, none: 1}));
       const prevG = i => path.slice(0, i).reverse().find(p => p.grade)?.grade;
-      return `<div class="panel"><div class="sect"><h3>등급 결정 과정</h3><span class="hint">본인 → 조직장 → 캘리브레이션(차수별) → 확정 · 평가 대상자 본인에게는 표시하지 않음</span></div>
+      return `<div class="panel"><div class="sect"><h3>등급 결정 과정</h3><span class="hint">본인 → 조직장 → 캘리브레이션(차수별) → 확정 · 수정도 모두 기록 · 평가 대상자 본인에게는 표시하지 않음</span></div>
         <ol class="gp">${path.map((x, i) => { const pg = prevG(i), ch = x.grade && pg && pg !== x.grade;
           return `<li class="${x.none ? 'none' : ''}"><small>${E(x.none ? ST[x.stage] : lab(x))}</small><b>${x.none ? '—' : E(x.grade || '삭제')}</b>
             ${ch ? `<span class="tag t-warn">${E(pg)} → ${E(x.grade)}</span>` : ''}
             <span class="hint">${x.none ? '기록 없음' : x.legacy ? '원천 데이터 (과정 기록 없음)' : `${E(x.entered_at.slice(0, 10))} · ${E(x.entered_by_name)}`}</span>
-            ${x.note ? `<span class="hint">사유: ${E(x.note)}</span>` : ''}</li>`; }).join('')}</ol>
+            ${x.note ? `<span class="hint">사유: ${E(x.note)}</span>` : ''}
+            ${!x.none && hist[key(x)] && hist[key(x)].length > 1 ? `<span class="hint">수정 ${hist[key(x)].length - 1}회 · 이전 ${hist[key(x)].slice(0, -1).map(h => E(h.grade || '—')).join(' → ')}</span>` : ''}</li>`; }).join('')}</ol>
         ${r.grade_steps.length ? `<details class="fold"><summary>입력 기록 전체 <span class="muted">(${r.grade_steps.length})</span></summary>` +
-          T([{key: 'entered_at', label: '일시', render: x => E(x.entered_at.slice(0, 16).replace('T', ' '))}, {key: 'stage', label: '단계', render: x => E(lab(x))},
+          T([{key: 'entered_at', label: '일시', render: x => E(x.entered_at.slice(0, 16).replace('T', ' '))}, {key: 'stage', label: '단계', render: (x, i) => E(lab(x)) + (r.grade_steps.slice(0, r.grade_steps.indexOf(x)).some(p => key(p) === key(x)) ? ' <span class="tag t-warn">수정</span>' : '')},
             {key: 'grade', label: '등급', render: x => E(x.grade || '삭제')}, {key: 'note', label: '사유'}, {key: 'entered_by_name', label: '입력자'}], r.grade_steps) + '</details>'
           : '<div class="hint">이 평가에는 단계별 입력 기록이 없습니다 (이 기능 도입 전 데이터).</div>'}</div>`;
     }

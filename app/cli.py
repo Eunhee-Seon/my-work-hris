@@ -58,7 +58,7 @@ def export_public(conn) -> dict:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="py -m app.cli")
-    ap.add_argument("command", choices=["init", "quality", "verify", "publish", "public", "all"])
+    ap.add_argument("command", choices=["init", "quality", "verify", "publish", "public", "all", "demo-history"])
     ap.add_argument("--reset", action="store_true", help="delete var/hris.db and rebuild from the CSV seed")
     ap.add_argument("--db", help="DB path (default var/hris.db or $HRIS_DB)")
     ap.add_argument("--profile", choices=["baseline", "synthetic_v2"], default="baseline",
@@ -70,6 +70,9 @@ def main(argv=None) -> int:
     out = {}
     if a.command in ("init", "all"):
         out["init"] = build(a.db, a.reset, a.profile)
+    if a.command == "demo-history":   # opt-in, synthetic_v2 only: labelled example rounds + grade paths (app/demo_history.py)
+        from .demo_history import load as load_demo
+        out["demo_history"] = load_demo(dbm.connect(a.db))
     if a.command in ("quality", "all"):
         from verify.quality import run_quality
         out["quality"] = run_quality(dbm.connect(a.db), persist=True)["summary"]

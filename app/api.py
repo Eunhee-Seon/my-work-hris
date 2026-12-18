@@ -473,6 +473,7 @@ def review_correction(rid: str, body: dict = Body(...), user: Principal = Depend
         conn.execute("INSERT INTO performance_review_revisions VALUES (?,?,?,?,?,?,?)",
                      (rid, n, json.dumps(r, ensure_ascii=False), json.dumps(after, ensure_ascii=False), body["reason"], user.user_id, now_utc()))
         conn.execute("UPDATE performance_reviews SET final_grade=?, revision_no=? WHERE review_id=?", (body["final_grade"], n, rid))
+        CB._step(conn, rid, "FINAL", body["final_grade"], f"확정 후 정정 {n}회: {body['reason']}", user.user_id, now_utc())
         audit(conn, user.user_id, "REVIEW_CORRECTION", "performance_reviews", rid, r, after, reason=body["reason"], correlation_id=rid)
     return row(conn, "performance_reviews", "review_id", rid)
 
@@ -916,6 +917,11 @@ def calibration_save(body: dict = Body(...), user: Principal = Depends(require("
 @router.post("/performance/calibration/move", dependencies=W)
 def calibration_move(body: dict = Body(...), user: Principal = Depends(require("performance.manage")), conn=Depends(get_conn)):
     return _errors(lambda: CB.move(conn, user, body.get("review_ids") or [], body.get("to")))
+
+
+@router.post("/performance/calibration/next-round", dependencies=W)
+def calibration_next_round(body: dict = Body(...), user: Principal = Depends(require("performance.manage")), conn=Depends(get_conn)):
+    return _errors(lambda: CB.next_round(conn, user, body.get("review_ids") or [], body.get("note")))
 
 
 @router.put("/performance/calibration/guide", dependencies=W)

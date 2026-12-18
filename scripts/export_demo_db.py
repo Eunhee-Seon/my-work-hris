@@ -38,6 +38,9 @@ if not d.execute("SELECT 1 FROM headcount_targets").fetchone():
                   (year, org, round(hc * 1.15), note, asof + "T00:00:00+00:00"))
     d.commit()
     print(f"example targets: {year}, {len(rows)} rows")
+# Labelled example past rounds + grade paths (app/demo_history.py); no-op if the source already has them.
+from app.demo_history import load as load_demo  # noqa: E402
+print("demo history:", load_demo(d))
 d.execute("VACUUM")
 d.close()
 print(f"{src} -> {dst} ({dst.stat().st_size:,} bytes)")

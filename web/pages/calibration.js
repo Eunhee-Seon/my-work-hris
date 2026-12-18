@@ -35,8 +35,8 @@ App.page({title: '평가 관리', crumb: ['평가 관리', '캘리브레이션']
         <form class="filters" id="pf">${d.grades.map(g => `<label>${g} 인상률 %<input name="${g}" type="number" step="any" style="width:90px"></label>`).join('')}<button class="primary">계산</button></form><div id="pres"></div></div>` : ''}
 
       <div class="panel"><div class="sect"><h3>대상자</h3>
-        ${mg ? `<div class="acts"><button class="ghost" id="all">전체 선택</button><button id="save" class="primary">입력 저장</button><button id="toCal">선택 → 캘리브레이션</button><button id="toFin">선택 → 확정</button></div>` : ''}</div>
-        <div class="hint">본인 평가(자기평가서 기준)는 검토 단계까지, 조직장 평가는 확정 전까지, 캘리브레이션 등급은 캘리브레이션 단계에서만 입력합니다. 캘리브레이션 등급을 다시 바꾸면 2차·3차 조정으로 이력이 쌓입니다. 확정하면 캘리브레이션 등급(없으면 조직장 평가)이 최종 등급이 되고 잠깁니다.</div>
+        ${mg ? `<div class="acts"><button class="ghost" id="all">전체 선택</button><button id="save" class="primary">입력 저장</button><button id="toCal">선택 → 캘리브레이션</button><button id="toRound">선택 → 다음 차수</button><button id="toFin">선택 → 확정</button></div>` : ''}</div>
+        <div class="hint">본인 평가(자기평가서 기준)는 검토 단계까지, 조직장 평가는 확정 전까지, 캘리브레이션 등급은 캘리브레이션 단계에서만 입력합니다. 모든 입력은 확정 전까지 수정할 수 있고, 수정할 때마다 이력이 남습니다. 2차·3차 회의는 '다음 차수'로 시작합니다. 확정하면 캘리브레이션 등급(없으면 조직장 평가)이 최종 등급이 되고 잠깁니다.</div>
         ${App.table([
           ...(mg ? [{key: '_c', label: '선택', render: r => r.status === 'FINAL' ? '' : `<input type="checkbox" data-sel="${E(r.review_id)}" data-st="${E(r.status)}">`}] : []),
           {key: 'display_name', label: '이름', render: r => `<a class="nw" href="review.html?id=${encodeURIComponent(r.review_id)}">${E(r.display_name)}</a> <span class="muted">${E(r.employee_id)}</span>`},
@@ -44,7 +44,7 @@ App.page({title: '평가 관리', crumb: ['평가 관리', '캘리브레이션']
           {key: 'performance_score', label: '성과', num: 1}, {key: 'competency_score', label: '역량', num: 1}, {key: 'prev_grade', label: `${year - 1} 등급`},
           {key: 'self_grade', label: '본인 평가', render: r => sel(r, 'self_grade', mg && (r.status === 'DRAFT' || r.status === 'IN_REVIEW'))},
           {key: 'proposed_grade', label: '조직장 평가', render: r => sel(r, 'proposed_grade', mg && r.status !== 'FINAL')},
-          {key: 'calibrated_grade', label: '캘리브레이션', render: r => sel(r, 'calibrated_grade', mg && r.status === 'CALIBRATION')},
+          {key: 'calibrated_grade', label: '캘리브레이션', render: r => sel(r, 'calibrated_grade', mg && r.status === 'CALIBRATION') + (r.cal_round ? ` <span class="tag t-mute">${r.cal_round}차</span>` : '')},
           {key: 'final_grade', label: '최종', render: r => r.final_grade ? `<b>${E(r.final_grade)}</b>` : ''},
           {key: 'note', label: '조정 사유', render: r => mg && r.status === 'CALIBRATION' ? `<input data-k="note" data-r="${E(r.review_id)}" value="${E(r.note || '')}" style="width:150px">` : E(r.note || '')}],
           rows, {empty: '해당 없음'})}</div>`;
@@ -66,6 +66,11 @@ App.page({title: '평가 관리', crumb: ['평가 관리', '캘리브레이션']
       const on = (id, fn) => { const b = document.getElementById(id); if (b) b.onclick = fn; };
       on('save', save);
       on('toCal', () => move('CALIBRATION', 'IN_REVIEW', '캘리브레이션 단계로 넘깁니다. 이후 조정 등급을 입력할 수 있습니다.'));
+      on('toRound', () => { const ids = [...el.querySelectorAll('[data-sel]:checked')].filter(c => c.dataset.st === 'CALIBRATION').map(c => c.dataset.sel);
+        if (!ids.length) { App.toast('캘리브레이션 상태인 대상을 선택하세요', true); return; }
+        App.modal({title: '다음 차수 캘리브레이션', okLabel: '시작', body: `<div class="note">선택한 ${ids.length}명의 캘리브레이션을 다음 차수(2차, 3차 …)로 넘깁니다. 현재 등급을 그대로 가져가며, 이후 바꾸는 값은 새 차수의 등급으로 기록됩니다. 같은 차수 안에서 바꾸면 그 차수의 수정으로 기록됩니다.</div>
+          <div class="form">${App.fields([{name: 'note', label: '회의·사유', placeholder: '예: 전사 2차 회의'}])}</div>`,
+          onOk: async m => { if (dirty.size && !(await save())) return false; await App.api('/api/performance/calibration/next-round', {method: 'POST', body: {review_ids: ids, ...App.read(m.body)}}); App.toast('다음 차수를 시작했습니다'); await reload(); }}); });
       on('toFin', () => move('FINAL', 'CALIBRATION', '선택한 평가를 확정합니다. 조정 등급(없으면 제안 등급)이 최종 등급이 되고, 이후 변경은 정정 절차로만 가능합니다.'));
       on('guide', guideModal);
       const pf = document.getElementById('pf');

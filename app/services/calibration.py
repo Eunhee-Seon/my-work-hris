@@ -2,8 +2,9 @@
 
 Flow: self-assessment grade (본인 평가, entered from the self-review form) -> IN_REVIEW (evaluator enters a proposed grade) -> CALIBRATION (calibrated grade, compared by division) -> FINAL
 (final_grade = calibrated grade, or the proposed grade when calibration kept it). Grades are entered by people; nothing
-here computes a grade from scores. Every entry is also appended to review_grade_steps (append-only), so the path
-본인 -> 조직장 -> 캘리브레이션 1차, 2차 ... -> 확정 stays visible after the current values change. The reference distribution is HR input shown for comparison only.
+here computes a grade from scores. Every entry can be corrected, and every entry and correction is appended to
+review_grade_steps (append-only log), so the path 본인 -> 조직장 -> 캘리브레이션 1차, 2차 ... -> 확정 and each correction stay
+visible. A change inside a round corrects that round; the next round starts only when someone starts it (next_round). The reference distribution is HR input shown for comparison only.
 
 The pay preview multiplies each person's current base by a raise % per grade that the user types in. It writes nothing,
 and there is no default guide: the system never proposes a grade -> raise rule.
@@ -54,6 +55,7 @@ def _rows(conn, user, year):
         x["division"] = _division(vers, a and a["org_id"])
         x["prev_grade"] = prev.get(x["employee_id"])
         x["grade"] = x["final_grade"] or x["calibrated_grade"] or x["proposed_grade"]     # the grade in force at this step
+        x["cal_round"] = _round_no(conn, x["review_id"])
         out.append(x)
     return out
 
@@ -125,13 +127,35 @@ def save(conn, user, items: list[dict]) -> dict:
     return {"changed": changed}
 
 
-def _step(conn, rid, stage, grade, note, by, ts):
-    """Append one entry; each change of the calibrated grade is the next calibration round (1차, 2차 ...)."""
+def _round_no(conn, rid) -> int:
+    return conn.execute("SELECT COALESCE(MAX(round_no), 0) FROM review_grade_steps WHERE review_id=? AND stage='CALIBRATION'", (rid,)).fetchone()[0]
+
+
+def _step(conn, rid, stage, grade, note, by, ts, new_round=False):
+    """Append one log entry. Calibration entries go to the current round (a correction if that round has one), or open the next."""
     n = 1
     if stage == "CALIBRATION":
-        n = conn.execute("SELECT COUNT(*) FROM review_grade_steps WHERE review_id=? AND stage='CALIBRATION'", (rid,)).fetchone()[0] + 1
+        n = max(1, _round_no(conn, rid) + (1 if new_round else 0))
     conn.execute("INSERT INTO review_grade_steps(review_id, stage, round_no, grade, note, entered_by, entered_at) VALUES (?,?,?,?,?,?,?)",
                  (rid, stage, n, grade, note, by, ts))
+
+
+def next_round(conn, user, review_ids: list[str], note: str | None = None) -> dict:
+    """Start 2차, 3차 ... calibration: the new round opens with the current calibrated grade carried over (then corrected as needed)."""
+    if not review_ids:
+        raise HRValidationError("대상 없음")
+    ts, cid = now_utc(), uuid.uuid4().hex
+    with transaction(conn):
+        for rid in review_ids:
+            rv = _review_for_edit(conn, user, rid)
+            c = row(conn, "review_calibrations", "review_id", rid) or {}
+            if rv["status"] != "CALIBRATION" or not c.get("calibrated_grade"):
+                raise HRValidationError(f"{rv['employee_id']}: 캘리브레이션 단계에서 등급이 입력된 건만 다음 차수로 넘길 수 있음")
+            if not _round_no(conn, rid):   # grade entered before the log existed: record it as round 1 first
+                _step(conn, rid, "CALIBRATION", c["calibrated_grade"], c.get("note"), user.user_id, ts)
+            _step(conn, rid, "CALIBRATION", c["calibrated_grade"], note or "다음 차수 시작 (직전 등급 유지)", user.user_id, ts, new_round=True)
+            audit(conn, user.user_id, "REVIEW_CALIBRATION_ROUND", "review_grade_steps", rid, None, {"round_no": _round_no(conn, rid), "note": note}, correlation_id=cid)
+    return {"rounds": len(review_ids)}
 
 
 def move(conn, user, review_ids: list[str], to: str) -> dict:

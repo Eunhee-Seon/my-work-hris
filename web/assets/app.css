@@ -68,7 +68,7 @@ main{min-width:0}
 .panel .ph h2{margin:0}
 .panel .ph .acts{margin-left:auto;display:flex;gap:6px}
 .sub,.hint{font-size:12.5px;color:var(--muted)}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px} .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px} .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .grid-side{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;align-items:start}
 @media(max-width:1180px){.grid2,.grid3,.grid-side{grid-template-columns:1fr}}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:0;border:1px solid var(--border);border-radius:var(--r-panel);background:var(--surface);margin-bottom:16px;overflow:hidden}
