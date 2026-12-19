@@ -63,27 +63,31 @@ def rules(f: dict) -> list[dict]:
     h = f["headcount"]
     fc = h["forecast_by_method"]
     lo, hi = min(v["year_end"] for v in fc.values()), max(v["year_end"] for v in fc.values())
-    out.append({"title": "인원 전망", "detail": f"{h['target_year']}년 말 인원은 과거 흐름이 이어지면 {lo:.0f}~{hi:.0f}명 범위입니다 (현재 {h['now']}명)."
-                + (f" 목표 {h['target']}명." if h["target"] else " 목표는 아직 입력되지 않았습니다."), "basis": "인원 목표 화면의 두 방식 전망"})
+    out.append({"title": "인원 전망", "detail": f"과거 흐름이 그대로 이어지면 {h['target_year']}년 말 재직 인원은 현재 {h['now']}명에서 약 {lo:.0f}~{hi:.0f}명이 될 것으로 예상됩니다."
+                + (f" {h['target_year']}년 인원 목표는 {h['target']}명입니다." if h["target"] else " 인원 목표가 아직 입력되지 않아 충분한지는 판단하지 않았습니다."),
+                "basis": "인원 목표 화면의 두 방식(최근 12개월 평균, 과거 같은 달 평균) 전망 · 통계적 예측"})
     if h["target"] and h.get("need_monthly") is not None and h["best_past_monthly_net"] is not None and h["need_monthly"] > h["best_past_monthly_net"]:
-        out.append({"title": "목표 달성 속도", "detail": f"목표까지 월 {h['need_monthly']:.1f}명 순증이 필요한데, 과거 같은 길이 구간의 최고 월평균은 {h['best_past_monthly_net']:.1f}명이었습니다.",
+        out.append({"title": "목표 달성 속도", "detail": f"목표를 맞추려면 매달 평균 {h['need_monthly']:.1f}명씩 인원이 늘어야 하지만, 과거 같은 길이의 기간 중 가장 빨리 늘었던 때도 월평균 {h['best_past_monthly_net']:.1f}명이었습니다.",
                     "basis": "필요 순증 vs 과거 최고"})
     c = h["compare"]
-    out.append({"title": "입·퇴사 비교", "detail": f"{c['label']}: 입사 {c['current']['hires']}명(이전 {c['previous']['hires']}), 퇴사 {c['current']['exits']}명(이전 {c['previous']['exits']}).",
-                "basis": "기간 비교 (원인 판정 아님)"})
+    out.append({"title": "입·퇴사 비교", "detail": f"{c['label'].split(' vs')[0].split(' (')[0]} 동안 {c['current']['hires']}명이 입사하고 {c['current']['exits']}명이 퇴사했습니다. "
+                f"{'그 전 12개월' if c['label'].startswith('최근 12개월') else '전년 같은 기간'}에는 입사 {c['previous']['hires']}명, 퇴사 {c['previous']['exits']}명이었습니다.",
+                "basis": f"비교 기간: {c['label']} · 실제 · 원인 판정 아님"})
     yrs = [y for y in f["attrition"]["by_year"] if y["rate_pct"] is not None and not y["partial"]]
     if len(yrs) >= 2:
         a, b = yrs[-2], yrs[-1]
-        out.append({"title": "연간 퇴사율", "detail": f"{b['year']}년 {b['rate_pct']}% (전년 {a['rate_pct']}%).", "basis": "연간 퇴사 ÷ 평균 인원"})
+        out.append({"title": "연간 퇴사율", "detail": f"{b['year']}년 퇴사율은 {b['rate_pct']}%로, 전년({a['rate_pct']}%)보다 "
+                    + (f"{abs(round(b['rate_pct'] - a['rate_pct'], 1))}%p {'높습니다' if b['rate_pct'] > a['rate_pct'] else '낮습니다'}." if b["rate_pct"] != a["rate_pct"] else "같습니다."),
+                    "basis": "연간 퇴사 ÷ 그해 평균 재직 인원 · 실제"})
     e = f["attrition"]["early_exit"]
     if e["share_of_exits_pct"] is not None:
-        out.append({"title": "조기 퇴사", "detail": f"전체 퇴사 중 입사 1년 미만 비중이 {e['share_of_exits_pct']}%입니다 (입사 코호트 기준 {e['cohort_rate_pct']}%).",
-                    "basis": "조기 퇴사 정의: 12개월 미만"})
+        out.append({"title": "조기 퇴사", "detail": f"지금까지 퇴사한 사람 중 {e['share_of_exits_pct']}%가 입사 1년 안에 퇴사했습니다. 입사자 전체를 기준으로 보면 {e['cohort_rate_pct']}%가 1년 안에 퇴사했습니다.",
+                    "basis": "조기 퇴사 = 입사 후 12개월 미만 퇴사 · 앞의 비율은 퇴사자, 뒤의 비율은 입사자가 분모 · 실제"})
     for y in (f.get("pay") or [])[-1:]:
         g = y["raise_by_grade"]
         if len(g) >= 2:
-            out.append({"title": f"{y['year']}년 인상률", "detail": f"평균 {y['actual_avg_raise_pct']}%, 등급별 " + ", ".join(f"{k} {v}%" for k, v in g.items())
-                        + f". 인건비 run-rate 변화 {y['labour_cost_change_pct']}% (입·퇴사 포함).", "basis": "평가와 명시 연결된 변경만 등급별 집계"})
+            out.append({"title": f"{y['year']}년 인상률", "detail": f"{y['year']}년 평균 연봉 인상률은 {y['actual_avg_raise_pct']}%였고, 평가 등급별로는 " + ", ".join(f"{k} {v}%" for k, v in g.items())
+                        + f"였습니다. 같은 해 연봉 기준 월 인건비는 입사·퇴사를 포함해 {y['labour_cost_change_pct']}% 달라졌습니다.", "basis": "평가와 명시 연결된 변경만 등급별 집계 · 실제"})
     return out
 
 
