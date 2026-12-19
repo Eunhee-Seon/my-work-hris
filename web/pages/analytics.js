@@ -12,7 +12,7 @@ App.page({title: 'People Analytics 상세', crumb: [['summary.html', 'People Ana
     <div class="tabs">${['개요·추이', '변화 판정', '기여도', '채용', '전망', '보상', 'R&D', '평가', '정의·한계'].map((t, i) => `<button data-i="${i}" class="${i ? '' : 'on'}">${t}</button>`).join('')}</div><div id="tab"></div>`;
   const kv = rows => T([{key: 'k', label: '항목'}, {key: 'v', label: '값', num: 1, d: 2}], rows);
   const tabs = [
-    () => `<div class="panel"><h2>월말 HC · 입사 · 퇴사</h2><div class="sub">* 부분 월. 퇴사율 = 퇴사 / ((기초 + 기말) / 2). 휴직자는 HC 포함</div><div id="c1" class="chart"></div>
+    () => `<div class="panel"><h2>월말 HC · 입사 · 퇴사</h2><div class="sub">* 부분 월. 퇴사율 = 퇴사 / ((기초 + 기말) / 2). 휴직자는 HC 포함</div><div class="grid2"><div><h3>월말 재직 인원</h3><div id="c1" class="chart"></div></div><div><h3>월별 입사 · 퇴사</h3><div id="c1b" class="chart"></div></div></div>
       ${T([{key: 'start', label: '월', render: r => App.esc(r.start.slice(0, 7)) + (r.partial ? '*' : '')}, {key: 'opening', label: '기초', num: 1}, {key: 'hires', label: '입사', num: 1}, {key: 'exits', label: '퇴사', num: 1}, {key: 'headcount', label: '기말', num: 1}, {key: 'turnover_pct', label: '퇴사율 %', num: 1, d: 2}, {key: 'on_leave', label: '휴직', num: 1}], [...p.trends].reverse())}</div>`,
     () => `<div class="panel"><h2>${App.esc(c.previous_period)} → ${App.esc(c.current_period)} (완결 월)</h2><div class="note">${App.esc(c.note)} 임계치 ±${c.threshold_pct}%</div>
       ${T([{key: 'metric', label: '지표'}, {key: 'previous', label: '이전', num: 1, d: 2}, {key: 'current', label: '현재', num: 1, d: 2}, {key: 'abs_change', label: '절대 변화', num: 1, d: 2}, {key: 'rel_change_pct', label: '상대 변화 %', num: 1, d: 2},
@@ -43,8 +43,9 @@ App.page({title: 'People Analytics 상세', crumb: [['summary.html', 'People Ana
   const show = i => {
     document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', +b.dataset.i === i));
     document.getElementById('tab').innerHTML = tabs[i]();
-    if (i === 0) App.chart(document.getElementById('c1'), {legend: {}, xAxis: {type: 'category', data: p.trends.map(t => t.start.slice(0, 7) + (t.partial ? '*' : ''))}, yAxis: [{type: 'value', name: 'HC'}, {type: 'value', name: '입·퇴사'}],
-      series: [{type: 'line', name: 'HC', data: p.trends.map(t => t.headcount), showSymbol: false}, {type: 'bar', name: '입사', yAxisIndex: 1, data: p.trends.map(t => t.hires)}, {type: 'bar', name: '퇴사', yAxisIndex: 1, data: p.trends.map(t => t.exits)}]});
+    if (i === 0) { const xs = {type: 'category', data: p.trends.map(t => t.start.slice(0, 7) + (t.partial ? '*' : ''))};   // one axis per chart (no dual axis)
+      App.chart(document.getElementById('c1'), {xAxis: xs, yAxis: {type: 'value', name: '명', scale: true}, series: [{type: 'line', name: 'HC', data: p.trends.map(t => t.headcount), showSymbol: false}]});
+      App.chart(document.getElementById('c1b'), {legend: {}, xAxis: xs, yAxis: {type: 'value', name: '명', minInterval: 1}, series: [{type: 'bar', name: '입사', data: p.trends.map(t => t.hires)}, {type: 'bar', name: '퇴사', data: p.trends.map(t => t.exits)}]}); }
     if (i === 4) window.renderForecast(document.getElementById('fcx')).catch(x => { document.getElementById('fcx').innerHTML = `<div class="note">${App.esc(x.message)}</div>`; });
     if (i === 2) App.chart(document.getElementById('c2'), {legend: {}, xAxis: {type: 'category', data: k.rows.map(r => r.group)}, yAxis: {type: 'value', name: '명'},
       series: [['hire_in', '입사', 1], ['transfer_in', '이동 유입', 1], ['exit_out', '퇴사', -1], ['transfer_out', '이동 유출', -1]].map(([key, name, s]) => ({type: 'bar', stack: 'x', name, data: k.rows.map(r => s * r[key])}))});
