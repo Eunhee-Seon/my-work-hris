@@ -65,13 +65,13 @@ def test_h2_comp_tracking_and_fixes(browser, base):
         page.locator(".modal").get_by_text("참여자").wait_for()
         page.keyboard.press("Escape")
     page.goto(base + "/certificates.html")
-    page.locator("label.choice", has_text="경력증명서").click()
-    assert page.locator("input[name=period_start]").is_visible()
+    page.locator(".ds-seg label", has_text="경력증명서").click()
+    assert page.locator("input[name=period_start]").is_enabled()                # career period enabled only for 경력증명서
     assert "경 력 증 명 서" in page.locator(".paper-title").inner_text()          # live preview follows the choice
-    page.locator(".seg label", has_text="영문").click()
+    page.locator(".ds-seg label", has_text="영문").click()
     assert page.locator(".paper-title").inner_text() == "Certificate of Career"
-    page.locator("label.choice", has_text="재직증명서").click()
-    assert not page.locator("input[name=period_start]").is_visible()
+    page.locator(".ds-seg label", has_text="재직증명서").click()
+    assert page.locator("input[name=period_start]").is_disabled()
     assert page.locator(".paper .seal").is_visible()
     page.context.close()
     assert ERRORS == [], ERRORS

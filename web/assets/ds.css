@@ -147,3 +147,11 @@
 [data-ds] .cb-legend{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:var(--ds-fs-sm);margin-top:var(--ds-sp-2)}
 [data-ds] .cb-list td:first-child,[data-ds] .cb-list th:first-child{position:sticky;left:0;z-index:1;background:var(--ds-surface)} [data-ds] .cb-list th:first-child{z-index:3;background:var(--surface-2)}
 [data-ds] .list-plain .r{white-space:nowrap;align-self:center}
+/* page: 증명서 */
+[data-ds] .cert-grid .field>.ds-seg{display:flex;width:100%} [data-ds] .cert-grid .ds-seg label{flex:1} [data-ds] .cert-grid .ds-seg span{justify-content:center;width:100%;padding:0 8px}
+[data-ds] .cert-tog{display:flex;align-items:center;gap:8px;height:var(--ds-control);padding:0 10px;border:1px solid var(--ds-border-strong);border-radius:var(--ds-r);font-size:var(--ds-fs-md);color:var(--ds-text);background:var(--ds-surface)}
+[data-ds] .cert-tog:has(:disabled){color:var(--ds-icon);background:var(--ds-surface-2)}
+[data-ds] .cert-grid input:disabled{background:var(--ds-surface-2);color:var(--ds-icon)}
+[data-ds] #msg .okmsg,[data-ds] #msg .err{margin:0}
+@media (max-width:1180px){[data-ds] .cert-grid{--cols:2 !important}}
+[data-ds] .sect{flex-wrap:wrap} [data-ds] .sect h3{white-space:nowrap}
