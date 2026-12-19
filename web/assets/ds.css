@@ -166,3 +166,4 @@
 [data-ds] .cal-grp[open]>summary .muted{visibility:hidden} [data-ds] .cal-sub{padding:2px 0 2px 12px} [data-ds] .cal-n{cursor:default}
 @media (max-width:767px){[data-ds] .cal-wrap{display:block} [data-ds] .cal-wrap>.cal{display:none} [data-ds] .cal-side{position:static;max-height:none}}
 [data-ds] details.cal-grp{display:block} [data-ds] .cal-sub{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+[data-ds] .au-sum{font-size:var(--ds-fs-sm);line-height:1.6} [data-ds] .au-raw{white-space:pre-wrap;word-break:break-all;font-size:var(--ds-fs-xs);background:var(--ds-surface-2);border-radius:var(--ds-r);padding:var(--ds-sp-2);max-height:50vh;overflow:auto;margin:0}
