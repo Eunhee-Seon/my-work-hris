@@ -4,7 +4,7 @@ App.page({title: '시스템 설정', crumb: ['Administration', '시스템 설정
     const s = await App.api('/api/settings'), E = App.esc, T = App.table;
     const top = s.exit_reasons.filter(r => !r.parent_code);
     el.innerHTML = `<div class="grid2" style="align-items:start"><div class="panel"><h2>평가 등급 체계</h2><div class="sub">높은 등급 → 낮은 등급 순 · 등급별 인상률·PBB 지급률 정책 없음 (자동 계산 안 함)</div>
-        <div class="keyfacts">${s.grades.map(g => `<span class="tag">${E(g)}</span>`).join(' ')}</div></div>
+        <div class="keyfacts">${s.grades.map(g => App.ds.grade(g)).join(' ')}</div></div>
       <div class="panel"><h2>연봉 변경 유형</h2><div class="sub">연봉 변경·연봉조정 시 1개 이상 선택</div>${T([{key: 'sort_order', label: '#', num: 1}, {key: 'code', label: '코드'}, {key: 'name_ko', label: '이름'}], s.comp_change_types)}</div></div>
       <div class="panel"><h2>운영 설정·결정</h2><div class="sub">출처: USER_DECISION/USER_DEFAULT = 사용자 결정·승인된 기본값, 그 외 = 시스템/명세 기본값</div>
         ${T([{key: 'key', label: '키'}, {key: 'value', label: '값'}, {key: 'description', label: '설명'}, {key: 'source', label: '출처'}], s.settings)}</div>
