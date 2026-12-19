@@ -39,7 +39,7 @@ def facts(conn, user: Principal) -> dict:
                          "forecast_by_method": {m["label"]: {"year_end": m["proj"], "past_error_mae": m["mae"]} for m in t["methods"].values()},
                          "scenario_open_to": t["bridge"], "need_monthly": t.get("need_monthly"), "best_past_monthly_net": t["best_run"]["max_monthly"],
                          "compare": hp["compare"]},
-           "attrition": {"by_year": a["by_year"], "early_exit": a["early"], "official_reasons_top": a["official_reasons"][:5],
+           "attrition": {"by_year": a["by_year"], "early_exit": {"definition": "입사 후 12개월 미만 퇴사", "definition_months": 12, **a["early"]}, "official_reasons_top": a["official_reasons"][:5],
                          "by_group_12m": [g for g in a["by_group_12m"] if not g["suppressed"]]}}
     if user.can("analytics.comp"):
         ct = CT.build(conn, d)
