@@ -167,3 +167,7 @@
 @media (max-width:767px){[data-ds] .cal-wrap{display:block} [data-ds] .cal-wrap>.cal{display:none} [data-ds] .cal-side{position:static;max-height:none}}
 [data-ds] details.cal-grp{display:block} [data-ds] .cal-sub{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
 [data-ds] .au-sum{font-size:var(--ds-fs-sm);line-height:1.6} [data-ds] .au-raw{white-space:pre-wrap;word-break:break-all;font-size:var(--ds-fs-xs);background:var(--ds-surface-2);border-radius:var(--ds-r);padding:var(--ds-sp-2);max-height:50vh;overflow:auto;margin:0}
+[data-ds] .lc-br{display:flex;flex-direction:column;gap:var(--ds-sp-2);font-size:var(--ds-fs-md)}
+[data-ds] .lc-br>div{display:grid;grid-template-columns:150px 1fr auto;gap:var(--ds-sp-3);align-items:center}
+[data-ds] .lc-br i{display:block;height:12px;border-radius:0 4px 4px 0;background:var(--ds-data-1,#257DE0)} [data-ds] .lc-br i.neg{background:var(--ds-data-2,#F47230)}
+[data-ds] .lc-br b{font-variant-numeric:tabular-nums;text-align:right} [data-ds] .lc-br .tot{border-top:1px solid var(--ds-border);padding-top:var(--ds-sp-2);font-weight:700}

@@ -17,6 +17,7 @@ from .services import calendar as CAL
 from .services import access as ACC
 from .services import calibration as CB
 from .services import comptrack as CT
+from .services import laborcost as LC
 from .services import hcpace as HP
 from .services import insight as INS
 from .services import orgsize as OS
@@ -613,6 +614,43 @@ def headcount_pace_settings(body: dict = Body(...), user: Principal = Depends(cu
 @router.get("/comp/tracking")
 def comp_tracking(as_of: str | None = None, user: Principal = Depends(require("analytics.comp")), conn=Depends(get_conn)):
     return CT.build(conn, _date(conn, as_of))
+
+
+YM = re.compile(r"^\d{4}-\d{2}$")
+
+
+def _ym(v):
+    if v is not None and not YM.match(v):
+        raise HTTPException(422, "month must be YYYY-MM")
+    return v
+
+
+def _lc(fn):
+    try:
+        return fn()
+    except ValueError as e:
+        raise HTTPException(422, str(e))
+
+
+@router.get("/analytics/laborcost")
+def laborcost(date_from: str | None = Query(None, alias="from"), date_to: str | None = Query(None, alias="to"), by: str | None = None,
+              level: str = "group", month: str | None = None, as_of: str | None = None,
+              user: Principal = Depends(require("analytics.comp")), conn=Depends(get_conn)):
+    d = _date(conn, as_of)
+    if by:
+        return _lc(lambda: LC.breakdown(conn, d, by, level, _ym(month)))
+    return LC.monthly(conn, d, _ym(date_from), _ym(date_to))
+
+
+@router.get("/analytics/laborcost/cross")
+def laborcost_cross(row: str, col: str, month: str | None = None, level: str = "group", as_of: str | None = None,
+                    user: Principal = Depends(require("analytics.comp")), conn=Depends(get_conn)):
+    return _lc(lambda: LC.cross(conn, _date(conn, as_of), row, col, _ym(month), level))
+
+
+@router.get("/analytics/laborcost/bridge")
+def laborcost_bridge(month: str | None = None, as_of: str | None = None, user: Principal = Depends(require("analytics.comp")), conn=Depends(get_conn)):
+    return LC.bridge(conn, _date(conn, as_of), _ym(month))
 
 
 @router.get("/analytics/perfcomp")
