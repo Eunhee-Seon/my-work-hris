@@ -20,7 +20,7 @@ def ratio(a, b):
 
 
 def test_every_selector_is_scoped():
-    sels = [s.strip() for block in re.findall(r"([^{}]+)\{", CSS) for s in block.split(",")]
+    sels = [s.strip() for block in re.findall(r"([^{}]+)\{", CSS) for s in block.split(",") if not block.strip().startswith("@")]
     assert sels and all(s.startswith("[data-ds]") or s.startswith(".ds-") for s in sels), sels
 
 

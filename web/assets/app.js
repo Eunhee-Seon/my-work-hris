@@ -89,8 +89,8 @@ const App = (() => {
       return links ? `${h ? `<h6>${esc(T(h))}</h6>` : ''}${links}` : '';
     }).join('');
     const roleKo = {HR_LEAD: '인사팀장', HR_ADMIN: 'HR 관리자', HR_OPS: 'HR 운영', COMP_HR: '보상 담당', RECRUITER: '채용 담당', MANAGER: '조직장', EXEC_FINANCE: '경영진', EMPLOYEE: '임직원'};
-    document.body.innerHTML = `<div class="shell"><nav class="side" aria-label="주 메뉴"><div class="brand"><span class="mark">N</span><div><b>NEXORA HRIS</b><small>가상 데이터 데모</small></div></div>${nav}</nav>
-      <main><div class="topbar"><div class="gsearch" role="search"><input id="gq" placeholder="직원 이름·사번·영문명, 조직 검색" autocomplete="off" aria-label="전역 검색"><div class="gresults" id="gr"></div></div>
+    document.body.innerHTML = `<div class="shell"><nav class="side" id="sidenav" aria-label="주 메뉴"><div class="brand"><span class="mark">N</span><div><b>NEXORA HRIS</b><small>가상 데이터 데모</small></div></div>${nav}</nav>
+      <main><div class="topbar"><button class="ds-burger" id="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="sidenav"><span></span></button><div class="gsearch" role="search"><input id="gq" placeholder="직원 이름·사번·영문명, 조직 검색" autocomplete="off" aria-label="전역 검색"><div class="gresults" id="gr"></div></div>
       <span class="spacer"></span>${meta.seed_profile === 'synthetic_v2' ? `<span class="profile-badge" title="${esc(meta.source)}">Synthetic V2 데모 DB</span>` : ''}${meta.read_only ? '<span class="profile-badge" title="저장·변경은 로컬 환경에서만 동작합니다">조회 전용</span>' : ''}<span class="demo" title="100% 합성 데이터">DEMO</span>
       <button class="ghost sm" id="lang" title="Language">${LANG === 'en' ? '한국어' : 'EN'}</button>
       <div class="who"><b>${esc(me.display_name)}</b><br>${me.roles.map(r => esc(roleKo[r.role] || r.role)).join(' · ')}</div>
@@ -100,6 +100,10 @@ const App = (() => {
       <div class="phead"><div><h1>${esc(title)}</h1>${desc ? `<div class="desc">${desc}</div>` : ''}</div><div class="acts" id="pacts"></div></div>
       <div id="content"></div></div></main></div><div class="toasts" id="toasts"></div>`;
     document.title = `${title} · NEXORA HRIS`;
+    const bur = $('#burger'), setNav = on => { document.body.classList.toggle('nav-open', on); bur.setAttribute('aria-expanded', on); };
+    bur.onclick = e => { e.stopPropagation(); setNav(!document.body.classList.contains('nav-open')); };
+    document.addEventListener('click', e => { if (document.body.classList.contains('nav-open') && !e.target.closest('nav.side')) setNav(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('nav-open')) { setNav(false); bur.focus(); } });
     $('#logout').onclick = async () => { await api('/api/auth/logout', {method: 'POST'}); location.href = '/login.html'; };
     $('#lang').onclick = () => { localStorage.setItem('nx_lang', LANG === 'en' ? 'ko' : 'en'); location.reload(); };
     globalSearch(me);
@@ -247,7 +251,15 @@ const App = (() => {
   }
 
   // ---------------------------------------------------------------- data grid: sort, select, columns, paging
-  function grid(el, {columns, rows, key, selectable = false, onRow = null, pageSize = 50, sort = null, state = null, onState = null, empty = '조건에 맞는 데이터 없음', tools = ''}) {
+  // keep the first n columns in view while scrolling sideways (offsets measured after render)
+  function pin(el, n) {
+    const head = $('thead tr', el); if (!head) return;
+    const lefts = []; let x = 0;
+    [...head.children].slice(0, n).forEach(th => { lefts.push(x); x += th.getBoundingClientRect().width; });
+    $$('tr', el).forEach(tr => [...tr.children].slice(0, n).forEach((c, i) => { c.classList.add('fix'); c.classList.toggle('last', i === n - 1); c.style.left = lefts[i] + 'px'; }));
+  }
+  // ds options (migrated pages only; omitted = legacy output): dense, sticky = number of identity columns kept in view, cards = row -> mobile card html
+  function grid(el, {columns, rows, key, selectable = false, onRow = null, pageSize = 50, sort = null, state = null, onState = null, empty = '조건에 맞는 데이터 없음', tools = '', dense = false, sticky = 0, cards = null}) {
     const st = {sort: sort || null, dir: 1, page: 0, size: pageSize, hidden: new Set(columns.filter(c => c.hidden).map(c => c.key)), sel: new Set(), ...(state || {})};
     if (state && state.hidden) st.hidden = new Set(state.hidden);
     function sorted() {
@@ -263,12 +275,15 @@ const App = (() => {
       const allSel = view.length && view.every(r => st.sel.has(r[key]));
       el.innerHTML = `<div class="tablebar"><span>총 <b>${fmt(all.length)}</b>건${selectable ? ` · 선택 <b>${st.sel.size}</b>` : ''}</span>${tools}
         <span class="right"><button class="sm" data-cols>열 선택</button><select data-size aria-label="페이지당 행">${[25, 50, 100].map(n => `<option ${n === st.size ? 'selected' : ''}>${n}</option>`).join('')}</select></span></div>
-        ${all.length ? `<div class="tablewrap"><table><thead><tr>${selectable ? `<th class="fix" style="width:36px"><input type="checkbox" data-all ${allSel ? 'checked' : ''} aria-label="현재 페이지 전체 선택"></th>` : ''}
+        ${all.length ? `<div class="tablewrap${dense ? ' ds-dense' : ''}${sticky ? ' ds-sticky' : ''}"><table><thead><tr>${selectable ? `<th class="fix" style="width:36px"><input type="checkbox" data-all ${allSel ? 'checked' : ''} aria-label="현재 페이지 전체 선택"></th>` : ''}
         ${vis.map(c => `<th class="sort ${c.num ? 'num' : ''}" data-k="${esc(c.key)}">${esc(c.label)}${st.sort === c.key ? `<span class="arr">${st.dir > 0 ? '▲' : '▼'}</span>` : ''}</th>`).join('')}</tr></thead>
         <tbody>${view.map(r => `<tr class="${onRow ? 'click' : ''} ${st.sel.has(r[key]) ? 'selrow' : ''}" data-id="${esc(r[key])}">${selectable ? `<td class="fix"><input type="checkbox" data-sel="${esc(r[key])}" ${st.sel.has(r[key]) ? 'checked' : ''} aria-label="선택"></td>` : ''}
         ${vis.map(c => { const v = c.render ? c.render(r) : esc(c.num ? fmt(r[c.key], c.d) : r[c.key]); return `<td class="${c.num ? 'num' : ''}">${v === '' || v === null || v === undefined ? '<span class="blank">—</span>' : v}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>
         <div class="pager">${st.page * st.size + 1}–${Math.min((st.page + 1) * st.size, all.length)} / ${fmt(all.length)} <button class="sm" data-p="-1" ${st.page ? '' : 'disabled'}>이전</button><button class="sm" data-p="1" ${st.page < pages - 1 ? '' : 'disabled'}>다음</button></div>`
-        : `<div class="empty">${esc(empty)}</div>`}`;
+        : `<div class="empty">${esc(empty)}</div>`}${cards && all.length ? `<div class="ds-cards">${all.map(cards).join('')}</div>` : ''}`;
+      if (cards) el.classList.add('has-cards');
+      if (sticky) pin(el, sticky + (selectable ? 1 : 0));
+      if (st.sort) { const th = $(`th[data-k="${CSS.escape(st.sort)}"]`, el); if (th) th.setAttribute('aria-sort', st.dir > 0 ? 'ascending' : 'descending'); }
       $$('th.sort', el).forEach(th => th.onclick = () => { const k = th.dataset.k; if (st.sort === k) st.dir = -st.dir; else { st.sort = k; st.dir = 1; } emit(); draw(); });
       $$('[data-p]', el).forEach(b => b.onclick = () => { st.page += +b.dataset.p; emit(); draw(); });
       $('[data-size]', el).onchange = e => { st.size = +e.target.value; st.page = 0; emit(); draw(); };
@@ -308,12 +323,15 @@ const App = (() => {
       else if (s.type === 'textarea') input = `<textarea name="${s.name}" rows="3" ${s.required ? 'required' : ''}>${esc(v)}</textarea>`;
       else if (s.type === 'employee' || s.type === 'org') input = `<div class="picker" data-picker="${s.type}" data-name="${s.name}" ${s.scope ? `data-scope="${esc(s.scope)}"` : ''}><input type="text" data-label placeholder="${s.type === 'employee' ? '이름·사번 검색' : '조직명 검색'}" value="${esc(s.display || '')}" autocomplete="off"><input type="hidden" name="${s.name}" value="${esc(v)}"><div class="opts"></div></div>`;
       else input = `<input name="${s.name}" type="${s.type || 'text'}" value="${esc(v)}" ${s.required ? 'required' : ''} ${s.min !== undefined ? `min="${s.min}"` : ''} ${s.placeholder ? `placeholder="${esc(s.placeholder)}"` : ''}>`;
-      return `<label class="field ${s.full ? 'full' : ''}" data-f="${s.name}"><span class="flabel">${esc(s.label)}${req}</span>${input}${s.hint ? `<span class="hint">${esc(s.hint)}</span>` : ''}<span class="ferr"></span></label>`;
+      if (s.disabled) input = input.replace(/^<(input|select|textarea)/, '<$1 disabled');
+      return `<label class="field ${s.full ? 'full' : ''}${s.span2 ? ' span2' : ''}" data-f="${s.name}"><span class="flabel">${esc(s.label)}${req}</span>${input}${s.hint ? `<span class="hint">${esc(s.hint)}</span>` : ''}<span class="ferr"></span></label>`;
     }).join('');
   }
-  function read(container) {
+  function read(container, {radios = false} = {}) {
     const out = {};
-    $$('input[name],select[name],textarea[name]', container).forEach(i => { if (i.type === 'checkbox') out[i.name] = i.checked; else out[i.name] = i.value.trim(); });
+    $$('input[name],select[name],textarea[name]', container).forEach(i => {
+      if (radios && i.type === 'radio') { if (i.checked) out[i.name] = i.value; else if (!(i.name in out)) out[i.name] = ''; return; }
+      if (i.type === 'checkbox') out[i.name] = i.checked; else out[i.name] = i.value.trim(); });
     return out;
   }
   function checkRequired(container) {
@@ -423,12 +441,53 @@ const App = (() => {
       + dev(pv.changes, '변경 상세 (원천 레코드)');
   }
 
+
+  // ---------------------------------------------------------------- design system v2 components (pages with <body data-ds="2">)
+  // Values passed as html are inserted as-is (callers escape); labels are escaped here.
+  const GRADES = ['S', 'A', 'B', 'C', 'D'];
+  const DATA = ['#257DE0', '#F47230', '#00B894', '#6A4CE2', '#EE7FAC', '#008A17'];
+  const pctOf = (n, t) => t ? Math.round(n / t * 1000) / 10 : 0;
+  const ds = {
+    grade: (g, {draft = false} = {}) => g ? `<span class="ds-grade ds-g-${esc(g)}${draft ? ' draft' : ''}" title="${draft ? '진행 중' : '확정'} 등급 ${esc(g)}">${esc(g)}</span>` : '<span class="blank">—</span>',
+    gradeChange: (a, b) => `<span class="ds-gchange">${ds.grade(a)}<span aria-hidden="true">→</span><span class="sr">에서</span>${ds.grade(b)}</span>`,
+    // items: [{label, n, grade?, color?}] — legend always carries label + count + share, colour is secondary
+    dist(items, {total = null, label = '분포'} = {}) {
+      const sum = total ?? items.reduce((a, i) => a + (i.n || 0), 0);
+      const st = (i, k) => i.grade ? `--g:var(--ds-grade-${i.grade.toLowerCase()})` : `--c:${i.color || DATA[k % DATA.length]}`;
+      return `<div class="ds-dist" role="img" aria-label="${esc(label)}: ${items.map(i => `${esc(i.label)} ${i.n || 0}`).join(', ')}">
+        <div class="bar">${items.map((i, k) => i.n ? `<i style="flex:${i.n};${st(i, k)}" title="${esc(i.label)} ${fmt(i.n)} (${pctOf(i.n, sum)}%)"></i>` : '').join('')}</div>
+        <div class="leg">${items.map((i, k) => `<span><i class="sw" style="${st(i, k)}"></i>${esc(i.label)} <b>${fmt(i.n || 0)}</b>${sum ? ` ${pctOf(i.n || 0, sum)}%` : ''}</span>`).join('')}</div></div>`;
+    },
+    gradeDist: (counts, opt) => ds.dist(GRADES.map(g => ({label: g, n: counts[g] || 0, grade: g})), {label: '등급 분포', ...opt}),
+    meter: (pct, label = '') => { const p = Math.max(0, Math.min(100, +pct || 0)); return `<div class="ds-meter" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p}" aria-label="${esc(label)}"><i style="width:${p}%"></i></div>`; },
+    // cards: [{label, value(html), unit?, sub(html)?, href?, meter?}]
+    stats: (cards, {n = null} = {}) => `<div class="ds-stats" style="--n:${n || cards.length}">${cards.map(c => {
+      const t = c.href ? 'a' : 'div';
+      return `<${t} class="ds-stat"${c.href ? ` href="${esc(c.href)}"` : ''}><span>${esc(c.label)}</span><b>${c.value ?? '—'}${c.unit ? `<small>${esc(c.unit)}</small>` : ''}</b>${c.meter !== undefined && c.meter !== null ? ds.meter(c.meter, c.label) : ''}${c.sub ? `<em>${c.sub}</em>` : ''}</${t}>`; }).join('')}</div>`,
+    sec: (title, {sub = '', acts = ''} = {}) => `<div class="ds-sec"><h2>${esc(title)}</h2>${sub ? `<small>${esc(sub)}</small>` : ''}${acts ? `<div class="acts">${acts}</div>` : ''}</div>`,
+    callout: (html, tone = '') => `<div class="ds-callout ${tone}" role="${tone === 'err' ? 'alert' : 'note'}">${html}</div>`,
+    empty: t => `<div class="ds-empty">${esc(t)}</div>`,
+    filterbar: (inner, acts = '') => `<div class="ds-filterbar" role="search">${inner}${acts ? `<div class="acts">${acts}</div>` : ''}</div>`,
+    seg: (name, options, value) => `<div class="ds-seg" role="radiogroup">${options.map(o => { const [v, l] = Array.isArray(o) ? o : [o, o];
+      return `<label><input type="radio" name="${esc(name)}" value="${esc(v)}" ${String(v) === String(value) ? 'checked' : ''}><span>${esc(l)}</span></label>`; }).join('')}</div>`,
+    // options: [{value, label, sub?}]
+    choices: (name, options, value, {cols = 2} = {}) => `<div class="ds-choices" role="radiogroup" style="--cols:${cols}">${options.map(o =>
+      `<label class="ds-choice"><input type="radio" name="${esc(name)}" value="${esc(o.value)}" ${String(o.value) === String(value) ? 'checked' : ''}><span><b>${esc(o.label)}</b>${o.sub ? `<small>${esc(o.sub)}</small>` : ''}</span></label>`).join('')}</div>`,
+    // N-column field grid; per-field hints move to one list under the grid so every control lines up
+    fgrid: (specs, values = {}, {cols = 4} = {}) => { const h = specs.filter(s => s.hint);
+      return `<div class="ds-fgrid" style="--cols:${cols}">${fields(specs, values)}</div>${h.length ? `<ul class="ds-hints">${h.map(s => `<li><b>${esc(s.label)}</b> · ${esc(s.hint)}</li>`).join('')}</ul>` : ''}`; },
+    actbar: (right, left = '') => `<div class="ds-actbar">${left ? `<span class="left">${left}</span>` : ''}${right}</div>`,
+    // items: [{act, label, disabled?, hint?}] — caller binds [data-act]
+    menu: (label, items) => `<details class="ds-menu"><summary>${esc(label)}</summary><div role="menu">${items.map(i => `<button type="button" role="menuitem" data-act="${esc(i.act)}" ${i.disabled ? 'disabled' : ''}>${esc(i.label)}</button>${i.hint ? `<small>${esc(i.hint)}</small>` : ''}`).join('')}</div></details>`,
+    DATA, GRADES,
+  };
+  document.addEventListener('click', e => $$('details.ds-menu[open]').forEach(d => { if (!d.contains(e.target) || e.target.closest('[role=menuitem]')) d.open = false; }));
   // HR Calendar group colours (calendar.html + home 주요 일정); label text always shown, colour is secondary
   const CAL_COLORS = {lifecycle: '#22252A', leave: '#245D99', recruiting: '#C99A06', review: '#6B4FA0', comp: '#176B4D',
     visa: '#B42318', research: '#8C929B', transfer: '#875500', org: '#A1467E', action: '#E0A800'};
   function chart(el, option) {
     if (!window.echarts) { el.innerHTML = '<div class="muted">차트 라이브러리 미로드 — 아래 표 참조</div>'; return; }
-    const c = echarts.init(el); c.setOption({color: ['#22252A', '#C99A06', '#245D99', '#176B4D', '#B42318', '#8C929B'],
+    const c = echarts.init(el); c.setOption({color: document.body.dataset.ds ? DATA : ['#22252A', '#C99A06', '#245D99', '#176B4D', '#B42318', '#8C929B'],
       textStyle: {fontFamily: 'Pretendard, Malgun Gothic, sans-serif'}, grid: {left: 48, right: 16, top: 28, bottom: 36}, tooltip: {trigger: 'axis'}, ...option});
     addEventListener('resize', () => c.resize());
   }
@@ -436,6 +495,6 @@ const App = (() => {
   new MutationObserver(() => document.querySelectorAll('.kpi b:not(.long)').forEach(b => { if (b.textContent.trim().length > 7) b.classList.add('long'); }))
     .observe(document.documentElement, {childList: true, subtree: true});
   const hasUnsaved = () => $$('.modal-bg').some(b => b._dirty && b._dirty());
-  return {openEmployee, closeEmployee, _embedLoaded, hasUnsaved, _setOnWrite: fn => { onWrite = fn; }, EMBED, firstAllowed, back, api, page, table, grid, esc, fmt, tag, statusTag, form, fields, read, modal, toast, attachPickers, orgList, requests, impactHtml, chart, CAL_COLORS, qs, L, KO, dev, $, $$, initials, errorState, T};
+  return {openEmployee, closeEmployee, _embedLoaded, hasUnsaved, _setOnWrite: fn => { onWrite = fn; }, EMBED, firstAllowed, back, api, page, table, grid, esc, fmt, tag, statusTag, form, fields, read, modal, toast, attachPickers, orgList, requests, impactHtml, chart, ds, pin, CAL_COLORS, qs, L, KO, dev, $, $$, initials, errorState, T};
 })();
 window.App = App;   // same-origin Employee 360 modal: the framed card reaches the parent's App (const globals are not window properties)

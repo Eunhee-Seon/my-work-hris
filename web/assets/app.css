@@ -607,3 +607,21 @@ ul.notes{margin:0;padding-left:18px;font-size:12.5px;color:var(--muted);line-hei
 .bk b{font-size:20px;font-variant-numeric:tabular-nums} .bk span{font-size:12.5px;color:var(--ink)} .bk em{font-style:normal;font-size:11.5px;color:var(--muted)}
 .bl{margin:0 0 6px;padding-left:20px;line-height:1.8;font-size:13px} .bl b{margin-right:4px}
 @media (max-width:1200px){.bks{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* mobile shell (< 1024px): side menu becomes a drawer opened by the burger; desktop layout unchanged */
+.ds-burger{display:none}
+@media (max-width:1023px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  nav.side{position:fixed;left:0;top:0;bottom:0;height:100vh;width:264px;z-index:90;transform:translateX(-100%);transition:transform .18s ease;visibility:hidden}
+  body.nav-open nav.side{transform:none;visibility:visible}
+  body.nav-open::after{content:"";position:fixed;inset:0;background:rgba(34,37,42,.45);z-index:80}
+  .ds-burger{display:inline-flex;flex:none;width:34px;height:34px;padding:0;justify-content:center;align-items:center}
+  .ds-burger span,.ds-burger span::before,.ds-burger span::after{display:block;width:16px;height:2px;background:var(--ink);border-radius:1px;position:relative}
+  .ds-burger span::before,.ds-burger span::after{content:"";position:absolute;left:0} .ds-burger span::before{top:-5px} .ds-burger span::after{top:5px}
+  .topbar{padding:0 12px;gap:8px}
+}
+@media (max-width:767px){
+  .topbar .profile-badge,.topbar .who,#lang{display:none}
+  .gsearch{flex:1 1 auto;min-width:0}
+  .content{padding:14px 12px 40px}
+  .phead .acts{margin-left:0}
+}
