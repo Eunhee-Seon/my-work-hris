@@ -162,3 +162,7 @@
 [data-ds] .kpis>.kpi b{font-size:24px}
 [data-ds] .kpis>.kpi span{font-size:var(--ds-fs-sm);color:var(--ds-text-2)}
 [data-ds] .note{font-size:var(--ds-fs-md);color:var(--ds-text-2);background:var(--ds-surface-2);border-color:var(--ds-border);border-radius:var(--ds-r)}
+[data-ds] .cal-grp>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;flex-wrap:wrap} [data-ds] .cal-grp>summary::-webkit-details-marker{display:none}
+[data-ds] .cal-grp[open]>summary .muted{visibility:hidden} [data-ds] .cal-sub{padding:2px 0 2px 12px} [data-ds] .cal-n{cursor:default}
+@media (max-width:767px){[data-ds] .cal-wrap{display:block} [data-ds] .cal-wrap>.cal{display:none} [data-ds] .cal-side{position:static;max-height:none}}
+[data-ds] details.cal-grp{display:block} [data-ds] .cal-sub{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
