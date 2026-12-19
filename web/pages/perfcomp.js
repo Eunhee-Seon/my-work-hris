@@ -41,17 +41,18 @@ App.page({title: '평가·보상 분석', crumb: [['summary.html', 'People Analy
         ${T([{key: 'job_title', label: '직무'}, {key: 'n_new', label: '신규 n', num: 1}, {key: 'median_new', label: '신규 중앙값', render: r => krw(r.median_new)}, {key: 'n_existing', label: '기존 n', num: 1}, {key: 'median_existing', label: '기존 중앙값', render: r => krw(r.median_existing)}, {key: 'gap_pct', label: '차이', render: r => pct(r.gap_pct)}], C.new_vs_existing, {empty: '비교 가능한 직무가 없습니다'})}</div></div>
       <h2 class="sec">평가 ↔ 보상 (명시 연결만)</h2>
       <div class="grid2"><div class="panel"><h2>평가등급별 인상률</h2><div class="sub">연봉 변경에 평가가 명시 연결된 ${L.n_linked}건만 집계 · 미연계 ${L.n_changes - L.n_linked}건은 제외</div>
-        ${T([{key: 'grade', label: '등급'}, {key: 'n', label: 'n', num: 1}, {key: 'avg_pct', label: '평균', render: r => r.n ? pct(r.avg_pct, 2) : '—'}, {key: 'median_pct', label: '중앙값', render: r => r.n ? pct(r.median_pct, 2) : '—'}], L.by_grade_raise)}</div>
+        ${T([{key: 'grade', label: '등급', render: r => App.ds.GRADES.includes(r.grade) ? App.ds.grade(r.grade) : App.esc(r.grade ?? '')}, {key: 'n', label: 'n', num: 1}, {key: 'avg_pct', label: '평균', render: r => r.n ? pct(r.avg_pct, 2) : '—'}, {key: 'median_pct', label: '중앙값', render: r => r.n ? pct(r.median_pct, 2) : '—'}], L.by_grade_raise)}</div>
       <div class="panel"><h2>평가등급별 PBB 지급률 (실적)</h2><div class="sub">PBB 지급 기록의 평가 연결 기준 · 지급률 = 확정 지급액 ÷ 성과연도 목표 PBB · 취소 건 제외</div>
-        ${T([{key: 'grade', label: '등급'}, {key: 'n', label: 'n', num: 1}, {key: 'avg_rate_pct', label: '평균', render: r => r.n ? pct(r.avg_rate_pct) : '—'}, {key: 'median_rate_pct', label: '중앙값', render: r => r.n ? pct(r.median_rate_pct) : '—'}], L.by_grade_pbb)}</div></div>
+        ${T([{key: 'grade', label: '등급', render: r => App.ds.GRADES.includes(r.grade) ? App.ds.grade(r.grade) : App.esc(r.grade ?? '')}, {key: 'n', label: 'n', num: 1}, {key: 'avg_rate_pct', label: '평균', render: r => r.n ? pct(r.avg_rate_pct) : '—'}, {key: 'median_rate_pct', label: '중앙값', render: r => r.n ? pct(r.median_rate_pct) : '—'}], L.by_grade_pbb)}</div></div>
       <div class="grid2"><div class="panel"><h2>평가 확정 후 보상 기록</h2><div class="sub">시점이 겹치는지만 보여줍니다 (인과 아님)</div>
         ${T([{key: 'year', label: '평가연도'}, {key: 'final', label: '확정', num: 1}, {key: 'linked_comp', label: '연봉변경 명시 연결', num: 1}, {key: 'comp_change_next_year', label: '다음 해 연봉변경 있음', num: 1}, {key: 'pbb_paid_or_scheduled', label: 'PBB 기록 연결', num: 1}], L.after_review)}</div>
       <div class="panel"><h2>고성과자 재직 현황</h2><div class="sub">고성과자 = 해당 연도 확정등급 ${E(G.slice(0, 2).join('·'))} · 이후 기준일까지 재직/퇴사</div>
         ${T([{key: 'year', label: '평가연도'}, {key: 'n', label: '고성과자', num: 1}, {key: 'employed_now', label: '현재 재직', num: 1}, {key: 'exited_since', label: '이후 퇴사', num: 1}], L.high_performers)}</div></div>
       <div class="panel"><h2>해석 시 유의</h2><ul class="list-plain">${a.notes.map(n => `<li>${E(n)}</li>`).join('')}</ul></div>`;
     const fin = P.by_year.filter(r => r.final);
+    const gcol = g => getComputedStyle(document.body).getPropertyValue('--ds-grade-' + g.toLowerCase()).trim() || undefined;   // grade palette, not series colours
     App.chart(document.getElementById('cg'), {legend: {top: 0}, grid: {left: 44, right: 16, top: 48, bottom: 32}, xAxis: {type: 'category', data: fin.map(r => r.year)}, yAxis: {type: 'value', name: '명', minInterval: 1},
-      series: G.map(g => ({type: 'bar', name: g, stack: 'g', data: fin.map(r => r[g])}))});
+      series: G.map(g => ({type: 'bar', name: g, stack: 'g', data: fin.map(r => r[g]), itemStyle: {color: gcol(g)}}))});
     App.chart(document.getElementById('cr'), {legend: {top: 0}, grid: {left: 44, right: 16, top: 48, bottom: 32}, xAxis: {type: 'category', data: C.raise_by_year.map(r => r.year)}, yAxis: {type: 'value', name: '%'},
       series: [{type: 'line', name: '평균', data: C.raise_by_year.map(r => r.avg_pct)}, {type: 'line', name: '중앙값', data: C.raise_by_year.map(r => r.median_pct)}]});
   }});
