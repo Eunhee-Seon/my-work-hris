@@ -69,87 +69,10 @@
     else document.getElementById('inbox').innerHTML = '<h2>결재함</h2><div class="empty">결재 권한 없음</div>';
   }
 
-  // ------------------------------------------------------------------ Executive Dashboard (HR Lead = 경영진, 같은 API·같은 레이아웃)
-  async function execDash(el, {today}) {
-    const E = App.esc, F = App.fmt, D = App.ds;
-    const ok = p => p.then(x => x, () => null);
-    const [ins, pace, att, fc, latest, pc, ws, track] = await Promise.all([App.api('/api/analytics/insights'), ok(App.api('/api/analytics/headcount-pace')), ok(App.api('/api/analytics/attrition')),
-      ok(App.api('/api/analytics/org-forecast')), ok(App.api('/api/analytics/latest')), ok(App.api('/api/analytics/perfcomp')), ok(App.api('/api/workspace')), ok(App.api('/api/comp/tracking'))]);
-    const ON = Object.fromEntries((await App.orgList().catch(() => [])).map(o => [o.org_id, o.org_name]));
-    const h = ins.facts.headcount, cur = h.compare && h.compare.current, prev = h.compare && h.compare.previous;
-    const ly = [...ins.facts.attrition.by_year].reverse().find(y => !y.partial), ee = ins.facts.attrition.early_exit;
-    const snap = latest && latest.payload, ov = snap && snap.overview;
-    const runKrw = ov ? ov.annual_base_run_rate_krw + ov.annual_pbb_target_krw : null;
-    const fcv = Object.values(h.forecast_by_method || {}).map(m => m.year_end);
-    const won = v => v === null || v === undefined ? '—' : `₩${F(Math.round(v / 1e6))}<small>백만</small>`;
-    const kpis = [{label: '재직 인원', value: F(h.now), unit: '명', sub: h.target ? `${h.target_year}년 목표 ${F(h.target)}명` : `${h.target_year}년 목표 미입력`},
-      cur && {label: '최근 12개월 입사 / 퇴사', value: `+${F(cur.hires)} / −${F(cur.exits)}`, sub: prev ? `이전 12개월 +${F(prev.hires)} / −${F(prev.exits)}` : ''},
-      ly && {label: `${ly.year}년 퇴사율`, value: F(ly.rate_pct, 1), unit: '%', sub: `퇴사 ${ly.exits}명 · 평균 인원 ${F(ly.avg_headcount)}`},
-      ee && {label: '1년 미만 조기 퇴사 비중', value: F(ee.share_of_exits_pct, 1), unit: '%', sub: `입사 코호트 기준 ${F(ee.cohort_rate_pct, 1)}%`},
-      runKrw !== null && {label: '월간 총인건비 (추정)', value: won(runKrw / 12), sub: `기본연봉+목표 PBB 연환산 ÷ 12 · 스냅샷 ${E(snap.as_of)}`},
-      runKrw !== null && ov.headcount && {label: '1인당 평균 인건비 (월, 추정)', value: `₩${F(Math.round(runKrw / 12 / ov.headcount / 1e4))}<small>만</small>`, sub: `재직 ${F(ov.headcount)}명 기준 · 고정 OT 포함 기본연봉`},
-    ].filter(Boolean);
-    el.innerHTML = `${D.callout(`기준일 ${E(ins.as_of)} · 100% 합성 데이터 · 인건비는 연봉 기반 <b>추정</b>(실제 지급액 아님, 고정 OT는 기본연봉에 포함되어 별도 가산하지 않음) · 채용·평가 분포는 게시 스냅샷 ${E(snap ? snap.as_of : '—')} 기준`)}
-      ${D.stats(kpis, {n: 6})}
-      <div class="grid2"><div class="panel">${D.sec('인력 추이', {sub: '월말 재직 인원 · 점선 = 전망(과거 흐름 지속 가정)'})}<div class="chart" id="c-hc"></div></div>
-        <div class="panel">${D.sec('조직별 인력 및 인건비', {sub: '본부 · 현재 인원 / 목표 / 전망 · 기본연봉 합계(n≥5만)'})}<div id="org"></div></div></div>
-      <div class="grid3"><div class="panel">${D.sec('채용 현황', {sub: snap ? `${E(snap.recruiting.plan_id)} · 스냅샷` : ''})}<div id="rec"></div></div>
-        <div class="panel">${D.sec('퇴사 현황', {sub: '최근 12개월 월별'})}<div class="chart" id="c-ex" style="height:200px"></div><div id="exs"></div></div>
-        <div class="panel">${D.sec('평가·보상 진행')}<div id="pc"></div></div></div>
-      <div class="grid3"><div class="panel">${D.sec('주요 인사 변화', {sub: '예정된 입·퇴사 (30일)'})}<div id="chg"></div></div>
-        <div class="panel">${D.sec('예측 및 분석', {sub: '규칙 기반 (AI 아님) · 원인 판정 없음', acts: '<a class="btn sm" href="summary.html">People Analytics →</a>'})}<div id="ins"></div></div>
-        <div class="panel">${D.sec('리스크 및 확인 필요 사항', {sub: '근거가 있는 항목만'})}<div id="risk"></div></div></div>`;
-    // 인력 추이 + 전망
-    const hist = fc ? fc.total.history.slice(-24) : [], rows = fc ? fc.total.rows : [];
-    if (hist.length) {
-      const xs = [...hist.map(x => x.month), ...rows.map(r => r.date.slice(0, 7))];
-      App.chart(document.getElementById('c-hc'), {tooltip: {trigger: 'axis'}, legend: {data: ['실적', '전망'], top: 0}, xAxis: {type: 'category', data: xs}, yAxis: {type: 'value', scale: true},
-        series: [{name: '실적', type: 'line', data: hist.map(x => x.hc), symbolSize: 4, lineStyle: {width: 2}},
-          {name: '전망', type: 'line', data: [...hist.slice(0, -1).map(() => null), hist[hist.length - 1].hc, ...rows.map(r => Math.round(r.trend_hc))], lineStyle: {type: 'dashed', width: 2}, symbolSize: 4}]});
-    } else document.getElementById('c-hc').innerHTML = D.empty('추이 데이터 없음');
-    // 조직별
-    const cost = Object.fromEntries(((pc && pc.comp.cost_by_group) || []).map(c => [c.group, c]));
-    document.getElementById('org').innerHTML = pace ? App.table([{key: 'name', label: '본부'}, {key: 'headcount', label: '현재', num: 1}, {key: 'target', label: '목표', num: 1},
-      {key: '_f', label: '전망 (최근 12개월)', num: 1, render: u => F(u.methods.RECENT12 && u.methods.RECENT12.proj, 0)},
-      {key: '_c', label: '기본연봉 합계', num: 1, render: u => { const c = cost[u.name]; return c && c.n >= 5 ? `₩${F(Math.round(c.base_total_krw / 1e6))}백만` : '<span class="blank">비공개(n<5)</span>'; }}],
-      pace.units.filter(u => u.headcount > 0)) : D.empty('권한 또는 데이터 없음');
-    // 채용
-    if (snap) { const r = snap.recruiting, sc = r.status_counts;
-      document.getElementById('rec').innerHTML = D.stats([{label: '승인 TO', value: F(r.approved)}, {label: '충원(입사 완료)', value: F(r.filled_and_started), sub: `충원율 ${F(r.fill_rate_started_pct, 1)}%`}], {n: 2})
-        + D.dist(Object.keys(sc).map(k => ({label: k, n: sc[k]})), {label: 'TO 진행 상태'})
-        + `<div class="hint">승인→수락 중앙값 ${F(r.median_approval_to_acceptance_days)}일 · ${E(r.fill_rate_definition)}</div>`; }
-    else document.getElementById('rec').innerHTML = D.empty('게시된 스냅샷 없음');
-    // 퇴사
-    if (att) { const m = att.monthly.slice(-12);
-      App.chart(document.getElementById('c-ex'), {grid: {left: 32, right: 8, top: 24, bottom: 28}, legend: {top: 0, data: ['자발', '기타']}, xAxis: {type: 'category', data: m.map(x => x.month.slice(2))}, yAxis: {type: 'value', minInterval: 1},
-        series: [{name: '자발', type: 'bar', stack: 'x', data: m.map(x => x.voluntary)}, {name: '기타', type: 'bar', stack: 'x', data: m.map(x => x.exits - x.voluntary)}]});
-      document.getElementById('exs').innerHTML = `<div class="hint">12개월 퇴사 ${F(m.reduce((a, x) => a + x.exits, 0))}명 (자발 ${F(m.reduce((a, x) => a + x.voluntary, 0))}) · <a href="attrition.html">퇴사 분석 →</a></div>`; }
-    // 평가·보상
-    if (pc) { const yrs = pc.performance.by_year, y = yrs[yrs.length - 1], rd = pc.comp.rounds[pc.comp.rounds.length - 1];
-      document.getElementById('pc').innerHTML = `${D.stats([{label: `${y.year}년 평가 완료율`, value: F(y.completion_pct, 1), unit: '%', meter: y.completion_pct, sub: `확정 ${F(y.final)} / 대상 ${F(y.n)}`}], {n: 1})}
-        <div class="hint">${y.final ? `${y.year}년 확정 등급 분포` : `${yrs[yrs.length - 2].year}년 확정 등급 분포 (참고)`}</div>${App.ds.gradeDist(y.final ? y : yrs[yrs.length - 2])}
-        ${rd ? `<div class="hint" style="margin-top:8px">최근 연봉조정: ${E(rd.name)} · 효력 ${E(rd.effective_date)} · 반영 증가액 ₩${F(Math.round((rd.applied_increase_krw || 0) / 1e6))}백만</div>` : ''}`; }
-    else document.getElementById('pc').innerHTML = D.empty('권한 또는 데이터 없음');
-    // 인사 변화
-    const in30 = new Date(today); in30.setDate(in30.getDate() + 30); const lim = in30.toISOString().slice(0, 10);
-    const evs = ws ? ws.upcoming_events.filter(e => e.effective_date <= lim && e.status === 'Scheduled') : [];
-    const nh = evs.filter(e => e.event_type === 'Planned hire').length, nx = evs.filter(e => e.event_type === 'Planned exit').length;
-    document.getElementById('chg').innerHTML = D.stats([{label: '입사 예정', value: F(nh)}, {label: '퇴사 예정', value: F(nx)}], {n: 2})
-      + (evs.length ? App.table([{key: 'effective_date', label: '예정일'}, {key: 'event_type', label: '구분', render: e => E(e.event_type === 'Planned hire' ? '입사' : e.event_type === 'Planned exit' ? '퇴사' : e.event_type)}, {key: 'org_id', label: '조직', render: e => E(ON[e.org_id] || e.org_id)}], evs) : D.empty('30일 내 예정 없음'));
-    // 예측·분석 (규칙 기반 문장 + 전망 범위)
-    document.getElementById('ins').innerHTML = `${fcv.length ? `<div class="ds-stat" style="margin-bottom:10px"><span>${h.target_year}년 말 인원 전망</span><b>${F(Math.min(...fcv), 0)}~${F(Math.max(...fcv), 0)}<small>명</small></b><em>과거 흐름 지속 가정 · 두 방식의 범위 (현재 ${F(h.now)}명)</em></div>` : ''}
-      <ol class="bl">${ins.rules.map(r => `<li><b>${E(r.title)}</b> ${E(r.detail)} <span class="muted">· ${E(r.basis)}</span></li>`).join('')}</ol>
-      <div class="hint">${ins.ai_available ? 'AI 해석은 People Analytics 요약에서 요청할 수 있습니다 (집계값만 전송).' : 'AI 해석: 서버에 API 키가 설정되지 않아 규칙 기반 요약만 표시합니다.'}</div>`;
-    // 리스크·확인 사항: 근거가 있는 항목만 (임의 점수 없음)
-    const risks = [];
-    if (h.target === null || h.target === undefined) risks.push(['인원 목표 미입력', `${h.target_year}년 목표가 없어 목표 대비 진척을 볼 수 없습니다`, 'headcount.html']);
-    if (cur && prev && cur.exits > prev.exits) risks.push(['퇴사 증가', `최근 12개월 퇴사 ${cur.exits}명 (이전 ${prev.exits}명)`, 'attrition.html']);
-    if (ee && ee.share_of_exits_pct >= 30) risks.push(['조기 퇴사 비중', `퇴사 중 1년 미만 ${F(ee.share_of_exits_pct, 1)}%`, 'attrition.html']);
-    if (snap && snap.recruiting.approved && snap.recruiting.fill_rate_started_pct < 20) risks.push(['채용 충원', `승인 TO ${snap.recruiting.approved}건 중 입사 완료 ${snap.recruiting.filled_and_started}건`, 'recruiting.html']);
-    if (pc) { const y = pc.performance.by_year[pc.performance.by_year.length - 1]; if (y.completion_pct < 100) risks.push(['평가 진행', `${y.year}년 평가 확정 ${F(y.completion_pct, 1)}% (${y.final}/${y.n})`, 'performance.html']); }
-    (ws ? ws.actions.filter(a => a.status === 'OPEN') : []).forEach(a => risks.push(['열린 후속 조치', a.title, null]));
-    document.getElementById('risk').innerHTML = risks.length ? `<ul class="list-plain">${risks.map(r => `<li><span><b>${E(r[0])}</b><br><span class="muted">${E(r[1])}</span></span>${r[2] ? `<a class="r" href="${r[2]}">보기</a>` : ''}</li>`).join('')}</ul>
-      <div class="hint">기준값을 넘은 사실만 표시합니다 (점수화·원인 판정 없음). 기준: 전년 대비 퇴사 증가, 조기 퇴사 30% 이상, 충원율 20% 미만, 평가 미확정.</div>` : D.empty('표시할 확인 사항 없음');
+  // ------------------------------------------------------------------ Executive Dashboard (HR Lead = 경영진). Server aggregator exec_dashboard() → shared renderer (same as the report)
+  async function execDash(el) {
+    const p = await App.api('/api/exec/dashboard');
+    ExecView(el, p, {head: `<div class="ds-actbar" style="margin:0 0 8px"><a class="btn sm" href="report.html">Executive Report (주간 스냅샷) →</a></div>`});
   }
 
   // People Analytics 브리핑: the same rule-based insight API as the summary page (aggregates only, neutral sentences, no causal claims).

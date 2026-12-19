@@ -19,6 +19,8 @@ from .services import calibration as CB
 from .services import comptrack as CT
 from .services import laborcost as LC
 from .services import scenarios as SC
+from .services import execdash as XD
+from .services import report_email as RE
 from .services import hcpace as HP
 from .services import insight as INS
 from .services import orgsize as OS
@@ -658,6 +660,108 @@ def laborcost_bridge(month: str | None = None, as_of: str | None = None, user: P
 def analytics_scenarios(horizon: int = 12, raise_pct: float | None = Query(None, ge=-20, le=50), as_of: str | None = None,
                         user: Principal = Depends(require("analytics")), conn=Depends(get_conn)):
     return _lc(lambda: SC.build(conn, _date(conn, as_of), user.can("analytics.comp"), horizon, raise_pct))
+
+
+# ------------------------------------------------------------------ Executive Dashboard / Report (same aggregator)
+def _hr_lead(user: Principal):
+    if "HR_LEAD" not in user.role_names:
+        raise HTTPException(403, "인사팀장만 보고서를 만들거나 발송할 수 있습니다")
+
+
+@router.get("/exec/dashboard")
+def exec_dashboard(user: Principal = Depends(require("analytics")), conn=Depends(get_conn)):
+    return XD.build(conn, user)
+
+
+@router.get("/reports/exec/runs")
+def exec_runs(user: Principal = Depends(require("analytics")), conn=Depends(get_conn)):
+    return {"runs": XD.list_runs(conn), "can_create": "HR_LEAD" in user.role_names}
+
+
+@router.post("/reports/exec/runs", dependencies=W)
+def exec_run_create(user: Principal = Depends(require("analytics")), conn=Depends(get_conn)):
+    _hr_lead(user)
+    with transaction(conn):
+        r = XD.create_run(conn, user)
+        audit(conn, user.user_id, "REPORT_RUN", "report_runs", r["run_id"], after={"as_of": r["as_of"], "sha256": r["sha256"]})
+    return {**r, "payload": XD.redact(r["payload"], user)}
+
+
+@router.get("/reports/exec/runs/{run_id}")
+def exec_run(run_id: str, user: Principal = Depends(require("analytics")), conn=Depends(get_conn)):
+    r = XD.get_run(conn, run_id)
+    if not r:
+        raise HTTPException(404, "보고서 없음")
+    return {**r, "payload": XD.redact(r["payload"], user)}
+
+
+def _run(conn, run_id):
+    r = XD.get_run(conn, run_id)
+    if not r:
+        raise HTTPException(404, "보고서 없음")
+    return r
+
+
+@router.get("/reports/exec/runs/{run_id}/email")
+def exec_run_email(run_id: str, recipient_id: int | None = None, request: Request = None, user: Principal = Depends(require("analytics")), conn=Depends(get_conn)):
+    rec = None
+    if recipient_id is not None:
+        _hr_lead(user)                                                    # previewing someone else's view is the HR lead's job
+        rec = next((r for r in RE.recipients(conn) if r["recipient_id"] == recipient_id), None)
+        if not rec:
+            raise HTTPException(404, "수신자 없음")
+    else:
+        rec = {"user_id": user.user_id}                                     # default preview = what the viewer may see
+    return Response(RE.render(conn, _run(conn, run_id), rec, str(request.base_url)), media_type="text/html; charset=utf-8")
+
+
+@router.get("/reports/exec/email/settings")
+def exec_email_settings(user: Principal = Depends(require("analytics")), conn=Depends(get_conn)):
+    _hr_lead(user)
+    return {"recipients": RE.recipients(conn), "eligible_users": RE.eligible_users(conn), "schedule": RE.schedule(conn), "weekdays": RE.WEEKDAYS,
+            "sender": "DRY_RUN", "sender_note": "실제 발송 수단은 아직 정하지 않았습니다. 지금은 발송 기록(dry-run)만 남깁니다"}
+
+
+@router.post("/reports/exec/email/recipients", dependencies=W)
+def exec_email_recipient_add(body: dict = Body(...), user: Principal = Depends(require("analytics")), conn=Depends(get_conn)):
+    _hr_lead(user)
+    with transaction(conn):
+        r = _lc(lambda: RE.add_recipient(conn, user, body, PE.business_date(conn)))
+        audit(conn, user.user_id, "EMAIL_RECIPIENT_ADD", "email_recipients", str(r["recipient_id"]), after={"user_id": body.get("user_id"), "email_set": bool(body.get("email"))})
+    return r
+
+
+@router.post("/reports/exec/email/recipients/{rid}/deactivate", dependencies=W)
+def exec_email_recipient_off(rid: int, user: Principal = Depends(require("analytics")), conn=Depends(get_conn)):
+    _hr_lead(user)
+    with transaction(conn):
+        _lc(lambda: RE.deactivate(conn, rid, PE.business_date(conn)))
+        audit(conn, user.user_id, "EMAIL_RECIPIENT_OFF", "email_recipients", str(rid))
+    return {"ok": True}
+
+
+@router.put("/reports/exec/email/schedule", dependencies=W)
+def exec_email_schedule(body: dict = Body(...), user: Principal = Depends(require("analytics")), conn=Depends(get_conn)):
+    _hr_lead(user)
+    with transaction(conn):
+        s = _lc(lambda: RE.set_schedule(conn, user, body))
+        audit(conn, user.user_id, "EMAIL_SCHEDULE", "email_schedules", "EXEC_WEEKLY", after=s)
+    return s
+
+
+@router.post("/reports/exec/runs/{run_id}/send", dependencies=W)
+def exec_run_send(run_id: str, dry_run: int = 1, request: Request = None, user: Principal = Depends(require("analytics")), conn=Depends(get_conn)):
+    _hr_lead(user)
+    with transaction(conn):
+        out = _lc(lambda: RE.send(conn, user, _run(conn, run_id), bool(dry_run), str(request.base_url)))
+        audit(conn, user.user_id, "REPORT_SEND", "report_runs", run_id, after=out)
+    return out
+
+
+@router.get("/reports/exec/runs/{run_id}/log")
+def exec_run_log(run_id: str, user: Principal = Depends(require("analytics")), conn=Depends(get_conn)):
+    _hr_lead(user)
+    return RE.log(conn, run_id)
 
 
 @router.get("/analytics/perfcomp")
