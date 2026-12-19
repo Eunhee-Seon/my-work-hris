@@ -1,0 +1,31 @@
+/* NEXORA design system v2 (opt-in). Loaded only through ds-entry.css, inside @layer ds.
+   Every selector is scoped to [data-ds] (page opted in via <body data-ds="2">) or a .ds- class,
+   so pages that still link app.css directly are untouched. Values checked by tests/test_ds_tokens.py. */
+[data-ds]{
+  /* text: both levels >= 4.5:1 on surface, canvas, surface-2 and line */
+  --ds-text:#22252A; --ds-text-2:#626871;
+  --ds-icon:#8C929B;            /* non-text only: icons, rules, disabled marks (3.1:1) */
+  --ds-surface:#FFFFFF; --ds-surface-2:#F9FAFB; --ds-canvas:#F7F8FA;
+  --ds-border:#E5E7EB; --ds-border-strong:#D1D5DB; --ds-line:#EEF0F3;
+  /* accent: primary action, active menu, selection. Never text or data colour (1.5:1 on white). */
+  --ds-accent:#FFC928; --ds-accent-hover:#F2B807; --ds-accent-wash:#FFF6D6;
+  --ds-link:#245D99;
+  /* status (semantic) — workflow states only, never grades */
+  --ds-ok:#176B4D; --ds-ok-wash:#E7F3EE; --ds-warn:#875500; --ds-warn-wash:#FDF3DF;
+  --ds-err:#B42318; --ds-err-wash:#FBEAE8; --ds-info:#245D99; --ds-info-wash:#E9F0F8;
+  --ds-off:#626871; --ds-off-wash:#F1F2F4;
+  /* grade (ordinal, one slate hue, S darkest) — separate from status; badge text always shown */
+  --ds-grade-s:#2B3544; --ds-grade-a:#475569; --ds-grade-b:#64738A; --ds-grade-c:#8290A3; --ds-grade-d:#A3ADBB;
+  --ds-grade-s-fg:#FFFFFF; --ds-grade-a-fg:#FFFFFF; --ds-grade-b-fg:#FFFFFF; --ds-grade-c-fg:#22252A; --ds-grade-d-fg:#22252A;
+  /* data (categorical, fixed order, no yellow). Some slots < 3:1 on white: charts always carry labels or a table. */
+  --ds-data-1:#257DE0; --ds-data-2:#F47230; --ds-data-3:#00B894; --ds-data-4:#6A4CE2; --ds-data-5:#EE7FAC; --ds-data-6:#008A17;
+  /* type: 7 steps */
+  --ds-fs-xs:11.5px; --ds-fs-sm:12.5px; --ds-fs-md:13.5px; --ds-fs-base:14px; --ds-fs-lg:16px; --ds-fs-xl:18px; --ds-fs-2xl:22px;
+  /* space: 4px grid, 7 steps */
+  --ds-sp-1:4px; --ds-sp-2:8px; --ds-sp-3:12px; --ds-sp-4:16px; --ds-sp-5:20px; --ds-sp-6:24px; --ds-sp-7:32px;
+  /* radius: 3 steps + pill */
+  --ds-r-sm:6px; --ds-r:8px; --ds-r-lg:12px; --ds-r-pill:999px;
+  /* table density: standard / dense / input; input control height */
+  --ds-row:40px; --ds-row-dense:32px; --ds-row-input:44px; --ds-control:32px;
+  --ds-shadow-pop:0 8px 24px rgba(17,19,23,.08); --ds-shadow-modal:0 24px 60px rgba(17,19,23,.22);
+}
