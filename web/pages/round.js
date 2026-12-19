@@ -44,7 +44,7 @@
           <div class="rd-folds">
           <details class="fold" open><summary>직책별</summary>${App.table([{key: 'position', label: '직책'}, {key: 'currency', label: '통화'}, {key: 'headcount', label: '인원', num: 1},
             {key: 'base_before', label: '기존', num: 1}, {key: 'base_after', label: '변경 후', num: 1}, {key: 'extra', label: '추가 배분', num: 1}, {key: 'increase', label: '증가액', num: 1}, {key: 'increase_pct', label: '증가율 %', num: 1, d: 2}], s.by_position || [])}</details>
-          <details class="fold"><summary>평가등급별</summary>${App.table([{key: 'grade', label: '등급'}, {key: 'currency', label: '통화'}, {key: 'headcount', label: '인원', num: 1}, {key: 'raised', label: '인상 입력', num: 1},
+          <details class="fold"><summary>평가등급별</summary>${App.table([{key: 'grade', label: '등급', render: r => App.ds.GRADES.includes(r.grade) ? App.ds.grade(r.grade) : App.esc(r.grade ?? '')}, {key: 'currency', label: '통화'}, {key: 'headcount', label: '인원', num: 1}, {key: 'raised', label: '인상 입력', num: 1},
             {key: 'base_before', label: '기존', num: 1}, {key: 'base_after', label: '변경 후', num: 1}, {key: 'increase', label: '증가액', num: 1}, {key: 'increase_pct', label: '증가율 %', num: 1, d: 2}], s.by_grade || [])}</details>
           <details class="fold"><summary>조직(그룹)별</summary>${App.table([{key: 'group', label: '그룹'}, {key: 'currency', label: '통화'}, {key: 'headcount', label: '인원', num: 1}, {key: 'base_before', label: '기존', num: 1}, {key: 'base_after', label: '변경 후', num: 1},
             {key: 'increase', label: '증가액', num: 1}, {key: 'increase_pct', label: '증가율 %', num: 1, d: 2}], s.by_group)}</details></div></div>

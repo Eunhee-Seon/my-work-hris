@@ -39,7 +39,7 @@ App.page({title: '연도별 보상 추적', crumb: [['compensation.html', '보�
           <div class="panel"><div class="sect"><h3>직책별 기본률</h3><span class="hint">계획 = 라운드 입력 · 실제 = 그해 승인된 변경 평균</span></div>
             ${App.table([{key: 'ko', label: '직책'}, ...pcol('p', '계획'), {key: 'n', label: '실제 n', num: 1, render: r => r.act ? r.act.n : '—'}, {key: 'a', label: '실제 평균', num: 1, render: r => r.act ? S(r.act) : '—'}], posRows)}</div>
           <div class="panel"><div class="sect"><h3>등급별 가산 (%p)</h3><span class="hint">실제는 평가와 명시 연결된 변경만</span></div>
-            ${App.table([{key: 'g', label: '등급'}, ...pcol('g', '가산'), ...pl.map((p, j) => ({key: '_s' + j, label: pl.length > 1 ? `시뮬레이션 · ${p.effective_date.slice(5)}` : '시뮬레이션 인상률', num: 1, render: r => r.sim[j] === null ? '—' : F(r.sim[j], 2) + '%'})),
+            ${App.table([{key: 'g', label: '등급', render: r => App.ds.grade(r.g)}, ...pcol('g', '가산'), ...pl.map((p, j) => ({key: '_s' + j, label: pl.length > 1 ? `시뮬레이션 · ${p.effective_date.slice(5)}` : '시뮬레이션 인상률', num: 1, render: r => r.sim[j] === null ? '—' : F(r.sim[j], 2) + '%'})),
               {key: 'n', label: '실제 n', num: 1, render: r => r.act ? r.act.n : '—'}, {key: 'a', label: '실제 평균', num: 1, render: r => r.act ? S(r.act) : '—'}], grRows)}</div></div>`;
       if (c) waterfall(c, y);
     }
