@@ -53,7 +53,7 @@ const App = (() => {
 
   // ---------------------------------------------------------------- navigation (permission based; "soon" = not built yet)
   const NAV = [
-    ['Workspace', [['index.html', '홈', null], ['calendar.html', 'HR Calendar', null]]],
+    ['Workspace', [['index.html', '홈', null], ['workspace.html', 'HR Workspace', '@ws'], ['calendar.html', 'HR Calendar', null]]],
     ['Core HR', [['employees.html', '임직원 관리', 'directory'], ['org.html', '조직 관리', 'org'], ['corehr.html', '인사발령', 'corehr.request|corehr.approve'],
       ['lifecycle.html', '입퇴사 관리', 'corehr.request|corehr.approve'], ['leave.html', '근태 및 휴직', 'corehr.request'], ['certificates.html', '증명서 발급', 'cert.request|cert.review']]],
     ['Talent & Rewards', [['recruiting.html', '채용 관리', 'recruiting'], ['performance.html', '평가 관리', 'performance.view'], ['compensation.html', '보상 관리', 'comp.request|analytics.comp'],
@@ -69,7 +69,9 @@ const App = (() => {
     cp: [['compensation.html', '연봉조정', 'comp.request|analytics.comp'], ['comptrack.html', '연도별 추적', 'analytics.comp']],
     data: [['excel.html', 'Excel 일괄 처리', 'excel.export|excel.import'], ['quality.html', '데이터 검증', 'quality'], ['audit.html', '감사 로그', 'audit.view']],
   };
-  const can = (me, perm) => !perm || perm.split('|').some(p => me.actions.includes(p));
+  // home choice is a view, not a permission: HR Lead and executives share the Executive Dashboard; HR Lead reaches the HR Workspace from the menu
+  const execHome = me => (me.roles || []).some(r => r.role === 'HR_LEAD' || r.role === 'EXEC_FINANCE');
+  const can = (me, perm) => !perm || (perm === '@ws' ? execHome(me) && me.actions.includes('directory') : perm.split('|').some(p => me.actions.includes(p)));
   const ACTIVE_ALIAS = {'employee.html': 'employees.html', 'hire.html': 'lifecycle.html', 'analytics.html': 'summary.html', 'attrition.html': 'summary.html', 'perfcomp.html': 'summary.html', 'headcount.html': 'summary.html',
     'excel.html': 'data.html', 'quality.html': 'data.html', 'audit.html': 'data.html', 'review.html': 'performance.html', 'calibration.html': 'performance.html', 'compchange.html': 'compensation.html', 'round.html': 'compensation.html', 'comptrack.html': 'compensation.html',
     'to.html': 'recruiting.html', 'recruit_channels.html': 'recruiting.html', 'recruit_analytics.html': 'recruiting.html'};
@@ -468,7 +470,7 @@ const App = (() => {
       const t = c.href ? 'a' : 'div';
       return `<${t} class="ds-stat"${c.href ? ` href="${esc(c.href)}"` : ''}><span>${esc(c.label)}</span><b>${c.value ?? '—'}${c.unit ? `<small>${esc(c.unit)}</small>` : ''}</b>${c.meter !== undefined && c.meter !== null ? ds.meter(c.meter, c.label) : ''}${c.sub ? `<em>${c.sub}</em>` : ''}</${t}>`; }).join('')}</div>`,
     sec: (title, {sub = '', acts = ''} = {}) => `<div class="ds-sec"><h2>${esc(title)}</h2>${sub ? `<small>${esc(sub)}</small>` : ''}${acts ? `<div class="acts">${acts}</div>` : ''}</div>`,
-    callout: (html, tone = '') => `<div class="ds-callout ${tone}" role="${tone === 'err' ? 'alert' : 'note'}">${html}</div>`,
+    callout: (html, tone = '') => `<div class="ds-callout ${tone}" role="${tone === 'err' ? 'alert' : 'note'}"><span>${html}</span></div>`,
     empty: t => `<div class="ds-empty">${esc(t)}</div>`,
     filterbar: (inner, acts = '') => `<div class="ds-filterbar" role="search">${inner}${acts ? `<div class="acts">${acts}</div>` : ''}</div>`,
     seg: (name, options, value) => `<div class="ds-seg" role="radiogroup">${options.map(o => { const [v, l] = Array.isArray(o) ? o : [o, o];
@@ -498,6 +500,6 @@ const App = (() => {
   new MutationObserver(() => document.querySelectorAll('.kpi b:not(.long)').forEach(b => { if (b.textContent.trim().length > 7) b.classList.add('long'); }))
     .observe(document.documentElement, {childList: true, subtree: true});
   const hasUnsaved = () => $$('.modal-bg').some(b => b._dirty && b._dirty());
-  return {openEmployee, closeEmployee, _embedLoaded, hasUnsaved, _setOnWrite: fn => { onWrite = fn; }, EMBED, firstAllowed, back, api, page, table, grid, esc, fmt, tag, statusTag, form, fields, read, modal, toast, attachPickers, orgList, requests, impactHtml, chart, ds, pin, CAL_COLORS, qs, L, KO, dev, $, $$, initials, errorState, T};
+  return {openEmployee, closeEmployee, _embedLoaded, hasUnsaved, _setOnWrite: fn => { onWrite = fn; }, EMBED, firstAllowed, back, api, page, table, grid, esc, fmt, tag, statusTag, form, fields, read, modal, toast, attachPickers, orgList, requests, impactHtml, chart, ds, pin, execHome, CAL_COLORS, qs, L, KO, dev, $, $$, initials, errorState, T};
 })();
 window.App = App;   // same-origin Employee 360 modal: the framed card reaches the parent's App (const globals are not window properties)

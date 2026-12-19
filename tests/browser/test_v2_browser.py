@@ -416,7 +416,10 @@ def test_10_server_blocks(browser, base):
     assert page.request.put(base + "/api/employees/NX0012/basic", data={"name_en": "x"}, headers={"X-Requested-With": "nexora"}).status == 403
     page.context.close()
     page = login(browser, base, "exec")
-    assert "summary.html" in page.url                                   # executives land on analytics
+    assert page.url.endswith("/index.html")                             # executives land on the Executive Dashboard (C1)
+    page.get_by_role("heading", name="Executive Dashboard").wait_for()
+    page.get_by_text("월간 총인건비 (추정)").wait_for()
+    assert page.locator("nav.side a", has_text="HR Workspace").count() == 0  # no directory permission -> no workspace menu
     page.context.close()
 
 
