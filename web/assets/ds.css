@@ -173,3 +173,25 @@
 [data-ds] .lc-br>div{display:grid;grid-template-columns:150px 1fr auto;gap:var(--ds-sp-3);align-items:center}
 [data-ds] .lc-br i{display:block;height:12px;border-radius:0 4px 4px 0;background:var(--ds-data-1,#257DE0)} [data-ds] .lc-br i.neg{background:var(--ds-data-2,#F47230)}
 [data-ds] .lc-br b{font-variant-numeric:tabular-nums;text-align:right} [data-ds] .lc-br .tot{border-top:1px solid var(--ds-border);padding-top:var(--ds-sp-2);font-weight:700}
+/* Findings (인사 전망 · 사전 대응): one card per check, value badges say what kind of number it is */
+[data-ds] .ds-kind{display:inline-block;font-size:var(--ds-fs-xs);font-weight:600;line-height:1.5;padding:0 6px;border-radius:var(--ds-r-pill);white-space:nowrap;vertical-align:1px;border:1px solid transparent}
+[data-ds] .ds-kind.k-ACTUAL{background:var(--ds-surface-2);color:var(--ds-text);border-color:var(--ds-border)}
+[data-ds] .ds-kind.k-CONFIRMED{background:var(--ds-info-wash);color:var(--ds-info)}
+[data-ds] .ds-kind.k-FORECAST{background:var(--ds-accent-wash);color:var(--ds-warn)}
+[data-ds] .ds-kind.k-SIMULATION{background:transparent;color:var(--ds-text-2);border:1px dashed var(--ds-border-strong)}
+[data-ds] .ds-findings{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:var(--ds-sp-4);margin-bottom:var(--ds-sp-5)}
+[data-ds] .ds-finding{background:var(--ds-surface);border:1px solid var(--ds-border);border-radius:var(--ds-r-lg);padding:var(--ds-sp-4);display:flex;flex-direction:column;gap:var(--ds-sp-3);min-width:0}
+[data-ds] .ds-finding.s-PRIORITY{border-left:4px solid var(--ds-err)} [data-ds] .ds-finding.s-PREPARE{border-left:4px solid var(--ds-accent)}
+[data-ds] .ds-finding>header{display:flex;align-items:baseline;gap:var(--ds-sp-2);flex-wrap:wrap}
+[data-ds] .ds-finding>header h3{font-size:var(--ds-fs-lg);font-weight:650;margin:0;flex:1 1 auto}
+[data-ds] .ds-finding>header .no{color:var(--ds-text-2);font-variant-numeric:tabular-nums;font-size:var(--ds-fs-sm)}
+[data-ds] .ds-finding dl{display:grid;grid-template-columns:96px 1fr;gap:6px var(--ds-sp-3);margin:0;font-size:var(--ds-fs-md)}
+[data-ds] .ds-finding dt{color:var(--ds-text-2);word-break:keep-all} [data-ds] .ds-finding dd{margin:0;word-break:keep-all;overflow-wrap:anywhere}
+[data-ds] .ds-finding dd.act{font-weight:600}
+[data-ds] .ds-finding .vals{display:flex;flex-direction:column;gap:4px;font-size:var(--ds-fs-sm);border-top:1px solid var(--ds-line);padding-top:var(--ds-sp-2)}
+[data-ds] .ds-finding .vals>div{display:grid;grid-template-columns:auto 1fr auto;gap:var(--ds-sp-2);align-items:baseline}
+[data-ds] .ds-finding .vals b{font-variant-numeric:tabular-nums;white-space:nowrap} [data-ds] .ds-finding .vals small{grid-column:2 / 4;color:var(--ds-text-2)}
+[data-ds] .ds-finding .miss{font-size:var(--ds-fs-sm);background:var(--ds-warn-wash);color:var(--ds-warn);border-radius:var(--ds-r);padding:var(--ds-sp-2) var(--ds-sp-3);margin:0;list-style:none}
+[data-ds] .ds-finding details summary{cursor:pointer;font-size:var(--ds-fs-sm);color:var(--ds-text-2)} [data-ds] .ds-finding details .tablewrap{margin-top:var(--ds-sp-2)}
+[data-ds] .ds-finding .ai{border:1px dashed var(--ds-border-strong);border-radius:var(--ds-r);padding:var(--ds-sp-2) var(--ds-sp-3);font-size:var(--ds-fs-sm)}
+[data-ds] .ds-finding.compact{gap:var(--ds-sp-2);padding:var(--ds-sp-3)} [data-ds] .ds-finding.compact dl{grid-template-columns:92px 1fr;font-size:var(--ds-fs-sm)}

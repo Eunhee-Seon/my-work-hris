@@ -20,6 +20,7 @@ from .services import comptrack as CT
 from .services import laborcost as LC
 from .services import scenarios as SC
 from .services import execdash as XD
+from .services import outlook as OL
 from .services import report_email as RE
 from .services import hcpace as HP
 from .services import insight as INS
@@ -1049,6 +1050,26 @@ def analytics_insights_ai(body: dict = Body(default={}), user: Principal = Depen
     except ValueError as e:
         raise HTTPException(422, str(e))
     except (GE.APIError, httpx.HTTPError, httpx2.HTTPError) as e:   # quota, key, model name, connection: say so, never a fake answer
+        raise HTTPException(502, f"AI 호출 실패: {type(e).__name__} {getattr(e, 'code', '') or ''}".strip())
+
+
+@router.get("/analytics/outlook")
+def analytics_outlook(user: Principal = Depends(require("analytics")), conn=Depends(get_conn)):
+    return OL.build(conn, user)
+
+
+@router.post("/analytics/outlook/ai", dependencies=W)
+def analytics_outlook_ai(user: Principal = Depends(require("analytics")), conn=Depends(get_conn)):
+    from google.genai import errors as GE
+    import httpx
+    import httpx2
+    try:
+        return OL.ai(conn, user)
+    except PermissionError as e:
+        raise HTTPException(503, str(e))
+    except ValueError as e:
+        raise HTTPException(422, str(e))
+    except (GE.APIError, httpx.HTTPError, httpx2.HTTPError) as e:
         raise HTTPException(502, f"AI 호출 실패: {type(e).__name__} {getattr(e, 'code', '') or ''}".strip())
 
 

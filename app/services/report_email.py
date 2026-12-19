@@ -13,6 +13,7 @@ import re
 from ..auth import Principal, ROLE_ACTIONS
 from ..db import now_utc
 from . import execdash as XD
+from .metrics import won  # noqa: F401  (shared KRW format, also used here)
 
 EMAIL = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 WEEKDAYS = ["월", "화", "수", "목", "금", "토", "일"]
@@ -39,20 +40,6 @@ def _f(v, d=0):
     return f"{v:,.{d}f}"
 
 
-def won(v, short=False, sign=False) -> str:
-    """Same rules as App.wonText (web/assets/app.js): 5억 5,000만원 / 7,400만원 / 9,000원; short: 5.50억원; None → —, 0 → 0원."""
-    if v is None:
-        return "—"
-    n = round(v); a = abs(n); s = "−" if n < 0 else "+" if sign and n > 0 else ""
-    if a < 10_000:
-        return f"{s}{a:,}원"
-    man = round(a / 10_000)
-    if short and man >= 10_000:
-        return f"{s}{a / 1e8:,.2f}억원"
-    eok, rest = divmod(man, 10_000)
-    return f"{s}{eok:,}억{f' {rest:,}만' if rest else ''}원" if eok else f"{s}{rest:,}만원"
-
-
 def render(conn, run: dict, rec: dict | None = None, link_base: str = "") -> str:
     p = XD.redact(run["payload"], _viewer(conn, rec))
     k, w = p["kpis"], p.get("wow") or {}
@@ -75,6 +62,11 @@ def render(conn, run: dict, rec: dict | None = None, link_base: str = "") -> str
     kpi = "".join(f"<tr><td style='{td};color:#626871'>{e(a)}</td><td style='{td};text-align:right;font-weight:700'>{e(b)}{c}</td></tr>" for a, b, c in rows)
     risks = "".join(f"<li style='margin:4px 0'><b>{e(r['title'])}</b> — {e(r['detail'])} <span style='color:#626871'>(기준: {e(r['rule'])})</span></li>" for r in p["risks"][:6])
     rules = "".join(f"<li style='margin:4px 0'><b>{e(r['title'])}</b> {e(r['detail'])}</li>" for r in p["rules"][:5])
+    ol = p.get("outlook") or {}
+    sec = {"PRIORITY": "우선 검토", "PREPARE": "사전 준비", "LONG_TERM": "중장기 전망"}
+    top = [c for i in ol.get("top", []) for c in ol.get("cards", []) if c["id"] == i]
+    outlook = "".join(f"<li style='margin:6px 0'><b>{e(c['title'])}</b> <span style='color:#626871'>[{sec[c['section']]}]</span><br>{e(c['current'])} · {e(c['change'])} · "
+                      f"시점: {e(c['when'])}<br><span style='color:#626871'>권장 대응:</span> {e(c['action'])}</li>" for c in top)
     link = f"{link_base}report.html?run={run['run_id']}"
     prev = f"전주 대비 = 직전 스냅샷 {e(p['previous']['as_of'])}와의 차이" if p.get("previous") else "첫 보고서라 전주 비교 없음"
     return f"""<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>Executive Report {e(run['as_of'])}</title></head>
@@ -86,6 +78,7 @@ def render(conn, run: dict, rec: dict | None = None, link_base: str = "") -> str
 <div style="font-size:12px;color:#626871">스냅샷 {e(run['run_id'])} · {prev}</div></td></tr>
 <tr><td style="padding:8px 24px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px">{kpi}</table></td></tr>
 <tr><td style="padding:8px 24px"><h2 style="font-size:15px;margin:8px 0">검토 사항 (기준에 해당하는 사실만)</h2><ul style="padding-left:18px;font-size:13px;margin:0">{risks or '<li>없음</li>'}</ul></td></tr>
+<tr><td style="padding:8px 24px"><h2 style="font-size:15px;margin:8px 0">인사 전망 · 사전 대응 (상위 항목, 규칙 기반)</h2><ul style="padding-left:18px;font-size:13px;margin:0">{outlook or '<li>없음</li>'}</ul></td></tr>
 <tr><td style="padding:8px 24px"><h2 style="font-size:15px;margin:8px 0">요약 (규칙 기반, AI 아님)</h2><ul style="padding-left:18px;font-size:13px;margin:0">{rules}</ul></td></tr>
 <tr><td style="padding:16px 24px"><a href="{e(link)}" style="display:inline-block;background:#FFC928;color:#22252A;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:8px">웹 보고서 열기 (로그인 필요)</a></td></tr>
 <tr><td style="padding:8px 24px 20px;font-size:11.5px;color:#626871">{' · '.join(e(n) for n in p['notes'])}. 개인 이름·급여는 메일에 넣지 않습니다.</td></tr>

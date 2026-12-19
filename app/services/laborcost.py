@@ -104,7 +104,7 @@ def _attach(conn, d: str, P: dict) -> None:
     ko = dict(DEGREE_KO)
     for e, p in P.items():
         ten = _months(p["hire_date"], d) if p.get("hire_date") else 0
-        p.update(position="조직장" if e in leaders else "구성원", degree=ko.get(edu.get(e), "미확인"),
+        p.update(position="조직장" if e in leaders else "구성원", degree=ko.get(edu.get(e), "미확인"), exp_months=prior[e] + ten,
                  exp=_band((prior[e] + ten) / 12, EXP), tenure=_band(ten / 12, TEN), names={k: v["org_name"] for k, v in vers.items()})
         p.setdefault("function", "미확인")
         p.setdefault("country", "미확인")

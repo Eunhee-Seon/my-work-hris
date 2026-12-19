@@ -28,7 +28,7 @@ RUNTIME = Path(os.environ.get("TMPDIR", "/tmp")) / "hris_demo.db"
 # compute-only POSTs (write nothing here): calibration pay preview, certificate preview (JSON + PDF), AI brief (read-only: the
 # call is logged to the server log, not the DB, and capped per instance — see services/insight.py)
 ALLOWED_WRITES = ("/api/auth/login", "/api/auth/logout", "/api/performance/calibration/pay-preview",
-                  "/api/certificates/preview", "/api/certificates/preview/pdf", "/api/analytics/insights/ai")
+                  "/api/certificates/preview", "/api/certificates/preview/pdf", "/api/analytics/insights/ai", "/api/analytics/outlook/ai")
 MESSAGE = "조회 전용 데모입니다. 저장·변경 기능은 로컬 환경에서만 동작합니다."
 
 

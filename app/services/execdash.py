@@ -21,6 +21,7 @@ from . import hcpace as HP
 from . import insight as INS
 from . import laborcost as LC
 from . import orgsize as OS
+from . import outlook as OL
 from . import people as PE
 from . import perfcomp as PC
 from .metrics import setting
@@ -123,7 +124,7 @@ def build(conn, user: Principal) -> dict:
                                      "events": [{"date": e["effective_date"], "type": "입사" if e["event_type"] == "Planned hire" else "퇴사" if e["event_type"] == "Planned exit" else e["event_type"],
                                                  "org": names.get(e["org_id"], e["org_id"])} for e in ev]},
            "forecast_range": {"year": year, "min": min(fcv), "max": max(fcv)} if fcv else None,
-           "rules": ins["rules"], "ai_available": ins.get("ai_available", False), "risks": risks,
+           "rules": ins["rules"], "ai_available": ins.get("ai_available", False), "risks": risks, "outlook": _try(lambda: OL.build(conn, user)),
            "notes": ["인건비는 연봉 기반 추정 (기본연봉 + 목표 PBB, 월말 재직자, 고정 OT는 기본연봉에 포함). 실제 지급액 아님",
                      "전망은 과거 흐름 지속 가정이며 확률·인과를 주장하지 않음", "검토 사항은 적힌 기준에 해당하는 것만 (점수 없음)"]}
     if re.search(r"NX\d{4}", json.dumps(out, ensure_ascii=False)):     # aggregates only: never an employee id
@@ -153,6 +154,7 @@ def create_run(conn, user: Principal) -> dict:
     run_id = "RR-" + uuid.uuid4().hex[:10]
     conn.execute("INSERT INTO report_runs VALUES (?,?,?,?,?,?,?)",
                  (run_id, "EXEC_WEEKLY", payload["as_of"], text, hashlib.sha256(text.encode()).hexdigest(), user.user_id, now_utc()))
+    OL.log_forecasts(conn, OS.build(conn, payload["as_of"]), payload["as_of"], run_id, user.user_id)   # kept to compare with actuals later
     return get_run(conn, run_id)
 
 
@@ -170,6 +172,8 @@ def list_runs(conn) -> list[dict]:
 
 def redact(payload: dict, user: Principal) -> dict:
     """A frozen run carries its creator's view; viewers without comp analytics get it without pay figures."""
+    if payload.get("outlook"):                     # cards are filtered by the viewer's own permissions (comp, leave, restricted ...)
+        payload = {**payload, "outlook": OL.redact(payload["outlook"], user)}
     if user.can("analytics.comp"):
         return payload
     p = json.loads(json.dumps(payload))
@@ -183,3 +187,4 @@ def redact(payload: dict, user: Principal) -> dict:
         p["perf"]["round"].pop("applied_increase_krw", None)
     p["comp_visible"] = False
     return p
+

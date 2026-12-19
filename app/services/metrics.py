@@ -134,3 +134,17 @@ def forecast(conn, plan_id: str, cutoff: str) -> dict:
             "expected_additional_hires": round(expected, 2), "expected_headcount": round(hc + hires - exits + expected, 2),
             "full_plan_headcount": hc + hires - exits + n_elig, "probability_assumptions": probs,
             "is_assumption": True}
+
+
+def won(v, short=False, sign=False) -> str:
+    """Same rules as App.wonText (web/assets/app.js): 5억 5,000만원 / 7,400만원 / 9,000원; short: 5.50억원; None → —, 0 → 0원."""
+    if v is None:
+        return "—"
+    n = round(v); a = abs(n); s = "−" if n < 0 else "+" if sign and n > 0 else ""
+    if a < 10_000:
+        return f"{s}{a:,}원"
+    man = round(a / 10_000)
+    if short and man >= 10_000:
+        return f"{s}{a / 1e8:,.2f}억원"
+    eok, rest = divmod(man, 10_000)
+    return f"{s}{eok:,}억{f' {rest:,}만' if rest else ''}원" if eok else f"{s}{rest:,}만원"

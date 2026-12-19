@@ -20,8 +20,9 @@ window.ExecView = (el, p, {wow = null, head = ''} = {}) => {
     <div class="grid3"><div class="panel">${D.sec('채용 현황', {sub: p.recruiting ? `${E(p.recruiting.plan_id)} · 스냅샷 ${E(p.recruiting.snapshot_as_of)}` : ''})}${box('rec')}</div>
       <div class="panel">${D.sec('퇴사 현황', {sub: '최근 12개월 월별'})}<div class="chart" id="xv-ex" style="height:200px"></div>${box('exs')}</div>
       <div class="panel">${D.sec('평가·보상 진행')}${box('pc')}</div></div>
-    <div class="grid3"><div class="panel">${D.sec('주요 인사 변화', {sub: '예정된 입·퇴사 (30일)'})}${box('chg')}</div>
-      <div class="panel">${D.sec('예측 및 분석', {sub: '규칙 기반 (AI 아님) · 원인 판정 없음', acts: '<a class="btn sm" href="summary.html">People Analytics →</a>'})}${box('ins')}</div>
+    <div class="panel">${p.outlook ? D.sec('인사 전망 · 사전 대응', {sub: '우선 검토 상위 항목 · 실제/확정/예측/가정 구분 · 원인 판정 없음', acts: '<a class="btn sm" href="outlook.html">전체 분석 →</a>'})
+      : D.sec('예측 및 분석', {sub: '규칙 기반 (AI 아님) · 원인 판정 없음', acts: '<a class="btn sm" href="summary.html">People Analytics →</a>'})}${box('ins')}</div>
+    <div class="grid2"><div class="panel">${D.sec('주요 인사 변화', {sub: '예정된 입·퇴사 (30일)'})}${box('chg')}</div>
       <div class="panel">${D.sec('리스크 및 확인 필요 사항', {sub: '기준에 해당하는 사실만 (점수 없음)'})}${box('risk')}</div></div>`;
   const $ = id => document.getElementById('xv-' + id);
   if (p.trend && p.trend.history.length) {
@@ -49,7 +50,7 @@ window.ExecView = (el, p, {wow = null, head = ''} = {}) => {
   $('chg').innerHTML = D.stats([{label: '입사 예정', value: F(c.hires)}, {label: '퇴사 예정', value: F(c.exits)}], {n: 2})
     + (c.events.length ? App.table([{key: 'date', label: '예정일'}, {key: 'type', label: '구분'}, {key: 'org', label: '조직'}], c.events) : D.empty('30일 내 예정 없음'));
   const fr = p.forecast_range;
-  $('ins').innerHTML = `${fr ? `<div class="ds-stat" style="margin-bottom:10px"><span>${E(fr.year)}년 말 인원 전망</span><b>${F(fr.min, 0)}~${F(fr.max, 0)}<small>명</small></b><em>과거 흐름 지속 가정 · 두 방식의 범위 (현재 ${F(K.headcount.value)}명)</em></div>` : ''}
+  $('ins').innerHTML = p.outlook && window.OutlookView ? OutlookView.top(p.outlook) + `<div class="hint">${p.ai_available ? 'AI 해석은 전망·대응 화면에서 요청할 수 있습니다 (집계값만 전송).' : 'AI 해석: 서버에 API 키가 설정되지 않아 규칙 기반 요약만 표시합니다.'}</div>` : `${fr ? `<div class="ds-stat" style="margin-bottom:10px"><span>${E(fr.year)}년 말 인원 전망</span><b>${F(fr.min, 0)}~${F(fr.max, 0)}<small>명</small></b><em>과거 흐름 지속 가정 · 두 방식의 범위 (현재 ${F(K.headcount.value)}명)</em></div>` : ''}
     <ol class="bl">${p.rules.map(x => `<li><b>${E(x.title)}</b> ${E(x.detail)} <span class="muted">· ${E(x.basis)}</span></li>`).join('')}</ol>
     <div class="hint">${p.ai_available ? 'AI 해석은 People Analytics 요약에서 요청할 수 있습니다 (집계값만 전송).' : 'AI 해석: 서버에 API 키가 설정되지 않아 규칙 기반 요약만 표시합니다.'}</div>`;
   $('risk').innerHTML = p.risks.length ? `<ul class="list-plain">${p.risks.map(x => `<li><span><b>${E(x.title)}</b><br><span class="muted">${E(x.detail)} · 기준: ${E(x.rule)}</span></span>${x.href ? `<a class="r" href="${E(x.href)}">보기</a>` : ''}</li>`).join('')}</ul>` : D.empty('표시할 확인 사항 없음');

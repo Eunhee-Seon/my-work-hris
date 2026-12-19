@@ -153,21 +153,16 @@ SCHEMA = {"type": "object", "additionalProperties": False, "required": ["headlin
               "caveats": {"type": "array", "items": {"type": "string"}}}}
 
 
-def ai_brief(conn, user: Principal, question: str | None = None) -> dict:
+def gemini(system: str, prompt: str, schema: dict, check) -> tuple[dict, str, dict]:
+    """One Gemini call with a JSON schema. check(out) must hold for the answer to be used. Returns (out, model, usage)."""
     if not ai_available():
         raise PermissionError("AI 해석은 서버에 API 키가 설정된 경우에만 사용할 수 있습니다")
     from google import genai
     from google.genai import types
-    from .. import readonly as RO
-    f = facts(conn, user)
-    q = (question or "").strip()[:500]
-    if re.search(r"NX\d{4}", q):
-        raise ValueError("질문에 사번을 넣지 마세요 (집계 수치만 해석합니다)")
-    prompt = f"<facts>\n{json.dumps(f, ensure_ascii=False)}\n</facts>\n\n" + (f"질문: {q}" if q else "이 수치로 이번 분기 인사팀이 볼 만한 점을 정리해 주세요.")
     _take_call()
     client = genai.Client(api_key=_key())
     r = client.models.generate_content(model=MODEL, contents=prompt, config=types.GenerateContentConfig(
-        system_instruction=SYSTEM, response_mime_type="application/json", response_json_schema=_strict(SCHEMA), max_output_tokens=8000))
+        system_instruction=system, response_mime_type="application/json", response_json_schema=_strict(schema), max_output_tokens=8000))
     cand = (r.candidates or [None])[0]
     why = getattr(cand, "finish_reason", None)
     why = getattr(why, "name", why)
@@ -177,9 +172,32 @@ def ai_brief(conn, user: Principal, question: str | None = None) -> dict:
         raise ValueError("AI 응답이 길이 제한에 걸렸습니다. 질문을 줄여 다시 시도하세요")
     try:
         out = json.loads(r.text)
-        assert isinstance(out.get("insights"), list) and isinstance(out.get("headline"), str)
+        assert check(out)
     except Exception:
         raise ValueError("AI 응답 형식이 올바르지 않습니다. 다시 시도하세요")
+    u = r.usage_metadata
+    return out, r.model_version or MODEL, {"input_tokens": getattr(u, "prompt_token_count", None), "output_tokens": getattr(u, "candidates_token_count", None)}
+
+
+def record(conn, user: Principal, action: str, rec: dict) -> None:
+    """Audit an AI call (read-only showcase: the server log, the DB is not a system of record)."""
+    from .. import readonly as RO
+    if RO.READONLY:
+        print(action, user.user_id, json.dumps(rec, ensure_ascii=False), flush=True)
+    else:
+        with transaction(conn):
+            audit(conn, user.user_id, action, "insight", uuid.uuid4().hex[:12], None, rec, correlation_id=uuid.uuid4().hex)
+
+
+def ai_brief(conn, user: Principal, question: str | None = None) -> dict:
+    if not ai_available():
+        raise PermissionError("AI 해석은 서버에 API 키가 설정된 경우에만 사용할 수 있습니다")
+    f = facts(conn, user)
+    q = (question or "").strip()[:500]
+    if re.search(r"NX\d{4}", q):
+        raise ValueError("질문에 사번을 넣지 마세요 (집계 수치만 해석합니다)")
+    prompt = f"<facts>\n{json.dumps(f, ensure_ascii=False)}\n</facts>\n\n" + (f"질문: {q}" if q else "이 수치로 이번 분기 인사팀이 볼 만한 점을 정리해 주세요.")
+    out, model, usage = gemini(SYSTEM, prompt, SCHEMA, lambda o: isinstance(o.get("insights"), list) and isinstance(o.get("headline"), str))
     out.setdefault("check_next", []); out.setdefault("caveats", [])
     for x in out["insights"]:
         x.setdefault("numbers_used", []); x.setdefault("detail", ""); x.setdefault("title", "")
@@ -187,15 +205,8 @@ def ai_brief(conn, user: Principal, question: str | None = None) -> dict:
     for x in out["insights"]:               # server-side check: every number should come from the facts
         x["unverified_numbers"] = unverified(x["detail"] + " " + " ".join(x["numbers_used"]), known)
     out["unverified_count"] = sum(len(x["unverified_numbers"]) for x in out["insights"])
-    model = r.model_version or MODEL
-    u = r.usage_metadata
-    rec = {"model": model, "question": q or None, "facts_sha256": hashlib.sha256(json.dumps(f, ensure_ascii=False, sort_keys=True).encode()).hexdigest(),
-           "input_tokens": getattr(u, "prompt_token_count", None), "output_tokens": getattr(u, "candidates_token_count", None)}
-    if RO.READONLY:                          # showcase DB is not a system of record: log the call, store nothing
-        print("AI_INSIGHT", user.user_id, json.dumps(rec, ensure_ascii=False), flush=True)
-    else:
-        with transaction(conn):
-            audit(conn, user.user_id, "AI_INSIGHT", "insight", uuid.uuid4().hex[:12], None, rec, correlation_id=uuid.uuid4().hex)
+    record(conn, user, "AI_INSIGHT", {"model": model, "question": q or None,
+                                      "facts_sha256": hashlib.sha256(json.dumps(f, ensure_ascii=False, sort_keys=True).encode()).hexdigest(), **usage})
     return {**out, "model": model, "generated_at": now_utc(), "as_of": f["as_of"]}
 
 
