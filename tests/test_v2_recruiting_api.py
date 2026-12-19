@@ -156,6 +156,16 @@ def test_channels_costs_analytics(env):
     k = ok(c["recruiter"].post("/api/recruiting/contracts", json={"channel_id": "CH-AGENCY", "vendor": "가상 서치펌", "fee_basis": "PCT_OF_BASE", "fee_value": "20",
                                                                   "start_date": "2026-01-01", "guarantee_days": "90"}, headers=H))["contract_id"]
     assert "%" in err(c["recruiter"].post("/api/recruiting/contracts", json={"channel_id": "CH-AGENCY", "vendor": "x", "fee_basis": "PCT_OF_BASE", "fee_value": "120", "start_date": "2026-01-01"}, headers=H))
+    # 0018 contract terms: VAT treatment and a prepaid hire package (N hires paid up front); usage is display-only
+    pk = ok(c["recruiter"].post("/api/recruiting/contracts", json={"channel_id": "CH-BOARD", "vendor": "가상 선급 플랫폼", "fee_basis": "PREPAID_PACK", "fee_value": "35000000", "currency": "KRW",
+                                                                   "prepaid_hires": "10", "vat_mode": "EXCLUDED", "start_date": "2026-01-01", "end_date": "2027-01-01"}, headers=H))["contract_id"]
+    assert "선급" in err(c["recruiter"].post("/api/recruiting/contracts", json={"channel_id": "CH-BOARD", "vendor": "x", "fee_basis": "PREPAID_PACK", "fee_value": "1", "currency": "KRW", "start_date": "2026-01-01"}, headers=H))
+    assert "VAT" in err(c["recruiter"].post("/api/recruiting/contracts", json={"channel_id": "CH-BOARD", "vendor": "x", "fee_basis": "PCT_OF_BASE", "fee_value": "7", "vat_mode": "X", "start_date": "2026-01-01"}, headers=H))
+    with pytest.raises(Exception):   # DB guard: a package needs amount + currency
+        conn.execute("INSERT INTO channel_contracts(contract_id,channel_id,vendor,fee_basis,start_date,created_by,created_at,prepaid_hires) VALUES ('X1','CH-BOARD','x','OTHER','2026-01-01','SYS-SYNTHETIC-V2','t',5)")
+    vk = {k["contract_id"]: k for ch_ in ok(c["recruiter"].get("/api/recruiting/channels"))["channels"] for k in ch_["contracts"]}
+    assert vk[pk]["fee_basis"] == "OTHER" and vk[pk]["prepaid_hires"] == 10 and vk[pk]["vat_ko"] == "VAT 별도" and vk[pk]["prepaid_used"] >= 0
+    assert vk[k]["vat_ko"] == "VAT 미기재"
     assert "귀속 TO" in err(c["recruiter"].post("/api/recruiting/costs", json={"cost_date": "2027-01-15", "cost_type": "DIRECT", "amount": "1", "currency": "KRW", "description": "x"}, headers=H))
     ok(c["recruiter"].post("/api/recruiting/costs", json={"cost_date": "2027-01-15", "cost_type": "DIRECT", "requisition_id": S["r1"], "contract_id": k, "amount": "18400000", "currency": "KRW", "description": "서치펌 수수료 20%"}, headers=H))
     ok(c["recruiter"].post("/api/recruiting/costs", json={"cost_date": "2027-01-15", "cost_type": "REFUND", "requisition_id": S["r1"], "channel_id": "CH-AGENCY", "amount": "400000", "currency": "KRW", "description": "정산 차액 환불"}, headers=H))

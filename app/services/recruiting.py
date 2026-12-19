@@ -27,7 +27,8 @@ STATUS_KO = {"Sourcing": "오픈", "Interview": "진행 중", "Offer": "오퍼",
 GROUP_STATUS_KO = {"OPEN": "오픈", "IN_PROGRESS": "진행 중", "OFFER": "오퍼", "ACCEPTED": "오퍼 수락", "ON_HOLD": "보류", "COMPLETED": "완료", "CANCELLED": "취소"}
 STAGE_ORDER = ["Applied", "Screen", "Interview", "Offer", "Accepted", "Joined"]
 OPEN_STATUSES = ("Sourcing", "Interview", "Offer", "Accepted")
-FEE_BASIS_KO = {"PCT_OF_BASE": "입사자 기본연봉의 %", "FIXED_PER_HIRE": "입사 1명당 고정액", "SUBSCRIPTION": "기간 구독료", "OTHER": "기타"}
+FEE_BASIS_KO = {"PCT_OF_BASE": "입사자 기본연봉의 %", "FIXED_PER_HIRE": "입사 1명당 고정액", "SUBSCRIPTION": "기간 구독료", "PREPAID_PACK": "선급 TO 패키지 (N명분 일괄 선급)", "OTHER": "기타"}
+VAT_KO = {"EXCLUDED": "VAT 별도", "INCLUDED": "VAT 포함", "NOT_APPLICABLE": "VAT 해당 없음"}   # VAT 별도 = 실지급 = 수수료 × 1.1
 COST_TYPE_KO = {"DIRECT": "직접 비용 (TO 귀속)", "SHARED": "공통 비용", "REFUND": "환불 (TO 귀속)"}
 COST_CATEGORY_KO = {"AGENCY_FEE": "헤드헌팅 수수료", "PLATFORM_FEE": "채용 플랫폼 이용료·성공보수", "JOB_AD": "채용 공고·광고",
                     "SUBSCRIPTION": "인재 검색·구독", "EVENT": "채용 행사·캠페인", "REFERRAL_BONUS": "사내추천 보상", "UNIVERSITY": "산학·대학 연계", "OTHER": "기타"}
@@ -553,11 +554,17 @@ def channels_view(conn, user: Principal) -> dict:
     chs = [dict(c) for c in conn.execute("SELECT * FROM recruit_channels ORDER BY active DESC, name")]
     for c in chs:
         c["type_ko"] = CHANNEL_TYPE_KO[c["channel_type"]]
-        c["contracts"] = [dict(k) | {"fee_basis_ko": FEE_BASIS_KO[k["fee_basis"]], "active": k["start_date"] <= d and (k["end_date"] is None or d < k["end_date"])}
+        c["contracts"] = [dict(k) | {"fee_basis_ko": FEE_BASIS_KO["PREPAID_PACK" if k["prepaid_hires"] else k["fee_basis"]], "vat_ko": VAT_KO.get(k["vat_mode"] or "", "VAT 미기재"),
+                                     "active": k["start_date"] <= d and (k["end_date"] is None or d < k["end_date"])}
                           for k in conn.execute("SELECT * FROM channel_contracts WHERE channel_id=? ORDER BY start_date DESC", (c["channel_id"],))]
         c["applicants"] = conn.execute(f"SELECT COUNT(*) FROM candidates x WHERE {IN_CH}", {"cid": c["channel_id"], "nm": c["name"]}).fetchone()[0]
         c["hires"] = conn.execute(f"SELECT COUNT(*) FROM candidates x WHERE {IN_CH} AND current_stage='Joined'", {"cid": c["channel_id"], "nm": c["name"]}).fetchone()[0]
+        c["n_costs"] = conn.execute("SELECT COUNT(*) FROM recruit_costs WHERE channel_id=?", (c["channel_id"],)).fetchone()[0]
+        c["in_use"] = bool(c["applicants"] or c["hires"] or c["contracts"] or c["n_costs"])
         for k in c["contracts"]:
+            if k["prepaid_hires"]:   # package usage = hires via this channel applied within the contract period (display only)
+                k["prepaid_used"] = conn.execute(f"SELECT COUNT(*) FROM candidates x WHERE {IN_CH} AND current_stage='Joined' AND application_date>=:s AND (:e IS NULL OR application_date<:e)",
+                                                 {"cid": c["channel_id"], "nm": c["name"], "s": k["start_date"], "e": k["end_date"]}).fetchone()[0]
             k["remedy_ko"] = REMEDY_KO.get(k.get("remedy") or "", k.get("remedy"))
             k["bands"] = [dict(b) for b in conn.execute("SELECT from_month_inclusive, to_month_exclusive, refund_pct FROM contract_refund_bands WHERE contract_id=? ORDER BY 1", (k["contract_id"],))]
     costs = [dict(r) | {"type_ko": COST_TYPE_KO[r["cost_type"]], "amount_krw": round(r["amount"] * fx.get(r["currency"], 0)) if r["currency"] in fx else None}
@@ -576,7 +583,7 @@ def channels_view(conn, user: Principal) -> dict:
         b["n"] += 1
         b["krw"] += -k["amount_krw"] if k["cost_type"] == "REFUND" else k["amount_krw"]
         b["inferred"] += int(inf)
-    return {"as_of": d, "channels": chs, "costs": costs, "can_edit": user.can("recruiting.edit"), "fee_basis": FEE_BASIS_KO, "cost_types": COST_TYPE_KO,
+    return {"as_of": d, "channels": chs, "costs": costs, "can_edit": user.can("recruiting.edit"), "fee_basis": FEE_BASIS_KO, "vat_modes": VAT_KO, "cost_types": COST_TYPE_KO,
             "cost_categories": COST_CATEGORY_KO, "by_category": sorted(by_cat.values(), key=lambda b: (b["year"], -b["krw"]), reverse=False),
             "channel_types": CHANNEL_TYPE_KO,
             "requisitions": [r[0] for r in conn.execute("SELECT requisition_id FROM requisitions ORDER BY requisition_id DESC")]}
@@ -605,6 +612,12 @@ def add_contract(conn, user: Principal, body: dict) -> dict:
         raise HRValidationError("채널 없음")
     if body["fee_basis"] not in FEE_BASIS_KO:
         raise HRValidationError("수수료 기준 선택")
+    if body.get("vat_mode") and body["vat_mode"] not in VAT_KO:
+        raise HRValidationError("VAT 구분 선택")
+    pack = _int(body.get("prepaid_hires"), "선급 인원") if body["fee_basis"] == "PREPAID_PACK" else None
+    if body["fee_basis"] == "PREPAID_PACK" and not pack:
+        raise HRValidationError("선급 TO 패키지는 인원(명)과 금액·통화 필수")
+    basis = "OTHER" if pack else body["fee_basis"]
     fv = body.get("fee_value")
     try:
         fv = float(fv) if fv not in (None, "") else None
@@ -616,13 +629,13 @@ def add_contract(conn, user: Principal, body: dict) -> dict:
     with transaction(conn):
         k = _next_id(conn, "channel_contracts", "contract_id", "CT", 4)
         try:
-            conn.execute("""INSERT INTO channel_contracts(contract_id,channel_id,vendor,fee_basis,fee_value,currency,start_date,end_date,guarantee_days,doc_link,note,created_by,created_at)
-                            VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)""",
-                         (k, body["channel_id"], body["vendor"].strip(), body["fee_basis"], fv, body.get("currency") or None, sd, ed, _int(body.get("guarantee_days"), "보증 기간(일)"),
-                          body.get("doc_link") or None, body.get("note") or None, user.user_id, now_utc()))
+            conn.execute("""INSERT INTO channel_contracts(contract_id,channel_id,vendor,fee_basis,fee_value,currency,start_date,end_date,guarantee_days,doc_link,note,created_by,created_at,vat_mode,prepaid_hires)
+                            VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                         (k, body["channel_id"], body["vendor"].strip(), basis, fv, body.get("currency") or None, sd, ed, _int(body.get("guarantee_days"), "보증 기간(일)"),
+                          body.get("doc_link") or None, body.get("note") or None, user.user_id, now_utc(), body.get("vat_mode") or None, pack))
         except Exception as e:
             if "CHECK" in str(e):
-                raise HRValidationError("수수료: % 기준은 0~100, 고정액·구독은 금액과 통화 필수, 종료일은 시작일 이후")
+                raise HRValidationError("수수료: % 기준은 0~100, 고정액·구독·선급 패키지는 금액과 통화 필수, 종료일은 시작일 이후")
             raise
         audit(conn, user.user_id, "CONTRACT_ADD", "channel_contracts", k, None, dict(body), correlation_id=cid)
     return {"contract_id": k}

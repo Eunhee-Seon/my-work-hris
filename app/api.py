@@ -21,6 +21,7 @@ from .services import hcpace as HP
 from .services import insight as INS
 from .services import orgsize as OS
 from .services import forecast as FC
+from .services import fx as FX
 from .services import recruiting as RC
 from .services import certificates as CERT
 from .services import corehr as CH
@@ -152,6 +153,11 @@ def employees(as_of: str | None = None, status: str = "ACTIVE", country: str | N
 @router.get("/search")
 def search(q: str = "", user: Principal = Depends(current_user), conn=Depends(get_conn)):
     return PE.search(conn, user, q[:60], PE.business_date(conn))
+
+
+@router.get("/fx/reference")
+def fx_reference(user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    return FX.reference(conn)          # display-only "≈ ₩"; pay math uses the round's fixed rate
 
 
 @router.get("/lookups")

@@ -4,7 +4,7 @@
   const id = App.qs.get('id');
   App.page({title: '인사기록카드', crumb: [['employees.html', '임직원 관리'], '인사기록카드'], render: async (el, {me, today}) => {
     const asOf = App.qs.get('as_of') || today;
-    const [d, lk] = await Promise.all([App.api(`/api/employees/${encodeURIComponent(id)}?as_of=${encodeURIComponent(asOf)}`), App.api('/api/lookups')]);
+    const [d, lk, fx] = await Promise.all([App.api(`/api/employees/${encodeURIComponent(id)}?as_of=${encodeURIComponent(asOf)}`), App.api('/api/lookups'), App.api('/api/fx/reference').catch(() => null)]);
     const b = d.basic, E = App.esc, T = App.table, F = App.fmt, has = a => me.actions.includes(a), sm = d.summary || {};
     const active = b.status === 'ACTIVE' || b.status === 'ON_LEAVE';
     const self = me.employee_id === id;
@@ -14,7 +14,11 @@
     const orgLink = (oid, name) => oid ? `<a href="org.html?focus=${encodeURIComponent(oid)}${asOf !== today ? '&as_of=' + asOf : ''}">${E(name || oid)}</a>` : '—';
     const revLink = (rid, label) => rid ? `<a href="review.html?id=${encodeURIComponent(rid)}">${E(label)}</a>` : E(label);
     const compLink = (cid, label) => cid ? `<a href="compchange.html?id=${encodeURIComponent(cid)}">${label}</a>` : label;
-    const money = (ccy, v) => v === null || v === undefined || v === false ? '<span class="blank">—</span>' : `${E(ccy || '')} ${F(v)}`;
+    // "≈ ₩" = display-only reference rate (live ECB, else system rate); pay/budget math never uses it.
+    const usdK = fx && fx.rates && fx.rates.USD, won = v => '₩' + F(Math.round(v * usdK));
+    const krw = (ccy, v) => usdK && ccy === 'USD' && v ? `<small class="krw">≈ ${won(v)}</small>` : '';
+    const fxNote = () => usdK ? `<div class="hint">≈ ₩ 원화 환산 (과거 금액도 현재 환율 적용): USD 1 = ₩${F(usdK, 2)} · ${E(fx.source)}${fx.as_of ? ' ' + E(fx.as_of) : ''}${fx.note ? ' · ' + E(fx.note) : ''} · 참고용 (지급·예산 계산에는 쓰지 않음)</div>` : '';
+    const money = (ccy, v) => v === null || v === undefined || v === false ? '<span class="blank">—</span>' : `${E(ccy || '')} ${F(v)}${krw(ccy, v)}`;
     const pctS = p => p === null || p === undefined ? '<span class="blank">산출 불가</span>' : `${p > 0 ? '+' : ''}${F(p, 1)}%`;
     const pos = b.positions.length ? b.positions.map(p => E(p.role)).join(', ') : '';
     const rl = b.reporting_line;
@@ -174,8 +178,8 @@
       const body = Object.keys(byY).sort().reverse().map(y => `<section class="ch-year"><h4>${y}<span class="muted">${byY[y].length}건</span></h4><ol class="ch-list">
         ${byY[y].map(r => { const t = cg(r) === 'pay' && !chs.amt ? {...r, title: mask(r.title)} : r;
           return `<li class="g-${cg(r)}${r.status === 'CANCELLED' ? ' cx' : ''}"><time>${E(r.date.slice(5).replace('-', '.'))}</time>
-            <span class="ch-kind">${E(r.kind)}</span><span class="ch-t">${ev(t)}</span>${r.recorded_at ? `<span class="ch-rec">등록 ${E(r.recorded_at)}</span>` : ''}</li>`; }).join('')}</ol></section>`).join('');
-      return strip + chips + (body || '<div class="empty">해당 구분 기록 없음</div>');
+            <span class="ch-kind">${E(r.kind)}</span><span class="ch-t">${chs.amt && usdK && cg(r) === 'pay' && /USD/.test(r.title) ? ev(t).replace(/\d{1,3}(?:,\d{3})+(?![\d주])/g, m => `${m}<small class="krw">≈ ${won(+m.replace(/,/g, ''))}</small>`) : ev(t)}</span>${r.recorded_at ? `<span class="ch-rec">등록 ${E(r.recorded_at)}</span>` : ''}</li>`; }).join('')}</ol></section>`).join('');
+      return strip + chips + (chs.amt && hasPay ? fxNote() : '') + (body || '<div class="empty">해당 구분 기록 없음</div>');
     }
     function wireChron() {
       const box = document.getElementById('chron'); if (!box) return;
@@ -251,16 +255,16 @@
       comp: () => {
         const C = [...(d.compensation || [])].reverse();
         const TYPES = Object.fromEntries((lk.comp_change_types || []).map(t => [t.code, t.name_ko]));
-        return (d.compensation ? `<div class="note">${E(d.compensation_note || '')}</div>${sect('연봉 변경 이력 (원통화)', has('comp.request') && active ? '<button class="sm" data-act="comp">+ 보상 변경</button>' : '')}
+        return (d.compensation ? `<div class="note">${E(d.compensation_note || '')}</div>${d.compensation.some(c => c.currency === 'USD') ? fxNote() : ''}${sect('연봉 변경 이력 (원통화)', has('comp.request') && active ? '<button class="sm" data-act="comp">+ 보상 변경</button>' : '')}
           ${T([{key: 'valid_from', label: '효력일'}, {key: 'valid_to', label: '종료일', render: r => cur(r.valid_to)}, {key: 'currency', label: '통화'},
             {key: 'prev_base', label: '변경 전', num: 1, render: r => r.prev_base === null ? '<span class="blank">입사 처우</span>' : F(r.prev_base)},
-            {key: 'annual_base', label: '기본연봉', num: 1, render: r => compLink(r.comp_id, F(r.annual_base))}, {key: 'pct', label: '인상률', num: 1, render: r => r.kind === 'HIRE' ? '' : compLink(r.comp_id, pctS(r.pct))},
-            {key: 'annual_pbb_target', label: '목표 PBB', num: 1},
+            {key: 'annual_base', label: '기본연봉', num: 1, render: r => compLink(r.comp_id, F(r.annual_base)) + krw(r.currency, r.annual_base)}, {key: 'pct', label: '인상률', num: 1, render: r => r.kind === 'HIRE' ? '' : compLink(r.comp_id, pctS(r.pct))},
+            {key: 'annual_pbb_target', label: '목표 PBB', num: 1, render: r => F(r.annual_pbb_target) + krw(r.currency, r.annual_pbb_target)},
             {key: 'types', label: '변경 유형', render: r => r.kind === 'HIRE' ? '입사' : r.detail ? r.detail.type_names.map(E).join(', ') : '<span class="blank">미확인</span>'},
             {key: 'rv', label: '연계 평가', render: r => r.review ? revLink(r.review.review_id, `${r.review.year} ${r.review.final_grade}`) : r.kind === 'HIRE' ? '' : `<span class="blank">${r.detail ? '미연계' : '미확인'}</span>`}], C)}` : '')
           + (d.bonus ? `${sect('PBB 지급 이력 (목표 vs 확정)', has('comp.request') ? '<button class="sm" id="addBonus">+ PBB 지급 등록</button>' : '')}
-          ${T([{key: 'year', label: '성과연도'}, {key: 'final_grade', label: '평가', render: r => revLink(r.review_id, r.final_grade)}, {key: 'target_amount', label: '목표 PBB', num: 1, render: r => r.target_amount ? F(r.target_amount) : '<span class="blank">미확인</span>'},
-            {key: 'amount', label: '확정 지급액', num: 1}, {key: 'rate_pct', label: '지급률', num: 1, render: r => r.rate_pct === null ? '—' : F(r.rate_pct, 1) + '%'}, {key: 'currency', label: '통화'},
+          ${T([{key: 'year', label: '성과연도'}, {key: 'final_grade', label: '평가', render: r => revLink(r.review_id, r.final_grade)}, {key: 'target_amount', label: '목표 PBB', num: 1, render: r => r.target_amount ? F(r.target_amount) + krw(r.currency, r.target_amount) : '<span class="blank">미확인</span>'},
+            {key: 'amount', label: '확정 지급액', num: 1, render: r => F(r.amount) + krw(r.currency, r.amount)}, {key: 'rate_pct', label: '지급률', num: 1, render: r => r.rate_pct === null ? '—' : F(r.rate_pct, 1) + '%'}, {key: 'currency', label: '통화'},
             {key: 'planned_date', label: '지급 예정일'}, {key: 'paid_date', label: '실제 지급일'}, {key: 'payment_status', label: '상태', render: r => App.statusTag(r.payment_status)}], [...d.bonus].reverse(), {empty: '지급 이력 없음'})}
           <div class="hint">지급 요건: 성과연도 다음 해 1월 1일 재직(결정 D3). 등급별 지급률은 정책 미설정 — 시스템이 계산하지 않습니다.</div>` : '')
           + (d.allowances ? sect('수당 (직책수당 등)', has('comp.request') && active ? '<button class="sm" id="addAllow">+ 수당 등록</button>' : '') + T([{key: 'allowance_type', label: '수당'}, {key: 'monthly_amount', label: '월 금액', num: 1}, {key: 'currency', label: '통화'}, {key: 'valid_from', label: '시작'}, {key: 'valid_to', label: '종료', render: r => cur(r.valid_to)}, {key: 'note', label: '비고'},

@@ -1,3 +1,4 @@
+import os
 import sqlite3
 import sys
 from pathlib import Path
@@ -6,6 +7,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+os.environ.setdefault("HRIS_FX_LIVE", "0")   # tests never call the external FX source (browser servers inherit this)
 
 from app import db as dbm  # noqa: E402
 from app.cli import build  # noqa: E402

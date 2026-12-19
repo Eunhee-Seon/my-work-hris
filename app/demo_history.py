@@ -137,14 +137,30 @@ def _paths(conn) -> int:
     return n
 
 
+def _contracts(conn) -> int:
+    """Two labelled fictional platform contracts showing other fee models: % of base (VAT excluded) and a prepaid hire package."""
+    rows = [("CH-DEMO-PF", "PeopleBoard 플랫폼 (가상)", "VC-DEMO-PF-2026", "PCT_OF_BASE", 7.0, None, "채용 플랫폼 — 입사자 기본연봉의 7%, VAT 별도 (합성 예시)"),
+            ("CH-DEMO-PP", "TalentPass 선급 TO (가상)", "VC-DEMO-PP-2026", "OTHER", 35000000.0, 10, "TO 10명분 선급 3,500만원, VAT 별도, 미사용분 이월·환불 없음 (합성 예시)")]
+    for ch, name, k, basis, fv, pack, note in rows:
+        conn.execute("INSERT INTO recruit_channels(channel_id, name, channel_type, note) VALUES (?,?,'JOB_BOARD',?)", (ch, name, LABEL))
+        conn.execute("""INSERT INTO channel_contracts(contract_id, channel_id, vendor, fee_basis, fee_value, currency, start_date, end_date, guarantee_days, note,
+                        created_by, created_at, vat_mode, prepaid_hires) VALUES (?,?,?,?,?,'KRW','2026-01-01','2027-01-01',NULL,?,?,?, 'EXCLUDED', ?)""",
+                     (k, ch, name, basis, fv, note, SYS, "2026-01-01T00:00:00+00:00", pack))
+    return len(rows)
+
+
 def load(conn) -> dict:
     if conn.execute("SELECT value FROM app_settings WHERE key='seed_profile'").fetchone()[0] != "synthetic_v2":
         raise SystemExit("demo history is for the synthetic_v2 demo DB only")
-    if conn.execute("SELECT 1 FROM app_settings WHERE key='demo_history'").fetchone():
-        return {"status": "already-loaded"}
-    today = PC._today(conn)
+    today, out = PC._today(conn), {}
+    has = lambda k: conn.execute("SELECT 1 FROM app_settings WHERE key=?", (k,)).fetchone()
     with transaction(conn):
-        out = {"rounds": _rounds(conn, today), "grade_paths": _paths(conn)}
-        conn.execute("INSERT INTO app_settings(key, value, description, source) VALUES ('demo_history', ?, ?, 'DEMO_HISTORY')",
-                     (today, "합성 예시: 과거 연봉조정 라운드(실적 역산) + 과거 평가 등급 결정 과정"))
-    return out
+        if not has("demo_history"):
+            out |= {"rounds": _rounds(conn, today), "grade_paths": _paths(conn)}
+            conn.execute("INSERT INTO app_settings(key, value, description, source) VALUES ('demo_history', ?, ?, 'DEMO_HISTORY')",
+                         (today, "합성 예시: 과거 연봉조정 라운드(실적 역산) + 과거 평가 등급 결정 과정"))
+        if not has("demo_contracts"):
+            out["contracts"] = _contracts(conn)
+            conn.execute("INSERT INTO app_settings(key, value, description, source) VALUES ('demo_contracts', ?, ?, 'DEMO_HISTORY')",
+                         (today, "합성 예시: 채용 플랫폼 계약(연봉 % · VAT 별도, 선급 TO 패키지)"))
+    return out or {"status": "already-loaded"}
