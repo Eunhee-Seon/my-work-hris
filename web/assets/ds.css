@@ -103,6 +103,8 @@
 [data-ds] .ds-callout.info{background:var(--ds-info-wash);color:var(--ds-info);border-color:transparent}
 [data-ds] .ds-callout.warn{background:var(--ds-warn-wash);color:var(--ds-warn);border-color:transparent}
 [data-ds] .ds-callout.err{background:var(--ds-err-wash);color:var(--ds-err);border-color:transparent}
+[data-ds] .ds-callout>.ds-hints{margin:0;color:var(--ds-text-2)}   /* guidance list inside a callout box */
+[data-ds] .tablewrap th,[data-ds] .tablewrap td{word-break:keep-all}   /* Korean wraps at spaces, never mid-word; narrow tables scroll inside .tablewrap */
 [data-ds] .ds-empty{padding:var(--ds-sp-6);text-align:center;color:var(--ds-text-2);font-size:var(--ds-fs-md)}
 
 /* ---------- tables: density, sticky identity columns, mobile cards ---------- */

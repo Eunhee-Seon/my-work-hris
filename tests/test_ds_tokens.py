@@ -26,7 +26,8 @@ def test_every_selector_is_scoped():
 
 def test_entry_puts_legacy_below_ds():
     e = (ASSETS / "ds-entry.css").read_text(encoding="utf-8")
-    assert e.index("@layer legacy, ds;") < e.index('@import url("app.css") layer(legacy)') < e.index('@import url("ds.css") layer(ds)')
+    imp = lambda f, layer: re.search(rf'@import url\("{f}(\?v=[0-9a-f]+)?"\) layer\({layer}\)', e).start()   # ?v= = content stamp
+    assert e.index("@layer legacy, ds;") < imp("app.css", "legacy") < imp("ds.css", "ds")
 
 
 def test_text_contrast_aa_on_all_backgrounds():

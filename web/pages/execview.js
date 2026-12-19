@@ -2,15 +2,15 @@
    Input = the exec_dashboard() payload: numbers only, formatted here, so the home, the report and the email show the same values. */
 window.ExecView = (el, p, {wow = null, head = ''} = {}) => {
   const E = App.esc, F = App.fmt, D = App.ds, K = p.kpis;
-  const won = v => v === null || v === undefined ? '—' : `₩${F(Math.round(v / 1e6))}<small>백만</small>`;
-  const delta = k => { if (!wow || !(k in wow)) return ''; const d = wow[k]; return ` · 전주 대비 ${d > 0 ? '+' : ''}${K[k].unit === 'KRW' ? '₩' + F(Math.round(d / 1e6)) + '백만' : F(d, Number.isInteger(d) ? 0 : 1)}`; };
+  const won = v => App.won(v, {short: true});                                     // KPI: short form, exact won on hover
+  const delta = k => { if (!wow || !(k in wow)) return ''; const d = wow[k]; return ` · 전주 대비 ${d > 0 ? '+' : ''}${K[k].unit === 'KRW' ? App.wonText(d, {short: true}) : F(d, Number.isInteger(d) ? 0 : 1)}`; };
   const card = (k, value, sub) => K[k] && {label: K[k].label, value, unit: ['KRW'].includes(K[k].unit) ? '' : K[k].unit, sub: (sub || '') + delta(k)};
   const kpis = [card('headcount', F(K.headcount.value), K.headcount.target ? `${K.headcount.target_year}년 목표 ${F(K.headcount.target)}명` : `${K.headcount.target_year}년 목표 미입력`),
     K.hires_12m && {label: '최근 12개월 입사 / 퇴사', value: `+${F(K.hires_12m.value)} / −${F(K.exits_12m.value)}`, sub: `이전 12개월 +${F(K.hires_12m.prev)} / −${F(K.exits_12m.prev)}${delta('exits_12m')}`},
     card('attrition_pct', F(K.attrition_pct && K.attrition_pct.value, 1), K.attrition_pct && `퇴사 ${F(K.attrition_pct.exits)}명`),
     card('early_exit_pct', F(K.early_exit_pct && K.early_exit_pct.value, 1), '퇴사자 중 재직 1년 미만'),
     card('monthly_cost_krw', won(K.monthly_cost_krw && K.monthly_cost_krw.value), K.monthly_cost_krw && `${E(K.monthly_cost_krw.month)} · 기본연봉+목표 PBB ÷ 12 (추정)`),
-    card('per_head_monthly_krw', K.per_head_monthly_krw && `₩${F(Math.round(K.per_head_monthly_krw.value / 1e4))}<small>만</small>`, '고정 OT 포함 기본연봉 기준 (추정)'),
+    card('per_head_monthly_krw', K.per_head_monthly_krw && won(K.per_head_monthly_krw.value), '고정 OT 포함 기본연봉 기준 (추정)'),
     card('open_to', F(K.open_to.value), '오픈 · 진행 · 오퍼 · 수락')].filter(Boolean);
   const box = id => `<div id="xv-${id}"></div>`;
   el.innerHTML = `${head}${D.callout(`기준일 ${E(p.as_of)} · ${E(p.data_note)} · ${p.notes.map(E).join(' · ')}`)}
@@ -32,7 +32,7 @@ window.ExecView = (el, p, {wow = null, head = ''} = {}) => {
   } else $('hc').innerHTML = D.empty('추이 데이터 없음');
   $('org').innerHTML = p.org ? App.table([{key: 'name', label: '본부'}, {key: 'headcount', label: '현재', num: 1}, {key: 'target', label: '목표', num: 1},
     {key: 'proj', label: '전망 (최근 12개월)', num: 1, render: u => F(u.proj, 0)},
-    ...(p.comp_visible ? [{key: 'monthly_cost_krw', label: '월 인건비', num: 1, render: u => u.cost_hidden ? '<span class="blank">비공개(n<5)</span>' : u.monthly_cost_krw ? `₩${F(Math.round(u.monthly_cost_krw / 1e6))}백만` : '—'}] : [])], p.org) : D.empty('권한 또는 데이터 없음');
+    ...(p.comp_visible ? [{key: 'monthly_cost_krw', label: '월 인건비', num: 1, render: u => u.cost_hidden ? '<span class="blank">비공개(n<5)</span>' : App.won(u.monthly_cost_krw)}] : [])], p.org) : D.empty('권한 또는 데이터 없음');
   const r = p.recruiting;
   $('rec').innerHTML = r ? D.stats([{label: '승인 TO', value: F(r.approved)}, {label: '충원(입사 완료)', value: F(r.filled), sub: `충원율 ${F(r.fill_rate_pct, 1)}%`}], {n: 2})
     + D.dist(Object.keys(r.status_counts).map(k => ({label: k, n: r.status_counts[k]})), {label: 'TO 진행 상태'}) + `<div class="hint">승인→수락 중앙값 ${F(r.median_days)}일 · <a href="recruiting.html">채용 관리 →</a></div>` : D.empty('게시된 스냅샷 없음');
@@ -44,7 +44,7 @@ window.ExecView = (el, p, {wow = null, head = ''} = {}) => {
   const pc = p.perf;
   $('pc').innerHTML = pc ? `${D.stats([{label: `${pc.year}년 평가 완료율`, value: F(pc.completion_pct, 1), unit: '%', meter: pc.completion_pct, sub: `확정 ${F(pc.final)} / 대상 ${F(pc.n)}`}], {n: 1})}
       <div class="hint">${E(pc.grade_year)}년 확정 등급 분포${pc.grade_year !== pc.year ? ' (참고)' : ''}</div>${D.gradeDist(pc.grades)}
-      ${pc.round ? `<div class="hint" style="margin-top:8px">최근 연봉조정: ${E(pc.round.name)} · 효력 ${E(pc.round.effective_date)}${pc.round.applied_increase_krw !== undefined ? ` · 반영 증가액 ₩${F(Math.round((pc.round.applied_increase_krw || 0) / 1e6))}백만` : ''}</div>` : ''}` : D.empty('권한 또는 데이터 없음');
+      ${pc.round ? `<div class="hint" style="margin-top:8px">최근 연봉조정: ${E(pc.round.name)} · 효력 ${E(pc.round.effective_date)}${pc.round.applied_increase_krw !== undefined ? ` · 반영 증가액 ${App.won(pc.round.applied_increase_krw)}` : ''}</div>` : ''}` : D.empty('권한 또는 데이터 없음');
   const c = p.changes;
   $('chg').innerHTML = D.stats([{label: '입사 예정', value: F(c.hires)}, {label: '퇴사 예정', value: F(c.exits)}], {n: 2})
     + (c.events.length ? App.table([{key: 'date', label: '예정일'}, {key: 'type', label: '구분'}, {key: 'org', label: '조직'}], c.events) : D.empty('30일 내 예정 없음'));

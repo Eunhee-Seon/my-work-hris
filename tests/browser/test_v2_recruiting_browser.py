@@ -241,7 +241,7 @@ def test_r6_channels_costs(browser, base):
     page.get_by_text("채널별 지원 · 입사 · 비용").wait_for()
     page.locator("#ct canvas").wait_for()
     row = page.locator("tr", has_text="Agency").first
-    assert "₩18,400,000" in row.inner_text()
+    assert row.locator('.won[title="18,400,000원"]').count() >= 1      # exact won on hover; shown as 1,840만원
     page.get_by_text("현 직장 카운터오퍼").wait_for()
     page.wait_for_timeout(1000)
     shot(page, "r06_analytics")

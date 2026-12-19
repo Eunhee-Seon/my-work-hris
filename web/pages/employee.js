@@ -15,10 +15,10 @@
     const revLink = (rid, label) => rid ? `<a href="review.html?id=${encodeURIComponent(rid)}">${E(label)}</a>` : E(label);
     const compLink = (cid, label) => cid ? `<a href="compchange.html?id=${encodeURIComponent(cid)}">${label}</a>` : label;
     // "≈ ₩" = display-only reference rate (live ECB, else system rate); pay/budget math never uses it.
-    const usdK = fx && fx.rates && fx.rates.USD, won = v => '₩' + F(Math.round(v * usdK));
+    const usdK = fx && fx.rates && fx.rates.USD, won = v => App.wonText(v * usdK);
     const krw = (ccy, v) => usdK && ccy === 'USD' && v ? `<small class="krw">≈ ${won(v)}</small>` : '';
-    const fxNote = () => usdK ? `<div class="hint">≈ ₩ 원화 환산 (과거 금액도 현재 환율 적용): USD 1 = ₩${F(usdK, 2)} · ${E(fx.source)}${fx.as_of ? ' ' + E(fx.as_of) : ''}${fx.note ? ' · ' + E(fx.note) : ''} · 참고용 (지급·예산 계산에는 쓰지 않음)</div>` : '';
-    const money = (ccy, v) => v === null || v === undefined || v === false ? '<span class="blank">—</span>' : `${E(ccy || '')} ${F(v)}${krw(ccy, v)}`;
+    const fxNote = () => usdK ? `<div class="hint">≈ ₩ 원화 환산 (과거 금액도 현재 환율 적용): USD 1 = ${F(usdK, 2)}원 · ${E(fx.source)}${fx.as_of ? ' ' + E(fx.as_of) : ''}${fx.note ? ' · ' + E(fx.note) : ''} · 참고용 (지급·예산 계산에는 쓰지 않음)</div>` : '';
+    const money = (ccy, v) => v === null || v === undefined || v === false ? '<span class="blank">—</span>' : ccy === 'KRW' ? App.won(v) : `${E(ccy || '')} ${F(v)}${krw(ccy, v)}`;
     const pctS = p => p === null || p === undefined ? '<span class="blank">산출 불가</span>' : `${p > 0 ? '+' : ''}${F(p, 1)}%`;
     const pos = b.positions.length ? b.positions.map(p => E(p.role)).join(', ') : '';
     const rl = b.reporting_line;
@@ -133,7 +133,7 @@
 
     // ------------------------------------------------------------ hire cost / refund block (vendor contract version valid at hire)
     function costHtml(hc) {
-      const c = hc.contract, f = hc.refund, won = v => v === null || v === undefined ? '<span class="blank">—</span>' : `KRW ${F(v)}`;
+      const c = hc.contract, f = hc.refund, won = v => App.won(v);
       const fee = c.fee_basis === 'PCT_OF_BASE' ? `입사자 기본연봉의 ${F(c.fee_value, 1)}%` : `${E(c.fee_basis_ko)} ${F(c.fee_value)}`;
       const bands = (c.bands || []).map(b => `${b.from_month_inclusive}~${b.to_month_exclusive}개월 미만 ${F(b.refund_pct)}%`).join(' · ');
       return `<div class="grid2"><dl class="kv"><dt>업체</dt><dd>${E(c.vendor)}</dd><dt>계약 버전</dt><dd>${E(c.contract_id)} <span class="muted">(${E(c.valid)})</span></dd>
@@ -142,7 +142,7 @@
           <dt>계약서</dt><dd>${E(c.doc_link || '—')} <span class="muted">(가상 문서번호)</span></dd></dl>
         <dl class="kv">${f ? `<dt>퇴사일 · 유형</dt><dd>${E(f.exit_date)}${b.exit_date === f.exit_date && d.exits ? ` · ${E(App.L('exit', (d.exits.find(x => x.exit_date === f.exit_date) || {}).exit_type))}` : ''}</dd>
           <dt>보증 종료(미포함)</dt><dd>${E(f.guarantee_end_exclusive)}</dd><dt>환급 판정</dt><dd><span class="tag ${['REFUNDED', 'PARTIAL_REFUNDED', 'REPLACED'].includes(f.status) ? 't-ok' : f.status === 'OUTSIDE_GUARANTEE' || f.status === 'NO_REFUND' ? 't-mute' : 't-warn'}">${E(f.status_ko)}</span></dd>
-          <dt>예상 환급 (검토용)</dt><dd>${won(f.estimated_refund_krw)} <span class="muted">(명목 ${F(f.nominal_rate_pct)}%)</span></dd><dt>확정 환급</dt><dd>${f.confirmed_refund_krw ? won(f.confirmed_refund_krw) : '<span class="blank">미확정</span>'}</dd>` : '<dt>환급</dt><dd><span class="blank">해당 없음 (퇴사 없음)</span></dd>'}
+          <dt>예상 환급 (검토용)</dt><dd>${won(f.estimated_refund_krw)} <span class="muted">(명목 ${F(f.nominal_rate_pct)}%)</span></dd><dt>확정 환급</dt><dd>${f.confirmed_refund_krw !== null && f.confirmed_refund_krw !== undefined ? won(f.confirmed_refund_krw) : '<span class="blank">미확정</span>'}</dd>` : '<dt>환급</dt><dd><span class="blank">해당 없음 (퇴사 없음)</span></dd>'}
           <dt>순비용</dt><dd><b>${won(hc.net_cost_krw)}</b></dd></dl></div>
         <div class="hint">${E(hc.note)} ${f && ['UNDER_REVIEW', 'REPLACEMENT_PENDING'].includes(f.status) && has('recruiting.edit') ? '<a href="recruit_channels.html#refunds">환급 확정 처리 →</a>' : ''}</div>`;
     }

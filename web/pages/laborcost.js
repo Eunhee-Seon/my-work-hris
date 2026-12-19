@@ -4,7 +4,8 @@ App.page({title: '인건비 분석', crumb: [['summary.html', 'People Analytics'
   render: async (el, {today}) => {
     const E = App.esc, F = App.fmt, ds = App.ds, P = Object.fromEntries(App.qs);
     const DIM = {org: '조직', function: '직군(조직 기능)', position: '직책', degree: '최종학력', exp: '실무경력', tenure: '근속기간', country: '근무 국가'};
-    const won = v => v === null || v === undefined ? '<span class="blank">n<5</span>' : `₩${F(Math.round(v / 1e6))}M`;
+    const won = (v, short) => v === null || v === undefined ? '<span class="blank">n<5</span>' : App.won(v, {short});   // null = suppressed (n<5)
+    const WS = v => App.wonText(v, {short: true});
     const pct = v => v === null || v === undefined ? '<span class="blank">—</span>' : `${v > 0 ? '+' : ''}${F(v, 2)}%`;
     const opts = (o, v) => Object.entries(o).map(([k, l]) => `<option value="${k}" ${k === v ? 'selected' : ''}>${E(l)}</option>`).join('');
     const cur = today.slice(0, 7);
@@ -31,17 +32,17 @@ App.page({title: '인건비 분석', crumb: [['summary.html', 'People Analytics'
       const max = Math.max(1, ...br.steps.map(s => Math.abs(s.krw)));
       const cell = (r, c) => x.cells.find(z => z.row === r && z.col === c);
       document.getElementById('out').innerHTML = ds.callout(`<b>추정 인건비</b> (basis: ESTIMATE) · ${E(m.actual_note)} · ${E(m.budget_note)}`, 'info')
-        + ds.stats([{label: `월 인건비 (${E(row.month || '')}${row.partial ? ', 기준일까지' : ''})`, value: won(row.monthly_krw)},
-          {label: `${E((row.month || '').slice(0, 4))}년 누적`, value: won(row.ytd_krw)},
-          {label: '1인당 평균 (연)', value: won(row.avg_annual_krw), sub: `재직 ${F(row.n)}명 · 휴직 ${F(row.on_leave)}명 포함`},
-          {label: '1인당 중앙값 (연)', value: won(row.median_annual_krw)}, {label: '전월 대비', value: pct(row.mom_pct)}, {label: '전년 동월 대비', value: pct(row.yoy_pct)}])
+        + ds.stats([{label: `월 인건비 (${E(row.month || '')}${row.partial ? ', 기준일까지' : ''})`, value: won(row.monthly_krw, true)},
+          {label: `${E((row.month || '').slice(0, 4))}년 누적`, value: won(row.ytd_krw, true)},
+          {label: '1인당 평균 (연)', value: won(row.avg_annual_krw, true), sub: `재직 ${F(row.n)}명 · 휴직 ${F(row.on_leave)}명 포함`},
+          {label: '1인당 중앙값 (연)', value: won(row.median_annual_krw, true)}, {label: '전월 대비', value: pct(row.mom_pct)}, {label: '전년 동월 대비', value: pct(row.yoy_pct)}])
         + `<div class="grid2"><div class="panel">${ds.sec('월별 인건비 (추정)', {sub: '막대 = 월 인건비. 마지막 달이 기준일 이전이면 기준일까지'})}<div id="lc1" class="chart"></div></div>
           <div class="panel">${ds.sec('전월 대비 변화 요인', {sub: `${E(br.from_date)} → ${E(br.to_date)} · 산술 분해 (원인 아님)`})}
-            <div class="lc-br"><div><span>전월</span><b>${won(br.start_krw)}</b></div>${br.steps.map(s => `<div><span>${E(s.label)}</span><i class="${s.krw < 0 ? 'neg' : ''}" style="width:${Math.abs(s.krw) / max * 60}%"></i><b>${s.krw < 0 ? '−' : '+'}${won(Math.abs(s.krw))}</b></div>`).join('')}
+            <div class="lc-br"><div><span>전월</span><b>${won(br.start_krw)}</b></div>${br.steps.map(s => `<div><span>${E(s.label)}</span><i class="${s.krw < 0 ? 'neg' : ''}" style="width:${Math.abs(s.krw) / max * 60}%"></i><b>${App.won(s.krw, {sign: true})}</b></div>`).join('')}
             <div class="tot"><span>이번 달</span><b>${won(br.end_krw)}</b></div></div>
             <ul class="ds-hints"><li>재직자 보상 변경은 전월 환율로, 환율 변동은 같은 사람의 환율 차이만 계산합니다.</li><li>조직 이동은 전체 합계에 영향이 없습니다.</li></ul></div></div>
         <div class="panel">${ds.sec('실적과 시나리오 전망', {sub: `실선 = 추정 실적 · 점선 = 시나리오 (${sc.horizon}개월) · ${sc.raise_pct === null ? E(sc.raise_note) : `인상률 가정 ${F(sc.raise_pct, 1)}% 적용`}`})}
-          <div class="grid2"><div><h3>월 인건비 (백만 원)</h3><div id="lc2" class="chart"></div></div><div><h3>인원 (명)</h3><div id="lc3" class="chart"></div></div></div>
+          <div class="grid2"><div><h3>월 인건비</h3><div id="lc2" class="chart"></div></div><div><h3>인원 (명)</h3><div id="lc3" class="chart"></div></div></div>
           ${App.table([{key: 'name', label: '시나리오'}, {key: 'hire', label: '월 입사율', num: 1, render: r => `${F(r.hire, 2)}%`}, {key: 'exit', label: '월 퇴사율', num: 1, render: r => `${F(r.exit, 2)}%`},
             {key: 'hc', label: `${sc.horizon}개월 뒤 인원`, num: 1, render: r => F(r.hc[r.hc.length - 1], 1)}, {key: 'm', label: `${sc.horizon}개월 뒤 월 인건비`, num: 1, render: r => won(r.monthly_krw[r.monthly_krw.length - 1])},
             {key: 'c', label: '기간 누적', num: 1, render: r => won(r.cumulative_krw)}, {key: 'basis', label: '근거'}], Object.values(sc.scenarios))}
@@ -56,18 +57,19 @@ App.page({title: '인건비 분석', crumb: [['summary.html', 'People Analytics'
           {key: 'base_monthly_krw', label: '기본연봉분', num: 1, render: r => won(r.base_monthly_krw)}, {key: 'pbb_monthly_krw', label: '목표 PBB분', num: 1, render: r => won(r.pbb_monthly_krw)},
           {key: 'monthly_krw', label: '월 인건비', num: 1, render: r => won(r.monthly_krw)}, {key: 'ytd_krw', label: '연 누적', num: 1, render: r => won(r.ytd_krw)},
           {key: 'mom_pct', label: '전월 대비', num: 1, render: r => pct(r.mom_pct)}, {key: 'yoy_pct', label: '전년 동월 대비', num: 1, render: r => pct(r.yoy_pct)}], [...m.rows].reverse())}</details>
-        <ul class="ds-hints"><li>${E(m.note)}</li><li>평가등급별 보상은 평가가 명시 연결된 기록만 쓰므로 <a href="perfcomp.html">평가·보상 분석</a>에서 봅니다.</li><li>금액 단위 ₩M = 백만 원, KRW 환산.</li></ul>`;
+        <ul class="ds-hints"><li>${E(m.note)}</li><li>평가등급별 보상은 평가가 명시 연결된 기록만 쓰므로 <a href="perfcomp.html">평가·보상 분석</a>에서 봅니다.</li><li>금액은 KRW 환산이며, 금액에 마우스를 올리면 원 단위 금액이 보입니다.</li></ul>`;
       SC0 = sc;
       const hist = m.rows.slice(-12);
-      fc('lc2', hist.map(r => ({month: r.month, monthly_krw: r.monthly_krw})), 'monthly_krw', r => typeof r === 'number' ? Math.round(r / 1e6) : Math.round(r.monthly_krw / 1e6));
+      fc('lc2', hist.map(r => ({month: r.month, monthly_krw: r.monthly_krw})), 'monthly_krw', r => typeof r === 'number' ? r : r.monthly_krw, false, true);
       fc('lc3', hist.map(r => ({month: r.month, n: r.n})), 'hc', r => typeof r === 'number' ? r : r.n, true);
-      App.chart(document.getElementById('lc1'), {xAxis: {type: 'category', data: m.rows.map(r => r.month + (r.partial ? '*' : ''))}, yAxis: {type: 'value', name: '백만 원'},
-        tooltip: {trigger: 'axis', valueFormatter: v => `₩${F(v)}M`}, series: [{type: 'bar', name: '월 인건비', data: m.rows.map(r => Math.round(r.monthly_krw / 1e6)), itemStyle: {borderRadius: [4, 4, 0, 0]}}]});
+      App.chart(document.getElementById('lc1'), {xAxis: {type: 'category', data: m.rows.map(r => r.month + (r.partial ? '*' : ''))}, yAxis: {type: 'value', axisLabel: {formatter: WS}},
+        tooltip: {trigger: 'axis', valueFormatter: WS}, series: [{type: 'bar', name: '월 인건비', data: m.rows.map(r => r.monthly_krw), itemStyle: {borderRadius: [4, 4, 0, 0]}}]});
     }
-    function fc(id, hist, key, conv, conf) {   // actual (solid) then three scenarios (dashed) on one axis; colours follow the scenario, not its rank
+    function fc(id, hist, key, conv, conf, money) {   // actual (solid) then three scenarios (dashed) on one axis; colours follow the scenario, not its rank
       const xs = [...hist.map(r => r.month), ...sc0().months], pad = hist.length - 1, S = sc0().scenarios;
       const line = (k, name) => ({type: 'line', name, symbol: 'none', lineStyle: {type: 'dashed'}, data: [...Array(pad).fill(null), conv(hist[pad]), ...S[k][key].map(conv)]});
-      App.chart(document.getElementById(id), {legend: {top: 0}, grid: {left: 52, right: 16, top: 36, bottom: 32}, xAxis: {type: 'category', data: xs}, yAxis: {type: 'value', scale: true},
+      App.chart(document.getElementById(id), {legend: {top: 0}, grid: {left: money ? 76 : 52, right: 16, top: 36, bottom: 32}, xAxis: {type: 'category', data: xs}, yAxis: {type: 'value', scale: true, ...(money ? {axisLabel: {formatter: WS}} : {})},
+        ...(money ? {tooltip: {trigger: 'axis', valueFormatter: WS}} : {}),
         series: [{type: 'line', name: '실적(추정)', symbol: 'none', data: hist.map(conv)}, line('base', '기준'), line('optimistic', '낙관'), line('conservative', '보수'),
           ...(conf ? [{type: 'line', name: '확정 일정', symbol: 'none', lineStyle: {type: 'dotted'}, data: [...Array(pad + 1).fill(null), ...sc0().confirmed_hc]}] : [])]});
     }

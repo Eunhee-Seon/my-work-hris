@@ -248,8 +248,8 @@ def test_p10_round_create_and_simulate(browser, base):
     row.locator("[data-k=link]").check()
     page.click("#save")
     page.locator(".toast", has_text="저장했습니다").wait_for()
-    page.locator(".kpirow", has_text="연간 증가액").get_by_text(f"₩{nb - S['new_base']:,}").wait_for()
-    page.locator(".kpirow", has_text="잔여 ₩").wait_for()
+    page.locator(".kpirow", has_text="연간 증가액").locator(f'.won[title="{nb - S['new_base']:,}원"]').first.wait_for()   # exact won on hover
+    page.locator(".kpirow", has_text="잔여 ").locator(".won").first.wait_for()
     shot(page, "p10_round_sim")
     page.context.close()
 

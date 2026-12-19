@@ -39,6 +39,20 @@ def _f(v, d=0):
     return f"{v:,.{d}f}"
 
 
+def won(v, short=False, sign=False) -> str:
+    """Same rules as App.wonText (web/assets/app.js): 5억 5,000만원 / 7,400만원 / 9,000원; short: 5.50억원; None → —, 0 → 0원."""
+    if v is None:
+        return "—"
+    n = round(v); a = abs(n); s = "−" if n < 0 else "+" if sign and n > 0 else ""
+    if a < 10_000:
+        return f"{s}{a:,}원"
+    man = round(a / 10_000)
+    if short and man >= 10_000:
+        return f"{s}{a / 1e8:,.2f}억원"
+    eok, rest = divmod(man, 10_000)
+    return f"{s}{eok:,}억{f' {rest:,}만' if rest else ''}원" if eok else f"{s}{rest:,}만원"
+
+
 def render(conn, run: dict, rec: dict | None = None, link_base: str = "") -> str:
     p = XD.redact(run["payload"], _viewer(conn, rec))
     k, w = p["kpis"], p.get("wow") or {}
@@ -48,14 +62,14 @@ def render(conn, run: dict, rec: dict | None = None, link_base: str = "") -> str
         if key not in w:
             return ""
         d = w[key]
-        return f" <span style='color:#626871'>(전주 대비 {'+' if d > 0 else ''}{'₩' + _f(d / 1e6) + '백만' if money else _f(d, 0 if float(d).is_integer() else 1)})</span>"
+        return f" <span style='color:#626871'>(전주 대비 {'+' if d > 0 else ''}{won(d, short=True) if money else _f(d, 0 if float(d).is_integer() else 1)})</span>"
     rows = [("재직 인원", f"{_f(k['headcount']['value'])}명", wow("headcount")),
             ("최근 12개월 입사 / 퇴사", f"+{_f(k.get('hires_12m', {}).get('value'))} / −{_f(k.get('exits_12m', {}).get('value'))}", wow("exits_12m"))]
     if "attrition_pct" in k:
         rows.append((k["attrition_pct"]["label"], f"{_f(k['attrition_pct']['value'], 1)}%", ""))
     if "monthly_cost_krw" in k:
-        rows.append(("월간 총인건비 (추정)", f"₩{_f(k['monthly_cost_krw']['value'] / 1e6)}백만", wow("monthly_cost_krw", True)))
-        rows.append(("1인당 월 인건비 (추정)", f"₩{_f(k['per_head_monthly_krw']['value'] / 1e4)}만", ""))
+        rows.append(("월간 총인건비 (추정)", won(k['monthly_cost_krw']['value'], short=True), wow("monthly_cost_krw", True)))
+        rows.append(("1인당 월 인건비 (추정)", won(k['per_head_monthly_krw']['value']), ""))
     rows.append(("진행 중 TO", f"{_f(k['open_to']['value'])}건", wow("open_to")))
     td = "padding:6px 10px;border-bottom:1px solid #E5E7EB"
     kpi = "".join(f"<tr><td style='{td};color:#626871'>{e(a)}</td><td style='{td};text-align:right;font-weight:700'>{e(b)}{c}</td></tr>" for a, b, c in rows)

@@ -15,8 +15,8 @@ def test_lc_b1_tab_and_numbers(browser, base):
     page.locator(".subnav a[href='laborcost.html']").click()
     page.get_by_text("basis: ESTIMATE").wait_for()
     api = page.request.get(base + "/api/analytics/laborcost?by=org").json()
-    total = round(api["total"]["monthly_krw"] / 1e6)
-    page.locator("table tr", has_text="합계").get_by_text(f"₩{total:,}M").first.wait_for()
+    total = round(api["total"]["monthly_krw"])                       # exact won: shown on hover (title) of the shared money format
+    page.locator("table tr", has_text="합계").locator(f'.won[title="{total:,}원"]').first.wait_for()
     page.select_option("select[name=by]", "org")
     page.select_option("select[name=level]", "team")
     page.locator("table td .blank", has_text="n<5").first.wait_for()            # teams under k show n only

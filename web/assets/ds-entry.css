@@ -1,4 +1,4 @@
 /* Opt-in entry for migrated pages: legacy styles sit in a lower layer so ds rules win without !important. */
 @layer legacy, ds;
-@import url("app.css") layer(legacy);
-@import url("ds.css") layer(ds);
+@import url("app.css?v=92ce8bb366") layer(legacy);
+@import url("ds.css?v=ed5c8ec6a3") layer(ds);

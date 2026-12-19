@@ -13,9 +13,9 @@
       const s = r.simulation, t = s.total_krw;
       const q = (document.getElementById('lq') || {}).value || '', only = (document.getElementById('lonly') || {}).checked;
       const lines = (r.lines || []).filter(l => (!q || (l.employee_id + ' ' + l.display_name + ' ' + (l.org_name || '')).toLowerCase().includes(q.toLowerCase())) && (!only || l.new_base !== null || l.new_pbb_target !== null || dirty.has(l.employee_id)));
-      const won = v => (v < 0 ? '−₩' : '₩') + F(Math.abs(v));
+      const won = v => App.won(v), wt = v => App.wonText(v);   // shared KRW format, exact won on hover
       const bar = (parts) => { const pos = parts.filter(p => p[1] > 0), sum = pos.reduce((a, p) => a + p[1], 0) || 1;
-        return `<div class="rd-bar">${pos.map(p => `<i class="${p[2]}" style="width:${p[1] / sum * 100}%" title="${E(p[0])} ${won(p[1])}"></i>`).join('')}</div>
+        return `<div class="rd-bar">${pos.map(p => `<i class="${p[2]}" style="width:${p[1] / sum * 100}%" title="${E(p[0])} ${E(wt(p[1]))}"></i>`).join('')}</div>
           <div class="rd-legend">${parts.filter(p => p[1]).map(p => `<span><i class="${p[2]}"></i>${E(p[0])} <b>${won(p[1])}</b></span>`).join('')}</div>`; };
       const used = t && t.budget_krw ? Math.max(0, Math.min(100, t.increase_krw / t.budget_krw * 100)) : null;
       el.innerHTML = `<a href="compensation.html" class="backlink">← 보상 관리</a>
@@ -24,20 +24,20 @@
             <div><span>효력일</span><b>${E(r.effective_date)}</b></div>
             <div><span>대상자</span><b>${F(r.n_lines)}명</b></div>
             <div><span>참고 평가</span><b>${r.review_year ? E(r.review_year) + '년 확정' : '최근 확정'}</b><small class="muted">참고 표시 · 자동 반영 없음</small></div>
-            <div><span>환율</span>${r.fx_usd_krw ? `<b>USD 1 = ₩${F(r.fx_usd_krw)}</b><small class="muted">${E(r.fx_basis_date)} 기준</small>` : '<span class="blank">미입력 — 원통화별 집계</span>'}</div>
+            <div><span>환율</span>${r.fx_usd_krw ? `<b>USD 1 = ${F(r.fx_usd_krw)}원</b><small class="muted">${E(r.fx_basis_date)} 기준</small>` : '<span class="blank">미입력 — 원통화별 집계</span>'}</div>
             <div><span>작성</span><b>${E(r.created_by_name)}</b><small class="muted">${E(r.created_at.slice(0, 10))}</small></div></div>
           ${edit() ? '<div class="acts rd-acts"><button id="save" class="primary">입력 저장</button><button id="xlDown">Excel 내려받기</button><button id="xlUp">Excel 업로드</button><button id="submit">결재 요청</button><button id="cancel" class="ghost">라운드 취소</button></div>' : ''}
           ${r.status === 'REVIEW' ? '<div class="rd-msg"><span class="hint">결재 대기 중 — 승인 전에는 실제 연봉이 바뀌지 않습니다</span></div>' : ''}</div>
         ${planPanel()}
         <div class="panel rd-sim"><div class="sect"><h3>인건비 시뮬레이션</h3><span class="hint">${E(s.basis)}${t ? ' · ' + E(t.fx_basis) : ''}</span></div>
           ${t ? `<div class="kpirow rd-stats">
-              <div class="rd-stat"><span>인건비 (기본 + 목표 PBB)</span><b>₩${F(t.comp_after_krw)}</b><small>현재 ₩${F(t.comp_before_krw)} · <em class="up">+${F(t.comp_before_krw ? (t.comp_after_krw / t.comp_before_krw - 1) * 100 : 0, 2)}%</em></small></div>
-              <div class="rd-stat"><span>기본연봉 연간 증가액</span><b>₩${F(t.increase_krw)}</b><small>₩${F(t.base_before_krw)} → ₩${F(t.base_after_krw)} · <em class="up">+${F(t.increase_pct, 2)}%</em></small></div>
+              <div class="rd-stat"><span>인건비 (기본 + 목표 PBB)</span><b>${won(t.comp_after_krw)}</b><small>현재 ${won(t.comp_before_krw)} · <em class="up">+${F(t.comp_before_krw ? (t.comp_after_krw / t.comp_before_krw - 1) * 100 : 0, 2)}%</em></small></div>
+              <div class="rd-stat"><span>기본연봉 연간 증가액</span><b>${won(t.increase_krw)}</b><small>${won(t.base_before_krw)} → ${won(t.base_after_krw)} · <em class="up">+${F(t.increase_pct, 2)}%</em></small></div>
               <div class="rd-stat"><span>평균 / 중앙 인상률</span><b>${s.avg_pct === null ? '—' : F(s.avg_pct, 2) + '% / ' + F(s.median_pct, 2) + '%'}</b><small>인상 대상 ${F(s.n_raised)}명 / ${F(r.n_lines)}명</small></div>
-              <div class="rd-stat"><span>승인 예산 대비</span><b class="${t.budget_diff_krw !== null && t.budget_diff_krw < 0 ? 'neg' : ''}">${t.budget_diff_krw === null ? '예산 미입력' : (t.budget_diff_krw >= 0 ? '잔여 ₩' : '초과 ₩') + F(Math.abs(t.budget_diff_krw))}</b>
-                ${used === null ? '<small>예산을 넣으면 사용률이 표시됩니다</small>' : `<div class="rd-meter"><i class="${t.budget_diff_krw < 0 ? 'over' : ''}" style="width:${used}%"></i></div><small>예산 ₩${F(t.budget_krw)} 중 ${F(t.increase_krw / t.budget_krw * 100, 1)}% 사용</small>`}</div></div>
+              <div class="rd-stat"><span>승인 예산 대비</span><b class="${t.budget_diff_krw !== null && t.budget_diff_krw < 0 ? 'neg' : ''}">${t.budget_diff_krw === null ? '예산 미입력' : (t.budget_diff_krw >= 0 ? '잔여 ' : '초과 ') + won(Math.abs(t.budget_diff_krw))}</b>
+                ${used === null ? '<small>예산을 넣으면 사용률이 표시됩니다</small>' : `<div class="rd-meter"><i class="${t.budget_diff_krw < 0 ? 'over' : ''}" style="width:${used}%"></i></div><small>예산 ${won(t.budget_krw)} 중 ${F(t.increase_krw / t.budget_krw * 100, 1)}% 사용</small>`}</div></div>
             <div class="rd-split"><div><div class="rd-sub">증가액 구성</div>${bar([['기본 인상 (직책+등급)', t.base_raise_krw, 's1'], ['추가 재원 배분', t.extra_krw, 's2'], ['직접 입력·Excel·반올림 차이', t.other_raise_krw || 0, 's3']])}</div>
-              <div class="rd-pool"><span>추가 재원 잔여</span><b id="poolLeft" class="${s.extra_pool.remaining_krw !== null && s.extra_pool.remaining_krw < 0 ? 'neg' : ''}">${s.extra_pool.pool_krw === null ? '재원 미입력' : '₩' + F(s.extra_pool.remaining_krw)}</b>${s.extra_pool.pool_krw === null ? '' : `<small class="muted">재원 ₩${F(s.extra_pool.pool_krw)}</small>`}</div></div>` : `<div class="warnbox">${E(s.total_note)}</div>`}
+              <div class="rd-pool"><span>추가 재원 잔여</span><b id="poolLeft" class="${s.extra_pool.remaining_krw !== null && s.extra_pool.remaining_krw < 0 ? 'neg' : ''}">${s.extra_pool.pool_krw === null ? '재원 미입력' : won(s.extra_pool.remaining_krw)}</b>${s.extra_pool.pool_krw === null ? '' : `<small class="muted">재원 ${won(s.extra_pool.pool_krw)}</small>`}</div></div>` : `<div class="warnbox">${E(s.total_note)}</div>`}
           <div class="rd-sub" style="margin-top:14px">통화별</div>
           ${App.table([{key: 'currency', label: '통화'}, {key: 'headcount', label: '대상자', num: 1}, {key: 'changed', label: '변경 입력', num: 1}, {key: 'base_before', label: '기존 Base 총액', num: 1}, {key: 'base_after', label: '변경 후 총액', num: 1},
             {key: 'increase', label: '증가액', num: 1}, {key: 'increase_pct', label: '증가율 %', num: 1, d: 2}, {key: 'pbb', label: '목표 PBB 증가', num: 1, render: x => F(x.pbb_after - x.pbb_before)}], s.by_currency)}
@@ -107,7 +107,7 @@
       let used = 0, ok = true;
       r.lines.forEach(l => { const x = dirty.get(l.employee_id), ex = x ? x.extra_amount : l.extra_amount; if (ex) { if (!fx[l.currency]) ok = false; else used += ex * fx[l.currency]; } });
       if (!ok) { b.textContent = '환율 입력 필요'; return; }
-      const left = Math.round(r.extra_pool_krw - used); b.textContent = '₩' + F(left); b.classList.toggle('neg', left < 0);
+      const left = Math.round(r.extra_pool_krw - used); b.innerHTML = App.won(left); b.classList.toggle('neg', left < 0);
     }
     function wire() {
       matrix(); const pf = document.getElementById('plan'); if (pf) pf.addEventListener('input', matrix);
@@ -137,7 +137,7 @@
       on('planApply', async () => { if (dirty.size && !(await save())) return;
         try { r = await App.api(`/api/comp/rounds/${encodeURIComponent(rid)}/plan`, {method: 'PUT', body: planBody(true)}); App.toast(`적용했습니다 (${r.changed}명)`); draw(); } catch (e) { App.toast(e.message, true); } });
       on('submit', async () => { if (dirty.size && !(await save())) return;
-        App.modal({title: '결재 요청', okLabel: '결재 요청', body: `<div class="note">변경 입력 대상자 ${r.lines.filter(l => l.new_base !== null || l.new_pbb_target !== null).length}명 · 연간 증가액 ${r.simulation.total_krw ? '₩' + F(r.simulation.total_krw.increase_krw) : '원통화별 표 참조'}. 승인되면 효력일(${E(r.effective_date)}) 기준으로 직원별 보상 이력이 생성됩니다. 요청 후에는 수정할 수 없습니다(반려 시 초안으로 돌아옴).</div>`,
+        App.modal({title: '결재 요청', okLabel: '결재 요청', body: `<div class="note">변경 입력 대상자 ${r.lines.filter(l => l.new_base !== null || l.new_pbb_target !== null).length}명 · 연간 증가액 ${r.simulation.total_krw ? App.won(r.simulation.total_krw.increase_krw) : '원통화별 표 참조'}. 승인되면 효력일(${E(r.effective_date)}) 기준으로 직원별 보상 이력이 생성됩니다. 요청 후에는 수정할 수 없습니다(반려 시 초안으로 돌아옴).</div>`,
           onOk: async () => { r = await App.api(`/api/comp/rounds/${encodeURIComponent(rid)}/submit`, {method: 'POST'}); App.toast('결재 요청했습니다'); draw(); }}); });
       on('cancel', () => App.modal({title: '라운드 취소', okLabel: '취소 처리', body: '<div class="warnbox">초안을 취소합니다. 실제 연봉에는 영향이 없습니다.</div>', onOk: async () => { r = await App.api(`/api/comp/rounds/${encodeURIComponent(rid)}/cancel`, {method: 'POST'}); draw(); }}));
       on('xlDown', async () => { const blob = await App.api(`/api/comp/rounds/${encodeURIComponent(rid)}/excel`); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `salary_round_${rid}.xlsx`; a.click(); });

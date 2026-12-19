@@ -23,7 +23,7 @@
         <dt>조직 · 직무</dt><dd><a href="org.html?focus=${encodeURIComponent(t.org_id)}">${E(t.org_name)}</a> · ${E(t.job_title)} · ${E(App.L('country', t.work_country))}</dd>
         <dt>구분</dt><dd>${g ? (g.req_type === 'NEW' ? '신규 (증원)' : `대체 — ${emp(g.replaces_employee_id, g.replaces_name)}`) : t.req_type ? (t.req_type === 'NEW' ? '신규 (증원)' : '대체') + ' <span class="muted">(채용 건 상세 기준)</span>' : '<span class="blank">미확인 (시드 TO)</span>'}</dd>
         <dt>인원</dt><dd>요청 ${g ? g.requested_count : '<span class="blank">미확인</span>'} · 승인 ${t.approved} · 충원 ${t.filled}${t.started < t.filled ? ` (입사 예정 ${t.filled - t.started})` : ''} · 취소 ${t.cancelled} · <b>잔여 ${t.open}</b></dd>
-        <dt>1인 기본연봉 예산</dt><dd>KRW ${F(t.budget_base_krw)} <span class="muted">(참고 · 오퍼 금액을 제안하지 않음)</span></dd>
+        <dt>1인 기본연봉 예산</dt><dd>${App.won(t.budget_base_krw)} <span class="muted">(참고 · 오퍼 금액을 제안하지 않음)</span></dd>
         <dt>채용 계획</dt><dd>${E(t.plan_id)} · 우선순위 ${E(t.priority === 'High' ? '높음' : '보통')}</dd></dl>
       <dl class="kv"><dt>요청일 · 승인일</dt><dd>${g ? E(g.request_date) : '<span class="blank">미확인</span>'} · ${E(t.approved_date)}${g && g.open_date ? ` · 오픈 ${E(g.open_date)}` : ''}</dd>
         <dt>목표 입사일</dt><dd>${E(t.target_start_date)}${t.days_open !== null ? ` <span class="muted">(승인 후 ${t.days_open}일 경과 · 보류 ${t.hold_days}일)</span>` : ''}</dd>

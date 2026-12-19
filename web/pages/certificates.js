@@ -20,8 +20,8 @@ App.page({title: '증명서 발급', crumb: ['증명서 발급'], desc: '재직�
           ${cell('겸직 이력', tog('include_concurrent', '겸직 이력도 표기'), false, 'cert-car')}
           ${cell('휴직 표기', tog('show_leave_status', "휴직 중이면 '휴직 중' 표기"), false, 'cert-emp')}
         </div>
-        <ul class="ds-hints"><li><b>재직증명서</b> · 발급일 현재 재직 사실 (휴직자 포함), 과거 기준일 불가</li><li><b>경력증명서</b> · 재직 기간·소속·직무 이력 (퇴직자 포함), 마지막 재직일 = 퇴사 효력일 − 1일</li>
-          <li><b>경력 기간</b> · 경력증명서에서만 입력 · 비우면 전체 재직 기간</li>${issuer ? '<li><b>대상 직원</b> · 본인 신청이면 비워 두세요</li>' : ''}</ul>
+        <div class="ds-callout" role="note"><ul class="ds-hints"><li><b>재직증명서</b> · 발급일 현재 재직 사실 (휴직자 포함), 과거 기준일 불가</li><li><b>경력증명서</b> · 재직 기간·소속·직무 이력 (퇴직자 포함), 마지막 재직일 = 퇴사 효력일 − 1일</li>
+          <li><b>경력 기간</b> · 경력증명서에서만 입력 · 비우면 전체 재직 기간</li>${issuer ? '<li><b>대상 직원</b> · 본인 신청이면 비워 두세요</li>' : ''}</ul></div>
         <div class="ds-actbar"><span class="left" id="rule"></span><span id="msg"></span><button class="primary">신청하기</button></div>
       </form></div>
     <div class="cert-wrap">
@@ -73,9 +73,8 @@ App.page({title: '증명서 발급', crumb: ['증명서 발급'], desc: '재직�
       {label: '발급 완료', value: led0.filter(r => r.status === 'ISSUED').length}, {label: '재발급·취소', value: led0.filter(r => r.replaces_no || r.status !== 'ISSUED').length}]);
     document.getElementById('req').innerHTML = App.table([{key: 'requested_at', label: '신청일', render: r => E((r.requested_at || '').slice(0, 10))}, {key: 'display_name', label: '대상자', render: r => who(r.employee_id, r.display_name)},
       {key: 'type', label: '유형', render: r => E(TYPE[r.type] || r.type)}, {key: 'language', label: '언어', render: r => E(LANG[r.language] || r.language)}, {key: 'purpose', label: '용도'},
-      {key: 'status', label: '상태', render: r => App.statusTag(r.status)}, {key: 'requester_name', label: '신청자', render: r => E(r.requester_name || r.requester_user_id)},
-      {key: 'reviewer_name', label: '검토자', render: r => E(r.reviewer_name || r.reviewer_user_id || '')}, {key: 'decision_reason', label: '사유'},
-      {key: 'x', label: '', render: r => reviewer && r.status === 'REQUESTED' && r.requester_user_id !== me.user_id ? `<span class="nw"><button class="sm primary" data-a="1" data-id="${E(r.request_id)}">승인·발급</button> <button class="sm" data-a="0" data-id="${E(r.request_id)}">반려</button></span>` : ''}], reqs, {empty: '신청 내역 없음'});
+      {key: 'status', label: '상태', render: r => App.statusTag(r.status)}, {key: 'x', label: '', render: r => reviewer && r.status === 'REQUESTED' && r.requester_user_id !== me.user_id ? `<span class="nw"><button class="sm primary" data-a="1" data-id="${E(r.request_id)}">승인·발급</button> <button class="sm" data-a="0" data-id="${E(r.request_id)}">반려</button></span>` : ''}, {key: 'requester_name', label: '신청자', render: r => E(r.requester_name || r.requester_user_id)},
+      {key: 'reviewer_name', label: '검토자', render: r => E(r.reviewer_name || r.reviewer_user_id || '')}, {key: 'decision_reason', label: '사유'}], reqs, {empty: '신청 내역 없음'});
     document.querySelectorAll('#req button').forEach(b => b.onclick = async () => {
       const url = `/api/certificates/requests/${encodeURIComponent(b.dataset.id)}/decision`;
       if (b.dataset.a === '0') return reason('증명서 신청 반려', '반려', r => App.api(url, {method: 'POST', body: {approve: false, reason: r}}));
@@ -86,9 +85,8 @@ App.page({title: '증명서 발급', crumb: ['증명서 발급'], desc: '재직�
     document.getElementById('led').innerHTML = App.table([{key: 'certificate_no', label: '발급번호', render: r => `<span class="nw">${E(r.certificate_no)}</span>`}, {key: 'display_name', label: '대상자', render: r => who(r.employee_id, r.display_name)},
       {key: 'type', label: '유형', render: r => E(TYPE[r.type] || r.type)}, {key: 'language', label: '언어', render: r => E(LANG[r.language] || r.language)},
       {key: 'issued_at', label: '발급시각', render: r => E((r.issued_at || '').slice(0, 16).replace('T', ' '))}, {key: 'issuer_name', label: '발급자', render: r => E(r.issuer_name || r.issuer_user_id)},
-      {key: 'status', label: '상태', render: r => App.statusTag(r.status)}, {key: 'document_hash', label: '해시', render: r => `<span class="src" title="${E(r.document_hash)}">${E(r.document_hash.slice(0, 12))}…</span>`},
-      {key: 'replaces_no', label: '원본', render: r => E(r.replaces_no || '')}, {key: 'reason', label: '사유'},
-      {key: 'x', label: '', render: r => r.status === 'ISSUED' ? `<span class="nw"><a class="btn sm" href="/api/certificates/issues/${E(r.issue_id)}/pdf" target="_blank">PDF</a>${issuer ? ` <button class="sm" data-r="reissue" data-id="${E(r.issue_id)}">재발급</button> <button class="sm" data-r="revoke" data-id="${E(r.issue_id)}">취소</button>` : ''}</span>` : ''}], led, {empty: '발급 내역 없음'});
+      {key: 'status', label: '상태', render: r => App.statusTag(r.status)}, {key: 'x', label: '', render: r => r.status === 'ISSUED' ? `<span class="nw"><a class="btn sm" href="/api/certificates/issues/${E(r.issue_id)}/pdf" target="_blank">PDF</a>${issuer ? ` <button class="sm" data-r="reissue" data-id="${E(r.issue_id)}">재발급</button> <button class="sm" data-r="revoke" data-id="${E(r.issue_id)}">취소</button>` : ''}</span>` : ''}, {key: 'document_hash', label: '해시', render: r => `<span class="src" title="${E(r.document_hash)}">${E(r.document_hash.slice(0, 12))}…</span>`},
+      {key: 'replaces_no', label: '원본', render: r => E(r.replaces_no || '')}, {key: 'reason', label: '사유'}], led, {empty: '발급 내역 없음'});
     document.querySelectorAll('#led button').forEach(b => b.onclick = () => reason(b.dataset.r === 'reissue' ? '증명서 재발급' : '증명서 취소', b.dataset.r === 'reissue' ? '재발급' : '취소',
       r => App.api(`/api/certificates/issues/${encodeURIComponent(b.dataset.id)}/${b.dataset.r}`, {method: 'POST', body: {reason: r}})));
   }

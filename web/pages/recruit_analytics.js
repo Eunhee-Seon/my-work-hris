@@ -2,7 +2,7 @@
 App.page({title: '채용 분석', crumb: [['recruiting.html', '채용 관리'], '채용 분석'], desc: '관측 기술통계입니다. 표본이 작으면 해석하지 마세요',
   render: async el => {
     const a = await App.api('/api/analytics/recruiting'), E = App.esc, F = App.fmt, T = App.table, D = a.definitions, O = a.offers;
-    const krw = v => v === null || v === undefined ? '<span class="blank">—</span>' : `₩${F(v)}`;
+    const krw = v => App.won(v);
     const last = a.time_to_fill[a.time_to_fill.length - 1] || {};
     el.innerHTML = `<div class="note">기준일 ${E(a.as_of)} · TO ${a.n_groups}건 · ${E(a.fx_note)}</div>
       <div class="kpis"><div class="kpi"><b>${F(a.open_positions)}</b><span>미충원 인원 (진행 중 TO)</span></div>

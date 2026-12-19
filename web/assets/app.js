@@ -2,6 +2,19 @@
 const App = (() => {
   const esc = v => v === null || v === undefined ? '' : String(v).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   const fmt = (v, d = 0) => v === null || v === undefined || v === '' ? '' : (typeof v === 'number' ? v.toLocaleString('ko-KR', {maximumFractionDigits: d}) : v);
+  /* KRW display (screen only: data, sorting and Excel keep raw won). Missing → '—', real 0 → '0원'.
+     full:  5억 5,000만원 · 7,400만원 · 9,000원      short (KPI/charts): 5.50억원 · 7,400만원 · 9,000원      sign: '+' on gains */
+  const wonText = (v, {short = false, sign = false} = {}) => {
+    if (v === null || v === undefined || v === '' || !Number.isFinite(+v)) return '—';
+    const n = Math.round(+v), a = Math.abs(n), s = n < 0 ? '−' : sign && n > 0 ? '+' : '';
+    if (a < 1e4) return `${s}${fmt(a)}원`;
+    if (short && Math.round(a / 1e4) >= 1e4) return `${s}${(a / 1e8).toLocaleString('ko-KR', {minimumFractionDigits: 2, maximumFractionDigits: 2})}억원`;
+    const man = Math.round(a / 1e4), eok = Math.floor(man / 1e4), rest = man % 1e4;
+    return eok ? `${s}${fmt(eok)}억${rest ? ` ${fmt(rest)}만` : ''}원` : `${s}${fmt(rest)}만원`;
+  };
+  // HTML: hover shows the exact amount in won
+  const won = (v, opts) => wonText(v, opts) === '—' ? '<span class="blank">—</span>'
+    : `<span class="won" title="${esc(`${Math.round(+v) < 0 ? '−' : ''}${fmt(Math.abs(Math.round(+v)))}원`)}">${esc(wonText(v, opts))}</span>`;
   const qs = new URLSearchParams(location.search);
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -80,6 +93,11 @@ const App = (() => {
   // embed=1: the same page rendered inside the Employee 360 modal (no shell). Only honoured inside a same-origin frame.
   const EMBED = qs.get('embed') === '1' && window.parent !== window;
   async function page({title, crumb = [], desc = '', actions = null, render, asOfLabel = false}) {
+    // Every app page opts into the design system (tests/test_asset_stamps.py). A page without data-ds is an old copy the browser
+    // kept from before assets were served no-cache: with today's scripts it renders unstyled. Reload once so it revalidates.
+    if (!document.body.hasAttribute('data-ds') && sessionStorage.getItem('nx_stale_reload') !== location.pathname) {
+      sessionStorage.setItem('nx_stale_reload', location.pathname); location.reload(); return;
+    }
     try { [ME, META] = await Promise.all([api('/api/me'), api('/api/meta')]); } catch (e) { return; }
     const me = ME, meta = META;
     if (EMBED) return embedPage({title, desc, actions, render, me, meta});
@@ -244,12 +262,14 @@ const App = (() => {
   // ---------------------------------------------------------------- simple table (legacy pages)
   // migrated pages: dates, IDs and location codes never wrap (legacy pages keep the old class list)
   const NW = /^(\d{4}-\d{2}(-\d{2})?([ T]\d{2}:\d{2})?|[A-Z]{2,4}[-_]?\d[\w-]*|[A-Z]{2}-[A-Za-z ]+)$/;
-  const tdc = (c, r) => (c.num ? 'num' : '') + (document.body.dataset.ds && (c.nw || NW.test(String(r[c.key] ?? ''))) ? ' nw' : '');
+  // column options: render(r) | num (right, tabular) | won (KRW via won(); 'short' for the short form; sorting stays on the raw value)
+  const cell = (c, r) => c.render ? c.render(r) : c.won ? won(r[c.key], {short: c.won === 'short'}) : esc(c.num ? fmt(r[c.key], c.d) : r[c.key]);
+  const tdc = (c, r) => (c.num || c.won ? 'num' : '') + (document.body.dataset.ds && (c.nw || NW.test(String(r[c.key] ?? ''))) ? ' nw' : '');
   function table(cols, rows, {empty = '데이터 없음', onRow = null} = {}) {
     if (!rows || !rows.length) return `<div class="empty">${esc(empty)}</div>`;
-    const th = cols.map(c => `<th class="${c.num ? 'num' : ''}">${esc(c.label ?? c.key)}</th>`).join('');
+    const th = cols.map(c => `<th class="${c.num || c.won ? 'num' : ''}">${esc(c.label ?? c.key)}</th>`).join('');
     const tb = rows.map((r, i) => `<tr${onRow ? ` class="click" data-row="${i}"` : ''}>` + cols.map(c => {
-      const v = c.render ? c.render(r) : esc(c.num ? fmt(r[c.key], c.d) : r[c.key]);
+      const v = cell(c, r);
       return `<td class="${tdc(c, r)}">${v === '' || v === null || v === undefined ? '<span class="blank">—</span>' : v}</td>`;
     }).join('') + '</tr>').join('');
     return `<div class="tablewrap"><table><thead><tr>${th}</tr></thead><tbody>${tb}</tbody></table></div>`;
@@ -281,9 +301,9 @@ const App = (() => {
       el.innerHTML = `<div class="tablebar"><span>총 <b>${fmt(all.length)}</b>건${selectable ? ` · 선택 <b>${st.sel.size}</b>` : ''}</span>${tools}
         <span class="right"><button class="sm" data-cols>열 선택</button><select data-size aria-label="페이지당 행">${[25, 50, 100].map(n => `<option ${n === st.size ? 'selected' : ''}>${n}</option>`).join('')}</select></span></div>
         ${all.length ? `<div class="tablewrap${dense ? ' ds-dense' : ''}${sticky ? ' ds-sticky' : ''}"><table><thead><tr>${selectable ? `<th class="fix" style="width:36px"><input type="checkbox" data-all ${allSel ? 'checked' : ''} aria-label="현재 페이지 전체 선택"></th>` : ''}
-        ${vis.map(c => `<th class="sort ${c.num ? 'num' : ''}" data-k="${esc(c.key)}">${esc(c.label)}${st.sort === c.key ? `<span class="arr">${st.dir > 0 ? '▲' : '▼'}</span>` : ''}</th>`).join('')}</tr></thead>
+        ${vis.map(c => `<th class="sort ${c.num || c.won ? 'num' : ''}" data-k="${esc(c.key)}">${esc(c.label)}${st.sort === c.key ? `<span class="arr">${st.dir > 0 ? '▲' : '▼'}</span>` : ''}</th>`).join('')}</tr></thead>
         <tbody>${view.map(r => `<tr class="${onRow ? 'click' : ''} ${st.sel.has(r[key]) ? 'selrow' : ''}" data-id="${esc(r[key])}">${selectable ? `<td class="fix"><input type="checkbox" data-sel="${esc(r[key])}" ${st.sel.has(r[key]) ? 'checked' : ''} aria-label="선택"></td>` : ''}
-        ${vis.map(c => { const v = c.render ? c.render(r) : esc(c.num ? fmt(r[c.key], c.d) : r[c.key]); return `<td class="${tdc(c, r)}">${v === '' || v === null || v === undefined ? '<span class="blank">—</span>' : v}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>
+        ${vis.map(c => { const v = cell(c, r); return `<td class="${tdc(c, r)}">${v === '' || v === null || v === undefined ? '<span class="blank">—</span>' : v}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>
         <div class="pager">${st.page * st.size + 1}–${Math.min((st.page + 1) * st.size, all.length)} / ${fmt(all.length)} <button class="sm" data-p="-1" ${st.page ? '' : 'disabled'}>이전</button><button class="sm" data-p="1" ${st.page < pages - 1 ? '' : 'disabled'}>다음</button></div>`
         : `<div class="empty">${esc(empty)}</div>`}${cards && all.length ? `<div class="ds-cards">${all.map(cards).join('')}</div>` : ''}`;
       if (cards) el.classList.add('has-cards');
@@ -493,13 +513,13 @@ const App = (() => {
   function chart(el, option) {
     if (!window.echarts) { el.innerHTML = '<div class="muted">차트 라이브러리 미로드 — 아래 표 참조</div>'; return; }
     const c = echarts.init(el); c.setOption({color: document.body.dataset.ds ? DATA : ['#22252A', '#C99A06', '#245D99', '#176B4D', '#B42318', '#8C929B'],
-      textStyle: {fontFamily: 'Pretendard, Malgun Gothic, sans-serif'}, grid: {left: 48, right: 16, top: 28, bottom: 36}, tooltip: {trigger: 'axis'}, ...option});
+      textStyle: {fontFamily: 'Pretendard, Malgun Gothic, sans-serif'}, grid: {left: 8, right: 16, top: 28, bottom: 36, containLabel: true}, tooltip: {trigger: 'axis'}, ...option});
     addEventListener('resize', () => c.resize());
   }
   const initials = n => (n || '?').replace(/^가상직원\s*/, '').replace(/^Synthetic Employee\s*/, '').slice(-2);
   new MutationObserver(() => document.querySelectorAll('.kpi b:not(.long)').forEach(b => { if (b.textContent.trim().length > 7) b.classList.add('long'); }))
     .observe(document.documentElement, {childList: true, subtree: true});
   const hasUnsaved = () => $$('.modal-bg').some(b => b._dirty && b._dirty());
-  return {openEmployee, closeEmployee, _embedLoaded, hasUnsaved, _setOnWrite: fn => { onWrite = fn; }, EMBED, firstAllowed, back, api, page, table, grid, esc, fmt, tag, statusTag, form, fields, read, modal, toast, attachPickers, orgList, requests, impactHtml, chart, ds, pin, execHome, CAL_COLORS, qs, L, KO, dev, $, $$, initials, errorState, T};
+  return {openEmployee, closeEmployee, _embedLoaded, hasUnsaved, _setOnWrite: fn => { onWrite = fn; }, EMBED, firstAllowed, back, api, page, table, grid, esc, fmt, won, wonText, tag, statusTag, form, fields, read, modal, toast, attachPickers, orgList, requests, impactHtml, chart, ds, pin, execHome, CAL_COLORS, qs, L, KO, dev, $, $$, initials, errorState, T};
 })();
 window.App = App;   // same-origin Employee 360 modal: the framed card reaches the parent's App (const globals are not window properties)

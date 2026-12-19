@@ -109,7 +109,7 @@ def test_s4_hire_cost_refund(browser, base):
     body = page.locator(".content").inner_text()
     for s in ("계약 버전", "보증", "확정 환급", "순비용", "부분 환급 확정"):
         assert s in body, s
-    assert "13,532,400" in body
+    assert page.locator('.content .won[title="13,532,400원"]').count() >= 1     # exact won on hover; shown as 1,353만원
     shot(page, "s04_hiring_refund")
     page.context.close()
 

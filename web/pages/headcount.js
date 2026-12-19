@@ -37,7 +37,7 @@ App.page({title: '인원 목표', crumb: [['summary.html', 'People Analytics'], 
             <div class="or-card"><h4>② 지금 속도<small>${t.ytd ? `${year}년 ${t.ytd.months}개월` : '목표 연도 전'}</small></h4><div class="or-big">${N(t.pace_hc)}<small>${t.pace_hc === null ? '' : '명'}</small></div><div class="hint">${t.ytd ? `월 ${N(t.ytd.monthly, 2)}명` : '목표 연도의 완결 월이 없어 계산 안 함'}</div></div>
             <div class="or-card"><h4>③ 필요 월 순증<small>남은 ${t.months_left}개월</small></h4><div class="or-big">${hasT ? N(t.need_monthly, 2) : '—'}<small>${hasT ? '명/월' : ''}</small></div><div class="hint">${hasT ? `과거 최고 ${N(t.best_run.max_monthly, 2)}명/월` : '목표 입력 후 계산'}</div></div>
           </div>
-          ${d.cost ? `<div class="hint" style="margin-top:8px">인건비 참고: ${hasT && d.cost.at_target_krw ? `목표 인원 기준 약 ${F(Math.round(d.cost.at_target_krw / 1e6))}백만원 / 현재 ${F(Math.round(d.cost.now_krw / 1e6))}백만원` : `현재 ${F(Math.round(d.cost.now_krw / 1e6))}백만원`} — ${E(d.cost.basis)} ${tag('자동 계산 · 보상 권한자만')}</div>` : ''}</div>
+          ${d.cost ? `<div class="hint" style="margin-top:8px">인건비 참고: ${hasT && d.cost.at_target_krw ? `목표 인원 기준 약 ${App.won(d.cost.at_target_krw)} / 현재 ${App.won(d.cost.now_krw)}` : `현재 ${App.won(d.cost.now_krw)}`} — ${E(d.cost.basis)} ${tag('자동 계산 · 보상 권한자만')}</div>` : ''}</div>
         <div class="panel"><div class="sect"><h3>월말 인원과 연말 전망</h3><span class="hint">실적 = 월말 재직 인원 · 점선 = 현재에서 연말 전망값까지 직선 연결(월별 경로 아님)</span></div><div id="ch" style="height:300px"></div></div>
         <div class="grid2">
           <div class="panel"><div class="sect"><h3>연말까지의 브리지</h3><span class="hint">산술 합 · 충원율 ${N(d.fill_pct.value)}% · 월 퇴사율 ${N(d.exit_pct.value, 2)}% (전사 최근 데이터)</span></div><div id="wf" style="height:280px"></div></div>
