@@ -155,3 +155,10 @@
 [data-ds] #msg .okmsg,[data-ds] #msg .err{margin:0}
 @media (max-width:1180px){[data-ds] .cert-grid{--cols:2 !important}}
 [data-ds] .sect{flex-wrap:wrap} [data-ds] .sect h3{white-space:nowrap}
+/* legacy bridge: pages opted in before their markup is rewritten get ds stat cards / callouts from the old classes */
+[data-ds] .kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--ds-sp-3);border:0;background:none;border-radius:0;overflow:visible;margin-bottom:var(--ds-sp-4)}
+[data-ds] .kpi{background:var(--ds-surface);border:1px solid var(--ds-border);border-radius:var(--ds-r-lg);padding:var(--ds-sp-3) var(--ds-sp-4);display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:var(--ds-sp-1)}
+[data-ds] .kpi:last-child{border-right:1px solid var(--ds-border)}
+[data-ds] .kpi b{font-size:24px}
+[data-ds] .kpi span{font-size:var(--ds-fs-sm);color:var(--ds-text-2)}
+[data-ds] .note{font-size:var(--ds-fs-md);color:var(--ds-text-2);background:var(--ds-surface-2);border-color:var(--ds-border);border-radius:var(--ds-r)}
