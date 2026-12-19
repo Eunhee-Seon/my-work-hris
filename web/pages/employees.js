@@ -4,13 +4,13 @@ App.page({title: '임직원 관리', crumb: ['임직원 관리'], desc: '이름�
   render: async (el, {me, today}) => {
     const [orgs, lk] = await Promise.all([App.orgList(), App.api('/api/lookups')]);
     const P = Object.fromEntries(App.qs);
-    el.innerHTML = `<div class="panel"><form class="filters" id="f">
+    el.innerHTML = `<form class="ds-filterbar" role="search" id="f">
       <label class="grow">검색<input name="q" placeholder="이름 · 영문명 · 사번 · 조직명" value="${App.esc(P.q || '')}"></label>
       <label>재직상태<select name="status">${[['ACTIVE', '재직(휴직 포함)'], ['ON_LEAVE', '휴직'], ['TERMINATED', '퇴사'], ['ALL', '전체']].map(([v, l]) => `<option value="${v}" ${P.status === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
       <label>조직(하위 포함)<select name="org_id"><option value="">전체</option>${orgs.slice().sort((a, b) => a.org_name.localeCompare(b.org_name)).map(o => `<option value="${App.esc(o.org_id)}" ${P.org_id === o.org_id ? 'selected' : ''}>${App.esc(o.org_name)}</option>`).join('')}</select></label>
       <label>근무지<select name="office"><option value="">전체</option>${lk.offices.map(o => `<option ${P.office === o ? 'selected' : ''}>${App.esc(o)}</option>`).join('')}</select></label>
       <label>기준일<input type="date" name="as_of" value="${App.esc(P.as_of || today)}"></label>
-      <button class="primary">조회</button><button type="button" id="reset">초기화</button></form><div id="past"></div><div id="res"></div></div>`;
+      <button class="primary">조회</button><button type="button" id="reset">초기화</button></form><div id="past"></div><div class="panel"><div id="res"></div></div>`;
     const f = document.getElementById('f');
     let grid = null, data = null;
     const gstate = P.sort ? {sort: P.sort, dir: +P.dir || 1} : null;
@@ -22,7 +22,8 @@ App.page({title: '임직원 관리', crumb: ['임직원 관리'], desc: '이름�
       document.getElementById('past').innerHTML = v.as_of && v.as_of !== today ? `<div class="pastbanner">기준일 ${App.esc(v.as_of)} 시점의 소속·상태입니다 (오늘 ${App.esc(today)})</div>` : '';
       const term = v.status === 'TERMINATED' || v.status === 'ALL';
       const link = r => `employee.html?id=${encodeURIComponent(r.employee_id)}${v.as_of && v.as_of !== today ? '&as_of=' + v.as_of : ''}`;
-      grid = App.grid(document.getElementById('res'), {key: 'employee_id', selectable: me.actions.includes('excel.export'), rows: data.rows, pageSize: 50,
+      grid = App.grid(document.getElementById('res'), {key: 'employee_id', selectable: me.actions.includes('excel.export'), rows: data.rows, pageSize: 50, sticky: 2,
+        cards: r => `<a class="ds-card" href="${link(r)}"><b>${App.esc(r.display_name)}</b> <span class="muted">${App.esc(r.employee_id)}</span> ${App.statusTag(r.status)}<div class="muted">${App.esc(r.org_name || '')} · ${App.esc(r.job_title || '')}</div></a>`,
         state: gstate, onState: s => { const u = new URLSearchParams({...v, ...(s.sort ? {sort: s.sort, dir: s.dir} : {})}); history.replaceState(null, '', '?' + u); },
         onRow: r => { App.openEmployee(r.employee_id, {asOf: v.as_of && v.as_of !== today ? v.as_of : null}); },
         columns: [

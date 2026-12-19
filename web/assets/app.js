@@ -240,12 +240,15 @@ const App = (() => {
   }
 
   // ---------------------------------------------------------------- simple table (legacy pages)
+  // migrated pages: dates, IDs and location codes never wrap (legacy pages keep the old class list)
+  const NW = /^(\d{4}-\d{2}(-\d{2})?([ T]\d{2}:\d{2})?|[A-Z]{2,4}[-_]?\d[\w-]*|[A-Z]{2}-[A-Za-z ]+)$/;
+  const tdc = (c, r) => (c.num ? 'num' : '') + (document.body.dataset.ds && (c.nw || NW.test(String(r[c.key] ?? ''))) ? ' nw' : '');
   function table(cols, rows, {empty = '데이터 없음', onRow = null} = {}) {
     if (!rows || !rows.length) return `<div class="empty">${esc(empty)}</div>`;
     const th = cols.map(c => `<th class="${c.num ? 'num' : ''}">${esc(c.label ?? c.key)}</th>`).join('');
     const tb = rows.map((r, i) => `<tr${onRow ? ` class="click" data-row="${i}"` : ''}>` + cols.map(c => {
       const v = c.render ? c.render(r) : esc(c.num ? fmt(r[c.key], c.d) : r[c.key]);
-      return `<td class="${c.num ? 'num' : ''}">${v === '' || v === null || v === undefined ? '<span class="blank">—</span>' : v}</td>`;
+      return `<td class="${tdc(c, r)}">${v === '' || v === null || v === undefined ? '<span class="blank">—</span>' : v}</td>`;
     }).join('') + '</tr>').join('');
     return `<div class="tablewrap"><table><thead><tr>${th}</tr></thead><tbody>${tb}</tbody></table></div>`;
   }
@@ -278,7 +281,7 @@ const App = (() => {
         ${all.length ? `<div class="tablewrap${dense ? ' ds-dense' : ''}${sticky ? ' ds-sticky' : ''}"><table><thead><tr>${selectable ? `<th class="fix" style="width:36px"><input type="checkbox" data-all ${allSel ? 'checked' : ''} aria-label="현재 페이지 전체 선택"></th>` : ''}
         ${vis.map(c => `<th class="sort ${c.num ? 'num' : ''}" data-k="${esc(c.key)}">${esc(c.label)}${st.sort === c.key ? `<span class="arr">${st.dir > 0 ? '▲' : '▼'}</span>` : ''}</th>`).join('')}</tr></thead>
         <tbody>${view.map(r => `<tr class="${onRow ? 'click' : ''} ${st.sel.has(r[key]) ? 'selrow' : ''}" data-id="${esc(r[key])}">${selectable ? `<td class="fix"><input type="checkbox" data-sel="${esc(r[key])}" ${st.sel.has(r[key]) ? 'checked' : ''} aria-label="선택"></td>` : ''}
-        ${vis.map(c => { const v = c.render ? c.render(r) : esc(c.num ? fmt(r[c.key], c.d) : r[c.key]); return `<td class="${c.num ? 'num' : ''}">${v === '' || v === null || v === undefined ? '<span class="blank">—</span>' : v}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>
+        ${vis.map(c => { const v = c.render ? c.render(r) : esc(c.num ? fmt(r[c.key], c.d) : r[c.key]); return `<td class="${tdc(c, r)}">${v === '' || v === null || v === undefined ? '<span class="blank">—</span>' : v}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>
         <div class="pager">${st.page * st.size + 1}–${Math.min((st.page + 1) * st.size, all.length)} / ${fmt(all.length)} <button class="sm" data-p="-1" ${st.page ? '' : 'disabled'}>이전</button><button class="sm" data-p="1" ${st.page < pages - 1 ? '' : 'disabled'}>다음</button></div>`
         : `<div class="empty">${esc(empty)}</div>`}${cards && all.length ? `<div class="ds-cards">${all.map(cards).join('')}</div>` : ''}`;
       if (cards) el.classList.add('has-cards');
