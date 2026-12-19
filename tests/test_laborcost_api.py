@@ -75,3 +75,29 @@ def test_lc5_permissions_unchanged(env):
     assert cs["hradmin"].get("/api/analytics/laborcost").status_code == 403    # HR_ADMIN: no comp analytics
     for u in ("hrlead", "exec"):
         assert cs[u].get("/api/analytics/laborcost").status_code == 200
+
+
+def test_lc6_scenarios(env):
+    cs, conn = env
+    d = cs["comphr"].get("/api/analytics/scenarios?horizon=12").json()
+    S, R = d["scenarios"], d["rates"]
+    assert len(d["months"]) == 12 and d["raise_note"] and d["budget"] is None
+    assert R["optimistic"]["hire"] >= R["conservative"]["hire"] and R["optimistic"]["exit"] <= R["conservative"]["exit"]
+    assert S["optimistic"]["hc"][-1] >= S["conservative"]["hc"][-1]
+    hc = d["headcount"]                                                           # path follows the stated rates
+    for s in S.values():
+        assert s["hc"][0] == pytest.approx(hc * (1 + (s["hire"] - s["exit"]) / 100), abs=0.06)
+        assert s["monthly_krw"][0] == pytest.approx(s["hc"][0] * d["avg_monthly_per_head_krw"], rel=1e-3)
+    r = cs["comphr"].get("/api/analytics/scenarios?horizon=12&raise_pct=4").json()
+    assert r["scenarios"]["base"]["monthly_krw"][-1] == pytest.approx(S["base"]["monthly_krw"][-1] * 1.04, rel=1e-6, abs=2)
+    assert cs["comphr"].get("/api/analytics/scenarios?horizon=5").status_code == 422
+    h = cs["hradmin"].get("/api/analytics/scenarios?horizon=6").json()          # analytics without comp: people only
+    assert "monthly_krw" not in h["scenarios"]["base"] and "current_monthly_krw" not in h
+
+
+def test_lc7_insight_facts_carry_scenarios_without_ids(env):
+    cs, _ = env
+    f = cs["comphr"].get("/api/analytics/insights").json()
+    import json, re
+    txt = json.dumps(f, ensure_ascii=False)
+    assert not re.search(r"NX\d{4}", txt)

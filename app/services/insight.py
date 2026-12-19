@@ -18,6 +18,7 @@ import uuid
 from ..auth import Principal
 from ..db import now_utc, transaction
 from . import comptrack as CT
+from . import scenarios as SC
 from . import exits as EX
 from . import hcpace as HP
 from . import people as PE
@@ -47,6 +48,7 @@ def facts(conn, user: Principal) -> dict:
                        "raise_by_grade": {g["grade"]: g["avg_pct"] for g in (y.get("actual") or {}).get("by_grade", []) if g["avg_pct"] is not None},
                        "plan": [{"base_by_position": p["position"], "grade_addon_pp": p["grade_bonus"]} for p in y["plans"]]}
                       for y in ct["years"] if not y["future"]][-3:]
+    out["scenarios_12m"] = SC.facts(conn, d, user.can("analytics.comp"))   # rate-based paths; cost at current pay, no raise assumed
     text = json.dumps(out, ensure_ascii=False)
     if re.search(r"NX\d{4}", text):          # never send an employee id
         raise RuntimeError("insight facts contain an employee id")

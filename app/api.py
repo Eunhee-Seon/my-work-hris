@@ -18,6 +18,7 @@ from .services import access as ACC
 from .services import calibration as CB
 from .services import comptrack as CT
 from .services import laborcost as LC
+from .services import scenarios as SC
 from .services import hcpace as HP
 from .services import insight as INS
 from .services import orgsize as OS
@@ -651,6 +652,12 @@ def laborcost_cross(row: str, col: str, month: str | None = None, level: str = "
 @router.get("/analytics/laborcost/bridge")
 def laborcost_bridge(month: str | None = None, as_of: str | None = None, user: Principal = Depends(require("analytics.comp")), conn=Depends(get_conn)):
     return LC.bridge(conn, _date(conn, as_of), _ym(month))
+
+
+@router.get("/analytics/scenarios")
+def analytics_scenarios(horizon: int = 12, raise_pct: float | None = Query(None, ge=-20, le=50), as_of: str | None = None,
+                        user: Principal = Depends(require("analytics")), conn=Depends(get_conn)):
+    return _lc(lambda: SC.build(conn, _date(conn, as_of), user.can("analytics.comp"), horizon, raise_pct))
 
 
 @router.get("/analytics/perfcomp")
