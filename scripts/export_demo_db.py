@@ -25,8 +25,15 @@ d.commit()
 # labelled as synthetic examples; the local source DB keeps no targets (targets are HR-lead input, no defaults).
 sys.path.insert(0, str(ROOT))
 from app.auth import Principal  # noqa: E402
-from app.services import hcpace as HP, people as PE  # noqa: E402
+from app import db as dbm  # noqa: E402
+from app.services import execdash as ED, hcpace as HP, people as PE  # noqa: E402
 d.row_factory = sqlite3.Row
+print("migrations applied to the copy:", dbm.migrate(d))
+# Report runs are frozen (no delete), and email rows are operator input: the showcase must not inherit local ones.
+for t in ("report_runs", "email_recipients", "email_schedules", "email_send_log"):
+    if d.execute(f"SELECT 1 FROM {t}").fetchone():
+        d.close(); dst.unlink()
+        sys.exit(f"{src} has rows in {t}; export from a DB without report runs or email settings (the copy gets its own example run)")
 if not d.execute("SELECT 1 FROM headcount_targets").fetchone():
     asof = PE.business_date(d)
     year = int(asof[:4]) + (1 if asof[5:7] == "12" else 0)
@@ -41,6 +48,10 @@ if not d.execute("SELECT 1 FROM headcount_targets").fetchone():
 # Labelled example past rounds + grade paths (app/demo_history.py); no-op if the source already has them.
 from app.demo_history import load as load_demo  # noqa: E402
 print("demo history:", load_demo(d))
+# One Executive Report run so the read-only showcase has a report to open; built by the same aggregator from the synthetic data.
+run = ED.create_run(d, Principal("U-HRLEAD", "", "", None, [("HR_LEAD", "ALL")]))
+d.commit()
+print("example report run:", run["run_id"], run["as_of"])
 d.execute("VACUUM")
 d.close()
 print(f"{src} -> {dst} ({dst.stat().st_size:,} bytes)")
