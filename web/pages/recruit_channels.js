@@ -9,7 +9,8 @@ App.page({title: '채용 채널 및 비용', crumb: [['recruiting.html', '채용
       : k.fee_basis === 'PCT_OF_BASE' ? `기본연봉의 <b>${F(k.fee_value, 1)}%</b>${ex(k) ? ` <span class="muted">(VAT 포함 실부담 ${F(k.fee_value * 1.1, 1)}%)</span>` : ''}`
       : k.fee_value !== null ? `${E(k.fee_basis_ko)} ${E(k.currency || '')} <b>${F(k.fee_value)}</b>${ex(k) ? ` <span class="muted">(VAT 포함 ${F(Math.round(k.fee_value * 1.1))})</span>` : ''}` : E(k.fee_basis_ko);
     const kline = k => `<div class="kline${k.active ? '' : ' off'}">${k.active ? '<span class="tag t-ok">유효</span>' : '<span class="tag t-mute">종료</span>'} <b>${E(k.vendor)}</b> · ${fee(k)} · <span class="tag ${k.vat_mode ? 't-info' : 't-mute'}">${E(k.vat_ko)}</span>${k.guarantee_months ? ` · 보증 ${k.guarantee_months}개월` : k.guarantee_days ? ` · 보증 ${k.guarantee_days}일` : ''}${k.remedy_ko ? ` · ${E(k.remedy_ko)}` : ''}${(k.bands || []).length ? ` <span class="muted">[${k.bands.map(b => `${b.from_month_inclusive}~${b.to_month_exclusive}개월 미만 ${F(b.refund_pct)}%`).join(', ')}]</span>` : ''}${k.notice_days ? ` <span class="muted">· 통보 ${k.notice_days}일 내</span>` : ''} <span class="muted">(${E(k.start_date)}~${E(k.end_date || '')})</span>${k.doc_link ? ` <a href="${E(k.doc_link)}" target="_blank" rel="noopener">계약서(가상)</a>` : ''}${k.note && k.prepaid_hires ? `<div class="muted">${E(k.note)}</div>` : ''}</div>`;
-    el.innerHTML = `<div class="panel"><div class="sect"><h3>채용 채널</h3>${ed ? '<div class="acts"><button class="sm" id="addCh">+ 채널</button><button class="sm" id="addK">+ 계약</button></div>' : ''}</div>
+    const nfold = v.channels.filter(c => c.in_use && c.contracts.some(k => !k.active)).length + (v.channels.some(c => !c.in_use) ? 1 : 0);
+    el.innerHTML = `<div class="panel"><div class="sect"><h3>채용 채널</h3><div class="acts">${nfold ? `<button class="sm ghost" id="unfold" aria-expanded="false">접힌 항목 ${nfold}개 · 모두 펼치기</button>` : ''}${ed ? '<button class="sm" id="addCh">+ 채널</button><button class="sm" id="addK">+ 계약</button>' : ''}</div></div>
         ${T([{key: 'name', label: '채널', render: c => `<span class="nw">${E(c.name)}</span>`}, {key: 'type_ko', label: '유형', render: c => `<span class="nw">${E(c.type_ko)}</span>`}, {key: 'applicants', label: '지원(누적)', num: 1}, {key: 'hires', label: '입사(누적)', num: 1},
           {key: 'contracts', label: '계약', render: c => { const act = c.contracts.filter(k => k.active), old = c.contracts.filter(k => !k.active);
             return (act.map(kline).join('') + (old.length ? `<details class="kold"><summary>종료된 계약 ${old.length}건</summary>${old.map(kline).join('')}</details>` : '')) || '<span class="blank">계약 없음</span>'; }}], v.channels.filter(c => c.in_use))}
@@ -38,6 +39,11 @@ App.page({title: '채용 채널 및 비용', crumb: [['recruiting.html', '채용
           {key: 'status', label: '판정', render: f => `<span class="tag ${RCLS[f.status] || ''}">${E(f.status_ko)}</span>${f.notice_deadline && open(f) ? `<br><span class="muted">통보 기한 ${E(f.notice_deadline)}</span>` : ''}${rf.can_edit && open(f) ? `<div style="margin-top:6px"><button class="sm primary" data-confirm="${E(f.refund_case_id)}">HR 확정</button></div>` : ''}`}],
           [...rf.rows].sort((x, y) => open(y) - open(x)), {empty: '환급 검토 대상 없음'})}
         <div class="hint">${E(rf.note)} 업체 연락처·계약서 링크는 모두 가상이며 외부로 발송하지 않습니다.</div></div>`;
+    const folds = () => [...el.querySelectorAll('details.kold')], ub = document.getElementById('unfold');
+    if (ub) ub.onclick = () => { const o = ub.getAttribute('aria-expanded') !== 'true'; folds().forEach(d => d.open = o); ub.setAttribute('aria-expanded', o); ub.textContent = o ? '모두 접기' : `접힌 항목 ${nfold}개 · 모두 펼치기`; };
+    let pre = [];   // print shows every folded contract, then restores the screen state
+    window.onbeforeprint = () => { pre = folds().map(d => d.open); folds().forEach(d => d.open = true); };
+    window.onafterprint = () => folds().forEach((d, i) => d.open = pre[i] ?? false);
     const go = async (url, body, msg) => { await App.api(url, {method: 'POST', body}); App.toast(msg); setTimeout(() => location.reload(), 300); };
     const on = (id, fn) => { const b = document.getElementById(id); if (b) b.onclick = fn; };
     const chOpts = v.channels.filter(c => c.active).map(c => [c.channel_id, c.name]);
