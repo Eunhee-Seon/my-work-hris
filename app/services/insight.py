@@ -24,6 +24,7 @@ from . import exits as EX
 from . import hcpace as HP
 from . import people as PE
 from .audit import audit
+from .outlook import WRITING
 
 MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
 
@@ -141,7 +142,9 @@ SYSTEM = """당신은 인사팀을 돕는 People Analytics 분석가입니다. �
 - 인과관계나 통계적 유의성을 주장하지 마세요. '~때문'이 아니라 '~와 함께 나타남', '확인해 볼 만함'으로 쓰세요.
 - 전망은 과거 흐름이 이어진다는 가정임을 밝히세요.
 - 특정 개인에 대한 판단·조치를 제안하지 마세요. 집단·제도 수준에서 확인할 질문을 제안하세요.
-- 한국어로, 짧고 구체적으로 쓰세요."""
+- 인사팀장이 CHRO에게 보고하는 자연스러운 한국어 문장으로 쓰세요.
+
+""" + WRITING
 
 SCHEMA = {"type": "object", "additionalProperties": False, "required": ["headline", "insights", "check_next", "caveats"],
           "properties": {

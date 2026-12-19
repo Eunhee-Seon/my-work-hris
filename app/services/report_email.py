@@ -68,8 +68,9 @@ def render(conn, run: dict, rec: dict | None = None, link_base: str = "") -> str
     ol = p.get("outlook") or {}
     sec = {"PRIORITY": "우선 검토", "PREPARE": "사전 준비", "LONG_TERM": "중장기 전망"}
     top = [c for i in ol.get("top", []) for c in ol.get("cards", []) if c["id"] == i]
-    outlook = "".join(f"<li style='margin:6px 0'><b>{e(c['title'])}</b> <span style='color:#626871'>[{sec[c['section']]}]</span><br>{e(c['current'])} · {e(c['change'])} · "
-                      f"시점: {e(c['when'])}<br><span style='color:#626871'>권장 대응:</span> {e(c['action'])}</li>" for c in top)
+    outlook = "".join(f"<li style='margin:6px 0'><b>{e(c['title'])}</b> <span style='color:#626871'>[{sec[c['section']]}]</span><br>"
+                      + (e(c["headline"]) if c.get("headline") else f"{e(c['current'])} · {e(c['change'])} · 시점: {e(c['when'])}")
+                      + f"<br><span style='color:#626871'>검토 사항:</span> {e((c.get('checks') or [c['action']])[0])}</li>" for c in top)
     link = f"{link_base}report.html?run={run['run_id']}"
     prev = f"전주 대비 = 직전 스냅샷 {e(p['previous']['as_of'])}와의 차이" if p.get("previous") else "첫 보고서라 전주 비교 없음"
     return f"""<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>Executive Report {e(run['as_of'])}</title></head>

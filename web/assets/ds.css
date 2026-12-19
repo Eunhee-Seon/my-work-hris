@@ -195,3 +195,49 @@
 [data-ds] .ds-finding details summary{cursor:pointer;font-size:var(--ds-fs-sm);color:var(--ds-text-2)} [data-ds] .ds-finding details .tablewrap{margin-top:var(--ds-sp-2)}
 [data-ds] .ds-finding .ai{border:1px dashed var(--ds-border-strong);border-radius:var(--ds-r);padding:var(--ds-sp-2) var(--ds-sp-3);font-size:var(--ds-fs-sm)}
 [data-ds] .ds-finding.compact{gap:var(--ds-sp-2);padding:var(--ds-sp-3)} [data-ds] .ds-finding.compact dl{grid-template-columns:92px 1fr;font-size:var(--ds-fs-sm)}
+/* outlook items: conclusion → situation + chart → review items → folded basis */
+[data-ds] .ds-finding.s-LONG_TERM{background:var(--ds-surface-2)}
+[data-ds] .ds-finding.wide,[data-ds] .ds-finding.s-PRIORITY{grid-column:1 / -1}
+[data-ds] .ds-finding.s-PRIORITY .ol-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:var(--ds-sp-5);align-items:start}
+@media (max-width:1100px){[data-ds] .ds-finding.s-PRIORITY .ol-body{grid-template-columns:1fr}}
+[data-ds] .ds-finding .ol-hl{margin:0;font-size:var(--ds-fs-base);font-weight:650;line-height:1.55;word-break:keep-all}
+[data-ds] .ds-finding .ol-sit{margin:0;font-size:var(--ds-fs-md);line-height:1.7;color:var(--ds-text);word-break:keep-all}
+[data-ds] .ds-finding.wide .ol-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:var(--ds-sp-5);align-items:start}
+@media (max-width:1100px){[data-ds] .ds-finding.wide .ol-body{grid-template-columns:1fr}}
+[data-ds] .ol-body{display:flex;flex-direction:column;gap:var(--ds-sp-3)}
+[data-ds] .ol-viz{margin:0;min-width:0} [data-ds] .ol-viz figcaption{font-size:var(--ds-fs-sm);color:var(--ds-text-2);margin-bottom:var(--ds-sp-2)}
+[data-ds] .ol-viz svg{width:100%;height:auto;display:block;overflow:visible}
+[data-ds] .ol-viz svg .g{stroke:var(--ds-line)} [data-ds] .ol-viz svg .ax{font-size:11px;fill:var(--ds-text-2)} [data-ds] .ol-viz svg .lb{font-size:11.5px}
+[data-ds] .ol-legend{display:flex;flex-wrap:wrap;gap:var(--ds-sp-3);font-size:var(--ds-fs-xs);color:var(--ds-text-2);margin-bottom:var(--ds-sp-1)}
+[data-ds] .ol-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+[data-ds] .ol-bars{display:flex;flex-direction:column;gap:6px;font-size:var(--ds-fs-sm)}
+[data-ds] .ol-bars .r{display:grid;grid-template-columns:minmax(64px,32%) 1fr auto;gap:var(--ds-sp-2);align-items:center}
+[data-ds] .ol-bars .l{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+[data-ds] .ol-bars .t{position:relative;height:12px;background:var(--ds-line);border-radius:3px}
+[data-ds] .ol-bars .t b{position:absolute;left:0;top:0;bottom:0;background:var(--ds-data-1);border-radius:0 4px 4px 0}
+[data-ds] .ol-bars .t em,[data-ds] .ol-foot .refkey{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ds-text)}
+[data-ds] .ol-foot .refkey{position:relative;display:inline-block;height:10px;top:1px}
+[data-ds] .ol-bars .v{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right} [data-ds] .ol-bars .v small{color:var(--ds-text-2);margin-left:4px}
+[data-ds] .ol-foot{font-size:var(--ds-fs-xs);color:var(--ds-text-2);margin-top:var(--ds-sp-2)}
+[data-ds] .ol-tl{list-style:none;margin:8px 0 0;padding:var(--ds-sp-2) 0 4px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(84px,1fr);gap:var(--ds-sp-2);border-top:2px solid var(--ds-border);overflow-x:auto}
+[data-ds] .ol-tl li{position:relative;padding-top:var(--ds-sp-2);display:flex;flex-direction:column;gap:2px;font-size:var(--ds-fs-sm)}
+[data-ds] .ol-tl li::before{content:"";position:absolute;top:-15px;z-index:1;left:0;width:10px;height:10px;border-radius:50%;background:var(--ds-data-1);border:2px solid var(--ds-surface)}
+[data-ds] .ol-tl li.z::before{background:var(--ds-border-strong)} [data-ds] .ol-tl li.z b{color:var(--ds-text-2)}
+[data-ds] .ol-tl .d{color:var(--ds-text-2);font-size:var(--ds-fs-xs)} [data-ds] .ol-tl b{font-size:var(--ds-fs-lg);font-variant-numeric:tabular-nums}
+[data-ds] .ol-tl .k,[data-ds] .ol-tl small{color:var(--ds-text-2);font-size:var(--ds-fs-xs)}
+[data-ds] .ol-compare .ol-note{margin:var(--ds-sp-2) 0 0;font-size:var(--ds-fs-sm);line-height:1.6;color:var(--ds-text)}
+[data-ds] .ol-chk{background:var(--ds-surface-2);border-radius:var(--ds-r);padding:var(--ds-sp-2) var(--ds-sp-3);font-size:var(--ds-fs-md)}
+[data-ds] .ds-finding.s-LONG_TERM .ol-chk{background:var(--ds-surface)}
+[data-ds] .ol-chk ul{margin:4px 0 0;padding-left:18px;line-height:1.6} [data-ds] .ol-chk li{word-break:keep-all}
+[data-ds] .ol-basis summary{cursor:pointer;font-size:var(--ds-fs-sm);color:var(--ds-text-2)}
+[data-ds] .ol-basis[open]{border-top:1px solid var(--ds-line);padding-top:var(--ds-sp-2)} [data-ds] .ol-basis p{font-size:var(--ds-fs-sm);margin:var(--ds-sp-2) 0 0;color:var(--ds-text-2);word-break:keep-all}
+[data-ds] .ol-basis .vals{display:flex;flex-direction:column;gap:4px;font-size:var(--ds-fs-sm);margin-top:var(--ds-sp-2)}
+[data-ds] .ol-basis .vals>div{display:grid;grid-template-columns:auto 1fr auto;gap:var(--ds-sp-2);align-items:baseline}
+[data-ds] .ol-basis .vals b{font-variant-numeric:tabular-nums;white-space:nowrap} [data-ds] .ol-basis .vals small{grid-column:2 / 4;color:var(--ds-text-2)}
+[data-ds] .ol-partial{font-size:var(--ds-fs-sm);color:var(--ds-text-2)}
+[data-ds] .ol-issues{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--ds-sp-2)}
+[data-ds] .ol-issues li{display:grid;grid-template-columns:auto 1fr auto;gap:var(--ds-sp-3);align-items:start;padding:var(--ds-sp-3);border:1px solid var(--ds-border);border-radius:var(--ds-r);background:var(--ds-surface)}
+[data-ds] .ol-issues li.s-PRIORITY{border-left:4px solid var(--ds-err)} [data-ds] .ol-issues li.s-PREPARE{border-left:4px solid var(--ds-accent)}
+[data-ds] .ol-issues p{margin:2px 0 0;font-size:var(--ds-fs-md);line-height:1.6;word-break:keep-all} [data-ds] .ol-issues p.muted{font-size:var(--ds-fs-sm)}
+@media (max-width:600px){[data-ds] .ol-issues li{grid-template-columns:1fr} }
+[data-ds] .ol-how{margin-top:var(--ds-sp-3);font-size:var(--ds-fs-sm)} [data-ds] .ol-how summary{cursor:pointer;color:var(--ds-text-2)}

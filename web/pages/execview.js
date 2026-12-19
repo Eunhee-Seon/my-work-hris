@@ -20,7 +20,7 @@ window.ExecView = (el, p, {wow = null, head = ''} = {}) => {
     <div class="grid3"><div class="panel">${D.sec('채용 현황', {sub: p.recruiting ? `${E(p.recruiting.plan_id)} · 스냅샷 ${E(p.recruiting.snapshot_as_of)}` : ''})}${box('rec')}</div>
       <div class="panel">${D.sec('퇴사 현황', {sub: '최근 12개월 월별'})}<div class="chart" id="xv-ex" style="height:200px"></div>${box('exs')}</div>
       <div class="panel">${D.sec('평가·보상 진행')}${box('pc')}</div></div>
-    <div class="panel">${p.outlook ? D.sec('인사 전망 · 사전 대응', {sub: '우선 검토 상위 항목 · 실제/확정/예측/가정 구분 · 원인 판정 없음', acts: '<a class="btn sm" href="outlook.html">전체 분석 →</a>'})
+    <div class="panel">${p.outlook ? D.sec('핵심 인사 이슈 · 전망', {sub: '먼저 볼 항목 3~5건 · 긴급 → 주의 순서 · 실제·확정·예측·가정 구분', acts: '<a class="btn sm" href="outlook.html">전체 분석 →</a>'})
       : D.sec('예측 및 분석', {sub: '규칙 기반 (AI 아님) · 원인 판정 없음', acts: '<a class="btn sm" href="summary.html">People Analytics →</a>'})}${box('ins')}</div>
     <div class="grid2"><div class="panel">${D.sec('주요 인사 변화', {sub: '예정된 입·퇴사 (30일)'})}${box('chg')}</div>
       <div class="panel">${D.sec('리스크 및 확인 필요 사항', {sub: '기준에 해당하는 사실만 (점수 없음)'})}${box('risk')}</div></div>`;

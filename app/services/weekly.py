@@ -102,7 +102,8 @@ def build(conn, user, as_of: str, outlook: dict | None, monthly_part: bool | Non
     cards = (outlook or {}).get("cards", [])
     decisions = [g for g in (outlook or {}).get("gaps", []) if any(w_ in g["need"] for w_ in ("목표", "예산", "가이드"))]
     out = {"week": w, "subject": subject(w), "kpi": kpi, "org": org, "teams": teams, "transfers": [{"type": t, "from": f, "to": to, "n": n} for (t, f, to), n in tr.items()],
-           "next30": nxt, "actions": {"priority": [{"title": c["title"], "action": c["action"], "when": c["when"]} for c in cards if c["section"] == "PRIORITY"],
+           "next30": nxt, "actions": {"priority": [{"title": c["title"], "action": (c.get("checks") or [c["action"]])[0], "when": c["when"], "headline": c.get("headline") or c["current"]}
+                                                 for c in cards if c["section"] == "PRIORITY"],
                                       "long_open_to": {"n": long_open["n"], "oldest": long_open["oldest"], "rule": f"승인 후 {LONG_OPEN_DAYS}일 넘게 미충원(소싱·면접·오퍼)"},
                                       "hr_actions": {"open": acts["n"], "overdue": acts["overdue"] or 0, "due_7d": acts["soon"] or 0}, "pending": pend,
                                       "decisions": [{"title": g["card"], "need": g["need"]} for g in decisions]},
@@ -139,14 +140,16 @@ PREF = ["headcount", "exit_timing", "org_gap", "cost", "composition", "leave", "
 
 
 def ai_block(conn, user, outlook: dict, prev_outlook: dict | None, use_ai: bool) -> dict:
-    """Section 5: at most five cards, the ones whose values changed since the previous run first. Gemini interprets them when
+    """Section 5: at most five cards: changed since the previous run first, then 긴급 → 주의 → 참고, then PREF. Gemini interprets them when
     asked and available; on any failure the rule text is used and the error is noted (the report is still sent)."""
     cards = {c["id"]: c for c in outlook.get("cards", [])}
     pv = {c["id"]: [v["value"] for v in c["values"]] for c in (prev_outlook or {}).get("cards", [])}
     changed = {i for i, c in cards.items() if i in pv and pv[i] != [v["value"] for v in c["values"]]}
-    order = sorted(cards, key=lambda i: (i not in changed, PREF.index(i) if i in PREF else 99))[:5]
-    rule = {i: {"id": i, "title": cards[i]["title"], "text": f"{cards[i]['current']} → {cards[i]['change']} ({cards[i]['when']})",
-                "actions": [cards[i]["action"]], "changed": i in changed} for i in order}
+    sec = {"PRIORITY": 0, "PREPARE": 1, "LONG_TERM": 2}
+    order = sorted(cards, key=lambda i: (i not in changed, sec.get(cards[i]["section"], 2), PREF.index(i) if i in PREF else 99))[:5]
+    rule = {i: {"id": i, "title": cards[i]["title"], "level": cards[i].get("level"),
+                "text": cards[i].get("headline") or f"{cards[i]['current']} → {cards[i]['change']} ({cards[i]['when']})",
+                "detail": cards[i].get("situation", ""), "actions": (cards[i].get("checks") or [cards[i]["action"]])[:2], "changed": i in changed} for i in order}
     if not use_ai:
         return {"source": "RULE", "items": list(rule.values()), "error": None}
     try:
@@ -154,5 +157,5 @@ def ai_block(conn, user, outlook: dict, prev_outlook: dict | None, use_ai: bool)
     except Exception as x:  # noqa: BLE001 — AI is optional: never block the report
         return {"source": "RULE", "items": list(rule.values()), "error": f"{type(x).__name__}: {str(x)[:80]}"}
     by = {x["id"]: x for x in r["items"]}
-    items = [{**rule[i], "text": by[i]["interpretation"], "actions": by[i]["actions"][:2], "unverified": by[i]["unverified_numbers"]} if i in by else rule[i] for i in order]
+    items = [{**rule[i], "detail": by[i]["interpretation"], "actions": by[i]["actions"][:2] or rule[i]["actions"], "unverified": by[i]["unverified_numbers"]} if i in by else rule[i] for i in order]
     return {"source": "AI", "model": r["model"], "summary": r["summary"], "items": items}

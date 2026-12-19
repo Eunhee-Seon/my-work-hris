@@ -113,3 +113,22 @@ def test_o4_ai_gets_cards_only_and_numbers_checked(env):
     assert r["summary_unverified"] == ["98765"]
     assert conn.execute("SELECT COUNT(*) FROM audit_logs WHERE action='AI_OUTLOOK'").fetchone()[0] == 1
     mp.delenv("GEMINI_API_KEY")
+
+
+def test_o5_report_style_text(env):
+    """Each item reads conclusion → situation → review items; no shorthand; head counts in sentences are whole people;
+    red (PRIORITY) only for items that are both near and high-impact; several forecasts of one measure sit in one comparison table."""
+    cs, conn, _ = env
+    o = cs["hrlead"].get("/api/analytics/outlook").json()
+    for c in o["cards"]:
+        assert c["headline"].endswith(".") and len(c["situation"]) > 40 and c["checks"], c["id"]
+        txt = c["headline"] + c["situation"] + " ".join(c["checks"])
+        assert "인·월" not in txt and "run-rate" not in txt and "코호트" not in txt, c["id"]
+        if c["id"] != "span":                                                         # span = a measured median (3.5명), not a forecast
+            assert not re.search(r"\d+\.\d+명", txt), (c["id"], re.findall(r"\d+\.\d+명", txt))   # forecast head counts are whole people
+        assert c["level"] == {"PRIORITY": "긴급", "PREPARE": "주의", "LONG_TERM": "참고"}[c["section"]]
+        if c["section"] == "PRIORITY":
+            assert c["impact"] == "HIGH"
+    hc = next(c for c in o["cards"] if c["id"] == "headcount")
+    assert len(hc["compare"]["rows"]) >= 4 and {r["kind"] for r in hc["compare"]["rows"]} >= {"CONFIRMED", "FORECAST", "SIMULATION"}
+    assert all(c["visual"] is None or c["visual"]["type"] in ("line", "bars", "timeline", "table") for c in o["cards"])

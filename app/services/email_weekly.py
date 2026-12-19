@@ -67,12 +67,22 @@ def summary_lines(p: dict, wk: dict) -> list[str]:
     """Three lines from the frozen numbers (no AI): what changed last week, what is due, what to look at first."""
     k, w = wk["kpi"], wk["week"]
     d = k["headcount"] - k["headcount_prev"]
-    lines = [f"재직 {k['headcount']}명 (전주 대비 {'+' if d > 0 else ''}{d}명) · 지난주 입사 {k['hires']} · 퇴사 {k['exits']} · 휴직 시작 {k['leave_starts']} · 복직 {k['returns']}"
-             + (" (데이터 기준일까지)" if w["partial"] else "")]
+    moved = [f"{lbl} {k[key]}명" for key, lbl in (("hires", "입사"), ("exits", "퇴사"), ("leave_starts", "휴직 시작"), ("returns", "복직")) if k[key]]
+    lines = [f"지난주 재직 인원은 {k['headcount']}명으로 " + ("전주와 같으며" if d == 0 else f"전주보다 {abs(d)}명 {'늘었으며' if d > 0 else '줄었으며'}")
+             + (f", {', '.join(moved)}이 있었습니다" if moved else ", 입사·퇴사·휴직·복직은 없었습니다")
+             + (f" (데이터는 {w['data_to']}까지)." if w["partial"] else ".")]
     n = wk["next30"]
-    lines.append(f"향후 30일 확정 일정: 입사 {n['hires']} · 퇴사 {n['exits']} · 휴직 시작 {n['leave_starts']} · 복직 {n['returns']} · 비자 만료 {n['visa']} · 복무 만료 {n['service_end']}")
+    due = [f"{lbl} {n[key]}명" for key, lbl in (("hires", "입사"), ("exits", "퇴사"), ("leave_starts", "휴직 시작"), ("returns", "복직"),
+                                                ("visa", "비자 만료"), ("service_end", "전문연구요원 등 복무 종료")) if n[key]]
+    lines.append(f"앞으로 30일 동안 확정된 일정은 {', '.join(due)}입니다." if due else "앞으로 30일 동안 확정된 인사 일정은 없습니다.")
+    ol = p.get("outlook") or {}
+    first = next((c for i in ol.get("top", []) for c in ol.get("cards", []) if c["id"] == i), None)
     pr = wk["actions"]["priority"]
-    lines.append(f"우선 검토 {len(pr)}건: " + ", ".join(x["title"] for x in pr[:3]) if pr else "우선 검토 항목 없음 (점검 기준에 해당하는 사항 없음)")
+    if first:
+        lines.append(f"먼저 볼 항목은 '{first['title']}'입니다. " + (first.get("headline") or first["current"])
+                     + ("" if pr else " (긴급으로 분류된 항목은 없음)"))
+    else:
+        lines.append("긴급 또는 주의로 분류된 전망 항목은 없습니다.")
     return lines
 
 
@@ -106,13 +116,16 @@ def render(conn, run: dict, viewer, link_base: str = "") -> str:
     ai = wk.get("ai") or {}
     seen = {c["id"] for c in ol.get("cards", [])}            # recipient's rights: drop items of cards they may not see
     pick = [x for x in ai.get("items") or [] if x["id"] in seen]
-    ai_html = "".join(f"<li style='margin:6px 0'><b>{e(x['title'])}</b> — {e(x['text'])}" + (f"<br><span style='color:{MUTE}'>대응: {e(' / '.join(x['actions']))}</span>" if x.get("actions") else "")
+    ai_html = "".join(f"<li style='margin:8px 0'><b>{e(x['title'])}</b>{(' · ' + e(x['level'])) if x.get('level') else ''}<br><b style='font-weight:600'>{e(x['text'])}</b>"
+                      + (f"<br><span>{e(x['detail'])}</span>" if x.get("detail") else "")
+                      + (f"<br><span style='color:{MUTE}'>검토 사항: {e(' / '.join(x['actions']))}</span>" if x.get("actions") else "")
                       + (f" <span style='color:{BAD}'>[수치 확인 필요: {e(', '.join(x['unverified']))}]</span>" if x.get("unverified") else "") + "</li>" for x in pick)
     ai_head = (f"AI 생성 · 검토 필요 · {e(ai.get('model', ''))} · 집계값만 전송" if ai.get("source") == "AI"
                else f"규칙 기반 요약 (AI 아님){' · AI 호출 실패: ' + e(ai['error']) if ai.get('error') else ''}")
     # 6. Action items
     A = wk["actions"]
-    act = "".join(f"<li style='margin:5px 0'><b>{e(x['title'])}</b> · {e(x['when'])}<br><span style='color:{MUTE}'>권장 대응:</span> {e(x['action'])}</li>" for x in A["priority"]) or "<li>없음</li>"
+    act = "".join(f"<li style='margin:5px 0'><b>{e(x['title'])}</b> — {e(x.get('headline') or x['when'])}<br><span style='color:{MUTE}'>검토 사항:</span> {e(x['action'])}</li>"
+                  for x in A["priority"]) or "<li>긴급으로 분류된 항목 없음</li>"
     lo, ha, pe = A["long_open_to"], A["hr_actions"], A["pending"]
     misc = (f"<li>장기 미충원 포지션 {lo['n']}건{(' (가장 오래된 승인일 ' + e(lo['oldest']) + ')') if lo['oldest'] else ''} · 기준: {e(lo['rule'])}</li>"
             f"<li>대응 과제 진행 중 {ha['open']}건 · 기한 경과 {ha['overdue']}건 · 7일 내 기한 {ha['due_7d']}건</li>"
