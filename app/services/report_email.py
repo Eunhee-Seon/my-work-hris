@@ -41,6 +41,9 @@ def _f(v, d=0):
 
 
 def render(conn, run: dict, rec: dict | None = None, link_base: str = "") -> str:
+    if run["payload"].get("weekly"):
+        from .email_weekly import render as render_weekly
+        return render_weekly(conn, run, _viewer(conn, rec), link_base)
     p = XD.redact(run["payload"], _viewer(conn, rec))
     k, w = p["kpis"], p.get("wow") or {}
     e = html.escape

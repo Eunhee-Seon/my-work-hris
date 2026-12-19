@@ -144,10 +144,14 @@ def diff(cur: dict, prev: dict | None) -> dict:
     return out
 
 
-def create_run(conn, user: Principal) -> dict:
+def create_run(conn, user: Principal, with_ai: bool = False, monthly_part: bool | None = None) -> dict:
+    from . import weekly as WK
     payload = build(conn, user)
     prev = conn.execute("SELECT run_id, as_of_date, payload_json FROM report_runs WHERE kind='EXEC_WEEKLY' ORDER BY created_at DESC, rowid DESC LIMIT 1").fetchone()
     pj = json.loads(prev["payload_json"]) if prev else None
+    if payload.get("outlook"):                     # the weekly email block, frozen with the same numbers
+        payload["weekly"] = WK.build(conn, user, payload["as_of"], payload["outlook"], monthly_part)
+        payload["weekly"]["ai"] = WK.ai_block(conn, user, payload["outlook"], (pj or {}).get("outlook"), with_ai)
     payload["previous"] = {"run_id": prev["run_id"], "as_of": prev["as_of_date"]} if prev else None
     payload["wow"] = diff(payload, pj)
     text = json.dumps(payload, ensure_ascii=False, sort_keys=True)
