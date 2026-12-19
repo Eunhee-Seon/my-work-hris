@@ -132,3 +132,8 @@
 [data-ds] .ds-menu>div button:hover:not(:disabled){background:var(--ds-surface-2)}
 [data-ds] .ds-menu>div small{padding:2px var(--ds-sp-3) var(--ds-sp-1);font-size:var(--ds-fs-xs);color:var(--ds-text-2)}
 [data-ds] .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* page: 평가 목록 */
+[data-ds] .pf-top{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:var(--ds-sp-3);margin-bottom:var(--ds-sp-4)}
+[data-ds] .pf-top .ds-stats{margin:0}
+[data-ds] .pf-dist{justify-content:center}
+@media (max-width:1180px){[data-ds] .pf-top{grid-template-columns:1fr}}

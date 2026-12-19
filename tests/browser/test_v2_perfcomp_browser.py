@@ -397,7 +397,8 @@ def test_p16_review_excel(browser, base, tmp_path):
             row[hdr.index("성과평가(1-5)")].value = 3
     f = tmp_path / "reviews.xlsx"
     wb.save(f)
-    page.click("#xl")
+    page.click(".ds-menu summary")                                       # 일괄 작업 메뉴 → Excel 일괄 반영
+    page.click(".ds-menu [data-act=xl]")
     m = page.locator(".modal")
     m.locator("[data-file]").set_input_files(str(f))
     m.locator("[data-chk]").click()
