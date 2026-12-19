@@ -1,7 +1,7 @@
 """Render a certificate PDF from its frozen payload (A4, KO/EN, DEMO watermark, sample seal of the fictional company, page numbers).
 
-Korean glyphs need a TTF: $HRIS_PDF_FONT, else Windows 'Malgun Gothic' (local use only — do not redistribute).
-For a public build ship an OFL font (e.g. Noto Sans KR) and point HRIS_PDF_FONT at it.
+Korean glyphs need a TTF: $HRIS_PDF_FONT, else the bundled Nanum Gothic (app/fonts, SIL Open Font License — OFL.txt), so local
+and the deployed Linux build render the same. A preview payload (no certificate number) is watermarked "미리보기 · 발급 아님".
 """
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ from pathlib import Path
 
 from fpdf import FPDF
 
-CANDIDATES = [os.environ.get("HRIS_PDF_FONT"), "C:/Windows/Fonts/malgun.ttf",
+CANDIDATES = [os.environ.get("HRIS_PDF_FONT"), str(Path(__file__).resolve().parents[1] / "fonts" / "NanumGothic-Regular.ttf"), "C:/Windows/Fonts/malgun.ttf",
               "/usr/share/fonts/truetype/noto/NotoSansKR-Regular.ttf", "/System/Library/Fonts/AppleSDGothicNeo.ttc"]
 
 L = {
@@ -42,15 +42,15 @@ def font_path() -> str:
 
 
 class CertPDF(FPDF):
-    def __init__(self, footer_text: str, cert_no: str):
+    def __init__(self, footer_text: str, cert_no: str, mark: str = "DEMO / 견본"):
         super().__init__(format="A4")
-        self.footer_text, self.cert_no = footer_text, cert_no
+        self.footer_text, self.cert_no, self.mark = footer_text, cert_no, mark
 
     def header(self):
-        self.set_font("kr", size=60)
+        self.set_font("kr", size=60 if self.mark == "DEMO / 견본" else 44)
         self.set_text_color(235, 235, 235)
         with self.rotation(35, x=105, y=150):
-            self.text(35, 170, "DEMO / 견본")
+            self.text(35, 170, self.mark)
         self.set_text_color(0, 0, 0)
 
     def footer(self):
@@ -97,7 +97,8 @@ def seal(pdf: FPDF, cx: float, cy: float, t: dict, tilt: float = 0.0, r: float =
 def render(payload_json: str) -> bytes:
     p = json.loads(payload_json)
     t = L[p["language"]]
-    pdf = CertPDF(t["foot"], p["certificate_no"])
+    pv = bool(p.get("preview"))
+    pdf = CertPDF(("미리보기 · 발급된 증명서가 아님 · " if pv else "") + t["foot"], p["certificate_no"], "미리보기 · 발급 아님" if pv else "DEMO / 견본")
     pdf.add_font("kr", fname=font_path())
     pdf.set_creation_date(datetime.fromisoformat(p["issue_date"]).replace(tzinfo=timezone.utc))  # deterministic output
     pdf.set_title(f"{t[p['certificate_type']]} {p['certificate_no']}")

@@ -97,7 +97,8 @@ def canonical(payload: dict) -> str:
     return json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
 
 
-def request_certificate(conn, user: Principal, body: dict) -> dict:
+def _checked(conn, user: Principal, body: dict) -> tuple[str, str]:
+    """Same permission + eligibility rules for a request and for its preview. Returns (employee_id, today)."""
     eid = body.get("employee_id") or user.employee_id
     if eid != user.employee_id and not user.can("cert.issue"):
         raise PermissionError("cert.issue")
@@ -111,6 +112,22 @@ def request_certificate(conn, user: Principal, body: dict) -> dict:
     ok, why = eligibility(conn, eid, body["type"], today, body.get("period_start"), body.get("period_end"))
     if not ok:
         raise HRValidationError(why)
+    return eid, today
+
+
+def preview(conn, user: Principal, body: dict) -> dict:
+    """What the certificate would contain if issued today. Reads only — no request, no issue, no number, no audit row."""
+    eid, today = _checked(conn, user, body)
+    req = {"employee_id": eid, "type": body["type"], "language": body["language"], "purpose": str(body["purpose"])[:200],
+           "period_start": body.get("period_start"), "period_end": body.get("period_end"),
+           "include_concurrent": bool(body.get("include_concurrent")), "show_leave_status": bool(body.get("show_leave_status"))}
+    p = build_payload(conn, req, today)
+    p["certificate_no"], p["preview"] = ("미리보기" if body["language"] == "KO" else "PREVIEW"), True
+    return p
+
+
+def request_certificate(conn, user: Principal, body: dict) -> dict:
+    eid, today = _checked(conn, user, body)
     rid = "CRQ-" + uuid.uuid4().hex[:10]
     with transaction(conn):
         conn.execute("""INSERT INTO certificate_requests(request_id,employee_id,type,purpose,language,period_start,period_end,include_concurrent,

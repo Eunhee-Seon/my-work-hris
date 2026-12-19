@@ -22,12 +22,12 @@ App.page({title: '증명서 발급', crumb: ['증명서 발급'], desc: '재직�
         </div>
         <div class="ds-callout" role="note"><ul class="ds-hints"><li><b>재직증명서</b> · 발급일 현재 재직 사실 (휴직자 포함), 과거 기준일 불가</li><li><b>경력증명서</b> · 재직 기간·소속·직무 이력 (퇴직자 포함), 마지막 재직일 = 퇴사 효력일 − 1일</li>
           <li><b>경력 기간</b> · 경력증명서에서만 입력 · 비우면 전체 재직 기간</li>${issuer ? '<li><b>대상 직원</b> · 본인 신청이면 비워 두세요</li>' : ''}</ul></div>
-        <div class="ds-actbar"><span class="left" id="rule"></span><span id="msg"></span><button class="primary">신청하기</button></div>
+        <div class="ds-actbar"><span class="left" id="rule"></span><span id="msg"></span><button type="button" id="pvbtn">PDF 미리보기</button><button class="primary">신청하기</button></div>
       </form></div>
     <div class="cert-wrap">
       <div><div class="panel"><div class="sect"><h3>신청 목록</h3></div><div id="req"></div></div>
         <div class="panel"><div class="sect"><h3>발급대장</h3><span class="hint">발급 시점 내용 고정 (SHA-256) · 재발급 = 새 번호 + 원본 참조 · 취소 = 상태만 변경 (원본 보존)</span></div><div id="led"></div></div></div>
-      <div class="panel cert-prev-panel"><div class="sect"><h3>미리보기</h3><span class="hint">발급 시 실제 기록으로 채워집니다</span></div><div id="prev"></div></div>
+      <div class="panel cert-prev-panel"><div class="sect"><h3>미리보기</h3><span class="hint" id="prevhint">[PDF 미리보기]를 누르면 실제 기록으로 채워집니다 · 저장되지 않음</span></div><div id="prev"></div></div>
     </div>`;
   const f = document.getElementById('f'), rule = document.getElementById('rule'), fe = f.elements;
   App.attachPickers(f);
@@ -37,6 +37,7 @@ App.page({title: '증명서 발급', crumb: ['증명서 발급'], desc: '재직�
       <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="50" cy="50" r="26" fill="none" stroke="currentColor" stroke-width="1.6"/>
       <text font-size="12.5" fill="currentColor" letter-spacing="2"><textPath href="#sr">넥소라컴퓨팅주식회사 ★</textPath></text>
       <text x="50" y="48" font-size="10" text-anchor="middle" fill="currentColor">대표이사</text><text x="50" y="65" font-size="16" text-anchor="middle" fill="currentColor">인</text></svg>`;
+  let real = null;   // server preview (same data as an issue, nothing stored); cleared whenever the form changes
   function preview() {
     const t = val('ctype'), en = val('lang') === 'EN', car = t === 'CAREER';
     const L = en ? {EMPLOYMENT: 'Certificate of Employment', CAREER: 'Certificate of Career', name: 'Name', org: 'Department', job: 'Job title', hire: 'Date of hire', purpose: 'Purpose', period: 'Employment',
@@ -45,7 +46,10 @@ App.page({title: '증명서 발급', crumb: ['증명서 발급'], desc: '재직�
       : {EMPLOYMENT: '재 직 증 명 서', CAREER: '경 력 증 명 서', name: '성명', org: '소속', job: '직무', hire: '입사일', purpose: '용도', period: '재직기간',
         body: car ? '위 사람의 당사 경력이 위와 같음을 증명합니다.' : '위 사람은 발급일 현재 당사에 재직 중임을 증명합니다.', co: '넥소라 컴퓨팅 (가상 회사)', rep: '대표이사 (인)'};
     const who = (f.querySelector('.picker input[type=text]') || {}).value || (en ? '(applicant)' : '(신청인)');
-    const rows = [[L.name, who], [L.org, '…'], [L.job, '…'], car ? [L.period, (fe.period_start.value || '…') + ' ~ ' + (fe.period_end.value || '…')] : [L.hire, '…'], [L.purpose, fe.purpose.value || '…']];
+    const em = real && real.employment, cr = real && real.career, segs = cr ? cr.segments : [];
+    const rows = [[L.name, real ? real.employee.name : who], [L.org, em ? em.org_name : segs.length ? segs[segs.length - 1].org_name : '…'], [L.job, em ? em.job_title : segs.length ? segs[segs.length - 1].job_title : '…'],
+      car ? [L.period, cr ? (cr.period_start || cr.employment_spells[0].hire_date) + ' ~ ' + (cr.period_end || (en ? 'present' : '현재')) : (fe.period_start.value || '…') + ' ~ ' + (fe.period_end.value || '…')] : [L.hire, em ? em.hire_date : '…'],
+      [L.purpose, fe.purpose.value || '…']];
     document.getElementById('prev').innerHTML = `<div class="paper"><div class="paper-top"><span>NEXORA Computing · ${en ? 'fictional company' : '가상 회사'}</span><span>No. NXC-${today.slice(0, 4)}-······</span></div>
       <div class="paper-title">${E(L[t])}</div><table class="paper-kv">${rows.map(r => `<tr><th>${E(r[0])}</th><td>${E(r[1])}</td></tr>`).join('')}</table>
       <p class="paper-body">${E(L.body)}</p><p class="paper-date">${en ? today : today.replaceAll('-', '. ') + '.'}</p>
@@ -57,11 +61,28 @@ App.page({title: '증명서 발급', crumb: ['증명서 발급'], desc: '재직�
     fe.show_leave_status.disabled = car;
     if (!car) { fe.period_start.value = ''; fe.period_end.value = ''; fe.include_concurrent.checked = false; } else fe.show_leave_status.checked = false;
     rule.textContent = RULE[val('ctype')]; preview(); };
-  f.addEventListener('change', sync); f.addEventListener('input', preview); sync();
-  f.onsubmit = async e => { e.preventDefault(); const v = App.read(f);
+  const stale = () => { real = null; document.getElementById('prevhint').textContent = '[PDF 미리보기]를 누르면 실제 기록으로 채워집니다 · 저장되지 않음'; };
+  f.addEventListener('change', () => { stale(); sync(); }); f.addEventListener('input', () => { stale(); preview(); }); sync();
+  const bodyOf = () => { const v = App.read(f);
     const body = {type: val('ctype'), language: val('lang'), purpose: v.purpose, period_start: v.period_start || null, period_end: v.period_end || null,
       include_concurrent: !!v.include_concurrent, show_leave_status: !!v.show_leave_status};
     if (v.employee_id) body.employee_id = v.employee_id;
+    return body; };
+  let pdfUrl = null;
+  document.getElementById('pvbtn').onclick = async () => {   // read-only: allowed on the showcase too (nothing is stored)
+    const msg = document.getElementById('msg'), body = bodyOf(); msg.innerHTML = '';
+    try {
+      real = await App.api('/api/certificates/preview', {method: 'POST', body}); preview();
+      document.getElementById('prevhint').textContent = '실제 기록으로 채운 미리보기 · 발급번호 없음 · 저장되지 않음';
+      const r = await fetch('/api/certificates/preview/pdf', {method: 'POST', credentials: 'same-origin', headers: {'X-Requested-With': 'nexora', 'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+      if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail || r.statusText);
+      if (pdfUrl) URL.revokeObjectURL(pdfUrl);
+      pdfUrl = URL.createObjectURL(await r.blob());
+      App.modal({title: '증명서 PDF 미리보기', wide: true, cancelLabel: '닫기', footNote: '미리보기 · 발급된 증명서가 아님 (저장·번호 부여 없음)',
+        body: `<iframe src="${pdfUrl}" title="증명서 PDF 미리보기" style="width:100%;height:70vh;border:1px solid var(--ds-border, #E4E7EC);border-radius:8px"></iframe>`});
+    } catch (x) { msg.innerHTML = `<div class="err">${E(x.message)}</div>`; }
+  };
+  f.onsubmit = async e => { e.preventDefault(); const body = bodyOf();
     try { const r = await App.api('/api/certificates/requests', {method: 'POST', body}); document.getElementById('msg').innerHTML = `<div class="okmsg">${E(r.request_id)} 신청됨 — 담당자 검토 대기</div>`; fe.purpose.value = ''; preview(); load(); }
     catch (x) { document.getElementById('msg').innerHTML = `<div class="err">${E(x.message)}</div>`; } };
   const reason = (title, ok, run) => App.modal({title, okLabel: ok, body: `<div class="form">${App.fields([{name: 'reason', label: '사유', type: 'textarea', required: true, full: true}])}</div>`,

@@ -327,6 +327,20 @@ _CERT_REQ = """SELECT q.*, e.display_name, ur.display_name requester_name, uv.di
     LEFT JOIN employees e USING(employee_id) LEFT JOIN users ur ON ur.user_id=q.requester_user_id LEFT JOIN users uv ON uv.user_id=q.reviewer_user_id"""
 
 
+@router.post("/certificates/preview", dependencies=W)
+def cert_preview(body: dict = Body(...), user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    """Contents the certificate would have if issued today (same permission/eligibility checks). Writes nothing — allowed read-only."""
+    return _errors(lambda: CERT.preview(conn, user, body))
+
+
+@router.post("/certificates/preview/pdf", dependencies=W)
+def cert_preview_pdf(body: dict = Body(...), user: Principal = Depends(current_user), conn=Depends(get_conn)):
+    from .services.pdf import render
+    p = _errors(lambda: CERT.preview(conn, user, body))
+    return Response(render(CERT.canonical(p)), media_type="application/pdf",
+                    headers={"Content-Disposition": 'inline; filename="certificate_preview.pdf"', "Cache-Control": "no-store"})
+
+
 @router.get("/certificates/requests")
 def cert_requests(user: Principal = Depends(current_user), conn=Depends(get_conn)):
     if user.can("cert.review") or user.can("cert.issue"):
@@ -1025,15 +1039,17 @@ def analytics_insights(user: Principal = Depends(require("analytics")), conn=Dep
 
 @router.post("/analytics/insights/ai", dependencies=W)
 def analytics_insights_ai(body: dict = Body(default={}), user: Principal = Depends(require("analytics")), conn=Depends(get_conn)):
-    import anthropic
+    from google.genai import errors as GE
+    import httpx
+    import httpx2
     try:
         return INS.ai_brief(conn, user, (body or {}).get("question"))
     except PermissionError as e:
         raise HTTPException(503, str(e))
     except ValueError as e:
         raise HTTPException(422, str(e))
-    except anthropic.APIError as e:          # rate limit, auth, connection: say so, never a fake answer
-        raise HTTPException(502, f"AI 호출 실패: {type(e).__name__}")
+    except (GE.APIError, httpx.HTTPError, httpx2.HTTPError) as e:   # quota, key, model name, connection: say so, never a fake answer
+        raise HTTPException(502, f"AI 호출 실패: {type(e).__name__} {getattr(e, 'code', '') or ''}".strip())
 
 
 @router.get("/analytics/latest")
