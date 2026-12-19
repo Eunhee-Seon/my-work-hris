@@ -132,7 +132,7 @@ async function insights(box) {
   box.innerHTML = `<div class="sect"><h3>이번 기준일 인사이트</h3><span class="hint">기준일 ${E(b.as_of)} · ${E(b.note)}</span></div>
     <ul class="ins-list">${b.rules.map(r => `<li><b>${E(r.title)}</b> ${E(r.detail)} <span class="src-tag">${E(r.basis)}</span></li>`).join('')}</ul>
     <div class="ins-ai">${b.ai_available ? `<form id="aif" class="ins-ask"><input name="question" maxlength="500" placeholder="질문 (선택) — 예: 조기 퇴사 비중을 어떻게 봐야 할까?"><button class="primary">AI 해석 받기</button></form>
-        <div class="hint">집계 수치만 서버에서 AI(Claude)로 보냅니다. 이름·사번은 보내지 않으며 호출은 감사 로그에 남습니다.</div><div id="aio"></div>`
+        <div class="hint">집계 수치만 서버에서 AI(Google Gemini)로 보냅니다. 이름·사번은 보내지 않으며 호출은 감사 로그에 남습니다.</div><div id="aio"></div>`
       : `<div class="hint">AI 해석은 서버에 API 키가 설정된 환경에서만 켜집니다. 지금은 규칙 기반 요약만 표시합니다.</div>`}</div>`;
   const f = document.getElementById('aif');
   if (!f) return;

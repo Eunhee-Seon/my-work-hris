@@ -2,10 +2,11 @@
 are turned into a short brief.
 
 - Rule-based brief: always available, deterministic, not labelled AI.
-- AI brief (optional): only when ANTHROPIC_API_KEY is set on the server. Claude gets the same aggregate facts as JSON
+- AI brief (optional): only when GEMINI_API_KEY is set on the server (Google Gemini, model $GEMINI_MODEL). It gets the same aggregate facts as JSON
   (no names, no employee ids, groups under K already suppressed by the source services) and writes an interpretation.
   It must not invent numbers, claim causes or significance, or recommend actions about individuals. The output is shown
-  labelled 'AI 생성 · 검토 필요'. Each call is audit-logged with the facts that were sent. Nothing is stored in the browser.
+  labelled 'AI 생성 · 검토 필요'. Each call is audit-logged with the hash of the facts that were sent (read-only showcase: to the
+  server log instead of the DB, and at most $HRIS_AI_DAILY_LIMIT calls per server instance per day). Nothing is stored in the browser.
 """
 from __future__ import annotations
 
@@ -24,7 +25,7 @@ from . import hcpace as HP
 from . import people as PE
 from .audit import audit
 
-MODEL = "claude-opus-5-5"
+MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
 
 
 def facts(conn, user: Principal) -> dict:
@@ -107,8 +108,31 @@ def unverified(text: str, known: set[str]) -> list[str]:
     return bad
 
 
+def _key() -> str | None:
+    return os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
+
+
 def ai_available() -> bool:
-    return bool(os.environ.get("ANTHROPIC_API_KEY"))
+    return bool(_key())
+
+
+_CALLS = {"day": None, "n": 0}     # per server instance; a guard against a public page draining the key, not an exact quota
+
+
+def _take_call() -> None:
+    day, cap = now_utc()[:10], int(os.environ.get("HRIS_AI_DAILY_LIMIT", "50"))
+    if _CALLS["day"] != day:
+        _CALLS.update(day=day, n=0)
+    if _CALLS["n"] >= cap:
+        raise ValueError(f"오늘 AI 해석 사용 한도({cap}회)에 도달했습니다. 내일 다시 시도하세요")
+    _CALLS["n"] += 1
+
+
+def _strict(s):
+    """JSON schema for Gemini: same shape, without additionalProperties (the server checks the keys it reads)."""
+    if isinstance(s, dict):
+        return {k: _strict(v) for k, v in s.items() if k != "additionalProperties"}
+    return [_strict(x) for x in s] if isinstance(s, list) else s
 
 
 SYSTEM = """당신은 인사팀을 돕는 People Analytics 분석가입니다. 사용자는 인사 담당자이며, 아래 JSON은 HRIS가 이미 계산한 집계 수치입니다(100% 합성 데이터).
@@ -132,32 +156,47 @@ SCHEMA = {"type": "object", "additionalProperties": False, "required": ["headlin
 def ai_brief(conn, user: Principal, question: str | None = None) -> dict:
     if not ai_available():
         raise PermissionError("AI 해석은 서버에 API 키가 설정된 경우에만 사용할 수 있습니다")
-    import anthropic
+    from google import genai
+    from google.genai import types
+    from .. import readonly as RO
     f = facts(conn, user)
     q = (question or "").strip()[:500]
     if re.search(r"NX\d{4}", q):
         raise ValueError("질문에 사번을 넣지 마세요 (집계 수치만 해석합니다)")
     prompt = f"<facts>\n{json.dumps(f, ensure_ascii=False)}\n</facts>\n\n" + (f"질문: {q}" if q else "이 수치로 이번 분기 인사팀이 볼 만한 점을 정리해 주세요.")
-    client = anthropic.Anthropic()
-    r = client.beta.messages.create(
-        model=MODEL, max_tokens=8000, system=SYSTEM,
-        messages=[{"role": "user", "content": prompt}],
-        output_config={"effort": "medium", "format": {"type": "json_schema", "schema": SCHEMA}},
-        betas=["server-side-fallback-2026-07-01"], fallbacks="default")
-    if r.stop_reason == "refusal":
+    _take_call()
+    client = genai.Client(api_key=_key())
+    r = client.models.generate_content(model=MODEL, contents=prompt, config=types.GenerateContentConfig(
+        system_instruction=SYSTEM, response_mime_type="application/json", response_json_schema=_strict(SCHEMA), max_output_tokens=8000))
+    cand = (r.candidates or [None])[0]
+    why = getattr(cand, "finish_reason", None)
+    why = getattr(why, "name", why)
+    if cand is None or why in ("SAFETY", "BLOCKLIST", "PROHIBITED_CONTENT", "SPII", "RECITATION", "OTHER"):
         raise ValueError("AI가 이 요청에 답하지 않았습니다")
-    if r.stop_reason == "max_tokens":
+    if why == "MAX_TOKENS":
         raise ValueError("AI 응답이 길이 제한에 걸렸습니다. 질문을 줄여 다시 시도하세요")
-    out = json.loads(next(b.text for b in r.content if b.type == "text"))
+    try:
+        out = json.loads(r.text)
+        assert isinstance(out.get("insights"), list) and isinstance(out.get("headline"), str)
+    except Exception:
+        raise ValueError("AI 응답 형식이 올바르지 않습니다. 다시 시도하세요")
+    out.setdefault("check_next", []); out.setdefault("caveats", [])
+    for x in out["insights"]:
+        x.setdefault("numbers_used", []); x.setdefault("detail", ""); x.setdefault("title", "")
     known = _known_numbers(f)
     for x in out["insights"]:               # server-side check: every number should come from the facts
         x["unverified_numbers"] = unverified(x["detail"] + " " + " ".join(x["numbers_used"]), known)
     out["unverified_count"] = sum(len(x["unverified_numbers"]) for x in out["insights"])
-    with transaction(conn):
-        audit(conn, user.user_id, "AI_INSIGHT", "insight", uuid.uuid4().hex[:12], None,
-              {"model": r.model, "question": q or None, "facts_sha256": hashlib.sha256(json.dumps(f, ensure_ascii=False, sort_keys=True).encode()).hexdigest(),
-               "input_tokens": r.usage.input_tokens, "output_tokens": r.usage.output_tokens}, correlation_id=uuid.uuid4().hex)
-    return {**out, "model": r.model, "generated_at": now_utc(), "as_of": f["as_of"]}
+    model = r.model_version or MODEL
+    u = r.usage_metadata
+    rec = {"model": model, "question": q or None, "facts_sha256": hashlib.sha256(json.dumps(f, ensure_ascii=False, sort_keys=True).encode()).hexdigest(),
+           "input_tokens": getattr(u, "prompt_token_count", None), "output_tokens": getattr(u, "candidates_token_count", None)}
+    if RO.READONLY:                          # showcase DB is not a system of record: log the call, store nothing
+        print("AI_INSIGHT", user.user_id, json.dumps(rec, ensure_ascii=False), flush=True)
+    else:
+        with transaction(conn):
+            audit(conn, user.user_id, "AI_INSIGHT", "insight", uuid.uuid4().hex[:12], None, rec, correlation_id=uuid.uuid4().hex)
+    return {**out, "model": model, "generated_at": now_utc(), "as_of": f["as_of"]}
 
 
 def brief(conn, user: Principal) -> dict:
